@@ -9,7 +9,7 @@ Reproduces every headline figure quoted in the accompanying lab note:
   - canonical verification (bond-drift check, mandatory)
   - system metrics 1850-2026 (canonical operators from cams_core)
   - LAPH stress episodes, pathology signatures
-  2020 shock morphology (T-M3 ΔV failure-locus convention) + 2020-26 recovery leaders
+  - 2020 shock morphology (T-M3 ΔV failure-locus convention) + 2020-26 recovery leaders
   - analogue search: nearest past states to 2023-26 on four distance definitions
   - Block2 envelope (cross-agent contestation) context
 
