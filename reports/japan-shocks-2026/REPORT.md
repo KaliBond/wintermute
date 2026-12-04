@@ -91,10 +91,9 @@ the analogue rankings and both figures, and asserts the headline values inline.
 
 The trajectory (Figure 1) falls into seven regimes:
 
-1. **Bakumatsu crisis (1850-1868).** System value around 3-4, every year
-   crisis-flagged, the executive function weakest. A contained collapse: the coercive function
-   (Shield) outranked the executive throughout, the classical signature of a state losing its
-   monopoly on force.
+1. **Bakumatsu crisis (1850-1868).** System value around 3-4, every year crisis-flagged, the
+   executive function weakest. A contained collapse: the coercive function (Shield) outranked the
+   executive throughout, the classical signature of a state losing its monopoly on force.
 2. **Meiji climb (1868-1900).** Sustained build to a system value near 14.4 by the 1890s; the
    archive-memory function leads from the 1870s onward.
 3. **Taisho plateau and early slide (1900-1930).** A slow decline from 14.2 to 8.8 over three
