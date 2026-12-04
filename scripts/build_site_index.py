@@ -37,6 +37,7 @@ GROUPS = [
         'results', 'validation', 'predictions', 'predictions-2027-2028', 'status_report', 'escalation-archetypes',
         'cams-failure-modes', 'failure-modes-story', 'great-power-attractors', 'applications', 'reports',
         ('reports/your-party-cams-2026/', 'Report'),
+        ('reports/japan-shocks-2026/REPORT', 'Report'),
     ]),
     ('Datasets', 'Dataset', 'weekly', '0.8', [
         'datasets', 'camnations-family/', 'camnations-family/camnations5/', 'camnations-family/camnations5n/',
