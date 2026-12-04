@@ -11,7 +11,9 @@ theoretical claim is required for the findings, and none is made.
 | File | Role |
 |---|---|
 | `REPORT.md` | Canonical report (markdown). Figure references resolve after step 3 below. |
-| `REPORT.html` | Print source used to render the PDF copy; identical content. |
+| `REPORT.html` | Web page in the house style of the CAMS national report template (rebuilt 5 December 2026); same findings and text as `REPORT.md`, reordered into the template sections. |
+| `make_japan_house_figures.py` | Regenerates the six SVG figures on the web page and `japan_shock_locus_delta.csv` / `japan_house_summary.json` from the Block CSVs (run from the repo root). |
+| `japan_fig1..6_*.svg` | Figures for the web page: node values, bond strength, scoring dimensions, annual change, system trajectory, analogues. |
 | `japan_cams_analysis.py` | Consolidated reproducible analysis: canonical verification, system metrics, episodes, pathology signatures, shock table, analogue search, figures. Inline asserts reproduce every headline number. |
 | `japan_shock_comparison.csv` | Table 1 of the report, frozen (twelve shocks, 1904-2020). |
 | `japan_analogues.csv` | Full analogue distance table, 1850-2013, four distance definitions. |
