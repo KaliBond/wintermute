@@ -24,6 +24,7 @@ const SITE = {
       { label: 'Prediction register 2027–2028', href: 'predictions-2027-2028.html' },
       { divider: true },
       { label: 'Aha! Maps · Bellinger', href: 'aha-maps.html' },
+      { label: 'Kari McKern: A Scientific Biography', href: 'kari-mckern-scientific-biography.html' },
     ],
   },
   trailing: [
