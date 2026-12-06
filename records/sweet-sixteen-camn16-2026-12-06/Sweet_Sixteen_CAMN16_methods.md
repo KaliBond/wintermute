@@ -311,3 +311,11 @@ weak metrics are handled.
   components found so far; three required).
 
 - External threat against wars coded for invasion of home territory.
+
+## CAMS crosswalk (added 6 Dec 2026)
+
+- CAMS Coherence ≈ Sweet Sixteen C
+- CAMS Capacity ≈ K1–K3
+- CAMS Abstraction ≈ K4 and K4a
+- CAMS Stress ≈ S, but scored as exposure (the older prompt sometimes scored resilience)
+- Activity has no core CAMS equivalent
