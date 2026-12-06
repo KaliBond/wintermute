@@ -1,9 +1,9 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sweet Sixteen: the CAMN16 scoring method and its construct validity | Neural Nations</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweet Sixteen: the CAMN16 scoring method and its construct validity — Neural Nations</title>
 <meta name="description" content="CAMN16 (&quot;Sweet Sixteen&quot;) scores a society on 16 era-relative metrics and 3 fixed-scale metrics, five independent raters at a time. Across about 21,000 scores on 221 polity-years, its fixed-scale capacity measure tracks Seshat&#x27;s independently coded social complexity at r = 0.85–0.90, within every region tested.">
 <meta name="author" content="Kari McKern">
 <meta name="robots" content="index, follow">
@@ -14,390 +14,86 @@
 <meta property="og:locale" content="en_AU">
 <meta property="og:title" content="Sweet Sixteen: the CAMN16 scoring method and its construct validity | Neural Nations">
 <meta property="og:description" content="CAMN16 (&quot;Sweet Sixteen&quot;) scores a society on 16 era-relative metrics and 3 fixed-scale metrics, five independent raters at a time. Across about 21,000 scores on 221 polity-years, its fixed-scale capacity measure tracks Seshat&#x27;s independently coded social complexity at r = 0.85–0.90, within every region tested.">
-<meta property="og:image" content="https://neuralnations.org/og-image.png">
+<meta property="og:image" content="https://neuralnations.org/records/sweet-sixteen-camn16-2026-12-06/charts/2_validity_scorecard.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sweet Sixteen: the CAMN16 scoring method and its construct validity | Neural Nations">
 <meta name="twitter:description" content="CAMN16 (&quot;Sweet Sixteen&quot;) scores a society on 16 era-relative metrics and 3 fixed-scale metrics, five independent raters at a time. Across about 21,000 scores on 221 polity-years, its fixed-scale capacity measure tracks Seshat&#x27;s independently coded social complexity at r = 0.85–0.90, within every region tested.">
-<meta name="twitter:image" content="https://neuralnations.org/og-image.png">
+<meta name="twitter:image" content="https://neuralnations.org/records/sweet-sixteen-camn16-2026-12-06/charts/2_validity_scorecard.png">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
-
-  :root {
-    --ink: #161311;
-    --ink-soft: #4a433c;
-    --parchment: #ede7da;
-    --parchment-dim: #ddd4c1;
-    --paper-line: #c9bea7;
-    --ember: #b8541f;
-    --ember-dim: #d97a46;
-    --slate: #3d4a4a;
-    --slate-dim: #5f7070;
-    --gold: #9c7a2e;
-    --surface: #f7f3e9;
-    --card: #ffffff;
-    --shadow: 0 1px 2px rgba(22,19,17,0.06), 0 8px 24px rgba(22,19,17,0.06);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --ink: #ece6d9;
-      --ink-soft: #b9b0a0;
-      --parchment: #17140f;
-      --parchment-dim: #211c15;
-      --paper-line: #3a3226;
-      --ember: #e08248;
-      --ember-dim: #b8541f;
-      --slate: #8ea3a3;
-      --slate-dim: #647676;
-      --gold: #cfa74a;
-      --surface: #100d09;
-      --card: #1c1811;
-      --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 30px rgba(0,0,0,0.5);
-    }
-  }
-  :root[data-theme="dark"] {
-    --ink: #ece6d9;
-    --ink-soft: #b9b0a0;
-    --parchment: #17140f;
-    --parchment-dim: #211c15;
-    --paper-line: #3a3226;
-    --ember: #e08248;
-    --ember-dim: #b8541f;
-    --slate: #8ea3a3;
-    --slate-dim: #647676;
-    --gold: #cfa74a;
-    --surface: #100d09;
-    --card: #1c1811;
-    --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 30px rgba(0,0,0,0.5);
-  }
-
-  * { box-sizing: border-box; }
-
-  html { color-scheme: light dark; }
-
-  body {
-    margin: 0;
-    background: var(--surface);
-    color: var(--ink);
-    font-family: 'Source Sans 3', system-ui, sans-serif;
-    padding-inline: max(20px, calc((100vw - 720px) / 2));
-    line-height: 1.65;
-  }
-
-  .page { max-width: 720px; margin: 0 auto; padding-block: 64px 96px; }
-
-  .eyebrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ember);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 18px;
-  }
-  .eyebrow::before {
-    content: "";
-    width: 22px; height: 1px;
-    background: var(--ember);
-    display: inline-block;
-  }
-
-  h1 {
-    font-family: 'Fraunces', Georgia, serif;
-    font-optical-sizing: auto;
-    font-weight: 600;
-    font-size: clamp(2.1rem, 5vw, 3.1rem);
-    line-height: 1.06;
-    letter-spacing: -0.01em;
-    margin: 0 0 20px;
-    text-wrap: balance;
-    color: var(--ink);
-  }
-
-  .standfirst {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 400;
-    font-style: italic;
-    font-size: 1.28rem;
-    line-height: 1.5;
-    color: var(--ink-soft);
-    max-width: 34em;
-    margin: 0 0 8px;
-    text-wrap: balance;
-  }
-
-  .meta-line {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.78rem;
-    color: var(--slate-dim);
-    margin-top: 28px;
-    padding-top: 20px;
-    border-top: 1px solid var(--paper-line);
-  }
-
-  section { margin-top: 76px; }
-  section > h2 {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 600;
-    font-size: 1.7rem;
-    letter-spacing: -0.005em;
-    margin: 0 0 8px;
-    color: var(--ink);
-    text-wrap: balance;
-  }
-  .section-kicker {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 10px;
-    display: block;
-  }
-
-  p { margin: 0 0 1.15em; max-width: 62ch; color: var(--ink); }
-  p.lede { font-size: 1.08rem; }
-  strong { color: var(--ink); font-weight: 600; }
-  em.term { font-style: normal; color: var(--ember); font-weight: 600; }
-
-  a { color: var(--ember); text-decoration-thickness: 1px; text-underline-offset: 2px; }
-  a:hover { color: var(--ember-dim); }
-  a:focus-visible, button:focus-visible, .node:focus-visible {
-    outline: 2px solid var(--ember);
-    outline-offset: 3px;
-  }
-
-  /* ---- Strata timeline ---- */
-  .strata {
-    position: relative;
-    margin-top: 32px;
-    padding-left: 28px;
-    border-left: 2px solid var(--paper-line);
-  }
-  .stratum {
-    position: relative;
-    padding-bottom: 34px;
-  }
-  .stratum:last-child { padding-bottom: 0; }
-  .stratum::before {
-    content: "";
-    position: absolute;
-    left: -33px;
-    top: 4px;
-    width: 9px; height: 9px;
-    border-radius: 50%;
-    background: var(--ember);
-    box-shadow: 0 0 0 4px var(--surface);
-  }
-  .stratum .date {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.78rem;
-    color: var(--gold);
-    letter-spacing: 0.03em;
-    display: block;
-    margin-bottom: 4px;
-  }
-  .stratum .label {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 600;
-    font-size: 1.12rem;
-    margin: 0 0 6px;
-    color: var(--ink);
-  }
-  .stratum p { margin-bottom: 0.4em; font-size: 0.97rem; }
-
-  /* ---- Node instrument diagram ---- */
-  .instrument {
-    margin-top: 28px;
-    background: var(--card);
-    border: 1px solid var(--paper-line);
-    border-radius: 4px;
-    box-shadow: var(--shadow);
-    padding: 28px 22px;
-  }
-  .instrument-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-  }
-  @media (max-width: 560px) {
-    .instrument-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  .node {
-    border: 1px solid var(--paper-line);
-    border-radius: 3px;
-    padding: 12px 10px;
-    background: var(--parchment-dim);
-    cursor: default;
-  }
-  .node .n-code {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.66rem;
-    letter-spacing: 0.08em;
-    color: var(--slate);
-    display: block;
-    margin-bottom: 5px;
-  }
-  .node .n-name {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 600;
-    font-size: 1.02rem;
-    color: var(--ink);
-    display: block;
-    margin-bottom: 4px;
-  }
-  .node .n-desc {
-    font-size: 0.82rem;
-    color: var(--ink-soft);
-    line-height: 1.4;
-  }
-  .instrument-foot {
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px dashed var(--paper-line);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.78rem;
-    color: var(--slate-dim);
-  }
-  .instrument-foot .formula { color: var(--ember); }
-
-  /* ---- Findings cards ---- */
-  .findings {
-    display: grid;
-    gap: 14px;
-    margin-top: 28px;
-  }
-  .finding {
-    background: var(--card);
-    border: 1px solid var(--paper-line);
-    border-left: 3px solid var(--ember);
-    border-radius: 2px;
-    padding: 18px 20px;
-    box-shadow: var(--shadow);
-  }
-  .finding .f-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--gold);
-    display: block;
-    margin-bottom: 7px;
-  }
-  .finding p { margin: 0; font-size: 0.96rem; }
-
-  /* ---- Pull quote ---- */
-  blockquote {
-    margin: 36px 0;
-    padding-left: 22px;
-    border-left: 3px solid var(--slate);
-    font-family: 'Fraunces', Georgia, serif;
-    font-style: italic;
-    font-size: 1.2rem;
-    line-height: 1.5;
-    color: var(--ink-soft);
-    max-width: 32em;
-  }
-
-  /* ---- Candour box ---- */
-  .candour {
-    margin-top: 28px;
-    background: var(--parchment-dim);
-    border: 1px solid var(--paper-line);
-    border-radius: 4px;
-    padding: 22px 24px;
-  }
-  .candour .c-head {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--slate);
-    margin-bottom: 10px;
-    display: block;
-  }
-  .candour ul { margin: 0; padding-left: 1.2em; }
-  .candour li { margin-bottom: 8px; font-size: 0.95rem; }
-  .candour li:last-child { margin-bottom: 0; }
-
-  footer {
-    margin-top: 90px;
-    padding-top: 28px;
-    border-top: 1px solid var(--paper-line);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.78rem;
-    color: var(--slate-dim);
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  footer a { color: var(--slate); }
-
-  .site-chrome {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin: 0 0 36px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--paper-line);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .site-chrome a {
-    color: var(--slate);
-    text-decoration: none;
-  }
-  .site-chrome a:hover { color: var(--ember); }
-  .site-chrome .nn { color: var(--ember); font-weight: 500; }
-
-  /* ---- Paper additions (tables, figures, lists) ---- */
-  .page { max-width: 760px; }
-  .tbl-wrap { overflow-x: auto; margin: 22px 0 26px; }
-  table { border-collapse: collapse; width: 100%; font-size: 0.88rem; background: var(--card); }
-  th, td { border: 1px solid var(--paper-line); padding: 8px 10px; text-align: left; vertical-align: top; }
-  th { background: var(--parchment-dim); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.04em; font-weight: 500; }
-  figure.chart { margin: 30px 0 34px; }
-  figure.chart img { width: 100%; height: auto; display: block; border: 1px solid var(--paper-line); border-radius: 3px; background: #fff; }
-  figure.chart figcaption { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--slate-dim); margin-top: 8px; line-height: 1.5; }
-  section h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 1.2rem; margin: 34px 0 8px; color: var(--ink); }
-  section ul, section ol { max-width: 62ch; margin: 0 0 1.15em; padding-left: 1.3em; }
-  section li { margin-bottom: 0.5em; }
-  p.sources { font-size: 0.85rem; color: var(--ink-soft); }
-  section > h2 { margin-bottom: 14px; }
+:root{--bg:#ffffff; --ink:#1a242b; --muted:#5a6870; --line:#dfe5e8; --accent:#2a6875; --soft:#eef4f5; --warm:#fbf6ee;}
+body{background:var(--bg)}
+.essay-wrap{padding:0 16px}
+.essay{max-width:1040px;margin:0 auto;padding-block:52px 80px;font-family:'Newsreader',Georgia,'Times New Roman',serif;font-size:19px;line-height:1.7;color:var(--ink)}
+.essay table,.contents,.files{font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif}
+.essay .kicker{font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0}
+.essay > h1{font-family:'Newsreader',Georgia,serif;font-size:clamp(32px,5vw,48px);line-height:1.12;font-weight:700;margin:12px 0 14px;text-wrap:balance;color:var(--ink);text-align:left}
+.essay .credit{font-size:18px;line-height:1.5;margin:0 0 12px}
+.essay .byline{font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:14px;color:var(--muted);margin:0 0 18px}
+.files{background:var(--soft);border-radius:10px;padding:14px 16px 12px;margin:0 0 22px}
+.files .fl{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.files .file-links{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.files .file-links a{display:inline-block;padding:6px 12px;border:1px solid #9cc3cb;border-radius:6px;background:#fff;color:var(--accent);text-decoration:none;font-weight:600;font-size:14px}
+.files .file-links a:hover{background:#d6e8ec}
+.files .file-note{font-size:14px;line-height:1.5;color:var(--muted);margin:10px 0 0}
+.contents{background:var(--warm);border-radius:10px;padding:16px 18px;margin:0 0 8px}
+.contents ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.contents a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15.5px}
+.contents a:hover{text-decoration:underline}
+.paper-body h1{font-family:'Newsreader',Georgia,serif;font-size:clamp(28px,4.2vw,36px);line-height:1.15;font-weight:700;margin:56px 0 14px;text-align:left;color:var(--ink);text-wrap:balance}
+.paper-body h2{font-family:'Newsreader',Georgia,serif;font-size:24px;line-height:1.25;font-weight:600;margin:36px 0 12px;text-align:left;color:var(--ink)}
+.paper-body h3{font-family:'Newsreader',Georgia,serif;font-size:20px;line-height:1.3;font-weight:600;margin:28px 0 10px;text-align:left;color:var(--ink);text-transform:none;letter-spacing:0}
+.essay p{margin:0 0 18px}
+.essay ul,.essay ol{margin:0 0 18px;padding-left:24px}
+.essay li{margin:0 0 6px}
+.essay a{color:var(--accent)}
+.essay code{font-family:ui-monospace,Consolas,monospace;font-size:.78em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.paper-body hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+.tbl-wrap{overflow-x:auto;margin:20px 0 26px;-webkit-overflow-scrolling:touch}
+.essay table{width:max-content;min-width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
+.essay th{text-align:left;padding:9px 10px;background:var(--soft);border-bottom:2px solid var(--line);font-size:13px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:600;white-space:nowrap}
+.essay td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+.essay td:first-child,.essay th:first-child{white-space:normal}
+.chart{margin:28px 0 30px}.chart img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.chart figcaption{font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.45;color:var(--muted);margin-top:8px}.sources{font-size:16px;color:var(--muted)}.closing-figure{margin:36px 0 0}
+.closing-figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.closing-figure figcaption{font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.45;color:var(--muted);margin-top:8px}
+@media (max-width:560px){.essay{font-size:17.5px;padding-block:32px 60px}.paper-body h2{font-size:22px}}
 </style>
 </head>
 <body>
-
-<div class="page">
-
-  <div class="site-chrome">
-    <a class="nn" href="index.html">Neural Nations</a>
-    <span>
-      <a href="explore.html">&larr; Explore</a>
-      &middot;
-      <a href="papers-and-research.html">Papers and research</a>
-    </span>
-  </div>
-
-  <div class="eyebrow">Neural Nations &middot; Paper</div>
-  <h1>Sweet Sixteen: the CAMN16 scoring method and its construct validity</h1>
-  <div class="meta-line">Dec 6, 2026 · @Kari  McKern</div>
-
-<section id="summary">
-<h2>Summary</h2>
+<nav class="navbar" id="site-nav"></nav>
+<div class="essay-wrap"><main class="essay">
+<p class="kicker">Neural Nations · methods and results</p>
+<h1>Sweet Sixteen: the CAMN16 scoring method and its construct validity</h1>
+<p class="credit"><em>Scoring, analysis and drafting by AI systems (Anthropic Claude models); commissioned and directed by Kari McKern.</em></p>
+<p class="byline">Kari McKern (Neural Nations, Sydney) · 6 December 2026</p>
+<div class="files" id="files">
+<p class="fl">Files</p>
+<p class="file-links"><a href="records/sweet-sixteen-camn16-2026-12-06/Sweet_Sixteen_CAMN16_methods.pdf" download>PDF</a><a href="records/sweet-sixteen-camn16-2026-12-06/Sweet_Sixteen_CAMN16.docx" download>Word file</a><a href="records/sweet-sixteen-camn16-2026-12-06/Sweet_Sixteen_CAMN16_methods.md" download>Markdown</a><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/CAMN16_nine_empires_ENS_combined.csv" download>Nine empires ENS</a><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/China_CAMN16_ENS.csv" download>China ENS</a><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Origins_CAMN16_ENS.csv" download>Origins ENS</a><a href="records/sweet-sixteen-camn16-2026-12-06/data/README.md">Data README</a><a href="https://github.com/KaliBond/wintermute/tree/main/records/sweet-sixteen-camn16-2026-12-06/data">All data on GitHub</a></p>
+<p class="file-note">The deposit holds the paper in three formats, the four figures with their data, and every run's ENS, ENV and raw-score files (about 21,000 scores). See <a href="#methods-and-data">Methods and data</a> for the full list.</p>
+</div>
+<nav class="contents" aria-label="Contents"><ol>
+<li><a href="#summary">Summary</a></li>
+<li><a href="#the-instrument">The instrument</a></li>
+<li><a href="#procedure">Procedure</a></li>
+<li><a href="#corpus-scored">Corpus scored</a></li>
+<li><a href="#reliability-and-structure">Reliability and structure</a></li>
+<li><a href="#construct-validity-as-a-finding">Construct validity as a finding</a></li>
+<li><a href="#limits">Limits</a></li>
+<li><a href="#protocol-revisions-and-next-tests">Protocol revisions and next tests</a></li>
+<li><a href="#cams-crosswalk">CAMS crosswalk</a></li>
+<li><a href="#methods-and-data">Methods and data</a></li>
+</ol></nav>
+<div class="paper-body">
+<h1 id="summary">Summary</h1>
 <p>CAMN16 ("Sweet Sixteen") scores a society on 16 era-relative metrics and 3 fixed-scale metrics, five independent raters at a time. Across about 21,000 scores on 221 polity-years, its fixed-scale capacity measure tracks Seshat's independently coded social complexity at r = 0.85–0.90, within every region tested.</p>
 <p>That is the finding: structural capacity rated from the historical record is a valid proxy, in the way tree rings are a valid proxy for climate. The stress metrics are not yet valid in the same sense. Fiscal strain tracks Roman coin debasement, but no better than general decline does; environmental pressure and external threat fail their external checks. The instrument therefore measures structure well and narrative-sensitive load less well, and the boundary between the two is itself a result.</p>
 <p>This document sets out the method, the corpus, reliability, the construct-validity evidence and the revisions it implies.</p>
-</section>
-<section id="the-instrument">
-<h2>The instrument</h2>
+
+<h1 id="the-instrument">The instrument</h1>
 <p>Each polity-year is scored 1–10 on a 4 × 4 grid of relative metrics, plus three absolute metrics on a fixed 1–9 scale.</p>
 <div class="tbl-wrap"><table><thead><tr><th>Dimension</th><th>Metric 1</th><th>Metric 2</th><th>Metric 3</th><th>Metric 4</th></tr></thead><tbody><tr><td>Coherence (C)</td><td>C1 Cultural cohesion</td><td>C2 Institutional alignment</td><td>C3 Social trust</td><td>C4 Identity stability</td></tr><tr><td>Capacity (K)</td><td>K1 Economic surplus</td><td>K2 Institutional complexity</td><td>K3 Technical and intellectual production</td><td>K4 Abstract organisation</td></tr><tr><td>Activity (A)</td><td>A1 Adaptability</td><td>A2 External influence</td><td>A3 Strategic coordination</td><td>A4 Social mobility</td></tr><tr><td>Stress (S)</td><td>S1 Internal division</td><td>S2 Environmental pressure</td><td>S3 External threat</td><td>S4 Fiscal and resource strain</td></tr><tr><td>Absolute</td><td>K1a Surplus share</td><td>K2a Office differentiation</td><td>K4a Symbolic systems</td><td></td></tr></tbody></table></div>
 <p>Every metric has anchors at 2 (low), 5 (typical for the era band) and 8 (high). The absolute metrics are anchored on fixed thresholds, such as K1a = 7 for 25–35% full-time specialists, so they compare across eras.</p>
@@ -407,9 +103,8 @@
 <li><strong>Relative and absolute capacity are kept apart.</strong> K1–K4 say how a society compares with its contemporaries; Kabs = mean(K1a, K2a, K4a) carries the long-run trend.</li>
 <li><strong>No composite health score.</strong> Outputs are the 19 metric means, the four dimension means, metabolic margin MM = K − S, and Kabs.</li>
 </ul>
-</section>
-<section id="procedure">
-<h2>Procedure</h2>
+
+<h1 id="procedure">Procedure</h1>
 <p>Five raters score every case independently, and their scores are averaged. In the runs reported here each rater was a fresh agent that read only its own prompt file: Opus, Sonnet, Haiku and the default model twice.</p>
 <ol>
 <li><strong>Define cases.</strong> Either one polity over a span (25-year steps, the end year always included) or a list of polity-years. Each case carries an era band.</li>
@@ -420,15 +115,13 @@
 <li><strong>Aggregate.</strong> Per case and metric: mean, sample SD, min, max and the number of raters who scored it. Notes never contain commas; malformed rows are repaired by joining surplus fields into the note.</li>
 </ol>
 <p>Each run writes three files: <strong>ENS</strong> (one row per case: the 19 means, dimension means, MM, Kabs), <strong>ENV</strong> (spread, range and rater count per metric, NA rate, share of tier-C scores) and <strong>passes</strong> (every raw score with its rater and model).</p>
-</section>
-<section id="corpus-scored">
-<h2>Corpus scored</h2>
+
+<h1 id="corpus-scored">Corpus scored</h1>
 <p>Four runs, all scored on 6 December 2026, make up the evidence base.</p>
 <div class="tbl-wrap"><table><thead><tr><th>Run</th><th>Cases</th><th>Span</th><th>Scores</th><th>Notes</th></tr></thead><tbody><tr><td>Rome</td><td>22 slices</td><td>27 BCE–476</td><td>2,090</td><td>Also scored once inline by one model, and in a blind arm (6 slices + 2 decoys)</td></tr><tr><td>Eight more empires</td><td>112 slices</td><td>750–1922</td><td>10,640</td><td>Song, Abbasid, Inca, Ottoman, Mughal, Aztec, Mali, Russia</td></tr><tr><td>China, all regimes</td><td>65 polity-years</td><td>1700 BCE–2020</td><td>6,175</td><td>8 origin states, 42 unified-dynasty slices, 15 division-period states; first run with era-peer calibration</td></tr><tr><td>Origins, four regions</td><td>22 polity-years</td><td>3300–1000 BCE</td><td>2,090</td><td>China, Mesopotamia, Egypt, Indus</td></tr></tbody></table></div>
 <p>All raters were Anthropic models. No run used raters from other vendors, and the blind arm failed (see Limits).</p>
-</section>
-<section id="reliability-and-structure">
-<h2>Reliability and structure</h2>
+
+<h1 id="reliability-and-structure">Reliability and structure</h1>
 <p>Raters agree closely, and the instrument measures two separate things rather than one size axis.</p>
 <ul>
 <li><strong>Agreement.</strong> Mean SD between the five raters is 0.50–0.59 points per metric in every run. Their trajectories correlate at r = 0.83–0.95 per metric (Rome).</li>
@@ -438,9 +131,8 @@
 <p>Within one empire's history, dimensions tend to move together as it rises and falls. Rome's trajectory sits well past the 70% collapse line; Mughal and Mali only graze it:</p>
 <figure class="chart"><a href="records/sweet-sixteen-camn16-2026-12-06/charts/1_PC1_share_by_empire.png"><img src="records/sweet-sixteen-camn16-2026-12-06/charts/1_PC1_share_by_empire.png" width="1344" alt="CAMN16 five-rater ensemble means, 7 empires with 9+ slices; Aztec and Inca (5 slices) omitted" loading="lazy"></a><figcaption>CAMN16 five-rater ensemble means, 7 empires with 9+ slices; Aztec and Inca (5 slices) omitted</figcaption></figure>
 <p>Rome's outlier status points to a strong single "decline and fall" story in the raters, not a property of the instrument: the same raters and rules give 48–62% for four other empires.</p>
-</section>
-<section id="construct-validity-as-a-finding">
-<h2>Construct validity as a finding</h2>
+
+<h1 id="construct-validity-as-a-finding">Construct validity as a finding</h1>
 <p>CAMN16's fixed-scale capacity measure is valid by both standard criteria; its stress metrics are not yet. Each metric was tested against an external series coded independently of the raters, by two criteria:</p>
 <ul>
 <li><strong>Convergent:</strong> the metric tracks its own series.</li>
@@ -448,21 +140,20 @@
 </ul>
 <figure class="chart"><a href="records/sweet-sixteen-camn16-2026-12-06/charts/2_validity_scorecard.png"><img src="records/sweet-sixteen-camn16-2026-12-06/charts/2_validity_scorecard.png" width="1344" alt="Calibration runs, 6 December 2026: Seshat SPC (wintermute seshat_data.json), Klio coin tables, Ge et al. 2003, Xu et al. urbanisation, Brecke Conflict Catalog" loading="lazy"></a><figcaption>Calibration runs, 6 December 2026: Seshat SPC (wintermute seshat_data.json), Klio coin tables, Ge et al. 2003, Xu et al. urbanisation, Brecke Conflict Catalog</figcaption></figure>
 <p>Capacity passes both tests in two separate corpora. Fiscal strain tracks Roman debasement, but abstract organisation (K4) tracks it slightly better, and once the overall margin is controlled S4 adds nothing (partial r = 0.11). Internal division passes modestly and consistently, positive in all four empires tested. Surplus share, environmental pressure and external threat fail.</p>
-<h3>Capacity tracks independently coded complexity</h3>
+<h2>Capacity tracks independently coded complexity</h2>
 <p>Seshat codes social complexity from archaeological and historical variables, with no reference to CAMS. Rated capacity follows it closely:</p>
 <figure class="chart"><a href="records/sweet-sixteen-camn16-2026-12-06/charts/3_Kabs_vs_Seshat.png"><img src="records/sweet-sixteen-camn16-2026-12-06/charts/3_Kabs_vs_Seshat.png" width="1344" alt="Origins CAMN16 run (Kabs) against Seshat SPC by NGA: Middle Yellow River, Southern Mesopotamia, Upper Egypt, Kachi Plain; Liangzhu omitted (no Seshat value)" loading="lazy"></a><figcaption>Origins CAMN16 run (Kabs) against Seshat SPC by NGA: Middle Yellow River, Southern Mesopotamia, Upper Egypt, Kachi Plain; Liangzhu omitted (no Seshat value)</figcaption></figure>
 <p>The relationship holds within each region, not just between them: r = 0.94 in China, 0.89 in Egypt, 0.83 in Mesopotamia and 1.00 across four Indus phases. Seshat independently confirms the Indus collapse that the raters scored (SPC 5.48 to 3.60). In the China run, Kabs tracks Seshat at r = 0.85 over 56 slices, while relative Coherence and Activity do not (r −0.05 and −0.07): the split between absolute and relative metrics works as designed.</p>
-<h3>Where narrative enters: fiscal strain</h3>
+<h2>Where narrative enters: fiscal strain</h2>
 <p>Roman coin fineness is a physical record of fiscal stress. The raters never saw it, yet their scores follow it overall:</p>
 <figure class="chart"><a href="records/sweet-sixteen-camn16-2026-12-06/charts/4_Rome_coins_vs_S4.png"><img src="records/sweet-sixteen-camn16-2026-12-06/charts/4_Rome_coins_vs_S4.png" width="1344" alt="Coin fineness: Klio (University of Oregon) debasement tables, Augustus about 95–98%; S4: Rome CAMN16 five-rater ensemble" loading="lazy"></a><figcaption>Coin fineness: Klio (University of Oregon) debasement tables, Augustus about 95–98%; S4: Rome CAMN16 five-rater ensemble</figcaption></figure>
 <p>The misses are telling. By 148 CE the denarius had already fallen to 83.5% silver, but the raters scored fiscal strain at its lowest. Under Severus (198 CE) fineness was 56.5%, yet strain was scored only 5.6. The raters followed the political narrative of an Antonine golden age and a Severan restoration; the coins show strain building earlier. The pace of debasement is not tracked at all (ρ = 0.28).</p>
 <p>Two further results show the same pattern. Environmental pressure ignores reconstructed temperature (r = −0.09), yet temperature correlates with rated capacity (r = +0.49): warm intervals line up with strong dynasties. The climate signal is in the data, but in the wrong metric. External threat fails against war counts because counts measure belligerence: Russia's many large wars of expansion coincide with low rated threat (ρ = −0.60).</p>
-<h3>Why this is a finding, not only a check</h3>
+<h2>Why this is a finding, not only a check</h2>
 <p>The pattern divides the metrics by what leaves durable traces. Offices, records, coinage, cities and monuments survive as physical and documentary evidence, and capacity rated from them converges with independent coding. Pressure, legitimacy and threat are mostly inferred from narrated episodes, and those ratings carry the narrative's emphasis and timing. Rating a society from its record therefore works like a climate proxy for structure, and like a reading of the historiography for load. The practical consequence is a mixed instrument: rated capacity, with load metrics anchored to measured series wherever such series exist.</p>
 <p class="sources"><strong>Sources:</strong> <a href="https://klio.uoregon.edu/maps/re/debasement2.htm" target="_blank" rel="noopener">Klio debasement tables</a> · <a href="https://www.ncei.noaa.gov/pub/data/paleo/historical/china/china_winter_temp-30yr-noaa.txt" target="_blank" rel="noopener">Ge et al. 2003, NOAA</a> · <a href="https://dspace.library.uu.nl/bitstream/1874/325230/1/CG.pdf" target="_blank" rel="noopener">Xu, van Leeuwen and van Zanden, Urbanization in China</a> · <a href="https://brecke.inta.gatech.edu/research/conflict" target="_blank" rel="noopener">Brecke, Conflict Catalog</a> · Seshat SPC from the wintermute repository (seshat_data.json)</p>
-</section>
-<section id="limits">
-<h2>Limits</h2>
+
+<h1 id="limits">Limits</h1>
 <p>The raters read a record written by historians, so narrative can enter the scores. These are the points where it was seen to enter, or could:</p>
 <ul>
 <li><strong>Names cannot yet be hidden.</strong> In the Rome blind arm, all 40 identity guesses were correct, most to within a few years. Narrative dossiers written by a model that knows the case leak through signature events. The named-minus-blind gap (+0.39) is therefore not evidence about name bias.</li>
@@ -473,9 +164,8 @@
 <li><strong>Joining runs.</strong> Erlitou and the Shang score about 0.4 higher on Kabs in the origins run than in the China run. Separate runs need shared anchor cases before they are combined.</li>
 <li><strong>Design choices.</strong> Late dynasty slices were placed near each dynasty's end, which builds some within-dynasty decline into the sample.</li>
 </ul>
-</section>
-<section id="protocol-revisions-and-next-tests">
-<h2>Protocol revisions and next tests</h2>
+
+<h1 id="protocol-revisions-and-next-tests">Protocol revisions and next tests</h1>
 <p>The validity results change what the protocol should claim and how the weak metrics are handled.</p>
 <p><strong>Revisions already made</strong></p>
 <ul>
@@ -498,9 +188,9 @@
 <li>The 40-society dimensionality test of Taxonomy Protocol v2 (two components found so far; three required).</li>
 <li>External threat against wars coded for invasion of home territory.</li>
 </ul>
-</section>
-<section id="cams-crosswalk">
-<h2>CAMS crosswalk (added 6 Dec 2026)</h2>
+
+<h1 id="cams-crosswalk">CAMS crosswalk</h1>
+<p>Sweet Sixteen keeps the word Activity for its A dimension. In core CAMS, A means Abstraction, so the letters do not line up:</p>
 <ul>
 <li>CAMS Coherence &asymp; Sweet Sixteen C</li>
 <li>CAMS Capacity &asymp; K1&ndash;K3</li>
@@ -508,24 +198,41 @@
 <li>CAMS Stress &asymp; S, but scored as exposure (the older prompt sometimes scored resilience)</li>
 <li>Activity has no core CAMS equivalent</li>
 </ul>
-</section>
-<section id="methods-and-data">
-<h2>Methods and data</h2>
-<p>Supplementary files supplied with the paper, unchanged:</p>
+<h1 id="methods-and-data">Methods and data</h1>
+<p>Every run is deposited in full: ensemble means (ENS), rater spread (ENV) and every raw score (passes). In these files A1–A4 are Activity metrics, not core CAMS Abstraction.</p>
+<h2>Scoring runs</h2>
+<div class="tbl-wrap"><table><thead><tr><th>Run</th><th>Means</th><th>Spread</th><th>Raw scores</th></tr></thead><tbody>
+<tr><td>Rome, 27 BCE–476</td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Rome_CAMN16_spawn_27BCE_476_ENS.csv" download>ENS</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Rome_CAMN16_spawn_27BCE_476_ENV.csv" download>ENV</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Rome_CAMN16_spawn_27BCE_476_passes.csv" download>passes</a></td></tr>
+<tr><td>Song, 960–1279</td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Song_CAMN16_spawn_960_1279_ENS.csv" download>ENS</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Song_CAMN16_spawn_960_1279_ENV.csv" download>ENV</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Song_CAMN16_spawn_960_1279_passes.csv" download>passes</a></td></tr>
+<tr><td>Abbasid, 750–1258</td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Abbasid_CAMN16_spawn_750_1258_ENS.csv" download>ENS</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Abbasid_CAMN16_spawn_750_1258_ENV.csv" download>ENV</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Abbasid_CAMN16_spawn_750_1258_passes.csv" download>passes</a></td></tr>
+<tr><td>Inca, 1438–1533</td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Inca_CAMN16_spawn_1438_1533_ENS.csv" download>ENS</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Inca_CAMN16_spawn_1438_1533_ENV.csv" download>ENV</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Inca_CAMN16_spawn_1438_1533_passes.csv" download>passes</a></td></tr>
+<tr><td>Ottoman, 1299–1922</td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Ottoman_CAMN16_spawn_1299_1922_ENS.csv" download>ENS</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Ottoman_CAMN16_spawn_1299_1922_ENV.csv" download>ENV</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Ottoman_CAMN16_spawn_1299_1922_passes.csv" download>passes</a></td></tr>
+<tr><td>Mughal, 1526–1857</td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Mughal_CAMN16_spawn_1526_1857_ENS.csv" download>ENS</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Mughal_CAMN16_spawn_1526_1857_ENV.csv" download>ENV</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Mughal_CAMN16_spawn_1526_1857_passes.csv" download>passes</a></td></tr>
+<tr><td>Aztec, 1428–1521</td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Aztec_CAMN16_spawn_1428_1521_ENS.csv" download>ENS</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Aztec_CAMN16_spawn_1428_1521_ENV.csv" download>ENV</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Aztec_CAMN16_spawn_1428_1521_passes.csv" download>passes</a></td></tr>
+<tr><td>Mali, 1235–1600</td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Mali_CAMN16_spawn_1235_1600_ENS.csv" download>ENS</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Mali_CAMN16_spawn_1235_1600_ENV.csv" download>ENV</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Mali_CAMN16_spawn_1235_1600_passes.csv" download>passes</a></td></tr>
+<tr><td>Russia, 1721–1917</td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Russia_CAMN16_spawn_1721_1917_ENS.csv" download>ENS</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Russia_CAMN16_spawn_1721_1917_ENV.csv" download>ENV</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Russia_CAMN16_spawn_1721_1917_passes.csv" download>passes</a></td></tr>
+<tr><td>China, all regimes, 1700 BCE–2020</td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/China_CAMN16_ENS.csv" download>ENS</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/China_CAMN16_ENV.csv" download>ENV</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/China_CAMN16_passes.csv" download>passes</a></td></tr>
+<tr><td>Origins, four regions, 3300–1000 BCE</td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Origins_CAMN16_ENS.csv" download>ENS</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Origins_CAMN16_ENV.csv" download>ENV</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Origins_CAMN16_passes.csv" download>passes</a></td></tr>
+<tr><td>Rome and eight empires, pooled</td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/CAMN16_nine_empires_ENS_combined.csv" download>ENS</a></td><td></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/CAMN16_nine_empires_passes_combined.csv" download>passes</a></td></tr>
+<tr><td>Rome blind arm (leaked)</td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Rome_blind_vs_named.csv" download>summary</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Rome_blind_vs_named_detail.csv" download>detail</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/runs/Rome_blind_key.json">key</a></td></tr>
+</tbody></table></div>
+<h2>Figures and their data</h2>
+<div class="tbl-wrap"><table><thead><tr><th>Figure</th><th>Image</th><th>Data</th></tr></thead><tbody>
+<tr><td>PC1 share by empire</td><td><a href="records/sweet-sixteen-camn16-2026-12-06/charts/1_PC1_share_by_empire.png">PNG</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/charts/1_PC1_share_by_empire.csv" download>CSV</a></td></tr>
+<tr><td>Validity scorecard</td><td><a href="records/sweet-sixteen-camn16-2026-12-06/charts/2_validity_scorecard.png">PNG</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/charts/2_validity_scorecard.csv" download>CSV</a></td></tr>
+<tr><td>Kabs vs Seshat</td><td><a href="records/sweet-sixteen-camn16-2026-12-06/charts/3_Kabs_vs_Seshat.png">PNG</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/charts/3_Kabs_vs_Seshat.csv" download>CSV</a></td></tr>
+<tr><td>Rome coins vs S4</td><td><a href="records/sweet-sixteen-camn16-2026-12-06/charts/4_Rome_coins_vs_S4.png">PNG</a></td><td><a href="records/sweet-sixteen-camn16-2026-12-06/data/charts/4_Rome_coins_vs_S4.csv" download>CSV</a></td></tr>
+</tbody></table></div>
+<h2>Calibration and scripts</h2>
 <ul>
-<li><a href="records/sweet-sixteen-camn16-2026-12-06/Sweet_Sixteen_CAMN16_methods.pdf">Paper as PDF</a> (9 pages)</li>
-<li><a href="records/sweet-sixteen-camn16-2026-12-06/Sweet_Sixteen_CAMN16_methods.md">Paper as Markdown</a></li>
-<li><a href="records/sweet-sixteen-camn16-2026-12-06/Sweet_Sixteen_CAMN16.docx">Paper as Word document</a></li>
-<li>Charts as PNG: <a href="records/sweet-sixteen-camn16-2026-12-06/charts/1_PC1_share_by_empire.png">1 PC1 share by empire</a> &middot; <a href="records/sweet-sixteen-camn16-2026-12-06/charts/2_validity_scorecard.png">2 validity scorecard</a> &middot; <a href="records/sweet-sixteen-camn16-2026-12-06/charts/3_Kabs_vs_Seshat.png">3 Kabs vs Seshat</a> &middot; <a href="records/sweet-sixteen-camn16-2026-12-06/charts/4_Rome_coins_vs_S4.png">4 Rome coins vs S4</a></li>
+<li>War counts by polity and decade, derived from the Brecke Conflict Catalog: <a href="records/sweet-sixteen-camn16-2026-12-06/data/calibration/war_tagged.csv" download>war_tagged.csv</a> · <a href="records/sweet-sixteen-camn16-2026-12-06/data/calibration/war_vs_cams.csv" download>war_vs_cams.csv</a>. The raw catalogue is not redistributed.</li>
+<li>Seshat SPC comes from <code>seshat_data.json</code> in this repository. The other external series are listed under Sources above.</li>
+<li>Analysis scripts as run: <a href="https://github.com/KaliBond/wintermute/tree/main/records/sweet-sixteen-camn16-2026-12-06/data/scripts">scripts folder</a>. Their paths point to the original workspace, so edit them before re-running.</li>
+<li>Integrity: <a href="records/sweet-sixteen-camn16-2026-12-06/data/SHA256SUMS.txt">SHA256SUMS.txt</a> lists a digest for every data file.</li>
 </ul>
-</section>
-
-  <footer>
-    <span>Neural Nations Research &middot; ComplexityWorkz</span>
-    <span>Open data &amp; code: <a href="https://neuralnations.org">neuralnations.org</a> &middot; <a href="explore.html">Explore</a> &middot; <a href="https://github.com/KaliBond/wintermute">GitHub</a> &middot; <a href="#methods-and-data">Methods and data</a></span>
-  </footer>
 
 </div>
-
+</main></div>
+<footer class="footer"><nav style="margin-bottom:10px;display:flex;gap:20px;justify-content:center;flex-wrap:wrap;"><a href="index.html" style="color:#1f77b4;text-decoration:none;font-size:0.9em;font-weight:600;">Home</a><a href="explore.html" style="color:#1f77b4;text-decoration:none;font-size:0.9em;font-weight:600;">Explore</a><a href="papers-and-research.html" style="color:#1f77b4;text-decoration:none;font-size:0.9em;font-weight:600;">Papers and research</a></nav><p>&copy; 2026 Kari McKern — Neural Nations CAMS Research. Built as open science — contributions &amp; forks welcome at <a href="https://github.com/KaliBond/wintermute" target="_blank">KaliBond/wintermute</a>.</p></footer><script src="site-chrome.js"></script><script src="nav.js"></script>
 </body>
 </html>
