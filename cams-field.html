@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAMS Field — Neural Nations</title>
+<meta name="description" content="Explore 42 societies from JUNO v3 as a live CAMS bond graph: node values, bond strength, algebraic connectivity, attractor basin, FC2 flags and the frozen pathology signatures, year by year.">
+<link rel="canonical" href="https://neuralnations.org/cams-field">
+<link rel="stylesheet" href="style.css">
+<style>
+/* CAMS Field: the eight-node bond graph for any JUNO v3 society-year.
+   Equations: CAMS v1.0-Final (JUNO v1.2 bonds). Signature hits are the frozen run's, as published. */
+.cf{--bg:#ffffff;--paper:#f5f1e4;--card:#faf8f2;--line:#e0dccf;--ink:#1b2a33;--mut:#5d6577;--acc:#2f6f7d;--red:#c84c3e;--amb:#9a6a12;--my:#7b5cc4;--if:#008c9e;--ma:#c06a1e;
+ color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.cf *{box-sizing:border-box;min-width:0}
+.cf h1,.cf h2,.cf h3{color:var(--ink);text-align:left;margin:0;line-height:1.15;font-weight:600}
+.cf ul{list-style:none;margin:0;padding:0}.cf ul li{padding-left:0;margin:0}.cf ul li:before{content:none}
+.cf .btn{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.cf .btn:hover{border-color:var(--acc)}.cf .btn[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.cf select.btn{padding:0 10px;font-size:16px;max-width:100%}
+.cf :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.cf .mut{color:var(--mut)}.cf .small{font-size:13.5px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="navbar" id="site-nav"></nav>
+<div class="cf">
+
+<style>
+.cf .top{padding:22px max(4vw,16px) 14px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between;border-bottom:1px solid var(--line);max-width:1480px;margin:0 auto}
+.cf .brand{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin:0 0 6px}
+.cf .top h1{font:400 clamp(30px,4vw,42px)/1.05 Georgia,"Times New Roman",serif}
+.cf .top p.sub{margin:6px 0 0;max-width:60ch;color:var(--mut)}
+.cf .datarow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cf .load{font-size:13.5px;color:var(--mut);min-height:20px}
+</style>
+<header class="top">
+  <div>
+    <p class="brand">Neural Nations · instrument</p>
+    <h1>CAMS Field</h1>
+    <p class="sub">Any society-year in JUNO v3 as a live bond graph: node values, bonds, connectivity, attractor basin, FC2 flags, and the six frozen pathology signatures where they fired.</p>
+  </div>
+  <div>
+    <div class="datarow">
+      <label for="dataset" class="small mut">Society</label>
+      <select id="dataset" class="btn" disabled><option>Loading…</option></select>
+      <label for="cases" class="small mut">Case</label>
+      <select id="cases" class="btn" disabled><option>Loading…</option></select>
+    </div>
+    <p class="load" id="loadMsg" aria-live="polite">Loading JUNO v3…</p>
+  </div>
+</header>
+
+<style>
+.cf .main{display:grid;gap:22px;padding:18px max(4vw,16px) 26px;grid-template-columns:minmax(0,1fr);max-width:1480px;margin:0 auto}
+@media(min-width:1040px){.cf .main{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+.cf .fig{position:relative;min-height:340px}.cf .fig>svg,.cf .fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.cf #fieldWrap{height:clamp(400px,60vh,620px);border-radius:10px;overflow:hidden;background:var(--paper);touch-action:none;border:1px solid var(--line)}
+@media(max-width:600px){.cf #fieldWrap{height:540px}}
+.cf .fieldbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px}
+.cf .fieldbar input[type=range]{width:120px;accent-color:var(--acc)}
+.cf .reading{margin:14px 0 0;font:18px/1.5 Georgia,"Times New Roman",serif;max-width:70ch}
+.cf .tip{position:fixed;pointer-events:none;z-index:2000;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px rgba(27,42,51,.12);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4;max-width:270px;display:none;font-variant-numeric:tabular-nums}
+</style>
+<main class="main">
+<section aria-label="Bond field and timeline">
+  <div class="fig" id="fieldWrap"><canvas id="field" aria-label="Bond graph of the eight CAMS nodes in three layers"></canvas></div>
+  <div class="fieldbar">
+    <label class="small mut" for="minB">Show bonds ≥ <output id="minBOut">0.00</output></label>
+    <input type="range" id="minB" min="0" max="0.6" step="0.01" value="0">
+    <button class="btn" id="resetLayout" type="button">Reset layout</button>
+    <label class="small mut" for="layering">Layers</label>
+    <select id="layering" class="btn">
+      <option value="bridge" title="Mythic: Lore, Archive · Interface: Stewards, Flow · Material: Helm, Shield, Craft, Hands">Flow as bridge</option>
+      <option value="helm" title="Mythic: Lore, Archive · Interface: Helm, Stewards · Material: Shield, Craft, Hands, Flow">Helm as interface</option>
+    </select>
+    <label class="small mut" for="bondModel">Bonds</label>
+    <select id="bondModel" class="btn">
+      <option value="v1">v1.0-Final</option>
+      <option value="legacy">Legacy v2.3 (V only)</option>
+    </select>
+  </div>
+  <p class="reading" id="reading" aria-live="polite"></p>
+
+  <style>
+  .cf .tl{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+  .cf .tlhead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+  .cf .tlhead h2{font-size:22px}
+  .cf .scrub{display:flex;gap:10px;align-items:center;flex:1 1 300px}
+  .cf .scrub input{flex:1;accent-color:var(--acc)}
+  .cf .yr{font:400 30px/1 Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:3ch;text-align:right}
+  .cf .multi{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:12px}
+  .cf .mc h3{font-size:14px;color:var(--mut);font-weight:500}
+  .cf .mc .fig{min-height:120px;height:120px}
+  .cf .track h3{font-size:14px;color:var(--mut);font-weight:500;margin-top:16px}
+  .cf .track .fig{min-height:150px;height:150px}
+  </style>
+  <div class="tl">
+    <div class="tlhead">
+      <h2>Across time</h2>
+      <div class="scrub">
+        <button class="btn" id="play" type="button">Play</button>
+        <input type="range" id="year" min="0" max="0" step="1" value="0" aria-label="Year">
+        <span class="yr" id="yearOut"></span>
+      </div>
+    </div>
+    <div class="multi" id="multi"></div>
+    <div class="track"><h3>Frozen signature hits and FC2</h3><div class="fig"><svg id="trackSvg" role="img" aria-label="Years where each frozen signature fired, and FC2 by year"></svg></div></div>
+  </div>
+</section>
+
+<style>
+.cf .side{display:flex;flex-direction:column;gap:18px}
+.cf .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.cf .card h2{font-size:18px;margin-bottom:8px}
+.cf .basin{font:400 clamp(26px,3vw,32px)/1.1 Georgia,serif}
+.cf .kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.cf .kv div{border-top:1px solid var(--line);padding-top:6px}
+.cf .kv b{display:block;font-weight:500;font-size:19px;font-variant-numeric:tabular-nums}
+.cf .kv span{font-size:13px;color:var(--mut)}
+@media(max-width:420px){.cf .kv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cf .tag{display:inline-block;font-size:12px;font-weight:500;padding:0 7px;border-radius:99px;border:1px solid var(--line);margin-left:4px;vertical-align:2px;color:var(--mut)}
+.cf .tag.alarm{border-color:var(--red);color:var(--red)}.cf .tag.watch{border-color:var(--amb);color:var(--amb)}
+.cf ul.sig li{padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.cf ul.sig li:first-child{border-top:0}
+.cf .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.cf .chip{font-size:12.5px;padding:1px 7px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer;font-variant-numeric:tabular-nums;color:var(--ink)}
+.cf .chip.on{background:var(--red);border-color:var(--red);color:#fff}
+</style>
+<aside class="side" aria-label="Readouts and controls">
+  <div class="card">
+    <p class="small mut" style="margin:0">Attractor basin (5-basin)</p>
+    <div class="basin" id="basin"></div>
+    <div class="kv" id="kv"></div>
+  </div>
+  <div class="card">
+    <h2>Frozen signatures</h2>
+    <p class="small mut" style="margin:0 0 4px" id="sigNote"></p>
+    <ul class="sig" id="frozen"></ul>
+  </div>
+  <div class="card">
+    <h2>Computed flags</h2>
+    <ul class="sig" id="flags"></ul>
+  </div>
+
+  <style>
+  .cf .nodeTabs{display:flex;flex-wrap:wrap;gap:6px}
+  .cf .nodeTabs button{min-height:36px;padding:0 10px;font-size:14px}
+  .cf .sl{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:8px;align-items:center;margin-top:8px}
+  .cf .sl input{width:100%;accent-color:var(--acc);height:28px}
+  .cf .sl output{text-align:right;font-variant-numeric:tabular-nums}
+  .cf .nodehead{display:flex;justify-content:space-between;gap:12px;margin-top:12px;align-items:baseline}
+  .cf .nodehead h3{font:400 24px Georgia,serif}
+  .cf .bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:13px;margin-top:3px;cursor:pointer}
+  .cf .bar i{display:block;height:8px;border-radius:0 4px 4px 0;background:var(--acc)}
+  .cf .bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+  </style>
+  <div class="card">
+    <h2>Node</h2>
+    <div class="nodeTabs" id="nodeTabs" role="tablist"></div>
+    <div id="nodePanel"></div>
+  </div>
+
+  <div class="card">
+    <h2>Phase plane</h2>
+    <p class="small mut" style="margin:0 0 6px">V̄ against σ<sub>V</sub> with the five basins. The trail is this society's years.</p>
+    <div class="fig" style="height:240px" id="phaseWrap"><svg id="phase" role="img" aria-label="Phase plane"></svg></div>
+  </div>
+
+  <style>
+  .cf .mx{display:grid;grid-template-columns:4.4em repeat(8,minmax(0,1fr));gap:2px;font-size:11px}
+  .cf .mx div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:3px;font-variant-numeric:tabular-nums}
+  .cf .mx .h{aspect-ratio:auto;color:var(--mut);justify-content:flex-start}
+  .cf .mx .ch{aspect-ratio:auto;color:var(--mut);writing-mode:vertical-rl;transform:rotate(180deg);height:4.6em;justify-content:flex-start}
+  </style>
+  <div class="card">
+    <h2>Bond matrix</h2>
+    <p class="small mut" style="margin:0 0 8px">All 28 pairs. Darker means a stronger bond.</p>
+    <div class="mx" id="mx"></div>
+  </div>
+</aside>
+</main>
+
+<style>
+.cf .more{padding:0 max(4vw,16px) 30px;display:grid;gap:12px;max-width:1480px;margin:0 auto}
+.cf details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.cf summary{cursor:pointer;font-weight:600;min-height:28px;color:var(--acc)}
+.cf details p,.cf details li{max-width:76ch}
+.cf details ul li{padding:3px 0 3px 1.1em;position:relative}.cf details ul li:before{content:"–";position:absolute;left:0;color:var(--mut)}
+.cf textarea{width:100%;min-height:160px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;font:14px ui-monospace,monospace;color:var(--ink)}
+.cf pre{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px;max-height:340px}
+</style>
+<section class="more">
+  <details>
+    <summary>Method</summary>
+    <ul>
+      <li>Node value V = C + K − S + A/2. Quality q = (0.6C + 0.4A)/10. Bond B<sub>ij</sub> = √(q<sub>i</sub>q<sub>j</sub>) · 2<sup>−(S<sub>i</sub>+S<sub>j</sub>)/10</sup> over all 28 pairs (v1.0-Final, T<sub>ij</sub> = 1). Values are recomputed from the raw C/K/S/A in the dataset, so every society is on the same footing.</li>
+      <li>B̄ is the mean of the 28 bonds. λ₂ is the second-smallest eigenvalue of the raw, unnormalised Laplacian. HA coupling = max(0, 1 − |V<sub>Helm</sub> − V<sub>Archive</sub>|/6). JUNO = max(0, (0.35 − B̄)·2). σ<sub>i</sub> = (A·C/100)(K − S).</li>
+      <li>FC2: Tier 1 V<sub>min</sub> &lt; 4; Tier 2 JUNO &gt; 0.1; Tier 3 |Δσ<sub>V</sub>| &gt; 0.5 from the previous year in the series (for non-annual series, the previous recorded year). Local node failure: V<sub>min</sub> &lt; 4 or σ<sub>min</sub> ≤ −0.85. Basins follow cams-calc.</li>
+      <li>Frozen signatures are the hits of the frozen-threshold run (prereg 1b9b9f1, results 58fcaaf) exactly as listed in <a href="https://github.com/KaliBond/wintermute/blob/main/juno/v3/CAMS_Signature_Pack_v1.md">CAMS Signature Pack v1</a>. They are shown, not recomputed, so they do not respond to edits or to the bond-model switch. Draft-only hits are left out.</li>
+      <li>Sync r is a Kuramoto reading of the bond graph: natural frequencies detuned by stress (ω = 0.35(S − S̄)), coupling 3·B<sub>ij</sub>/8, order parameter after a fixed run from fixed start phases. Illustrative, deterministic and repeatable.</li>
+      <li>Λ<sub>ML</sub> is the older cross-layer reading (mean Mythic–Material bond). It depends on the layer assignment, which is a visible choice.</li>
+      <li>Tuning a node is a what-if on that one year. It changes the computed readouts and exports, never the dataset.</li>
+    </ul>
+  </details>
+  <details id="pasteBox">
+    <summary>Use your own scores</summary>
+    <p class="small mut">Long format, one row per node per year: Society (optional), Year, Node, Coherence, Capacity, Stress, Abstraction (C, K, S, A also accepted). Duplicate rows for a node-year are averaged, so five-scorer ensembles load directly. CAMCORP names (Board, Risk, RD, Finance, Operations, Workforce, Brand, Markets) map by position onto the JUNO order, as in CHRPLOT. Nothing is uploaded; the file stays in your browser.</p>
+    <p><input type="file" id="file" accept=".csv,text/csv,text/plain"></p>
+    <textarea id="paste" spellcheck="false" placeholder="Society,Year,Node,Coherence,Capacity,Stress,Abstraction"></textarea>
+    <p><button class="btn" id="pasteGo" type="button">Load pasted data</button> <span class="small" id="pasteMsg"></span></p>
+  </details>
+  <details>
+    <summary>Export: CAMS-calc Block 1 and Block 2</summary>
+    <p class="small mut">Every year of the current series, what-if edits included, computed with v1.0-Final bonds whatever the display setting, in cams-calc's columns.</p>
+    <p><button class="btn" id="copyBtn" type="button">Copy both blocks</button> <button class="btn" id="dlBtn" type="button">Download CSV</button> <span class="small" id="copyMsg"></span></p>
+    <pre id="exportPre"></pre>
+  </details>
+  <p class="small mut">Data: <a href="juno/v3/JUNO_Unified_Dataset_v3_2026-10-19.csv">JUNO Unified Dataset v3</a> (42 societies). Background: <a href="organisational-pathologies.html">Organisational Pathologies</a>, <a href="model.html">The CAMS Model</a>.</p>
+</section>
+<div class="tip" id="tip"></div>
+</div>
+<footer class="footer" id="site-footer"><p>&copy; 2026 Kari McKern — Neural Nations CAMS Research. Built as open science — contributions &amp; forks welcome at <a href="https://github.com/KaliBond/wintermute" target="_blank">KaliBond/wintermute</a>.</p></footer>
+
+<script>
+{
+const DATA_URL='juno/v3/JUNO_Unified_Dataset_v3_2026-10-19.csv',HITS_URL='juno/v3/frozen_hits_v1.json';
+const NODES=['Helm','Shield','Lore','Stewards','Craft','Hands','Archive','Flow'];
+const ROLE={Helm:'Executive direction: the seat the other nodes are positioned around.',Shield:'Defence and coercion. Protects the metabolism, or in a praetorian turn replaces command.',Lore:'Meaning and local interpretation: the stories that keep effort legitimate.',Stewards:'Resource command: treasury, tenure and the formal allocation of what is produced.',Craft:'Skilled making: the professions, and the capacity to build new tools.',Hands:'Labour: the broad workforce the metabolism stands on.',Archive:'Memory: records, law, deep oral history, knowledge of what already failed.',Flow:'Distribution: trade, logistics, money. Materially operational, dependent on mythic trust.'};
+const CORP=['Board','Risk','RD','Finance','Operations','Workforce','Brand','Markets'];
+const LAYERS={bridge:{Mythic:['Lore','Archive'],Interface:['Stewards','Flow'],Material:['Helm','Shield','Craft','Hands']},helm:{Mythic:['Lore','Archive'],Interface:['Helm','Stewards'],Material:['Shield','Craft','Hands','Flow']}};
+const SIGS=['Archive amnesia','Helm Incompetence','Helm isolation','Shield inversion','Late abstraction collapse','Narrative–material gap'];
+const EXCLUDED={Denmark:1,India:1,Turkey:1,Canada:1,Thailand:1};
+const $=id=>document.getElementById(id);
+const css=getComputedStyle(document.querySelector('.cf'));const P=k=>css.getPropertyValue(k).trim();
+const COL={paper:P('--paper'),ink:P('--ink'),mut:P('--mut'),acc:P('--acc'),red:P('--red'),line:P('--line'),Mythic:P('--my'),Interface:P('--if'),Material:P('--ma')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+
+/* ── model ─────────────────────────────────────────────── */
+const nv=s=>s[0]+s[1]-s[2]+0.5*s[3];
+function eigSym(M){const n=M.length,a=M.map(r=>r.slice());
+ for(let sw=0;sw<80;sw++){let off=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=a[p][q]*a[p][q];if(off<1e-18)break;
+  for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(a[p][q])<1e-16)continue;
+   const th=(a[q][q]-a[p][p])/(2*a[p][q]),t=(th>=0?1:-1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+   for(let k=0;k<n;k++){const x=a[k][p],y=a[k][q];a[k][p]=c*x-s*y;a[k][q]=s*x+c*y}
+   for(let k=0;k<n;k++){const x=a[p][k],y=a[q][k];a[p][k]=c*x-s*y;a[q][k]=s*x+c*y}}}
+ return a.map((r,i)=>r[i]).sort((x,y)=>x-y)}
+function bondMatrix(S,model){const B=NODES.map(()=>NODES.map(()=>0)),V=S.map(nv);
+ for(let i=0;i<8;i++)for(let j=i+1;j<8;j++){let b;
+  if(model==='legacy')b=Math.sqrt(Math.max(V[i]+8,0)*Math.max(V[j]+8,0))/32;
+  else{const qi=(0.6*S[i][0]+0.4*S[i][3])/10,qj=(0.6*S[j][0]+0.4*S[j][3])/10;b=Math.sqrt(Math.max(qi*qj,0))*2**(-(S[i][2]+S[j][2])/10)}
+  B[i][j]=B[j][i]=b}
+ return B}
+function kuramoto(S,B,kappa=3){const Sm=S.reduce((a,s)=>a+s[2],0)/8,w=S.map(s=>0.35*(s[2]-Sm));
+ let th=NODES.map((_,i)=>i/8*2*Math.PI),acc=0,cnt=0;
+ for(let t=0;t<2200;t++){const d=th.map((ti,i)=>{let u=w[i];for(let j=0;j<8;j++)if(j!==i)u+=kappa/8*B[i][j]*Math.sin(th[j]-ti);return u});
+  th=th.map((x,i)=>x+d[i]*0.05);
+  if(t>=1400){let cx=0,cy=0;for(const x of th){cx+=Math.cos(x);cy+=Math.sin(x)}acc+=Math.hypot(cx,cy)/8;cnt++}}
+ return acc/cnt}
+function basinOf(m,sd){if(m>12&&sd>3)return'Praetorian/Mobilization';if(m>6&&sd>3)return'Pre-Crisis Warning';if(m<=6&&sd>3)return'Systemic Crisis';if(m<=6&&sd<=2.5)return'Managed Decline';return'Stable/Undefined'}
+function measure(S,model,layering,withSync=true){
+ const V=S.map(nv),B=bondMatrix(S,model),BS=B.map(r=>r.reduce((a,b)=>a+b,0)/7),Bmean=BS.reduce((a,b)=>a+b,0)/8;
+ const L=B.map((r,i)=>r.map((b,j)=>i===j?r.reduce((a,c)=>a+c,0):-b)),lam2=eigSym(L)[1];
+ const Vmean=V.reduce((a,b)=>a+b,0)/8,sd=Math.sqrt(V.reduce((a,v)=>a+(v-Vmean)**2,0)/8),Vmin=Math.min(...V);
+ const sig=S.map(s=>(s[3]*s[0]/100)*(s[1]-s[2])),smin=Math.min(...sig);
+ const HA=Math.max(0,1-Math.abs(V[0]-V[6])/6),juno=Math.max(0,(0.35-Bmean)*2);
+ const Ly=LAYERS[layering],ix=n=>NODES.indexOf(n);let lm=0,lc=0;for(const a of Ly.Mythic)for(const b of Ly.Material){lm+=B[ix(a)][ix(b)];lc++}
+ const lmean=k=>Ly[k].reduce((a,n)=>a+V[ix(n)],0)/Ly[k].length;
+ return{S,V,B,BS,Bmean,lam2,Vmean,sd,Vmin,sig,smin,HA,juno,lamML:lm/lc,r:withSync?kuramoto(S,B):NaN,basin:basinOf(Vmean,sd),t1:Vmin<4,t2:juno>0.1,lnf:Vmin<4||smin<=-0.85,myth:lmean('Mythic'),mat:lmean('Material')}}
+
+/* ── data ──────────────────────────────────────────────── */
+function parseCSV(txt){const lines=txt.replace(/\r/g,'').split('\n').filter(l=>l.trim());if(lines.length<2)throw Error('Need a header and at least one row.');
+ const split=l=>{const o=[];let c='',q=false;for(const ch of l){if(ch==='"')q=!q;else if((ch===','||ch==='\t'||ch===';')&&!q){o.push(c.trim());c=''}else c+=ch}o.push(c.trim());return o};
+ const h=split(lines[0]).map(x=>x.toLowerCase().replace(/[^a-z]/g,'')),f=(...n)=>h.findIndex(x=>n.includes(x));
+ const ci={soc:f('society','nation','entity','name'),yr:f('year'),nd:f('node'),C:f('coherence','c'),K:f('capacity','k'),S:f('stress','s'),A:f('abstraction','a')};
+ for(const k of['yr','nd','C','K','S','A'])if(ci[k]<0)throw Error('Missing column: '+({yr:'Year',nd:'Node',C:'Coherence',K:'Capacity',S:'Stress',A:'Abstraction'})[k]);
+ const acc={},bad=new Set();
+ for(const l of lines.slice(1)){const r=split(l),node=(r[ci.nd]||'').trim(),lc=node.toLowerCase();
+  let i=NODES.findIndex(n=>n.toLowerCase()===lc);if(i<0)i=CORP.findIndex(n=>n.toLowerCase()===lc.replace(/[^a-z]/g,''));
+  if(i<0){if(node)bad.add(node);continue}
+  const y=parseFloat(r[ci.yr]),v=['C','K','S','A'].map(k=>parseFloat(r[ci[k]]));if(!isFinite(y)||v.some(x=>!isFinite(x)))continue;
+  const soc=ci.soc>=0&&r[ci.soc]?r[ci.soc]:'Your data';((acc[soc]??={})[y]??={})[i]??=[];acc[soc][y][i].push(v)}
+ const out={};
+ for(const soc in acc){const data={};for(const y in acc[soc]){const row=acc[soc][y];if(Object.keys(row).length<8)continue;data[y]=NODES.map((_,i)=>[0,1,2,3].map(d=>row[i].reduce((a,v)=>a+v[d],0)/row[i].length))}
+  if(Object.keys(data).length)out[soc]=data}
+ if(!Object.keys(out).length)throw Error('No year had all eight nodes.');return{out,bad:[...bad]}}
+const SETS={};let HITS=null;
+async function fetchText(url,label){const res=await fetch(url);if(!res.ok)throw Error(label+' returned '+res.status);
+ const total=+res.headers.get('Content-Length')||0;if(!res.body||!res.body.getReader)return res.text();
+ const rd=res.body.getReader(),parts=[];let got=0;
+ for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('loadMsg').textContent=`Loading ${label}… ${(got/1048576).toFixed(1)}${total?' of '+(total/1048576).toFixed(1):''} MB`}
+ const all=new Uint8Array(got);let o=0;for(const p of parts){all.set(p,o);o+=p.length}return new TextDecoder().decode(all)}
+
+/* ── state ─────────────────────────────────────────────── */
+const st={set:null,yi:0,sel:0,model:'v1',layering:'bridge',minB:0,edits:{},pos:{},playing:null};
+try{const s=JSON.parse(localStorage.getItem('camsfield')||'{}');if(s.model)st.model=s.model;if(LAYERS[s.layering])st.layering=s.layering}catch(e){}
+const years=()=>Object.keys(SETS[st.set].data).map(Number).sort((a,b)=>a-b);
+const scoresAt=y=>(st.edits[st.set]?.[y])||SETS[st.set].data[y];
+const hitsFor=soc=>(HITS&&HITS.hits[soc])||{};
+let cache={};
+function series(){const key=st.set+'|'+st.model+'|'+st.layering+'|'+JSON.stringify(st.edits[st.set]||{});
+ if(cache.key!==key){let prev=null;cache={key,rows:years().map(y=>{const m=measure(scoresAt(y),st.model,st.layering,false);m.year=y;m.t3=prev!==null&&Math.abs(m.sd-prev)>0.5;prev=m.sd;m.fc2=m.t1||m.t2||m.t3;return m})}}
+ return cache.rows}
+let curMemo={};function cur(){const r=series()[st.yi];const k=cache.key+'|'+st.yi;if(curMemo.k!==k){curMemo={k,m:Object.assign({},r,{r:kuramoto(r.S,r.B)})}}return curMemo.m}
+const save=()=>{try{localStorage.setItem('camsfield',JSON.stringify({model:st.model,layering:st.layering}))}catch(e){}};
+
+/* ── field canvas ──────────────────────────────────────── */
+const cv=$('field'),ctx=cv.getContext('2d'),wrap=$('fieldWrap'),tip=$('tip');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,disp=null,phase=NODES.map((_,i)=>i/8*2*Math.PI),hover=-1,drag=-1;
+const BANDS=[['Mythic',0,0.36],['Interface',0.36,0.66],['Material',0.66,1]];
+function layerOf(i){const L=LAYERS[st.layering];for(const k in L)if(L[k].includes(NODES[i]))return k}
+function slot(i){const k=layerOf(i),L=LAYERS[st.layering][k],b=BANDS.find(x=>x[0]===k),j=L.indexOf(NODES[i]);
+ const l=W<520?14:Math.min(96,W*0.1),r=W<520?14:30;let x=l+(W-l-r)*(j+0.5)/L.length,y=H*(b[1]+b[2])/2+H*0.012;
+ if(L.length>2)y+=(j%2?1:-1)*H*(W<520?0.07:0.045)-(W<520?H*0.02:0);
+ const o=st.pos[i];return o?{x:o.x*W,y:o.y*H}:{x,y}}
+function rad(v){const base=Math.max(13,Math.min(W<520?W/17:W/13,H/9.5,36));return base*(0.4+0.6*Math.min(1,Math.max(0,(v+4)/26)))}
+const rgba=(h,a)=>{const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`};
+function resize(){const r=wrap.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+function frame(){if(!st.set||!W)return;const m=cur(),T={V:m.V,B:m.B,S:m.S.map(s=>s[2])};
+ if(!disp||reduce)disp=JSON.parse(JSON.stringify(T));
+ else{const k=0.14;disp.V=disp.V.map((v,i)=>v+(T.V[i]-v)*k);disp.S=disp.S.map((v,i)=>v+(T.S[i]-v)*k);disp.B=disp.B.map((r,i)=>r.map((b,j)=>b+(T.B[i][j]-b)*k))}
+ if(!reduce){const Sm=m.S.reduce((a,s)=>a+s[2],0)/8;phase=phase.map((p,i)=>{let u=0.35*(m.S[i][2]-Sm)+0.6;for(let j=0;j<8;j++)if(j!==i)u+=3/8*m.B[i][j]*Math.sin(phase[j]-p);return p+u*0.02})}
+ ctx.clearRect(0,0,W,H);
+ for(const[k,a,b]of BANDS){ctx.fillStyle=rgba(COL[k],0.07);ctx.fillRect(0,H*a+1,W,H*(b-a)-2);ctx.fillStyle=COL[k];ctx.font='600 12px -apple-system,Segoe UI,sans-serif';ctx.textBaseline='top';ctx.textAlign='left';ctx.fillText(k,10,H*a+8)}
+ const Pp=NODES.map((_,i)=>slot(i)),sel=st.sel,lines=[];
+ for(let i=0;i<8;i++)for(let j=i+1;j<8;j++)lines.push([i,j,disp.B[i][j]]);lines.sort((a,b)=>a[2]-b[2]);
+ const bmax=Math.max(0.05,...lines.map(l=>l[2]));
+ for(const[i,j,b]of lines){const hot=i===sel||j===sel;if(b<st.minB&&!hot)continue;const t=b/bmax;
+  ctx.strokeStyle=hot?rgba(COL.acc,0.35+0.6*t):rgba(COL.ink,0.04+0.36*t*t);ctx.lineWidth=0.6+5*t*t;ctx.beginPath();ctx.moveTo(Pp[i].x,Pp[i].y);ctx.lineTo(Pp[j].x,Pp[j].y);ctx.stroke()}
+ for(let i=0;i<8;i++){const v=disp.V[i],r=rad(v),p=Pp[i],col=COL[layerOf(i)];
+  ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fillStyle=v<0?COL.paper:col;ctx.fill();
+  ctx.lineWidth=i===sel||i===hover?2.5:1;ctx.strokeStyle=v<0?COL.red:(i===sel?COL.ink:rgba('#ffffff',0.8));if(v<0)ctx.setLineDash([3,3]);ctx.stroke();ctx.setLineDash([]);
+  ctx.beginPath();ctx.arc(p.x,p.y,r+5,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,disp.S[i]/10));ctx.strokeStyle=rgba(COL.red,0.45+disp.S[i]/20);ctx.lineWidth=2.5;ctx.stroke();
+  if(!reduce){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+Math.cos(phase[i])*r*0.65,p.y+Math.sin(phase[i])*r*0.65);ctx.strokeStyle=v<0?COL.ink:'#ffffff';ctx.lineWidth=1.6;ctx.stroke()}
+  ctx.textAlign='center';ctx.textBaseline='top';ctx.lineJoin='round';ctx.strokeStyle=COL.paper;ctx.lineWidth=4;
+  ctx.font='600 14px -apple-system,Segoe UI,sans-serif';ctx.strokeText(NODES[i],p.x,p.y+r+9);ctx.fillStyle=COL.ink;ctx.fillText(NODES[i],p.x,p.y+r+9);
+  ctx.font='400 12px -apple-system,Segoe UI,sans-serif';ctx.strokeText(m.V[i].toFixed(1),p.x,p.y+r+26);ctx.fillStyle=m.V[i]<4?COL.red:COL.mut;ctx.fillText(m.V[i].toFixed(1),p.x,p.y+r+26)}
+ if(sel>=0){ctx.font='600 12px -apple-system,Segoe UI,sans-serif';ctx.textBaseline='middle';
+  for(let j=0;j<8;j++){if(j===sel)continue;const x=Pp[sel].x+(Pp[j].x-Pp[sel].x)*0.55,y=Pp[sel].y+(Pp[j].y-Pp[sel].y)*0.55,s=m.B[sel][j].toFixed(2),w=ctx.measureText(s).width+10;
+   ctx.fillStyle='#ffffff';ctx.strokeStyle=COL.line;ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(x-w/2,y-9,w,18,5);ctx.fill();ctx.stroke();ctx.fillStyle=COL.acc;ctx.fillText(s,x,y+1)}}}
+let rafOn=false;function loop(){frame();if(!reduce)requestAnimationFrame(loop);else rafOn=false}
+const fro=new ResizeObserver(()=>{resize();frame()});fro.observe(wrap);
+function hit(x,y){let best=-1,bd=1e9;for(let i=0;i<8;i++){const p=slot(i),d=Math.hypot(p.x-x,p.y-y);if(d<rad(cur().V[i])+12&&d<bd){bd=d;best=i}}return best}
+const pt=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+const showTip=(e,h)=>{tip.innerHTML=h;tip.style.display='block';tip.style.left=Math.min(innerWidth-280,e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px'};
+cv.addEventListener('pointerdown',e=>{if(!st.set)return;const p=pt(e),h=hit(p.x,p.y);if(h>=0){drag=h;cv.setPointerCapture(e.pointerId);st.sel=h;renderPanel();frame()}});
+cv.addEventListener('pointermove',e=>{if(!st.set)return;const p=pt(e);if(drag>=0){st.pos[drag]={x:Math.min(.97,Math.max(.03,p.x/W)),y:Math.min(.97,Math.max(.03,p.y/H))};tip.style.display='none';frame();return}
+ const h=hit(p.x,p.y);hover=h;cv.style.cursor=h>=0?'grab':'default';
+ if(h>=0){const m=cur(),s=m.S[h];showTip(e,`<b>${NODES[h]}</b> · ${layerOf(h)}<br>C ${s[0].toFixed(1)} · K ${s[1].toFixed(1)} · S ${s[2].toFixed(1)} · A ${s[3].toFixed(1)}<br>V ${m.V[h].toFixed(1)} · bond strength ${m.BS[h].toFixed(3)}<br>σ<sub>i</sub> ${m.sig[h].toFixed(2)}`)}else tip.style.display='none'});
+const endDrag=()=>{drag=-1};cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);cv.addEventListener('pointerleave',()=>{tip.style.display='none';hover=-1});
+$('resetLayout').onclick=()=>{st.pos={};frame()};
+
+/* ── panels ────────────────────────────────────────────── */
+const tag=(c,t)=>`<span class="tag ${c}">${t}</span>`;
+const stat=(v,good,bad,hi=true)=>(hi?v<bad:v>bad)?tag('alarm','alarm'):(hi?v>good:v<good)?tag('','ok'):tag('watch','watch');
+function renderReadouts(){const m=cur(),leg=st.model==='legacy',soc=st.set,y=years()[st.yi];
+ $('basin').textContent=m.basin;
+ const kv=[['V̄',m.Vmean.toFixed(1),''],['σ<sub>V</sub>',m.sd.toFixed(2),stat(m.sd,2.5,3.5,false)],['V<sub>min</sub>',m.Vmin.toFixed(1),m.Vmin<4?tag('alarm','&lt;4'):''],['B̄',m.Bmean.toFixed(3),leg?'':stat(m.Bmean,0.40,0.25)],
+  ['λ₂',m.lam2.toFixed(2),''],['HA',m.HA.toFixed(2),stat(m.HA,0.7,0.4)],['JUNO',m.juno.toFixed(3),leg?'':(m.juno===0?tag('','ok'):m.juno>0.15?tag('alarm','alarm'):tag('watch','watch'))],['sync r',m.r.toFixed(2),''],
+  ['σ<sub>min</sub>',m.smin.toFixed(2),m.smin<=-0.85?tag('alarm','≤−0.85'):''],['Λ<sub>ML</sub>',m.lamML.toFixed(3),''],['Mythic V̄',m.myth.toFixed(1),''],['Material V̄',m.mat.toFixed(1),'']];
+ $('kv').innerHTML=kv.map(([k,v,t])=>`<div><span>${k}</span><b>${v}${t}</b></div>`).join('');
+ const rows=series(),fl=[[m.lnf,'Local node failure',m.lnf?`V<sub>min</sub> ${m.Vmin.toFixed(1)} (${NODES[m.V.indexOf(m.Vmin)]}), σ<sub>min</sub> ${m.smin.toFixed(2)}.`:'No node below V 4 or σ<sub>i</sub> −0.85.'],
+  [m.t2,'FC2 Tier 2 · chronic decoupling',`JUNO ${m.juno.toFixed(3)} (threshold 0.1).`+(leg?' Calibrated for v1.0 bonds only.':'')],
+  [rows[st.yi].t3,'FC2 Tier 3 · acute stress onset',st.yi===0?'Needs a previous year.':`σ<sub>V</sub> moved ${(m.sd-rows[st.yi-1].sd).toFixed(2)} since ${rows[st.yi-1].year}.`]];
+ $('flags').innerHTML=fl.map(([on,k,d])=>`<li>${on?tag('alarm','on'):tag('','off')} <b style="font-weight:600">${k}</b><br><span class="mut small">${d}</span></li>`).join('');
+ const isData=!soc.startsWith('csv:'),h=hitsFor(soc),firing=SIGS.filter(s=>(h[s]||[]).includes(y));
+ let note=!isData?'Frozen hits exist only for JUNO v3 societies.':EXCLUDED[soc]||(soc==='Israel'&&y<2015)?`${esc(soc)}${soc==='Israel'?' before 2015':''} was excluded from the frozen run, so no hits are recorded.`:'';
+ if(isData&&HITS&&HITS.step_coded.includes(soc))note+=(note?' ':'')+'Step-coded series: hits rest on fewer changing years.';
+ $('sigNote').textContent=note||'Years where each signature fired in the frozen run. Click a year to go there.';
+ $('frozen').innerHTML=!isData?'':SIGS.map(s=>{const ys=h[s]||[],on=ys.includes(y),cf=HITS&&HITS.constant_firers[s].includes(soc),def=HITS?HITS.signatures[s]:{};
+  return`<li>${on?tag('alarm','fires '+y):ys.length?tag('',ys.length+' yr'):tag('','none')} <b style="font-weight:600" title="${esc(def.rule||'')}">${s}</b>${cf?' '+tag('watch','constant firer'):''}<br><span class="mut small">${esc(def.face||'')}</span>${ys.length?`<div class="chips">${ys.map(v=>`<button type="button" class="chip${v===y?' on':''}" data-y="${v}">${v}</button>`).join('')}</div>`:''}</li>`}).join('');
+ for(const c of document.querySelectorAll('#frozen .chip'))c.onclick=()=>goYear(+c.dataset.y);
+ const weak=m.V.indexOf(m.Vmin),strong=m.V.indexOf(Math.max(...m.V)),label=SETS[soc].label;
+ $('reading').textContent=`${label}, ${y}: ${m.basin}. Mean node value ${m.Vmean.toFixed(1)} with spread ${m.sd.toFixed(1)}; ${NODES[strong]} strongest (${m.V[strong].toFixed(1)}), ${NODES[weak]} weakest (${m.Vmin.toFixed(1)}). Bonds average ${m.Bmean.toFixed(2)}${m.t2?', low enough to flag chronic decoupling':''}.`+(firing.length?` Frozen signature${firing.length>1?'s':''} firing: ${firing.join(', ')}.`:'')}
+function renderPanel(){const m=cur(),i=st.sel,s=m.S[i],edited=!!st.edits[st.set]?.[years()[st.yi]];
+ $('nodeTabs').innerHTML=NODES.map((n,j)=>`<button class="btn" role="tab" aria-selected="${j===i}" aria-pressed="${j===i}" data-n="${j}">${n}</button>`).join('');
+ const others=NODES.map((n,j)=>[n,j,m.B[i][j]]).filter(x=>x[1]!==i).sort((a,b)=>b[2]-a[2]),bm=Math.max(...others.map(o=>o[2]),0.01);
+ $('nodePanel').innerHTML=`<div class="nodehead"><div><p class="small mut" style="margin:0">${layerOf(i)}</p><h3>${NODES[i]}</h3></div><div style="text-align:right"><b id="nodeV" style="font-size:24px;font-weight:500;color:${m.V[i]<4?'var(--red)':'inherit'}">${m.V[i].toFixed(1)}</b><br><span class="small mut">node value</span></div></div>
+ <p class="small mut" style="margin:4px 0 0">${ROLE[NODES[i]]}</p>
+ ${['Coherence','Capacity','Stress','Abstraction'].map((k,d)=>`<div class="sl"><label for="sl${d}" class="small">${k}</label><input type="range" id="sl${d}" data-d="${d}" min="0" max="10" step="0.1" value="${s[d]}"><output>${s[d].toFixed(1)}</output></div>`).join('')}
+ <p class="small mut" style="margin:10px 0 0">Bond strength <span id="nodeBS">${m.BS[i].toFixed(3)}</span> · σ<sub>i</sub> <span id="nodeSig">${m.sig[i].toFixed(2)}</span>${edited?' · <b style="color:var(--amb);font-weight:600">what-if</b> <button class="btn" id="restore" type="button" style="min-height:32px">Restore data</button>':''}</p>
+ <div>${others.map(([n,j,b])=>`<div class="bar" data-n="${j}"><span>${n}</span><i style="width:${(b/bm*100).toFixed(1)}%"></i><span>${b.toFixed(3)}</span></div>`).join('')}</div>`;
+ for(const b of document.querySelectorAll('#nodeTabs button,.cf .bar'))b.onclick=()=>{st.sel=+b.dataset.n;renderPanel();frame()};
+ for(const r of document.querySelectorAll('#nodePanel input[type=range]'))r.oninput=()=>{const y=years()[st.yi],e=(st.edits[st.set]??={}),was=!!e[y];e[y]=(e[y]||SETS[st.set].data[y]).map(x=>x.slice());e[y][i][+r.dataset.d]=+r.value;r.nextElementSibling.textContent=(+r.value).toFixed(1);refresh(!was)};
+ const rs=$('restore');if(rs)rs.onclick=()=>{delete st.edits[st.set][years()[st.yi]];refresh()}}
+function renderMatrix(){const m=cur();let h='<div></div>'+NODES.map(n=>`<div class="ch">${n}</div>`).join('');
+ for(let i=0;i<8;i++){h+=`<div class="h">${NODES[i]}</div>`;for(let j=0;j<8;j++){if(i===j){h+='<div style="background:#ece8dc"></div>';continue}const b=m.B[i][j],t=Math.min(1,b/0.6);
+  h+=`<div title="${NODES[i]}–${NODES[j]} ${b.toFixed(3)}" style="background:rgba(47,111,125,${(0.06+0.86*t).toFixed(2)});color:${t>0.5?'#fff':COL.ink}">${b.toFixed(2).replace(/^0/,'')}</div>`}}
+ $('mx').innerHTML=h}
+
+/* ── charts ────────────────────────────────────────────── */
+const MC=[['V̄ mean node value','Vmean',[6,12],1],['σ<sub>V</sub> dispersion','sd',[3],2],['B̄ mean bond','Bmean',[0.35],3],['λ₂ connectivity','lam2',[],2]];
+$('multi').innerHTML=MC.map((c,k)=>`<div class="mc"><h3>${c[0]}</h3><div class="fig"><svg id="mc${k}" role="img" aria-label="${c[1]} over time"></svg></div></div>`).join('');
+const txt=(t,x,y,a='start',c=COL.mut)=>`<text x="${x}" y="${y}" fill="${c}" font-size="11" text-anchor="${a}">${t}</text>`;
+function xScale(rows,l,r,W){const y0=rows[0].year,y1=rows.at(-1).year,span=Math.max(1,y1-y0);return y=>l+(W-l-r)*(y-y0)/span}
+function nearest(rows,yr){let bi=0,bd=1e9;rows.forEach((r,i)=>{const d=Math.abs(r.year-yr);if(d<bd){bd=d;bi=i}});return bi}
+function drawMulti(){if(!st.set)return;const rows=series(),many=rows.length>1;$('multi').style.display=many?'':'none';
+ MC.forEach((c,k)=>{const s=$('mc'+k),W=s.clientWidth,H=s.clientHeight;if(!W||!many)return;const vals=rows.map(r=>r[c[1]]);
+  let lo=Math.min(...vals,...c[2]),hi=Math.max(...vals,...c[2]);if(hi-lo<1e-6){hi+=1;lo-=1}const pad=(hi-lo)*0.1;lo-=pad;hi+=pad;
+  const l=36,r=8,t=8,b=18,x=xScale(rows,l,r,W),y=v=>t+(H-t-b)*(1-(v-lo)/(hi-lo));
+  let g=c[2].map(v=>`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="${COL.red}" stroke-opacity=".5" stroke-dasharray="3 4"/>`).join('');
+  g+=txt((hi-pad).toFixed(c[3]),l-4,y(hi-pad)+4,'end')+txt((lo+pad).toFixed(c[3]),l-4,y(lo+pad)+4,'end');
+  if(W>240)g+=txt(rows[0].year,l,H-3)+txt(rows.at(-1).year,W-r,H-3,'end');
+  g+=`<path d="${rows.map((m,i)=>(i?'L':'M')+x(m.year).toFixed(1)+' '+y(vals[i]).toFixed(1)).join('')}" fill="none" stroke="${COL.ink}" stroke-width="2"/>`;
+  const cx=x(rows[st.yi].year);g+=`<line x1="${cx}" x2="${cx}" y1="${t}" y2="${H-b}" stroke="${COL.acc}"/><circle cx="${cx}" cy="${y(vals[st.yi])}" r="4.5" fill="${COL.acc}" stroke="#fff" stroke-width="2"/>`;
+  g+=`<rect x="${l}" y="0" width="${W-l-r}" height="${H}" fill="transparent"/>`;s.innerHTML=g;
+  const R=s.lastChild,idx=e=>{const bb=s.getBoundingClientRect(),y0=rows[0].year,y1=rows.at(-1).year;return nearest(rows,y0+(y1-y0)*(e.clientX-bb.left-l)/(W-l-r))};
+  R.onpointermove=e=>{const i=idx(e);showTip(e,`${rows[i].year}<br>${c[0]} <b>${vals[i].toFixed(c[3]+1)}</b>`)};R.onpointerleave=()=>tip.style.display='none';R.onclick=e=>setYear(idx(e))})}
+function drawTrack(){const s=$('trackSvg'),W=s.clientWidth,H=s.clientHeight;if(!W||!st.set)return;const rows=series(),h=hitsFor(st.set);
+ const lbl=W<520?['Amnesia','Incompetence','Isolation','Shield inv.','Late abstr.','Narr.–mat.']:SIGS,l=W<520?84:170,r=8,rowH=(H-22)/7,x=xScale(rows,l,r,W);
+ const tw=Math.max(2,Math.min(8,(W-l-r)/Math.max(1,rows.at(-1).year-rows[0].year+1)-0.5));
+ let g='';[...SIGS,'FC2 (computed)'].forEach((sg,k)=>{const yy=k*rowH;g+=txt(k<6?lbl[k]:'FC2',l-8,yy+rowH/2+4,'end',k<6?COL.ink:COL.mut)+`<line x1="${l}" x2="${W-r}" y1="${yy+rowH/2}" y2="${yy+rowH/2}" stroke="${COL.line}"/>`;
+  const ys=k<6?(h[sg]||[]):rows.filter(m=>m.fc2).map(m=>m.year);
+  for(const v of ys)if(v>=rows[0].year&&v<=rows.at(-1).year)g+=`<rect x="${(x(v)-tw/2).toFixed(1)}" y="${(yy+rowH*0.2).toFixed(1)}" width="${tw.toFixed(1)}" height="${(rowH*0.6).toFixed(1)}" rx="1.5" fill="${k<6?COL.red:COL.mut}" fill-opacity="${k<6?1:0.6}"/>`});
+ const cx=x(rows[st.yi].year);g+=`<line x1="${cx}" x2="${cx}" y1="0" y2="${H-20}" stroke="${COL.acc}" stroke-width="1.5"/>`+txt(rows[0].year,l,H-4)+txt(rows.at(-1).year,W-r,H-4,'end');
+ if(st.set.startsWith('csv:'))g+=txt('Frozen hits exist only for JUNO v3 societies.',l+6,14);
+ g+=`<rect x="${l}" y="0" width="${W-l-r}" height="${H}" fill="transparent"/>`;s.innerHTML=g;
+ const R=s.lastChild,idx=e=>{const bb=s.getBoundingClientRect(),y0=rows[0].year,y1=rows.at(-1).year;return nearest(rows,y0+(y1-y0)*(e.clientX-bb.left-l)/(W-l-r))};
+ R.onpointermove=e=>{const i=idx(e),yr=rows[i].year,f=SIGS.filter(sg=>(h[sg]||[]).includes(yr));showTip(e,`<b>${yr}</b><br>${f.length?f.join('<br>'):'No frozen hit'}<br>FC2 ${rows[i].fc2?'positive':'clear'}`)};R.onpointerleave=()=>tip.style.display='none';R.onclick=e=>setYear(idx(e))}
+function drawPhase(){const s=$('phase'),W=s.clientWidth,H=s.clientHeight;if(!W||!st.set)return;const rows=series();
+ const l=34,r=10,t=10,b=26,X0=-4,X1=22,Y1=8,x=v=>l+(W-l-r)*(Math.min(X1,Math.max(X0,v))-X0)/(X1-X0),y=v=>t+(H-t-b)*(1-Math.min(Y1,Math.max(0,v))/Y1);
+ let g=`<rect x="${l}" y="${t}" width="${W-l-r}" height="${H-t-b}" fill="${COL.paper}"/>`;
+ g+=`<rect x="${x(X0)}" y="${y(Y1)}" width="${x(6)-x(X0)}" height="${y(3)-y(Y1)}" fill="${COL.red}" fill-opacity=".12"/><rect x="${x(6)}" y="${y(Y1)}" width="${x(12)-x(6)}" height="${y(3)-y(Y1)}" fill="#c9a227" fill-opacity=".13"/><rect x="${x(12)}" y="${y(Y1)}" width="${x(X1)-x(12)}" height="${y(3)-y(Y1)}" fill="${COL.Mythic}" fill-opacity=".12"/><rect x="${x(X0)}" y="${y(2.5)}" width="${x(6)-x(X0)}" height="${y(0)-y(2.5)}" fill="${COL.Interface}" fill-opacity=".1"/>`;
+ for(const v of[6,12])g+=`<line x1="${x(v)}" x2="${x(v)}" y1="${t}" y2="${H-b}" stroke="${COL.line}"/>`;g+=`<line x1="${l}" x2="${W-r}" y1="${y(3)}" y2="${y(3)}" stroke="${COL.line}"/>`;
+ const n=W<360;g+=txt(n?'Crisis':'Systemic crisis',x(X0)+5,t+14)+txt(n?'Pre-crisis':'Pre-crisis warning',x(6)+5,t+14)+txt('Praetorian',x(X1)-5,t+14,'end')+txt(n?'Decline':'Managed decline',x(X0)+5,y(0)-6)+txt('Stable/Undefined',x(X1)-5,y(0)-6,'end');
+ g+=txt('V̄',W-r,H-6,'end')+txt('0',x(0),H-10,'middle')+txt('12',x(12),H-10,'middle')+txt('σ 3',l-4,y(3)+4,'end');
+ if(rows.length>1)g+=`<path d="${rows.map((m,i)=>(i?'L':'M')+x(m.Vmean).toFixed(1)+' '+y(m.sd).toFixed(1)).join('')}" fill="none" stroke="${COL.acc}" stroke-opacity=".45" stroke-width="1.2"/>`+rows.map((m,i)=>`<circle cx="${x(m.Vmean).toFixed(1)}" cy="${y(m.sd).toFixed(1)}" r="4" fill="${COL.ink}" fill-opacity=".22" data-i="${i}" style="cursor:pointer"/>`).join('');
+ const m=cur();g+=`<circle cx="${x(m.Vmean)}" cy="${y(m.sd)}" r="7.5" fill="${COL.acc}" stroke="#fff" stroke-width="2"/>`;s.innerHTML=g;
+ for(const c of s.querySelectorAll('circle[data-i]')){c.onclick=()=>setYear(+c.dataset.i);c.onpointerenter=e=>{const q=rows[+c.dataset.i];showTip(e,`${q.year}<br>V̄ ${q.Vmean.toFixed(1)} · σ ${q.sd.toFixed(2)}<br>${q.basin}`)};c.onpointerleave=()=>tip.style.display='none'}}
+const cro=new ResizeObserver(()=>{drawMulti();drawTrack();drawPhase()});cro.observe($('multi'));cro.observe($('phaseWrap'));cro.observe($('trackSvg'));
+
+/* ── export ────────────────────────────────────────────── */
+function exportCSV(){const soc=SETS[st.set].label.replace(/,/g,' ');let prev=null,b1='Society,Year,Node,Coherence,Capacity,Stress,Abstraction,Node Value,Bond Strength\n',b2='Society,Year,B_mean,lam2,HA_coupling,JUNO_v12,V_mean,V_min,sigma_V,Tier1,Tier2,Tier3,FC2_pos,Attractor\n';
+ for(const y of years()){const m=measure(scoresAt(y),'v1',st.layering,false),t3=prev!==null&&Math.abs(m.sd-prev)>0.5,T=b=>b?'True':'False';prev=m.sd;
+  NODES.forEach((n,i)=>{b1+=`${soc},${y},${n},${m.S[i].map(v=>+v.toFixed(2)).join(',')},${m.V[i].toFixed(1)},${m.BS[i].toFixed(4)}\n`});
+  b2+=`${soc},${y},${m.Bmean.toFixed(4)},${m.lam2.toFixed(4)},${m.HA.toFixed(4)},${m.juno.toFixed(4)},${m.Vmean.toFixed(3)},${m.Vmin.toFixed(3)},${m.sd.toFixed(4)},${T(m.t1)},${T(m.t2)},${T(t3)},${T(m.t1||m.t2||t3)},${m.basin}\n`}
+ return b1+'\n'+b2}
+$('copyBtn').onclick=async()=>{const t=exportCSV();$('exportPre').textContent=t;try{await navigator.clipboard.writeText(t);$('copyMsg').textContent='Copied.'}catch(e){$('copyMsg').textContent='Copy was blocked; select the text below.'}};
+$('dlBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([exportCSV()],{type:'text/csv'}));a.download=`CAMS_Field_${slug(SETS[st.set].label)}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+
+/* ── wiring ────────────────────────────────────────────── */
+function fillSets(){const sel=$('dataset');sel.innerHTML='';const add=(label,keys)=>{if(!keys.length)return;const g=document.createElement('optgroup');g.label=label;for(const k of keys){const o=document.createElement('option');o.value=k;o.textContent=SETS[k].label;g.appendChild(o)}sel.appendChild(g)};
+ const ks=Object.keys(SETS);add('Your data',ks.filter(k=>k.startsWith('csv:')));add('JUNO v3',ks.filter(k=>!k.startsWith('csv:')).sort());sel.value=st.set;sel.disabled=false}
+function fillCases(){const sel=$('cases');sel.innerHTML='<option value="">Jump to a named window…</option>';if(!HITS){sel.disabled=true;return}
+ for(const s of SIGS){const ws=HITS.windows[s];if(!ws.length)continue;const g=document.createElement('optgroup');g.label=s;
+  for(const w of ws){if(!SETS[w.society])continue;const o=document.createElement('option');const yr=w.fired.length?w.fired[0]:w.start;o.value=w.society+'|'+yr;o.textContent=`${w.society} ${w.start}${w.end>w.start?'–'+w.end:''}${w.survived?'':' (did not survive)'}`;g.appendChild(o)}
+  sel.appendChild(g)}
+ sel.disabled=false}
+function setYear(i){st.yi=Math.max(0,Math.min(years().length-1,i));refresh(true)}
+function goYear(y){setYear(nearest(series(),y))}
+function writeHash(){if(!st.set||st.set.startsWith('csv:'))return;const h='#'+slug(st.set)+'-'+years()[st.yi];if(location.hash!==h)history.replaceState(null,'',h)}
+function refresh(full=true){const ys=years();$('year').max=ys.length-1;$('year').value=st.yi;$('year').disabled=ys.length<2;$('play').disabled=ys.length<2;$('yearOut').textContent=ys[st.yi];
+ renderReadouts();renderMatrix();drawMulti();drawTrack();drawPhase();
+ if(full)renderPanel();else{const m=cur(),i=st.sel;$('nodeV').textContent=m.V[i].toFixed(1);$('nodeV').style.color=m.V[i]<4?'var(--red)':'inherit';$('nodeBS').textContent=m.BS[i].toFixed(3);$('nodeSig').textContent=m.sig[i].toFixed(2);
+  for(const b of document.querySelectorAll('.cf .bar'))b.lastElementChild.textContent=m.B[i][+b.dataset.n].toFixed(3)}
+ writeHash();frame()}
+function useSet(k,yr){stopPlay();st.set=k;st.pos={};const ys=years();st.yi=yr!=null?nearest(series(),yr):ys.length-1;fillSets();refresh()}
+$('dataset').onchange=e=>useSet(e.target.value);
+$('cases').onchange=e=>{if(!e.target.value)return;const[s,y]=e.target.value.split('|');useSet(s,+y);e.target.value=''};
+$('year').oninput=e=>setYear(+e.target.value);
+document.addEventListener('keydown',e=>{if(!st.set||e.target.matches('input,textarea,select'))return;if(e.key==='ArrowRight')setYear(st.yi+1);if(e.key==='ArrowLeft')setYear(st.yi-1)});
+function stopPlay(){clearInterval(st.playing);st.playing=null;$('play').textContent='Play'}
+$('play').onclick=()=>{if(st.playing)return stopPlay();if(st.yi>=years().length-1)setYear(0);$('play').textContent='Pause';st.playing=setInterval(()=>{if(st.yi>=years().length-1)return stopPlay();setYear(st.yi+1)},reduce?900:350)};
+$('minB').oninput=e=>{st.minB=+e.target.value;$('minBOut').textContent=st.minB.toFixed(2);frame()};
+$('layering').value=st.layering;$('bondModel').value=st.model;
+$('layering').onchange=e=>{st.layering=e.target.value;st.pos={};save();refresh()};
+$('bondModel').onchange=e=>{st.model=e.target.value;save();refresh()};
+function ingest(txt){const{out,bad}=parseCSV(txt);let first=null;for(const soc in out){const k='csv:'+soc;SETS[k]={label:soc,data:out[soc]};delete st.edits[k];first??=k}
+ useSet(first);return`Loaded ${Object.keys(out).length} series.`+(bad.length?` Ignored unknown nodes: ${bad.slice(0,5).map(esc).join(', ')}.`:'')}
+$('pasteGo').onclick=()=>{try{$('pasteMsg').textContent=ingest($('paste').value)}catch(e){$('pasteMsg').textContent=e.message}};
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{$('pasteMsg').textContent=ingest(await f.text())}catch(err){$('pasteMsg').textContent=err.message}e.target.value=''};
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1));const m=/^(.*)-(\d{3,4}(?:\.\d+)?)$/.exec(h);if(!m)return null;const k=Object.keys(SETS).find(s=>slug(s)===m[1]);return k?[k,+m[2]]:null}
+addEventListener('hashchange',()=>{const t=fromHash();if(t&&(t[0]!==st.set||t[1]!==years()[st.yi]))useSet(t[0],t[1])});
+
+(async()=>{resize();
+ try{const[csv,hits]=await Promise.all([fetchText(DATA_URL,'JUNO v3'),fetch(HITS_URL).then(r=>r.ok?r.json():null).catch(()=>null)]);HITS=hits;
+  const{out}=parseCSV(csv);for(const soc in out)SETS[soc]={label:soc,data:out[soc]};
+  $('loadMsg').textContent=`JUNO v3: ${Object.keys(out).length} societies.`+(HITS?` Frozen hits: ${HITS.run.replace('Frozen-threshold run, ','')}.`:' Frozen hit list unavailable.');
+  fillCases();const t=fromHash();if(t)useSet(t[0],t[1]);else useSet(SETS.Chile?'Chile':Object.keys(SETS)[0],1975)}
+ catch(err){$('loadMsg').textContent='Could not load JUNO v3 ('+err.message+'). You can still load your own CSV below.';$('pasteBox').open=true}
+ if(!rafOn){rafOn=true;loop()}})();
+}
+</script>
+<script src="site-chrome.js"></script><script src="nav.js"></script>
+</body>
+</html>
