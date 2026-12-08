@@ -69,6 +69,7 @@
   <div class="fieldbar">
     <label class="small mut" for="minB">Show bonds ≥ <output id="minBOut">0.00</output></label>
     <input type="range" id="minB" min="0" max="0.6" step="0.01" value="0">
+    <button class="btn" id="still" type="button" aria-pressed="false" title="Fix every node to its home slot for close comparison">Still layout</button>
     <button class="btn" id="resetLayout" type="button">Reset layout</button>
     <label class="small mut" for="layering">Layers</label>
     <select id="layering" class="btn">
@@ -81,6 +82,7 @@
       <option value="legacy">Legacy v2.3 (V only)</option>
     </select>
   </div>
+  <p class="small mut" id="motionKey" style="margin:8px 0 0"></p>
   <p class="reading" id="reading" aria-live="polite"></p>
 
   <style>
@@ -201,6 +203,7 @@
       <li>Frozen signatures are the hits of the frozen-threshold run (prereg 1b9b9f1, results 58fcaaf) exactly as listed in <a href="https://github.com/KaliBond/wintermute/blob/main/juno/v3/CAMS_Signature_Pack_v1.md">CAMS Signature Pack v1</a>. They are shown, not recomputed, so they do not respond to edits or to the bond-model switch. Draft-only hits are left out.</li>
       <li>Sync r is a Kuramoto reading of the bond graph: natural frequencies detuned by stress (ω = 0.35(S − S̄)), coupling 3·B<sub>ij</sub>/8, order parameter after a fixed run from fixed start phases. Illustrative, deterministic and repeatable.</li>
       <li>Λ<sub>ML</sub> is the older cross-layer reading (mean Mythic–Material bond). It depends on the layer assignment, which is a visible choice.</li>
+      <li>Movement is anchored and repeatable: the same year always settles into the same picture. Only two things move nodes. The layer bands part as Λ<sub>ML</sub> falls below the JUNO v3 median (0.28 with v1.0 bonds; 0.54 legacy), reaching full separation at the 10th percentile (0.17; 0.37 legacy); these reference points are fixed across societies. Shield lifts into the interface band only in society-years where the frozen Shield inversion signature fired. "Still layout" turns both off.</li>
       <li>Tuning a node is a what-if on that one year. It changes the computed readouts and exports, never the dataset.</li>
     </ul>
   </details>
@@ -294,8 +297,8 @@ async function fetchText(url,label){const res=await fetch(url);if(!res.ok)throw 
  const all=new Uint8Array(got);let o=0;for(const p of parts){all.set(p,o);o+=p.length}return new TextDecoder().decode(all)}
 
 /* ── state ─────────────────────────────────────────────── */
-const st={set:null,yi:0,sel:0,model:'v1',layering:'bridge',minB:0,edits:{},pos:{},playing:null};
-try{const s=JSON.parse(localStorage.getItem('camsfield')||'{}');if(s.model)st.model=s.model;if(LAYERS[s.layering])st.layering=s.layering}catch(e){}
+const st={set:null,yi:0,sel:0,model:'v1',layering:'bridge',minB:0,edits:{},pos:{},playing:null,still:false};
+try{const s=JSON.parse(localStorage.getItem('camsfield')||'{}');if(s.model)st.model=s.model;if(LAYERS[s.layering])st.layering=s.layering;st.still=!!s.still}catch(e){}
 const years=()=>Object.keys(SETS[st.set].data).map(Number).sort((a,b)=>a-b);
 const scoresAt=y=>(st.edits[st.set]?.[y])||SETS[st.set].data[y];
 const hitsFor=soc=>(HITS&&HITS.hits[soc])||{};
@@ -304,17 +307,27 @@ function series(){const key=st.set+'|'+st.model+'|'+st.layering+'|'+JSON.stringi
  if(cache.key!==key){let prev=null;cache={key,rows:years().map(y=>{const m=measure(scoresAt(y),st.model,st.layering,false);m.year=y;m.t3=prev!==null&&Math.abs(m.sd-prev)>0.5;prev=m.sd;m.fc2=m.t1||m.t2||m.t3;return m})}}
  return cache.rows}
 let curMemo={};function cur(){const r=series()[st.yi];const k=cache.key+'|'+st.yi;if(curMemo.k!==k){curMemo={k,m:Object.assign({},r,{r:kuramoto(r.S,r.B)})}}return curMemo.m}
-const save=()=>{try{localStorage.setItem('camsfield',JSON.stringify({model:st.model,layering:st.layering}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('camsfield',JSON.stringify({model:st.model,layering:st.layering,still:st.still}))}catch(e){}};
 
 /* ── field canvas ──────────────────────────────────────── */
 const cv=$('field'),ctx=cv.getContext('2d'),wrap=$('fieldWrap'),tip=$('tip');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W=0,H=0,disp=null,phase=NODES.map((_,i)=>i/8*2*Math.PI),hover=-1,drag=-1;
-const BANDS=[['Mythic',0,0.36],['Interface',0.36,0.66],['Material',0.66,1]];
+/* Anchored motion. Every movement maps to one stated quantity and is fixed by the year's data:
+   layer gap  = how far the Mythic–Material bond (Λ_ML) falls below the JUNO v3 median, full at its 10th percentile;
+   Shield lift = the frozen Shield inversion signature fired in this society-year. */
+const GAP_REF={v1:[0.28,0.17],legacy:[0.54,0.37]},GAP_MAX=0.18,SHIELD_SIG='Shield inversion';
+const LNAMES=['Mythic','Interface','Material'],LSHARE=[0.36,0.30,0.34];
+function gapOf(m){const[hi,lo]=GAP_REF[st.model];return Math.min(1,Math.max(0,(hi-m.lamML)/(hi-lo)))}
+function shieldFires(){const y=years()[st.yi];return!st.set.startsWith('csv:')&&(hitsFor(st.set)[SHIELD_SIG]||[]).includes(y)}
+function targetLay(m){const g=st.still?0:gapOf(m),lift=!st.still&&shieldFires()?1:0;return{g,lift}}
+let lay=null;
+function bandsOf(L){const G=L.g*(W<520?0.12:GAP_MAX),use=1-G;let y=0;return LNAMES.map((k,n)=>{const top=y;y+=LSHARE[n]*use;const bot=y;if(n<2)y+=G/2;return[k,top,bot]})}
 function layerOf(i){const L=LAYERS[st.layering];for(const k in L)if(L[k].includes(NODES[i]))return k}
-function slot(i){const k=layerOf(i),L=LAYERS[st.layering][k],b=BANDS.find(x=>x[0]===k),j=L.indexOf(NODES[i]);
- const l=W<520?14:Math.min(96,W*0.1),r=W<520?14:30;let x=l+(W-l-r)*(j+0.5)/L.length,y=H*(b[1]+b[2])/2+H*0.012;
- if(L.length>2)y+=(j%2?1:-1)*H*(W<520?0.07:0.045)-(W<520?H*0.02:0);
+function slot(i){const k=layerOf(i),Lk=LAYERS[st.layering][k],B=bandsOf(lay||{g:0,lift:0}),b=B.find(x=>x[0]===k),j=Lk.indexOf(NODES[i]);
+ const l=W<520?14:Math.min(96,W*0.1),r=W<520?14:30;let x=l+(W-l-r)*(j+0.5)/Lk.length,y=H*(b[1]+b[2])/2+H*0.012;
+ if(Lk.length>2)y+=(j%2?1:-1)*H*(W<520?0.07:0.045)-(W<520?H*0.02:0);
+ if(NODES[i]==='Shield'&&lay&&lay.lift>0&&k!=='Interface'){const bi=B[1],ty=H*(bi[1]+bi[2])/2+H*0.04,tx=l+(W-l-r)*0.5;x+=(tx-x)*lay.lift;y+=(ty-y)*lay.lift}
  const o=st.pos[i];return o?{x:o.x*W,y:o.y*H}:{x,y}}
 function rad(v){const base=Math.max(13,Math.min(W<520?W/17:W/13,H/9.5,36));return base*(0.4+0.6*Math.min(1,Math.max(0,(v+4)/26)))}
 const rgba=(h,a)=>{const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`};
@@ -323,8 +336,14 @@ function frame(){if(!st.set||!W)return;const m=cur(),T={V:m.V,B:m.B,S:m.S.map(s=
  if(!disp||reduce)disp=JSON.parse(JSON.stringify(T));
  else{const k=0.14;disp.V=disp.V.map((v,i)=>v+(T.V[i]-v)*k);disp.S=disp.S.map((v,i)=>v+(T.S[i]-v)*k);disp.B=disp.B.map((r,i)=>r.map((b,j)=>b+(T.B[i][j]-b)*k))}
  if(!reduce){const Sm=m.S.reduce((a,s)=>a+s[2],0)/8;phase=phase.map((p,i)=>{let u=0.35*(m.S[i][2]-Sm)+0.6;for(let j=0;j<8;j++)if(j!==i)u+=3/8*m.B[i][j]*Math.sin(phase[j]-p);return p+u*0.02})}
- ctx.clearRect(0,0,W,H);
+ const TL=targetLay(m);if(!lay||reduce)lay={...TL};else{lay.g+=(TL.g-lay.g)*0.06;lay.lift+=(TL.lift-lay.lift)*0.06}
+ ctx.clearRect(0,0,W,H);const BANDS=bandsOf(lay);
  for(const[k,a,b]of BANDS){ctx.fillStyle=rgba(COL[k],0.07);ctx.fillRect(0,H*a+1,W,H*(b-a)-2);ctx.fillStyle=COL[k];ctx.font='600 12px -apple-system,Segoe UI,sans-serif';ctx.textBaseline='top';ctx.textAlign='left';ctx.fillText(k,10,H*a+8)}
+ if(lay.g>0.02){const gy=(BANDS[0][2]+BANDS[1][1])/2*H,gh=(BANDS[1][1]-BANDS[0][2])*H;
+  ctx.save();ctx.strokeStyle=rgba(COL.red,0.3+0.5*lay.g);ctx.setLineDash([5,7]);ctx.lineWidth=1.2;
+  for(const yy of[gy,(BANDS[1][2]+BANDS[2][1])/2*H]){ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(W,yy);ctx.stroke()}ctx.restore();
+  if(gh>=20){ctx.font='italic 13px Georgia,serif';ctx.textAlign='right';ctx.textBaseline='middle';const t=W<520?`Myth–matter bond ${m.lamML.toFixed(2)} · pulling apart`:`Mythic–material bond ${m.lamML.toFixed(2)} · the layers are pulling apart`;const tw=ctx.measureText(t).width+12;
+   ctx.fillStyle=COL.paper;ctx.fillRect(W-tw-10,gy-9,tw,18);ctx.fillStyle=COL.red;ctx.fillText(t,W-16,gy)}}
  const Pp=NODES.map((_,i)=>slot(i)),sel=st.sel,lines=[];
  for(let i=0;i<8;i++)for(let j=i+1;j<8;j++)lines.push([i,j,disp.B[i][j]]);lines.sort((a,b)=>a[2]-b[2]);
  const bmax=Math.max(0.05,...lines.map(l=>l[2]));
@@ -340,7 +359,9 @@ function frame(){if(!st.set||!W)return;const m=cur(),T={V:m.V,B:m.B,S:m.S.map(s=
   ctx.font='400 12px -apple-system,Segoe UI,sans-serif';ctx.strokeText(m.V[i].toFixed(1),p.x,p.y+r+26);ctx.fillStyle=m.V[i]<4?COL.red:COL.mut;ctx.fillText(m.V[i].toFixed(1),p.x,p.y+r+26)}
  if(sel>=0){ctx.font='600 12px -apple-system,Segoe UI,sans-serif';ctx.textBaseline='middle';
   for(let j=0;j<8;j++){if(j===sel)continue;const x=Pp[sel].x+(Pp[j].x-Pp[sel].x)*0.55,y=Pp[sel].y+(Pp[j].y-Pp[sel].y)*0.55,s=m.B[sel][j].toFixed(2),w=ctx.measureText(s).width+10;
-   ctx.fillStyle='#ffffff';ctx.strokeStyle=COL.line;ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(x-w/2,y-9,w,18,5);ctx.fill();ctx.stroke();ctx.fillStyle=COL.acc;ctx.fillText(s,x,y+1)}}}
+   ctx.fillStyle='#ffffff';ctx.strokeStyle=COL.line;ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(x-w/2,y-9,w,18,5);ctx.fill();ctx.stroke();ctx.fillStyle=COL.acc;ctx.fillText(s,x,y+1)}}
+ if(lay.lift>0.5){const i=NODES.indexOf('Shield'),p=Pp[i],r=rad(disp.V[i]),t='Shield inversion (frozen hit)';ctx.font='italic 13px Georgia,serif';ctx.textAlign='left';ctx.textBaseline='middle';
+  const tw=ctx.measureText(t).width+14,x=Math.min(W-tw-6,Math.max(6,p.x-tw/2)),yy=p.y-r-30;ctx.fillStyle='#ffffff';ctx.strokeStyle=COL.red;ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(x,yy-11,tw,22,6);ctx.fill();ctx.stroke();ctx.fillStyle=COL.red;ctx.fillText(t,x+7,yy)}}
 let rafOn=false;function loop(){frame();if(!reduce)requestAnimationFrame(loop);else rafOn=false}
 const fro=new ResizeObserver(()=>{resize();frame()});fro.observe(wrap);
 function hit(x,y){let best=-1,bd=1e9;for(let i=0;i<8;i++){const p=slot(i),d=Math.hypot(p.x-x,p.y-y);if(d<rad(cur().V[i])+12&&d<bd){bd=d;best=i}}return best}
@@ -352,6 +373,10 @@ cv.addEventListener('pointermove',e=>{if(!st.set)return;const p=pt(e);if(drag>=0
  if(h>=0){const m=cur(),s=m.S[h];showTip(e,`<b>${NODES[h]}</b> · ${layerOf(h)}<br>C ${s[0].toFixed(1)} · K ${s[1].toFixed(1)} · S ${s[2].toFixed(1)} · A ${s[3].toFixed(1)}<br>V ${m.V[h].toFixed(1)} · bond strength ${m.BS[h].toFixed(3)}<br>σ<sub>i</sub> ${m.sig[h].toFixed(2)}`)}else tip.style.display='none'});
 const endDrag=()=>{drag=-1};cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);cv.addEventListener('pointerleave',()=>{tip.style.display='none';hover=-1});
 $('resetLayout').onclick=()=>{st.pos={};frame()};
+$('still').onclick=()=>{st.still=!st.still;save();refresh()};
+function renderKey(){const m=cur(),[hi,lo]=GAP_REF[st.model];$('still').setAttribute('aria-pressed',st.still);
+ $('motionKey').textContent=st.still?'Still layout: every node sits in its home slot.':
+  `Movement key: the bands part as Λ_ML (now ${m.lamML.toFixed(2)}) falls below the JUNO v3 median of ${hi.toFixed(2)}, fully apart at ${lo.toFixed(2)} or less. Shield lifts into the interface band only in years where the frozen Shield inversion signature fired.`}
 
 /* ── panels ────────────────────────────────────────────── */
 const tag=(c,t)=>`<span class="tag ${c}">${t}</span>`;
@@ -453,7 +478,7 @@ function setYear(i){st.yi=Math.max(0,Math.min(years().length-1,i));refresh(true)
 function goYear(y){setYear(nearest(series(),y))}
 function writeHash(){if(!st.set||st.set.startsWith('csv:'))return;const h='#'+slug(st.set)+'-'+years()[st.yi];if(location.hash!==h)history.replaceState(null,'',h)}
 function refresh(full=true){const ys=years();$('year').max=ys.length-1;$('year').value=st.yi;$('year').disabled=ys.length<2;$('play').disabled=ys.length<2;$('yearOut').textContent=ys[st.yi];
- renderReadouts();renderMatrix();drawMulti();drawTrack();drawPhase();
+ renderReadouts();renderKey();renderMatrix();drawMulti();drawTrack();drawPhase();
  if(full)renderPanel();else{const m=cur(),i=st.sel;$('nodeV').textContent=m.V[i].toFixed(1);$('nodeV').style.color=m.V[i]<4?'var(--red)':'inherit';$('nodeBS').textContent=m.BS[i].toFixed(3);$('nodeSig').textContent=m.sig[i].toFixed(2);
   for(const b of document.querySelectorAll('.cf .bar'))b.lastElementChild.textContent=m.B[i][+b.dataset.n].toFixed(3)}
  writeHash();frame()}
