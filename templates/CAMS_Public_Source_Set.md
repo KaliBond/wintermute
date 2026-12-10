@@ -1,7 +1,7 @@
 # CAMS Curated Public-Source Set
 
 **Status:** Draft for service testing  
-**Version:** 0.1  
+**Version:** 0.2  
 **Date:** 10 December 2026
 
 This source set governs CAMS commissions for companies, nations, political parties, government departments and government instrumentalities. It defines what may enter the evidence ledger. It does not prescribe a conclusion or treat official material as neutral.
@@ -148,6 +148,37 @@ Where the remaining evidence is thin, the score is NA.
 2. Select the applicable subject-specific source families and name any that do not apply.
 3. Include primary records, independent checks and affected or contrary perspectives where available.
 4. Mark every financial source as context only. Exclude financial figures and financial analysis from the scoring record.
-5. Complete the source and coverage ledgers before scoring. Record missing periods and functions explicitly.
+5. Complete the source, CAMS coverage and cycle coverage ledgers before scoring. Record missing periods, transitions and functions explicitly.
 6. Freeze the public-source list with an evidence cut-off date. Use URLs, citations, dataset versions and access dates, not an uploaded document archive.
 7. Log later additions, removals and corrections as dated amendments. Do not silently replace a source after seeing the resulting scores.
+
+## 8. Long-run change over the cycle
+
+A commission examines long-run change across the selected 10, 20 or 50-year window, not merely conditions at the end date. Where the evidence supports it, the analysis also examines change over a relevant organisational, institutional, policy, electoral or societal cycle. A cycle is not assumed to be financial, regular, complete or present in every subject.
+
+Curate dated evidence for:
+
+- the opening baseline and any earlier context needed to understand it;
+- consolidation, expansion or institution-building where observed;
+- stress, disruption or external shock where observed;
+- responses, reforms, leadership changes and changes in mandate or structure;
+- later outcomes, adaptation, incomplete recovery or persistence;
+- contrary evidence that challenges a simple rise-and-decline narrative.
+
+Do not force every subject through the same sequence. Do not select phase boundaries because they produce a desired CAMS trajectory. Separate the observed chronology from the later interpretation of a cycle, and record any phase label as an interpretation unless the applicable protocol defines it.
+
+If the selected window contains only part of a cycle, describe it as a partial-cycle observation. Do not infer a turning point, recovery or long-run trend beyond the available evidence. Distinguish durable structural change from temporary variation and from a change in source coverage.
+
+Long-run claims must rest on dated institutional, operational and societal evidence. Financial reports remain qualitative context only and cannot supply financial figures, ratios or charts for cycle analysis.
+
+### 8.1 Cycle coverage ledger
+
+| Segment or episode | Dates | Observed conditions and events | Source IDs | Independent or contrary sources | Structural change or temporary variation | Coverage gap and consequence |
+|---|---|---|---|---|---|---|
+| Opening baseline | {dates} | {observations} | {IDs} | {IDs} | {not yet determined} | {gap and scoring consequence} |
+| Consolidation or change | {dates} | {observations} | {IDs} | {IDs} | {assessment with evidence} | {gap and scoring consequence} |
+| Stress or disruption | {dates, if observed} | {observations} | {IDs} | {IDs} | {assessment with evidence} | {gap and scoring consequence} |
+| Response or reform | {dates, if observed} | {observations} | {IDs} | {IDs} | {assessment with evidence} | {gap and scoring consequence} |
+| Later outcome | {dates} | {observations} | {IDs} | {IDs} | {assessment with evidence} | {gap and scoring consequence} |
+
+Rows with no observed counterpart are marked not applicable rather than invented. Additional dated rows are inserted where the evidence supports more than one transition or cycle.
