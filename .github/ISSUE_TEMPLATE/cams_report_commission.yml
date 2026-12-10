@@ -1,52 +1,60 @@
-name: CAMS report request (draft test)
-description: Test a free CAMS prompt request or a US$20 full-report enquiry with public methodological rules.
+name: CAMS report commission — draft test
+description: Request a free prompt export or enquire about a US$20 full CAMS report. Testing draft; no payment is collected here.
 title: "[CAMS][TEST] "
+labels:
+  - cams-commission
+  - test
 body:
   - type: markdown
     attributes:
       value: |
-        ## CAMS report service: draft intake
+        ## CAMS report commission — testing draft
 
-        Request a free prompt pack or enquire about a full CAMS report for a company, nation, political party, government department or government instrumentality.
+        Use this public form to test a request for a **free prompt export** or a **US$20 full report enquiry**.
 
-        **Draft test only.** No payment is taken through GitHub, and submitting this form does not guarantee acceptance.
+        **This is a draft test, not a confirmed order.** No payment is collected through GitHub, and submitting this form does not guarantee acceptance. For a paid report, scope, source access, payment and delivery are reviewed separately before work begins.
 
-        **Open method.** The [public method, analysis prompts and report rules](https://github.com/KaliBond/wintermute/blob/main/templates/CAMS_Commission_Output_Templates.md) show how the service handles evidence, financial material, long-run cycles, corpus and signature comparisons, NA, speculation and corrections.
+        **Public documents only.** Supply links, bibliographic citations or named public datasets. There is no document-upload option and no private-file analysis. Do not include confidential material, private personal information or payment details in this public issue. Reports use public documents and public sources only.
 
-        **Curated public sources only.** Provide public URLs or bibliographic citations. There is no document-upload or private-file option. Financial reports may be read for institutional context, but financial figures and financial analysis are excluded. Do not include confidential material, private personal information or payment details.
+        Financial reports may inform institutional context, but financial figures and financial analysis are excluded.
 
-        **Free prompt pack:** prompts only, with no scoring, computation, plots or completed report.
+        **Inspect the method before submitting:** [methodological statement and output templates](https://github.com/KaliBond/wintermute/blob/main/templates/CAMS_Commission_Output_Templates.md), [universal scorer template](https://github.com/KaliBond/wintermute/blob/main/templates/CAMS_Universal_Scorer_Template.md) and [curated public-source protocol](https://github.com/KaliBond/wintermute/blob/main/templates/CAMS_Public_Source_Set.md). Every report includes a methodological transparency record showing whether these rules were followed, including any deviations or uncompleted components.
 
-        **Full report enquiry:** US$20 for the selected 10, 20 or 50-year period. Scope, public-source availability, delivery and payment are agreed separately after review. No work or payment is triggered by submitting this form.
   - type: markdown
     attributes:
       value: |
-        ## 1. Choose a service
+        ### 1. Choose a service
+
   - type: dropdown
     id: service
     attributes:
-      label: Request type
-      description: Choose the service you want to test.
+      label: Service requested
+      description: Prompt exports are free. The full report is a US$20 enquiry during testing.
       options:
-        - Free prompt pack
-        - Full report enquiry - US$20 (draft test)
+        - Free prompt export
+        - Full report enquiry — US$20
+        - Both
     validations:
       required: true
+
   - type: dropdown
     id: prompt_format
     attributes:
-      label: Prompt format
-      description: Optional and relevant only to free requests.
+      label: Free prompt format
+      description: Required only if you request a prompt export. Choose "Not applicable" for a report-only enquiry.
       options:
-        - Five scorer prompts and one compiler prompt
         - Single master prompt
-        - Both formats
+        - Five runs of the universal scorer template and one compiler prompt
+        - Both prompt formats
+        - Not applicable — full report only
     validations:
-      required: false
+      required: true
+
   - type: markdown
     attributes:
       value: |
-        ## 2. Identify the subject
+        ### 2. Identify the subject
+
   - type: dropdown
     id: subject_type
     attributes:
@@ -59,120 +67,138 @@ body:
         - Government instrumentality
     validations:
       required: true
+
   - type: input
     id: subject_name
     attributes:
-      label: Subject name
-      description: Enter the official or most unambiguous name. Include former names if they matter to the analysis.
+      label: Official subject name
+      description: Use the current official name. Give former names under additional notes if relevant.
       placeholder: Official subject name
     validations:
       required: true
+
   - type: input
     id: subject_identifier
     attributes:
       label: Jurisdiction or identifier
-      description: Add a country, registration identifier, ticker, portfolio or another detail that removes ambiguity. Enter N/A if the name is already unambiguous.
-      placeholder: Country, ABN or ACN, ticker, portfolio, or N/A
+      description: Add a country, jurisdiction, stock ticker, party registration or other identifier that removes ambiguity.
+      placeholder: For example, Australia, New South Wales, ASX ticker
     validations:
-      required: true
+      required: false
+
   - type: markdown
     attributes:
       value: |
-        ## 3. Define the scope
+        ### 3. Define the scope
+
   - type: dropdown
     id: period
     attributes:
       label: Analysis period
-      description: Choose how far back the analysis should reach. The report examines long-run change across this window and, where supported, over the relevant cycle.
+      description: The period ends on the end year you specify below.
       options:
         - Last 10 years
         - Last 20 years
         - Last 50 years
     validations:
       required: true
+
   - type: input
     id: end_year
     attributes:
       label: End year
-      description: Enter the last year to include. A historical endpoint is allowed.
-      placeholder: YYYY
+      description: Four-digit year. Historical requests are welcome.
+      placeholder: For example, 2025
     validations:
       required: true
+
   - type: textarea
     id: commission_question
     attributes:
       label: Main question for the report
-      description: State what you want the analysis to explain, rather than the conclusion you expect it to reach.
-      placeholder: Main question, relevant long-run changes, episodes or transitions, and why they matter
+      description: State the institutional question you want the analysis to address, in one or two sentences.
+      placeholder: What do you want to understand about this subject?
     validations:
       required: true
+
   - type: textarea
     id: current_challenges
     attributes:
-      label: Challenges to examine
-      description: Optional. Nominate challenges you want tested rather than assumed. Give approximate dates where possible.
-      placeholder: Challenge, approximate date, and any contrary evidence to consider
+      label: Current challenges to investigate
+      description: Optional. These are prompts for investigation, not findings that the report will assume.
+      placeholder: Challenges, disputes or changes you want examined
     validations:
       required: false
+
   - type: markdown
     attributes:
       value: |
-        ## 4. Public sources and corpus preferences
+        ### 4. Public sources and corpus preferences
 
-        Use the [curated public-source set](https://github.com/KaliBond/wintermute/blob/main/templates/CAMS_Public_Source_Set.md). Financial reports are admissible for governance, resourcing and institutional context only. The service does not extract, quote, calculate or chart financial figures.
+        You do not need to supply sources. A reusable public-source set will be curated for the subject and period. Useful starting points include official records, annual reports, legislation, budgets, oversight findings, electoral data, statistics, research and credible journalism. Provide public links or bibliographic citations, not files.
+
+        Financial reports may be read for institutional context, governance, controls, dependencies and stated risks. Financial figures, ratios, valuations, market analysis, financial forecasts and financial proxies for CAMS scores are excluded.
+
   - type: textarea
     id: evidence
     attributes:
-      label: Public source leads and known evidence gaps
-      description: Optional. Add public URLs or bibliographic citations within the curated set. Do not upload, attach or paste documents.
-      placeholder: Public URL or citation, year, claim it may support, and any known limitation
+      label: Public source links or citations
+      description: Optional. One source per line is helpful. Do not paste document contents or private material.
+      placeholder: |
+        https://…
+        Author or institution, document title, year, public URL or publication details
     validations:
       required: false
+
   - type: textarea
     id: comparators
     attributes:
-      label: Comparator preferences
-      description: Optional. Global corpus and signature-pattern assessment is standard in the full report. Name comparators to include or exclude, or write "Suggest comparators". Mismatches and non-testable signatures are reported.
-      placeholder: Comparators to include or exclude, or Suggest comparators
+      label: Comparators or corpus preferences
+      description: Optional. Suggest public CAMS corpus cases or comparators. The final comparison must still follow the declared corpus, coverage and matching method.
+      placeholder: Cases, periods or public CAMS corpus version you would like considered
     validations:
       required: false
+
   - type: markdown
     attributes:
       value: |
-        ## 5. What the full report includes
+        ### 5. What the full report includes
 
-        The full report uses **five scoring agents across three frontier model families**. The run manifest records the allocation and actual model identifiers.
+        The full report uses **five independent runs of one universal CAMS scorer template across three frontier model families**. The same eight-node rubric and scorer instructions apply to every subject type; subject type changes the evidence and declared scale route, not the rubric. Actual model identifiers, the universal template version or commit and any shortfall are disclosed.
 
-        Across the selected window, the report assesses long-run change over the relevant organisational, institutional, policy, electoral or societal cycle where the evidence supports it. It distinguishes the opening baseline, major transitions and later outcomes. If only part of a cycle is visible, the report says so rather than inventing a complete sequence.
+        Reports assess long-run change across the requested period: the opening baseline, major transitions, stress or disruption where observed, responses and later outcomes. A relevant organisational, institutional, policy, electoral or societal cycle is examined only where evidence supports it. Partial cycles are disclosed.
 
-        Assessment is comparative. The subject's trajectory is compared with the declared global CAMS corpus and tested against named CAMS signature patterns. The report states corpus coverage, matching method, material mismatches and signatures that cannot be tested. Cross-scale resemblance is treated as a portability question, not assumed equivalence.
+        Analysis includes comparison with the declared global CAMS corpus and named CAMS signature patterns. Matching considers trajectories, material mismatches and uncertainty. Corpus coverage and cross-scale portability limits are reported; a resemblance does not establish causation.
 
-        The main findings appear in this order:
+        1. **Organisational Personality** — recurring patterns and internal tensions, treated as heuristic description.
+        2. **Current Challenges** — evidence-based challenges and countervailing capacities.
+        3. **CAMS metrics and interpretation** — all eight nodes, scorer agreement and disagreement, long-run and cycle coverage, and coverage or NA limits.
+        4. **Pathology and signature patterns** — observed, absent or not testable, with mismatches, alternative readings and interpretation limits.
+        5. **Global corpus pattern matching** — declared corpus version, coverage, matching method, trajectory comparisons and material mismatches.
+        6. **Dashboard plots** — traceable to reproducible data, with uncertainty or NA visible.
+        7. **Measured speculation** — separated from findings, with confidence, time horizon and falsifiers.
+        8. **Methodological transparency record** — the rules applied, sources and templates used, deviations, failed checks and uncompleted components.
 
-        1. **Organisational Personality:** a heuristic summary of recurring arrangements, not literal psychology.
-        2. **Current Challenges:** dated evidence, alternative readings and countervailing capacities.
-        3. **CAMS metrics and interpretation:** the applicable protocol, canonical computation and scorer disagreement.
+        Evidence, inference and speculation are labelled separately. Thin evidence produces NA, not an invented score. Corpus and signature analysis occurs after independent raw scoring. Sources, ledgers, corrections and reproduction records are included. See the [methodological statement and output templates](https://github.com/KaliBond/wintermute/blob/main/templates/CAMS_Commission_Output_Templates.md) for the complete public rules.
 
-        The report also includes dashboard plots and measured speculation. Pathology signatures describe arrangements rather than deliver verdicts, and corpus matches do not establish causation. Speculation is separated from evidence and inference and includes confidence and falsifiers.
-
-        Every report includes a **methodological transparency record** showing how each public rule was applied, together with any deviation, failed check or uncompleted component. Evidence limits remain visible. Insufficient evidence is recorded as NA, and source gaps, mismatches and limitations are not removed to produce a tidier conclusion.
   - type: checkboxes
     id: acknowledgements
     attributes:
-      label: Before submitting
+      label: Confirm before submitting
       options:
-        - label: I understand that this is a draft test and no payment is taken through GitHub.
+        - label: I understand this is a draft test, no payment is taken through GitHub, and a paid enquiry is not a confirmed order.
           required: true
-        - label: I have used public source links or citations only, with no uploaded documents, confidential material, private personal information or payment details.
+        - label: I have provided only public source links, bibliographic citations or named public datasets, with no uploaded documents or confidential material.
           required: true
-        - label: I understand that financial reports are used for institutional context only, and financial figures and financial analysis are excluded.
+        - label: I understand that financial reports may provide institutional context, but financial figures and financial analysis are excluded.
           required: true
-        - label: I understand that thin evidence is recorded as NA and speculation is labelled separately.
+        - label: I understand that thin evidence produces NA, and speculation is labelled separately from findings.
           required: true
+
   - type: textarea
     id: additional_notes
     attributes:
-      label: Audience, constraints or other notes
-      description: Optional. Add anything else needed to assess this test request.
+      label: Additional notes
+      description: Optional. Former names, boundary changes, delivery questions or other scope notes. Do not include private personal information or payment details.
     validations:
       required: false
