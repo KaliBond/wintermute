@@ -1,5 +1,5 @@
 name: CAMS report request (draft test)
-description: Test a free CAMS prompt request or a US$20 full-report enquiry using public sources only.
+description: Test a free CAMS prompt request or a US$20 full-report enquiry using curated public sources.
 title: "[CAMS][TEST] "
 body:
   - type: markdown
@@ -11,7 +11,7 @@ body:
 
         **Draft test only.** No payment is taken through GitHub, and submitting this form does not guarantee acceptance.
 
-        **Public sources only.** Provide public URLs or bibliographic citations. There is no document-upload or private-file option. Do not include confidential material, private personal information or payment details.
+        **Curated public sources only.** Provide public URLs or bibliographic citations. There is no document-upload or private-file option. Financial reports may be read for institutional context, but financial figures and financial analysis are excluded. Do not include confidential material, private personal information or payment details.
 
         **Free prompt pack:** prompts only, with no scoring, computation, plots or completed report.
 
@@ -116,11 +116,13 @@ body:
     attributes:
       value: |
         ## 4. Public sources and comparisons
+
+        Use the [curated public-source set](https://github.com/KaliBond/wintermute/blob/main/templates/CAMS_Public_Source_Set.md). Financial reports are admissible for governance, resourcing and institutional context only. The service does not extract, quote, calculate or chart financial figures.
   - type: textarea
     id: evidence
     attributes:
       label: Public source leads and known evidence gaps
-      description: Optional. Add public URLs or bibliographic citations only. Do not upload, attach or paste documents.
+      description: Optional. Add public URLs or bibliographic citations within the curated set. Do not upload, attach or paste documents.
       placeholder: Public URL or citation, year, claim it may support, and any known limitation
     validations:
       required: false
@@ -156,6 +158,8 @@ body:
         - label: I understand that this is a draft test and no payment is taken through GitHub.
           required: true
         - label: I have used public source links or citations only, with no uploaded documents, confidential material, private personal information or payment details.
+          required: true
+        - label: I understand that financial reports are used for institutional context only, and financial figures and financial analysis are excluded.
           required: true
         - label: I understand that thin evidence is recorded as NA and speculation is labelled separately.
           required: true
