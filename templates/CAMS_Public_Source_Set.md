@@ -1,7 +1,7 @@
 # CAMS Curated Public-Source Set
 
 **Status:** Draft for service testing  
-**Version:** 0.2  
+**Version:** 0.3  
 **Date:** 10 December 2026
 
 This source set governs CAMS commissions for companies, nations, political parties, government departments and government instrumentalities. It defines what may enter the evidence ledger. It does not prescribe a conclusion or treat official material as neutral.
@@ -149,8 +149,9 @@ Where the remaining evidence is thin, the score is NA.
 3. Include primary records, independent checks and affected or contrary perspectives where available.
 4. Mark every financial source as context only. Exclude financial figures and financial analysis from the scoring record.
 5. Complete the source, CAMS coverage and cycle coverage ledgers before scoring. Record missing periods, transitions and functions explicitly.
-6. Freeze the public-source list with an evidence cut-off date. Use URLs, citations, dataset versions and access dates, not an uploaded document archive.
-7. Log later additions, removals and corrections as dated amendments. Do not silently replace a source after seeing the resulting scores.
+6. Declare the global corpus, its version and coverage, and the signature-pattern protocol before comparative assessment.
+7. Freeze the public-source list and comparison corpus with an evidence cut-off date. Use URLs, citations, dataset versions and access dates, not an uploaded document archive.
+8. Log later additions, removals and corrections as dated amendments. Do not silently replace a source, comparator or signature after seeing the resulting scores.
 
 ## 8. Long-run change over the cycle
 
@@ -182,3 +183,49 @@ Long-run claims must rest on dated institutional, operational and societal evide
 | Later outcome | {dates} | {observations} | {IDs} | {IDs} | {assessment with evidence} | {gap and scoring consequence} |
 
 Rows with no observed counterpart are marked not applicable rather than invented. Additional dated rows are inserted where the evidence supports more than one transition or cycle.
+
+## 9. Global corpus and signature-pattern assessment
+
+A full commission assesses the subject comparatively against the declared global CAMS corpus and against the signature patterns named in the applicable CAMS protocol. This is a standard part of assessment, not an optional rhetorical analogy. Direct evidence for the subject remains primary; corpus resemblance cannot substitute for missing subject evidence.
+
+### 9.1 Declare the comparison corpus
+
+Before comparison, record:
+
+- corpus name, public location, version, release or repository commit;
+- included regions, periods and subject types, and important omissions;
+- sampling intervals, NA conventions and any scale-specific schemas;
+- inclusion and exclusion rules for comparators;
+- the features or canonical operators used for comparison;
+- normalisation, alignment, missing-data and tie-breaking conventions;
+- the matching method and whether the assessment is exploratory, preregistered or validated on held-out cases.
+
+“Global” is a coverage claim that must be demonstrated, not a synonym for universal or representative. Report corpus imbalance and the regions, periods and organisational forms that are weakly represented. Do not use the corpus as a Western liberal-democratic benchmark or as a ranking of human worth.
+
+Cross-scale comparison between nations, companies, parties, departments and instrumentalities is a portability question. Do not assume that the same numerical pattern has the same institutional meaning at every scale. Name the scale route and report contrary evidence.
+
+### 9.2 Compare trajectories, not only endpoints
+
+Compare the opening baseline, transitions, stress episodes, responses and later outcomes where data permit. A similar endpoint can conceal different routes, and a similar crisis can conceal different capacities. Report trajectory matches and mismatches, including timing, duration, sequence and scorer uncertainty.
+
+Pooled corpus results must use the applicable CAMS pooling and validation rules. Do not concatenate trajectories so that long series dominate. Exploratory signature batteries remain exploratory unless the governing protocol supplies a global gate and multiple-comparison control.
+
+### 9.3 Test signature patterns
+
+Test each named signature as observed, absent or not testable. Record the canonical quantities and dated evidence involved, the relevant segment of the trajectory, and any source or data limitation. Do not invent a new signature, threshold or formula during a commission.
+
+For every apparent match, report:
+
+- the features that match and those that materially mismatch;
+- scorer disagreement and sensitivity to alignment or sampling choices;
+- at least one alternative or adaptive reading where supported;
+- whether the signature is descriptive, exploratory or validated for the claimed use;
+- what observation would weaken or falsify the match.
+
+A pathology signature describes an arrangement, not a moral verdict or a forecast. A nearest corpus match does not establish causation, shared identity or inevitable trajectory. If no defensible match exists, report no match.
+
+### 9.4 Comparison ledger
+
+| Comparison ID | Subject segment and dates | Corpus and version | Comparator or signature | Features or canonical operators | Matching result | Material mismatches | Uncertainty and alternative reading | Interpretation limit |
+|---|---|---|---|---|---|---|---|---|
+| {ID} | {segment and dates} | {corpus and freeze} | {comparator or named signature} | {declared features} | {observed / absent / not testable / match strength} | {mismatches} | {uncertainty and alternative} | {what the comparison cannot support} |
