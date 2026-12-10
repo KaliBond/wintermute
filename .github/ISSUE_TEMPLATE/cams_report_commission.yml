@@ -1,5 +1,5 @@
 name: CAMS report request (draft test)
-description: Test a free CAMS prompt request or a US$20 full-report enquiry using curated public sources.
+description: Test a free CAMS prompt request or a US$20 full-report enquiry using curated public sources and corpus comparison.
 title: "[CAMS][TEST] "
 body:
   - type: markdown
@@ -115,7 +115,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        ## 4. Public sources and comparisons
+        ## 4. Public sources and corpus preferences
 
         Use the [curated public-source set](https://github.com/KaliBond/wintermute/blob/main/templates/CAMS_Public_Source_Set.md). Financial reports are admissible for governance, resourcing and institutional context only. The service does not extract, quote, calculate or chart financial figures.
   - type: textarea
@@ -129,8 +129,8 @@ body:
   - type: textarea
     id: comparators
     attributes:
-      label: Corpus comparisons
-      description: Optional. Name comparators to include or exclude, or write "Suggest comparators". Pattern matching remains exploratory, and mismatches are reported alongside matches.
+      label: Comparator preferences
+      description: Optional. Global corpus and signature-pattern assessment is standard in the full report. Name comparators to include or exclude, or write "Suggest comparators". Mismatches and non-testable signatures are reported.
       placeholder: Comparators to include or exclude, or Suggest comparators
     validations:
       required: false
@@ -143,13 +143,15 @@ body:
 
         Across the selected window, the report assesses long-run change over the relevant organisational, institutional, policy, electoral or societal cycle where the evidence supports it. It distinguishes the opening baseline, major transitions and later outcomes. If only part of a cycle is visible, the report says so rather than inventing a complete sequence.
 
+        Assessment is comparative. The subject's trajectory is compared with the declared global CAMS corpus and tested against named CAMS signature patterns. The report states corpus coverage, matching method, material mismatches and signatures that cannot be tested. Cross-scale resemblance is treated as a portability question, not assumed equivalence.
+
         The main findings appear in this order:
 
         1. **Organisational Personality:** a heuristic summary of recurring arrangements, not literal psychology.
         2. **Current Challenges:** dated evidence, alternative readings and countervailing capacities.
         3. **CAMS metrics and interpretation:** the applicable protocol, canonical computation and scorer disagreement.
 
-        The report also includes pathology signatures, exploratory pattern matching across the declared corpus, dashboard plots and measured speculation. Pathology signatures describe arrangements rather than deliver verdicts. Speculation is separated from evidence and inference and includes confidence and falsifiers.
+        The report also includes dashboard plots and measured speculation. Pathology signatures describe arrangements rather than deliver verdicts, and corpus matches do not establish causation. Speculation is separated from evidence and inference and includes confidence and falsifiers.
 
         Evidence limits remain visible. Insufficient evidence is recorded as NA, and source gaps, mismatches and limitations are not removed to produce a tidier conclusion.
   - type: checkboxes
