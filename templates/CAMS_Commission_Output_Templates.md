@@ -1,12 +1,12 @@
 # CAMS Commission Output Templates
 
 **Status:** Draft for service testing  
-**Version:** 0.3  
+**Version:** 0.4  
 **Date:** 10 December 2026
 
 These templates accompany the GitHub issue form `.github/ISSUE_TEMPLATE/cams_report_commission.yml`. They distinguish a free prompt export from a commissioned full report. Placeholders in braces must be replaced. No placeholder may be presented as a result.
 
-The detailed evidence rules are in [CAMS Curated Public-Source Set](https://github.com/KaliBond/wintermute/blob/main/templates/CAMS_Public_Source_Set.md). The prompts below encode those rules in the analysis layer. The user-facing statement and report transparency record expose the same rules before and after commissioning.
+The detailed evidence rules are in [CAMS Curated Public-Source Set](https://github.com/KaliBond/wintermute/blob/main/templates/CAMS_Public_Source_Set.md). Every subject uses the [Universal CAMS Scorer Template](https://github.com/KaliBond/wintermute/blob/main/templates/CAMS_Universal_Scorer_Template.md). The prompts below encode the rules in the analysis layer. The user-facing statement and report transparency record expose the same rules before and after commissioning.
 
 ## 1. Public methodological transparency statement
 
@@ -15,7 +15,8 @@ Before requesting a report, a user can inspect the rules that govern it:
 - **Public inputs only.** The analysis uses public URLs, bibliographic citations and named public datasets or corpora. There is no document-upload, private-file or confidential-collection option.
 - **Financial context, not financial figures.** Financial reports may inform governance, resourcing, controls, dependencies and stated risks. The service does not extract, quote, calculate, compare or chart financial figures, and does not use them as proxies for CAMS scores.
 - **Long-run change.** The analysis covers the selected window, including the opening baseline, major transitions and later outcomes. A relevant organisational, institutional, policy, electoral or societal cycle is examined only where evidence supports it. Partial cycles are disclosed.
-- **Independent scoring.** Five agents across three model families score independently. Actual model identifiers are recorded. Agents do not tune scores to expected events, corpus comparators or signature patterns.
+- **One universal scorer.** Every subject type uses the same scorer template, eight nodes, four dimensions and output contract. Subject type changes the evidence and declared scale route, not the rubric. Five agents across three model families instantiate the template independently, with actual model identifiers and template version or commit recorded.
+- **Independent scoring.** Agents do not read one another's scores, corpus comparators or signature assessments, and do not tune scores to expected events or patterns.
 - **Canonical computation.** Derived metrics use the named canonical implementation and a verification record. Model arithmetic is not presented as canonical computation.
 - **Global comparison.** The subject's trajectory is compared with the declared global CAMS corpus. Corpus version, coverage, matching method and limitations are reported. Global comparison is not a universal norm or a substitute for direct subject evidence.
 - **Signature patterns.** Named CAMS signatures are tested as observed, absent or not testable. Matches include mismatches, uncertainty and alternative readings. They do not by themselves establish causation, verdicts or forecasts.
@@ -38,12 +39,13 @@ No prompt layer may silently relax these rules. If a rule cannot be applied, the
 | Exact inclusive dates | {start date} to {end date} |
 | Commission question | {question} |
 | Applicable protocol and schema | {named protocol, version and schema} |
+| Universal scorer version or commit | {identifier} |
 | Scale-adaptation status | {validated route / portability study / unresolved} |
 | Public corpus and version | {public corpus, release or repository commit} |
 | Evidence cut-off | {date} |
 | Delivery format | {agreed format} |
 
-Do not begin scoring until the subject identity, exact window, protocol route and public corpus are fixed. Any later change is a dated amendment with its reason and consequences recorded.
+Do not begin scoring until the subject identity, exact window, protocol route, universal scorer version and public corpus are fixed. Any later change is a dated amendment with its reason and consequences recorded.
 
 ## 3. Free prompt export
 
@@ -57,6 +59,7 @@ Subject type: {subject type}
 Requested window: {exact inclusive dates}
 Commission question: {question}
 Applicable protocol and schema: {named protocol and version}
+Universal scorer template: {version or commit}
 Public corpus or source list: {public URLs, bibliographic citations, or named public corpus}
 Export date: {date}
 ```
@@ -74,6 +77,7 @@ Jurisdiction or identifier: {identifier}
 Exact analysis window: {start date} to {end date}
 Commission question: {question}
 Applicable protocol and schema: {name them}
+Universal scorer template: {version or commit and complete template text}
 Public corpus or source list: {public URLs, bibliographic citations, or named public corpus}
 
 A. Public evidence
@@ -85,8 +89,8 @@ Financial reports may be read only for qualitative institutional context: govern
 C. Long-run and cycle coverage
 Assess the full requested window, not only its endpoint. Curate evidence for the opening baseline, major transitions, stress or disruption where observed, responses and later outcomes. A relevant organisational, institutional, policy, electoral or societal cycle may be examined only where evidence supports it. Do not assume a regular or complete cycle, and do not choose phase boundaries to obtain a desired CAMS trajectory. Distinguish durable structural change from temporary variation and changes in source coverage. Disclose partial-cycle coverage.
 
-D. Independent scoring
-Use five independent agents across three model families. Record the actual model family and exact model identifier for every run. If this cannot be done, report the shortfall rather than fabricating a run or model identity.
+D. Universal independent scoring
+Use the supplied Universal CAMS Scorer Template unchanged for every subject type. Instantiate that same template five times across three model families. Do not create subject-specific scorer variants. Record the template version or commit, actual model family and exact model identifier for every run. If the required runs or model families cannot be supplied, report the shortfall rather than fabricating them.
 
 For Archive, Craft, Flow, Hands, Helm, Lore, Shield and Stewards, produce raw Coherence, Capacity, Stress and Abstraction readings in the exact supplied schema, with a public-source-linked justification for every score. Use NA where evidence is thin. Do not convert NA to zero, interpolate silently, rename nodes, redefine dimensions or substitute another rubric. Agents must not read one another's scores, a prior compiled profile, corpus matches or signature assessments, and must not tune scores to expected events, comparators or signatures. Name the scale route and treat unvalidated transfer between nations and organisations as a portability limitation.
 
@@ -106,36 +110,28 @@ Separate data, inference and measured speculation. Preserve scorer disagreement,
 Return the raw scoring table in the supplied schema, with commentary in separate justification and public-source ledgers. Then return the comparative analysis and report only if the required canonical inputs and verification are available. List all missing evidence, contested cells and work not completed.
 ```
 
-### 3.3 Independent scorer prompt
+### 3.3 Universal scorer template
 
-Instantiate this prompt for each of five agents across three model families. Record the actual allocation in the run manifest.
+Use the [Universal CAMS Scorer Template](https://github.com/KaliBond/wintermute/blob/main/templates/CAMS_Universal_Scorer_Template.md) as the only scorer prompt for companies, nations, political parties, government departments and government instrumentalities.
 
-```text
-You are independent CAMS scoring agent {RUN_ID}. Score only from the named public sources and protocol. Do not read other agents' scores, a prior compiled profile, corpus comparisons or signature-pattern assessments. Do not tune your scores to an expected event, comparator, pathology or narrative.
+For a free prompt export, embed the complete current universal template rather than substituting a summary or subject-specific variant. For a commissioned run:
 
-Subject: {subject}
-Subject type: {subject type}
-Exact analysis window: {start date} to {end date}
-Applicable protocol and schema: {name them}
-Public source list: {public URLs or bibliographic citations}
-
-Use only publicly accessible sources. Do not request document uploads, private files, purchased databases or confidential collections. Financial reports may inform qualitative institutional context only. Do not extract, quote, calculate, compare or chart financial figures, and do not use them as scoring proxies.
-
-For every requested year and for Archive, Craft, Flow, Hands, Helm, Lore, Shield and Stewards, assess Coherence, Capacity, Stress and Abstraction according to the supplied rubric. Cover the opening baseline, transitions and later outcomes where evidence permits. Do not assume a complete cycle or invent missing phase evidence.
-
-Return only the raw scoring table in the exact supplied schema. In a separate justification ledger, provide the score identifier, dated public evidence, reasoning, uncertainty and source limitation for each cell. Use NA where evidence is thin. Do not use zero as a substitute for NA. Do not calculate derived metrics, smooth disagreement or infer missing scores from a desired trajectory.
-
-Record your actual model family, exact model identifier, scoring date and any source or tool failures. If the protocol, schema or public source list is missing, stop and identify what is missing. Disclose any methodological rule you could not apply.
-```
+- instantiate the same template five times across three model families;
+- vary only the declared run parameters, evidence list and actual model identity;
+- record the same template version or commit on every run;
+- keep clean scoring CSV separate from justification and run records;
+- do not supply corpus comparators or signature assessments to any scorer;
+- apply any protocol amendment identically to all five runs and date it before scoring;
+- treat universal scoring as invariant instructions, not scale-blind interpretation.
 
 ### 3.4 Compiler prompt
 
 ```text
 You are the CAMS compiler and transparency checker. Do not introduce new scores, overwrite raw readings or conceal a methodological deviation.
 
-Inputs: {five raw scoring runs}, {public-source ledgers}, {applicable protocol}, {canonical implementation}, {declared public corpus and version}, {cycle coverage ledger}, {signature-pattern protocol}.
+Inputs: {five raw scoring runs}, {universal scorer template version or commit}, {public-source ledgers}, {applicable protocol}, {canonical implementation}, {declared public corpus and version}, {cycle coverage ledger}, {signature-pattern protocol}.
 
-1. Verify subject identity, exact dates, schema, run identifiers and actual model identifiers. Report duplicate runs, missing model families and unfulfilled five-agent or three-family requirements.
+1. Verify that every run used the same universal scorer template version or commit, with no subject-specific edits. Verify subject identity, exact dates, schema, run identifiers and actual model identifiers. Report template drift, duplicate runs, missing model families and unfulfilled five-agent or three-family requirements.
 2. Preserve immutable raw inputs. Verify that only public sources were used and that no upload, private file or confidential collection entered the analysis.
 3. Audit financial sources. They may support qualitative institutional context only. Remove or mark out of scope any financial figure, ratio, valuation, market analysis, financial forecast or financial proxy for a CAMS score, and disclose the affected result.
 4. Check long-run and cycle coverage. Require baseline, transition and later-outcome evidence where available. Mark partial cycles, unsupported phase boundaries and durable-versus-temporary uncertainty. Do not invent a complete cycle.
@@ -144,7 +140,7 @@ Inputs: {five raw scoring runs}, {public-source ledgers}, {applicable protocol},
 7. After raw scoring is fixed, compare the trajectory with the declared global corpus. Report corpus version, coverage, omissions, matching method, normalisation, alignment, missing-data rules, validation status and material mismatches. Treat cross-scale comparison as a portability question and exploratory matching as exploratory.
 8. Test only named CAMS signature patterns. Record observed, absent or not testable, with canonical quantities, dates, mismatches, uncertainty and alternative or adaptive readings. Do not invent signatures, thresholds or formulae, and do not claim causation from resemblance.
 9. Produce the report structure below, including a user-visible methodological transparency record. Separate evidence, inference and measured speculation. Give each speculation a rationale, confidence statement, time horizon and falsifier.
-10. Include the run manifest, source, coverage, cycle and comparison ledgers, correction log and reproduction references. Disclose every failed check, deviation, missing input and uncompleted component. Do not invent numbers, figures, citations or model identities.
+10. Include the run manifest, universal template version, source, coverage, cycle and comparison ledgers, correction log and reproduction references. Disclose every failed check, deviation, missing input and uncompleted component. Do not invent numbers, figures, citations or model identities.
 ```
 
 ## 4. Paid full report skeleton
@@ -156,13 +152,14 @@ Inputs: {five raw scoring runs}, {public-source ledgers}, {applicable protocol},
 **Commission question:** {question}  
 **Evidence cut-off:** {date}  
 **Protocol and schema:** {protocol and version}  
+**Universal scorer template:** {version or commit}  
 **Public corpus:** {corpus and version or commit}  
 **Report status:** {Draft / Final}  
 **Commission reference:** {issue or private reference}
 
 ### Scope and method
 
-{One paragraph stating the public evidence base, financial-context restriction, long-run and cycle coverage, applicable scale route, five-agent scoring across three model families, canonical computation, global corpus and signature-pattern comparison, and major coverage limits. State explicitly if any part of the commissioned specification could not be completed.}
+{One paragraph stating the public evidence base, financial-context restriction, long-run and cycle coverage, applicable scale route, unchanged universal scorer template used by five agents across three model families, canonical computation, global corpus and signature-pattern comparison, and major coverage limits. State explicitly if any part of the commissioned specification could not be completed.}
 
 ### Methodological transparency record
 
@@ -171,6 +168,7 @@ Inputs: {five raw scoring runs}, {public-source ledgers}, {applicable protocol},
 | Public sources only; no uploads or private files | {source ledger and access rule} | {disclosure or none} |
 | Financial reports used for context, never financial figures | {financial-source audit} | {excluded material and consequence} |
 | Full-window and cycle coverage | {baseline, transitions, outcomes, partial-cycle status} | {coverage gap} |
+| Same universal scorer template for every subject and run | {template version or commit and drift check} | {template drift or none} |
 | Five agents across three model families | {run manifest reference} | {shortfall or none} |
 | Independent scoring without corpus or signature tuning | {blinding and independence check} | {breach or none} |
 | Canonical computation and verification | {implementation and verification reference} | {failure or none} |
@@ -182,13 +180,13 @@ Inputs: {five raw scoring runs}, {public-source ledgers}, {applicable protocol},
 
 ### Run manifest
 
-| Run | Agent | Model family | Exact model identifier | Scoring date | Protocol/schema | Public corpus or evidence freeze |
-|---|---|---|---|---|---|---|
-| R1 | {agent} | {actual family} | {actual identifier} | {date} | {version} | {freeze} |
-| R2 | {agent} | {actual family} | {actual identifier} | {date} | {version} | {freeze} |
-| R3 | {agent} | {actual family} | {actual identifier} | {date} | {version} | {freeze} |
-| R4 | {agent} | {actual family} | {actual identifier} | {date} | {version} | {freeze} |
-| R5 | {agent} | {actual family} | {actual identifier} | {date} | {version} | {freeze} |
+| Run | Universal scorer version or commit | Agent | Model family | Exact model identifier | Scoring date | Protocol/schema | Public corpus or evidence freeze |
+|---|---|---|---|---|---|---|---|
+| R1 | {version or commit} | {agent} | {actual family} | {actual identifier} | {date} | {version} | {freeze} |
+| R2 | {version or commit} | {agent} | {actual family} | {actual identifier} | {date} | {version} | {freeze} |
+| R3 | {version or commit} | {agent} | {actual family} | {actual identifier} | {date} | {version} | {freeze} |
+| R4 | {version or commit} | {agent} | {actual family} | {actual identifier} | {date} | {version} | {freeze} |
+| R5 | {version or commit} | {agent} | {actual family} | {actual identifier} | {date} | {version} | {freeze} |
 
 ### Canonical verification record
 
@@ -314,6 +312,7 @@ Address, at minimum:
 - public-source coverage, financial-context restrictions, sampling gaps and the effect of NA cells;
 - partial-cycle coverage and uncertainty in phase boundaries;
 - corpus coverage, matching limitations, exploratory status and material mismatches;
+- universal-template version drift or subject-specific prompt amendments;
 - scorer disagreement, model dependence and shared-source or common-mode contamination;
 - resolution limits and any multiple-comparison status;
 - the distinction between a retained working architecture and a proven minimum node set;
@@ -329,15 +328,17 @@ Address, at minimum:
 - **B. Justification ledger:** score identifier, public evidence, reasoning and uncertainty.
 - **C. Public-source ledger:** source identifier, date, public URL or bibliographic locator, claim supported, access date and limitation.
 - **D. Coverage ledgers:** CAMS coverage, cycle coverage and global comparison ledgers.
-- **E. Reproducibility record:** consolidated script, environment, seeds, hashes, conventions and expected headline values.
+- **E. Reproducibility record:** consolidated script, universal scorer version or commit, environment, seeds, hashes, conventions and expected headline values.
 - **F. Full metric tables and figure data:** canonical outputs with no hand-entered headline figures.
 
 ## 5. Draft service acceptance checks
 
 - [ ] A free test submission produces only the selected prompt export.
 - [ ] A paid test submission is clearly marked as an enquiry and triggers no payment collection.
-- [ ] The user can inspect the methodological rules and analysis prompts before submitting.
-- [ ] The master, scorer and compiler prompts contain the same public-source, financial, long-run, corpus, signature and transparency rules shown to the user.
+- [ ] The user can inspect the methodological rules, analysis prompts and universal scorer before submitting.
+- [ ] The master, universal scorer and compiler prompts contain the same public-source, financial, long-run, corpus, signature and transparency rules shown to the user.
+- [ ] Every subject type uses the same universal scorer template, with no subject-specific scorer variant.
+- [ ] All five runs record the same universal template version or commit, and any drift is disclosed.
 - [ ] The form rejects missing subject, period, end year and commission question fields.
 - [ ] A company, nation, party, department and instrumentality can each be disambiguated without changing the CAMS terms.
 - [ ] Only public URLs, bibliographic citations and named public datasets or corpora are used, with no document-upload or private-file option.
