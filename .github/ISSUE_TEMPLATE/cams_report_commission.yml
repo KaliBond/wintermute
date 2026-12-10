@@ -1,5 +1,5 @@
 name: CAMS report request (draft test)
-description: Test a free CAMS prompt request or a US$20 full-report enquiry.
+description: Test a free CAMS prompt request or a US$20 full-report enquiry using public sources only.
 title: "[CAMS][TEST] "
 body:
   - type: markdown
@@ -11,11 +11,11 @@ body:
 
         **Draft test only.** No payment is taken through GitHub, and submitting this form does not guarantee acceptance.
 
-        **Public form.** Do not include confidential material, private personal information or payment details.
+        **Public sources only.** Provide public URLs or bibliographic citations. There is no document-upload or private-file option. Do not include confidential material, private personal information or payment details.
 
         **Free prompt pack:** prompts only, with no scoring, computation, plots or completed report.
 
-        **Full report enquiry:** US$20 for the selected 10, 20 or 50-year period. Scope, evidence access, delivery and payment are agreed separately after review. No work or payment is triggered by submitting this form.
+        **Full report enquiry:** US$20 for the selected 10, 20 or 50-year period. Scope, public-source availability, delivery and payment are agreed separately after review. No work or payment is triggered by submitting this form.
   - type: markdown
     attributes:
       value: |
@@ -115,13 +115,13 @@ body:
   - type: markdown
     attributes:
       value: |
-        ## 4. Evidence and comparisons
+        ## 4. Public sources and comparisons
   - type: textarea
     id: evidence
     attributes:
-      label: Sources and known evidence gaps
-      description: Optional. Add public URLs, document titles, datasets or gaps the analysis should address. Do not post confidential documents.
-      placeholder: Source or URL, year, claim it may support, and any known limitation
+      label: Public source leads and known evidence gaps
+      description: Optional. Add public URLs or bibliographic citations only. Do not upload, attach or paste documents.
+      placeholder: Public URL or citation, year, claim it may support, and any known limitation
     validations:
       required: false
   - type: textarea
@@ -155,7 +155,7 @@ body:
       options:
         - label: I understand that this is a draft test and no payment is taken through GitHub.
           required: true
-        - label: I have not included confidential material, private personal information or payment details.
+        - label: I have used public source links or citations only, with no uploaded documents, confidential material, private personal information or payment details.
           required: true
         - label: I understand that thin evidence is recorded as NA and speculation is labelled separately.
           required: true
