@@ -1,14 +1,31 @@
 # CAMS Commission Output Templates
 
 **Status:** Draft for service testing  
-**Version:** 0.2  
+**Version:** 0.3  
 **Date:** 10 December 2026
 
 These templates accompany the GitHub issue form `.github/ISSUE_TEMPLATE/cams_report_commission.yml`. They distinguish a free prompt export from a commissioned full report. Placeholders in braces must be replaced. No placeholder may be presented as a result.
 
-**Public sources only.** Use public URLs, bibliographic citations and named public datasets or corpora. There is no document-upload or private-file option. Do not request or use confidential documents, private files or private personal information.
+The detailed evidence rules are in [CAMS Curated Public-Source Set](https://github.com/KaliBond/wintermute/blob/main/templates/CAMS_Public_Source_Set.md). The prompts below encode those rules in the analysis layer. The user-facing statement and report transparency record expose the same rules before and after commissioning.
 
-## 1. Commission record
+## 1. Public methodological transparency statement
+
+Before requesting a report, a user can inspect the rules that govern it:
+
+- **Public inputs only.** The analysis uses public URLs, bibliographic citations and named public datasets or corpora. There is no document-upload, private-file or confidential-collection option.
+- **Financial context, not financial figures.** Financial reports may inform governance, resourcing, controls, dependencies and stated risks. The service does not extract, quote, calculate, compare or chart financial figures, and does not use them as proxies for CAMS scores.
+- **Long-run change.** The analysis covers the selected window, including the opening baseline, major transitions and later outcomes. A relevant organisational, institutional, policy, electoral or societal cycle is examined only where evidence supports it. Partial cycles are disclosed.
+- **Independent scoring.** Five agents across three model families score independently. Actual model identifiers are recorded. Agents do not tune scores to expected events, corpus comparators or signature patterns.
+- **Canonical computation.** Derived metrics use the named canonical implementation and a verification record. Model arithmetic is not presented as canonical computation.
+- **Global comparison.** The subject's trajectory is compared with the declared global CAMS corpus. Corpus version, coverage, matching method and limitations are reported. Global comparison is not a universal norm or a substitute for direct subject evidence.
+- **Signature patterns.** Named CAMS signatures are tested as observed, absent or not testable. Matches include mismatches, uncertainty and alternative readings. They do not by themselves establish causation, verdicts or forecasts.
+- **Evidence limits.** Thin evidence is NA. Scorer disagreement, source gaps, cross-scale portability limits and contrary evidence remain visible.
+- **Measured speculation.** Evidence, inference and speculation are separate. Speculation includes confidence, time horizon and falsifiers.
+- **Auditable outputs.** Sources, raw scores, ledgers, conventions, corrections and reproduction records accompany the report. Any deviation, failed check or uncompleted component is disclosed.
+
+No prompt layer may silently relax these rules. If a rule cannot be applied, the affected output is marked incomplete, limited or NA as appropriate, and the reason is shown to the user.
+
+## 2. Commission record
 
 | Field | Confirmed value |
 |---|---|
@@ -28,11 +45,11 @@ These templates accompany the GitHub issue form `.github/ISSUE_TEMPLATE/cams_rep
 
 Do not begin scoring until the subject identity, exact window, protocol route and public corpus are fixed. Any later change is a dated amendment with its reason and consequences recorded.
 
-## 2. Free prompt export
+## 3. Free prompt export
 
 The free deliverable contains one or both prompt formats below. It contains no completed scores, derived metrics, plots or report.
 
-### 2.1 Export header
+### 3.1 Export header
 
 ```text
 Subject: {subject}
@@ -46,10 +63,10 @@ Export date: {date}
 
 The applicable CAMS protocol and scoring schema must be named in the prompt pack. If they are unavailable, the prompt instructs the model to stop rather than invent one.
 
-### 2.2 Single master prompt
+### 3.2 Single master prompt
 
 ```text
-You are coordinating a CAMS evidence and scoring exercise, not writing a persuasive profile.
+You are coordinating a CAMS evidence, scoring and analysis exercise, not writing a persuasive profile. The following methodological rules are mandatory. Do not silently relax them. If you cannot apply one, identify the affected output, mark it incomplete, limited or NA as appropriate, and disclose the reason.
 
 Subject: {subject}
 Subject type: {subject type}
@@ -59,26 +76,42 @@ Commission question: {question}
 Applicable protocol and schema: {name them}
 Public corpus or source list: {public URLs, bibliographic citations, or named public corpus}
 
-Work within the supplied CAMS protocol. Use only publicly accessible sources identified by URL, bibliographic citation or a named public dataset. Do not request document uploads, private files or confidential collections. Do not rename nodes, redefine Coherence, Capacity, Stress or Abstraction, invent formulae, or substitute a different scoring rubric.
+A. Public evidence
+Use only publicly accessible sources identified by URL, bibliographic citation or a named public dataset or corpus. Do not request document uploads, private files, purchased databases or confidential collections. Build a dated public-source ledger with publisher, date, locator, claim supported and limitation. Official material is an attributable account, not automatic truth. Include independent and contrary evidence where available.
 
-1. Confirm the subject identity and analysis window. Flag ambiguity before scoring.
-2. Name the applicable scale route. Treat an unvalidated transfer between nations and organisations as a portability limitation, not as a settled method.
-3. Build a dated public-source ledger. Distinguish primary evidence, secondary interpretation and unsupported assertion.
-4. Produce raw per-node Coherence, Capacity, Stress and Abstraction readings for Archive, Craft, Flow, Hands, Helm, Lore, Shield and Stewards, using the exact schema supplied. Give a public-source-linked justification for every score.
-5. Use NA where evidence is insufficient. Do not convert NA to zero, interpolate silently, or tune scores to expected events or outcomes.
-6. Keep five agent runs separate. Record the actual model family and exact model identifier for every run. If you cannot instantiate five agents across three model families, say so and report only the work actually performed.
-7. Do not present model arithmetic as canonical computation. Derived quantities require the supplied canonical implementation and a verification record.
-8. Separate data, inference and speculation. Preserve disagreement between agents as evidence about uncertainty.
+B. Financial material
+Financial reports may be read only for qualitative institutional context: governance, accountability, controls, dependencies, stated risks and stated organisational changes. Do not extract, quote, calculate, compare or chart financial figures. Do not produce financial ratios, valuations, market analysis, financial forecasts or investment advice. Do not use a financial quantity as a proxy for a CAMS score. Record any evidence gap created by this restriction.
 
-Return the scoring table in the supplied schema, with commentary in a separate justification and public-source ledger. List missing evidence, contested cells and any work not completed.
+C. Long-run and cycle coverage
+Assess the full requested window, not only its endpoint. Curate evidence for the opening baseline, major transitions, stress or disruption where observed, responses and later outcomes. A relevant organisational, institutional, policy, electoral or societal cycle may be examined only where evidence supports it. Do not assume a regular or complete cycle, and do not choose phase boundaries to obtain a desired CAMS trajectory. Distinguish durable structural change from temporary variation and changes in source coverage. Disclose partial-cycle coverage.
+
+D. Independent scoring
+Use five independent agents across three model families. Record the actual model family and exact model identifier for every run. If this cannot be done, report the shortfall rather than fabricating a run or model identity.
+
+For Archive, Craft, Flow, Hands, Helm, Lore, Shield and Stewards, produce raw Coherence, Capacity, Stress and Abstraction readings in the exact supplied schema, with a public-source-linked justification for every score. Use NA where evidence is thin. Do not convert NA to zero, interpolate silently, rename nodes, redefine dimensions or substitute another rubric. Agents must not read one another's scores, a prior compiled profile, corpus matches or signature assessments, and must not tune scores to expected events, comparators or signatures. Name the scale route and treat unvalidated transfer between nations and organisations as a portability limitation.
+
+E. Canonical computation
+Do not present model arithmetic as canonical computation. Derived quantities require the supplied canonical implementation and a verification record. Preserve immutable raw inputs, and record implementation version or commit, input hashes, seeds, sampling, alignment, aggregation and tie-breaking conventions. If verification fails, stop the interpretive compile and report the failure.
+
+F. Global corpus and signature-pattern analysis after raw scoring
+Declare the corpus name, public location, version or commit, coverage, omissions, inclusion rules and sampling conventions. “Global” is a coverage claim, not a claim of universal representativeness or normative superiority.
+
+Compare trajectories, including baseline, transitions, responses and later outcomes, rather than endpoints alone. Declare the features or canonical operators, normalisation, alignment, missing-data rule, matching method and validation status. Report matches and material mismatches. Cross-scale resemblance is a portability question, not assumed equivalence. Corpus matching does not replace direct subject evidence or establish causation.
+
+Test only the signature patterns named in the applicable CAMS protocol. Record each as observed, absent or not testable, with canonical quantities, dates, mismatches, uncertainty and an alternative or adaptive reading where supported. Do not invent signatures, thresholds or formulae. Do not turn a pathology signature into a moral verdict or forecast.
+
+G. Transparency and outputs
+Separate data, inference and measured speculation. Preserve scorer disagreement, NA cells, source gaps, failed checks and contrary evidence. Give each speculation a rationale, confidence statement, time horizon and falsifier. Include source, CAMS coverage, cycle coverage and comparison ledgers, a run manifest, a correction log and reproduction references. Show the user a plain-language methodological transparency statement and disclose every deviation or uncompleted component.
+
+Return the raw scoring table in the supplied schema, with commentary in separate justification and public-source ledgers. Then return the comparative analysis and report only if the required canonical inputs and verification are available. List all missing evidence, contested cells and work not completed.
 ```
 
-### 2.3 Independent scorer prompt
+### 3.3 Independent scorer prompt
 
 Instantiate this prompt for each of five agents across three model families. Record the actual allocation in the run manifest.
 
 ```text
-You are independent CAMS scoring agent {RUN_ID}. Score only from the named public sources and protocol. Do not read other agents' scores or a prior compiled profile.
+You are independent CAMS scoring agent {RUN_ID}. Score only from the named public sources and protocol. Do not read other agents' scores, a prior compiled profile, corpus comparisons or signature-pattern assessments. Do not tune your scores to an expected event, comparator, pathology or narrative.
 
 Subject: {subject}
 Subject type: {subject type}
@@ -86,33 +119,35 @@ Exact analysis window: {start date} to {end date}
 Applicable protocol and schema: {name them}
 Public source list: {public URLs or bibliographic citations}
 
-For every requested year and for Archive, Craft, Flow, Hands, Helm, Lore, Shield and Stewards, assess Coherence, Capacity, Stress and Abstraction according to the supplied rubric. Use only publicly accessible sources. Do not request document uploads, private files or confidential collections.
+Use only publicly accessible sources. Do not request document uploads, private files, purchased databases or confidential collections. Financial reports may inform qualitative institutional context only. Do not extract, quote, calculate, compare or chart financial figures, and do not use them as scoring proxies.
 
-Return only the raw scoring table in the exact supplied schema. In a separate justification ledger, provide the score identifier, dated public evidence, reasoning and uncertainty for each cell. Use NA where evidence is thin. Do not use zero as a substitute for NA. Do not calculate derived metrics, smooth disagreement, tune to historical turning points or infer missing scores from a desired narrative.
+For every requested year and for Archive, Craft, Flow, Hands, Helm, Lore, Shield and Stewards, assess Coherence, Capacity, Stress and Abstraction according to the supplied rubric. Cover the opening baseline, transitions and later outcomes where evidence permits. Do not assume a complete cycle or invent missing phase evidence.
 
-Record your actual model family, exact model identifier, scoring date and any source or tool failures. If the protocol, schema or public source list is missing, stop and identify what is missing.
+Return only the raw scoring table in the exact supplied schema. In a separate justification ledger, provide the score identifier, dated public evidence, reasoning, uncertainty and source limitation for each cell. Use NA where evidence is thin. Do not use zero as a substitute for NA. Do not calculate derived metrics, smooth disagreement or infer missing scores from a desired trajectory.
+
+Record your actual model family, exact model identifier, scoring date and any source or tool failures. If the protocol, schema or public source list is missing, stop and identify what is missing. Disclose any methodological rule you could not apply.
 ```
 
-### 2.4 Compiler prompt
+### 3.4 Compiler prompt
 
 ```text
-You are the CAMS compiler. Do not introduce new scores or overwrite any agent's raw readings.
+You are the CAMS compiler and transparency checker. Do not introduce new scores, overwrite raw readings or conceal a methodological deviation.
 
-Inputs: {five raw scoring runs}, {public-source ledgers}, {applicable protocol}, {canonical implementation}, {declared public corpus and version}.
+Inputs: {five raw scoring runs}, {public-source ledgers}, {applicable protocol}, {canonical implementation}, {declared public corpus and version}, {cycle coverage ledger}, {signature-pattern protocol}.
 
-1. Verify the input schema, subject identity, dates, run identifiers and actual model identifiers. Report duplicate runs and missing model families.
-2. Preserve an immutable copy of every raw input. Never overwrite an input file.
-3. Check public-source support and NA accounting. Do not convert disagreement into false precision.
-4. Run only the supplied canonical computation. Record the implementation version or commit, input hashes, verification result and every convention needed for a clean rerun.
-5. Compile scorer agreement, disagreement and coverage before interpretation. Identify contested cells and evidence gaps.
-6. Use the declared public corpus and a stated matching method for pattern comparisons. Report mismatches as well as matches. Treat exploratory matching as exploratory.
-7. Separate evidence, inference and measured speculation. Give each speculation a rationale, confidence statement, time horizon and falsifier.
-8. Produce the report structure below without inventing missing numbers, figures, citations or model identities.
-
-If verification fails, stop the interpretive compile and report the failure locus.
+1. Verify subject identity, exact dates, schema, run identifiers and actual model identifiers. Report duplicate runs, missing model families and unfulfilled five-agent or three-family requirements.
+2. Preserve immutable raw inputs. Verify that only public sources were used and that no upload, private file or confidential collection entered the analysis.
+3. Audit financial sources. They may support qualitative institutional context only. Remove or mark out of scope any financial figure, ratio, valuation, market analysis, financial forecast or financial proxy for a CAMS score, and disclose the affected result.
+4. Check long-run and cycle coverage. Require baseline, transition and later-outcome evidence where available. Mark partial cycles, unsupported phase boundaries and durable-versus-temporary uncertainty. Do not invent a complete cycle.
+5. Run only the supplied canonical computation. Record implementation version or commit, input hashes, verification result, seeds, sampling, alignment, aggregation and tie-break conventions. If verification fails, stop the interpretive compile and report the failure locus.
+6. Compile scorer agreement, disagreement, NA cells and source coverage before interpretation. Do not convert disagreement into false precision.
+7. After raw scoring is fixed, compare the trajectory with the declared global corpus. Report corpus version, coverage, omissions, matching method, normalisation, alignment, missing-data rules, validation status and material mismatches. Treat cross-scale comparison as a portability question and exploratory matching as exploratory.
+8. Test only named CAMS signature patterns. Record observed, absent or not testable, with canonical quantities, dates, mismatches, uncertainty and alternative or adaptive readings. Do not invent signatures, thresholds or formulae, and do not claim causation from resemblance.
+9. Produce the report structure below, including a user-visible methodological transparency record. Separate evidence, inference and measured speculation. Give each speculation a rationale, confidence statement, time horizon and falsifier.
+10. Include the run manifest, source, coverage, cycle and comparison ledgers, correction log and reproduction references. Disclose every failed check, deviation, missing input and uncompleted component. Do not invent numbers, figures, citations or model identities.
 ```
 
-## 3. Paid full report skeleton
+## 4. Paid full report skeleton
 
 # CAMS Report: {subject}
 
@@ -127,7 +162,23 @@ If verification fails, stop the interpretive compile and report the failure locu
 
 ### Scope and method
 
-{One paragraph stating the public evidence base, applicable scale route, five-agent scoring across three model families, canonical computation and major coverage limits. State explicitly if any part of the commissioned specification could not be completed.}
+{One paragraph stating the public evidence base, financial-context restriction, long-run and cycle coverage, applicable scale route, five-agent scoring across three model families, canonical computation, global corpus and signature-pattern comparison, and major coverage limits. State explicitly if any part of the commissioned specification could not be completed.}
+
+### Methodological transparency record
+
+| Rule | Implementation in this report | Deviation, gap or failed check |
+|---|---|---|
+| Public sources only; no uploads or private files | {source ledger and access rule} | {disclosure or none} |
+| Financial reports used for context, never financial figures | {financial-source audit} | {excluded material and consequence} |
+| Full-window and cycle coverage | {baseline, transitions, outcomes, partial-cycle status} | {coverage gap} |
+| Five agents across three model families | {run manifest reference} | {shortfall or none} |
+| Independent scoring without corpus or signature tuning | {blinding and independence check} | {breach or none} |
+| Canonical computation and verification | {implementation and verification reference} | {failure or none} |
+| Declared global corpus and trajectory matching | {corpus, coverage and matching reference} | {coverage or method limit} |
+| Named signature patterns tested | {signature ledger reference} | {not-testable items} |
+| NA, disagreement and contrary evidence preserved | {coverage and disagreement reference} | {limitation} |
+| Speculation separated and falsifiable | {speculation table reference} | {limitation} |
+| Reproduction and correction records | {archive references} | {missing component or none} |
 
 ### Run manifest
 
@@ -144,7 +195,7 @@ If verification fails, stop the interpretive compile and report the failure locu
 - Implementation and version or commit: {identifier}
 - Input files and hashes: {appendix reference}
 - Schema and bond-drift verification: {result, including maximum absolute drift where applicable}
-- Seeds, alignment rules and tie-break conventions: {appendix reference}
+- Seeds, sampling, alignment, aggregation and tie-break conventions: {appendix reference}
 - Verification failures or uncomputed quantities: {plain statement or none}
 
 ## 1. Organisational Personality
@@ -153,7 +204,7 @@ Use this section as heuristic compression of recurring organisational arrangemen
 
 ### 1.1 Concise profile
 
-{One evidence-constrained paragraph identifying the most stable patterns, the principal internal tension and what changed over the window.}
+{One evidence-constrained paragraph identifying the most stable patterns, the principal internal tension and what changed over the window and relevant cycle.}
 
 ### 1.2 Enduring patterns and changes
 
@@ -196,37 +247,42 @@ Challenges are assessed as of {end year or evidence cut-off}. Do not silently im
 | Shield | {n} | {n} | {n} | {gap} | {runs} |
 | Stewards | {n} | {n} | {n} | {gap} | {runs} |
 
-### 3.2 Node and system results
+### 3.2 Long-run trajectory and cycle coverage
+
+{Present the opening baseline, major transitions, responses and later outcomes. Identify the relevant cycle only where supported, mark partial-cycle coverage, and distinguish structural change from temporary variation and changes in source coverage. Include the cycle coverage ledger.}
+
+### 3.3 Node and system results
 
 {Insert only results reproduced by the canonical pipeline. Identify the year, sampling interval, run aggregation and uncertainty convention beside every table. Keep raw C/K/S/A readings and justification strings in the appendices.}
 
-### 3.3 Scorer agreement and disagreement
+### 3.4 Scorer agreement and disagreement
 
 {Summarise agreement, spread and contested cells. Do not treat identical outputs from connected systems as independent witnesses. Name any non-canonical scorer and set it aside.}
 
-### 3.4 Interpretation
+### 3.5 Interpretation
 
 {Interpret component levels and cross-node structure within the supported scope. Distinguish state from relation, measurement from generative theory, and chronic weakness from episode damage. Report failed checks plainly.}
 
-## 4. Pathology Signatures
+## 4. CAMS Signature Patterns
 
-Pathology language diagnoses an arrangement, not a moral verdict. A signature may be adaptive in a particular case.
+Pathology language diagnoses an arrangement, not a moral verdict. A signature may be adaptive in a particular case. Do not invent a signature, threshold or formula for the commission.
 
-| Candidate signature | Status: observed / absent / not testable | Public evidence and dates | Canonical quantities involved | Alternative or adaptive reading | Confidence |
-|---|---|---|---|---|---|
-| {signature} | {status} | {public sources} | {computed quantities} | {alternative} | {confidence} |
+| Named signature | Status: observed / absent / not testable | Public evidence and dates | Canonical quantities involved | Material mismatches | Alternative or adaptive reading | Confidence and interpretation limit |
+|---|---|---|---|---|---|---|
+| {signature} | {status} | {public sources} | {computed quantities} | {mismatches} | {alternative} | {confidence and limit} |
 
-## 5. Pattern Matching Across the Corpus
+## 5. Global Corpus Pattern Matching
 
 **Public corpus and freeze:** {corpus, version or commit}  
-**Matching method:** {variables, distance or similarity measure, normalisation and missing-data rule}  
+**Coverage and omissions:** {regions, periods, subject types and gaps}  
+**Matching method:** {variables or canonical operators, distance or similarity measure, normalisation, alignment and missing-data rule}  
 **Validation status:** {exploratory / preregistered / held-out result}
 
-| Comparator | Matching features | Material mismatches | Similarity result and uncertainty | What the comparison can and cannot support |
-|---|---|---|---|---|
-| {comparator} | {features} | {mismatches} | {computed result} | {scope} |
+| Comparator | Subject segment and dates | Matching features | Material mismatches | Similarity result and uncertainty | Alternative reading | What the comparison can and cannot support |
+|---|---|---|---|---|---|---|
+| {comparator} | {segment and dates} | {features} | {mismatches} | {computed result} | {alternative} | {scope} |
 
-An analogy is not evidence of causation. If no defensible match exists, report no match.
+Compare trajectories rather than endpoints alone. Cross-scale resemblance is a portability question. An analogy is not evidence of causation. If no defensible match exists, report no match.
 
 ## 6. Dashboard Plots
 
@@ -234,11 +290,11 @@ An analogy is not evidence of causation. If no defensible match exists, report n
 |---|---|---|---|---|
 | Figure 1 | Eight-node trajectories | {data and years} | {spread or NA display} | {script and output} |
 | Figure 2 | Canonical system metrics | {data and years} | {uncertainty} | {script and output} |
-| Figure 3 | Stress episodes or regime segments, if supported | {data and years} | {sensitivity} | {script and output} |
-| Figure 4 | Corpus comparison | {declared comparator set} | {matching uncertainty} | {script and output} |
+| Figure 3 | Long-run cycle segments, stress episodes or regimes, if supported | {data and years} | {sensitivity and partial-cycle status} | {script and output} |
+| Figure 4 | Global corpus comparison | {declared comparator set} | {matching uncertainty} | {script and output} |
 | Figure 5 | Evidence coverage and NA map | {requested window} | Not applicable | {script and output} |
 
-Do not include a plot category for which no defensible data exist. Every displayed number must be traceable to the reproducible archive.
+Do not include a plot category for which no defensible data exist. Financial figures and financial charts remain excluded. Every displayed number must be traceable to the reproducible archive.
 
 ## 7. Measured Speculation
 
@@ -255,11 +311,13 @@ Do not describe a proposition as a validated forecast unless a separate forecast
 Address, at minimum:
 
 - scale portability and the selected protocol route;
-- public-source coverage, sampling gaps and the effect of NA cells;
+- public-source coverage, financial-context restrictions, sampling gaps and the effect of NA cells;
+- partial-cycle coverage and uncertainty in phase boundaries;
+- corpus coverage, matching limitations, exploratory status and material mismatches;
 - scorer disagreement, model dependence and shared-source or common-mode contamination;
-- resolution limits and any multiple-comparison or exploratory-matching status;
+- resolution limits and any multiple-comparison status;
 - the distinction between a retained working architecture and a proven minimum node set;
-- any commissioned component that could not be delivered.
+- any methodological deviation or commissioned component that could not be delivered.
 
 | Date | Correction or amendment | Reason | Results affected |
 |---|---|---|---|
@@ -270,22 +328,30 @@ Address, at minimum:
 - **A. Raw scoring archive:** immutable C/K/S/A inputs, NA values and run identifiers.
 - **B. Justification ledger:** score identifier, public evidence, reasoning and uncertainty.
 - **C. Public-source ledger:** source identifier, date, public URL or bibliographic locator, claim supported, access date and limitation.
-- **D. Reproducibility record:** consolidated script, environment, seeds, hashes, conventions and expected headline values.
-- **E. Full metric tables and figure data:** canonical outputs with no hand-entered headline figures.
+- **D. Coverage ledgers:** CAMS coverage, cycle coverage and global comparison ledgers.
+- **E. Reproducibility record:** consolidated script, environment, seeds, hashes, conventions and expected headline values.
+- **F. Full metric tables and figure data:** canonical outputs with no hand-entered headline figures.
 
-## 4. Draft service acceptance checks
+## 5. Draft service acceptance checks
 
 - [ ] A free test submission produces only the selected prompt export.
 - [ ] A paid test submission is clearly marked as an enquiry and triggers no payment collection.
+- [ ] The user can inspect the methodological rules and analysis prompts before submitting.
+- [ ] The master, scorer and compiler prompts contain the same public-source, financial, long-run, corpus, signature and transparency rules shown to the user.
 - [ ] The form rejects missing subject, period, end year and commission question fields.
 - [ ] A company, nation, party, department and instrumentality can each be disambiguated without changing the CAMS terms.
 - [ ] Only public URLs, bibliographic citations and named public datasets or corpora are used, with no document-upload or private-file option.
+- [ ] Financial sources are used for institutional context only, with no financial figures, ratios, valuations, market analysis or financial scoring proxies.
+- [ ] Long-run baseline, transitions and later outcomes are covered where evidence permits, and partial cycles are disclosed.
+- [ ] Independent agents cannot see corpus matches or signature assessments before submitting raw scores.
 - [ ] The exact protocol and schema are confirmed before scoring.
 - [ ] Five runs and three model families are evidenced by actual identifiers, or any shortfall is disclosed.
+- [ ] Global corpus coverage, matching method, trajectory mismatches and cross-scale limitations are reported.
+- [ ] Named signatures are recorded as observed, absent or not testable, with no invented thresholds or formulae.
 - [ ] NA cells and scorer disagreement survive into the report.
 - [ ] Every metric and plot can be regenerated from the archived inputs.
 - [ ] Pathology interpretations include alternative or adaptive readings.
-- [ ] Corpus matches include mismatches and a declared matching method.
 - [ ] Speculation includes confidence, time horizon and falsifiers.
+- [ ] The report includes a completed methodological transparency record and discloses every deviation or uncompleted component.
 - [ ] Public issues contain no confidential material, private personal information or payment details.
 - [ ] A separate private payment and delivery route is tested before the draft label is removed.
