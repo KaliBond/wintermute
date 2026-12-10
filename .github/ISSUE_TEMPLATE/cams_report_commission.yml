@@ -1,38 +1,50 @@
-name: CAMS report commission (draft test)
-description: Request a free prompt export or enquire about a US$20 full CAMS report.
+name: CAMS report request (draft test)
+description: Test a free CAMS prompt request or a US$20 full-report enquiry.
 title: "[CAMS][TEST] "
 body:
   - type: markdown
     attributes:
       value: |
-        ## Draft service test
+        ## CAMS report service: draft intake
 
-        Use this form to test the intake for a CAMS report on a company, nation, political party, government department or government instrumentality.
+        Request a free prompt pack or enquire about a full CAMS report for a company, nation, political party, government department or government instrumentality.
 
-        **This is a draft test. No payment is collected and submission does not guarantee acceptance.** Issues in this public repository are visible to others. Do not include confidential material, private personal information or payment details.
+        **Draft test only.** No payment is taken through GitHub, and submitting this form does not guarantee acceptance.
 
-        The free option supplies a prompt pack only. It does not include scoring, computation, plots or a completed report. For a paid enquiry, scope, evidence access, delivery arrangements and payment are confirmed separately after review.
+        **Public form.** Do not include confidential material, private personal information or payment details.
+
+        **Free prompt pack:** prompts only, with no scoring, computation, plots or completed report.
+
+        **Full report enquiry:** US$20 for the selected 10, 20 or 50-year period. Scope, evidence access, delivery and payment are agreed separately after review. No work or payment is triggered by submitting this form.
+  - type: markdown
+    attributes:
+      value: |
+        ## 1. Choose a service
   - type: dropdown
     id: service
     attributes:
-      label: Service requested
-      description: Both options use the same subject and period fields below.
+      label: Request type
+      description: Choose the service you want to test.
       options:
-        - Free prompt export
-        - Paid full report enquiry - US$20 (test only; no payment taken)
+        - Free prompt pack
+        - Full report enquiry - US$20 (draft test)
     validations:
       required: true
   - type: dropdown
     id: prompt_format
     attributes:
-      label: Free export format
-      description: Optional. Used only for a free prompt export.
+      label: Prompt format
+      description: Optional and relevant only to free requests.
       options:
-        - Five scorer prompts plus compiler prompt
+        - Five scorer prompts and one compiler prompt
         - Single master prompt
         - Both formats
     validations:
       required: false
+  - type: markdown
+    attributes:
+      value: |
+        ## 2. Identify the subject
   - type: dropdown
     id: subject_type
     attributes:
@@ -49,23 +61,27 @@ body:
     id: subject_name
     attributes:
       label: Subject name
-      description: Use the official or most unambiguous name, including former names where needed.
-      placeholder: Example, not a commission, Australian Bureau of Statistics
+      description: Enter the official or most unambiguous name. Include former names if they matter to the analysis.
+      placeholder: Official subject name
     validations:
       required: true
   - type: input
     id: subject_identifier
     attributes:
       label: Jurisdiction or identifier
-      description: Country, registration identifier, ticker, portfolio or another disambiguator. Enter N/A if not applicable.
-      placeholder: Country, ABN or ACN, ticker, parent portfolio, or N/A
+      description: Add a country, registration identifier, ticker, portfolio or another detail that removes ambiguity. Enter N/A if the name is already unambiguous.
+      placeholder: Country, ABN or ACN, ticker, portfolio, or N/A
     validations:
       required: true
+  - type: markdown
+    attributes:
+      value: |
+        ## 3. Define the scope
   - type: dropdown
     id: period
     attributes:
       label: Analysis period
-      description: The requested lookback period. Exact inclusive dates and evidence coverage are confirmed before scoring.
+      description: Choose how far back the analysis should reach. Exact dates and evidence coverage are confirmed before scoring.
       options:
         - Last 10 years
         - Last 20 years
@@ -76,71 +92,77 @@ body:
     id: end_year
     attributes:
       label: End year
-      description: The final year of the requested window. A historical endpoint is allowed.
-      placeholder: "2026"
+      description: Enter the last year to include. A historical endpoint is allowed.
+      placeholder: YYYY
     validations:
       required: true
   - type: textarea
     id: commission_question
     attributes:
-      label: Commission question
-      description: What do you want the analysis to explain? Name the decision, puzzle or comparison that matters to you.
-      placeholder: State the central question and any particular transitions, episodes or relationships to examine.
+      label: Main question for the report
+      description: State what you want the analysis to explain, rather than the conclusion you expect it to reach.
+      placeholder: Main question, relevant episodes or transitions, and why they matter
     validations:
       required: true
   - type: textarea
     id: current_challenges
     attributes:
-      label: Known current challenges
-      description: Optional. List challenges you want tested rather than assumed. Identify them as of the end year where possible.
-      placeholder: Challenge, approximate date, and why it matters
-    validations:
-      required: false
-  - type: textarea
-    id: evidence
-    attributes:
-      label: Evidence and source leads
-      description: Optional. Provide public URLs, document titles, datasets or known evidence gaps. Do not post confidential documents.
-      placeholder: Source title or URL, year, and what it may establish
-    validations:
-      required: false
-  - type: textarea
-    id: comparators
-    attributes:
-      label: Corpus pattern-matching preferences
-      description: Optional. Name comparators to include or exclude, or write "suggest comparators". Similarity is exploratory and mismatches must be reported.
-      placeholder: Preferred comparators, exclusions, or suggest comparators
+      label: Challenges to examine
+      description: Optional. Nominate challenges you want tested rather than assumed. Give approximate dates where possible.
+      placeholder: Challenge, approximate date, and any contrary evidence to consider
     validations:
       required: false
   - type: markdown
     attributes:
       value: |
-        ## Paid report specification
+        ## 4. Evidence and comparisons
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sources and known evidence gaps
+      description: Optional. Add public URLs, document titles, datasets or gaps the analysis should address. Do not post confidential documents.
+      placeholder: Source or URL, year, claim it may support, and any known limitation
+    validations:
+      required: false
+  - type: textarea
+    id: comparators
+    attributes:
+      label: Corpus comparisons
+      description: Optional. Name comparators to include or exclude, or write "Suggest comparators". Pattern matching remains exploratory, and mismatches are reported alongside matches.
+      placeholder: Comparators to include or exclude, or Suggest comparators
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: |
+        ## 5. What the full report includes
 
-        A commissioned full report uses **five-agent scoring across three frontier model families**, with the allocation and exact model identifiers recorded in the run manifest. It covers the requested 10, 20 or 50-year window, subject to evidence availability.
+        The full report uses **five scoring agents across three frontier model families**. The run manifest records the allocation and actual model identifiers.
 
-        The main report contains, in order:
+        The main findings appear in this order:
 
-        1. **Organisational Personality**, used as heuristic compression rather than literal psychology.
-        2. **Current Challenges**, tied to dated evidence and alternative readings.
-        3. **CAMS metrics and interpretation**, using the applicable protocol and canonical computation.
+        1. **Organisational Personality:** a heuristic summary of recurring arrangements, not literal psychology.
+        2. **Current Challenges:** dated evidence, alternative readings and countervailing capacities.
+        3. **CAMS metrics and interpretation:** the applicable protocol, canonical computation and scorer disagreement.
 
-        It also includes pathology signatures as diagnoses of arrangement rather than verdicts, exploratory pattern matching across the declared corpus, dashboard plots, and measured speculation separated from evidence and inference. Source coverage, NA cells, scorer disagreement, mismatches and limitations remain visible.
+        The report also includes pathology signatures, exploratory pattern matching across the declared corpus, dashboard plots and measured speculation. Pathology signatures describe arrangements rather than deliver verdicts. Speculation is separated from evidence and inference and includes confidence and falsifiers.
+
+        Evidence limits remain visible. Insufficient evidence is recorded as NA, and source gaps, mismatches and limitations are not removed to produce a tidier conclusion.
   - type: checkboxes
     id: acknowledgements
     attributes:
-      label: Test acknowledgements
+      label: Before submitting
       options:
-        - label: I understand that this is a draft test and no payment is being collected through this issue.
+        - label: I understand that this is a draft test and no payment is taken through GitHub.
           required: true
         - label: I have not included confidential material, private personal information or payment details.
           required: true
-        - label: I accept that insufficient evidence is recorded as NA, and that speculation must be labelled separately from evidence and inference.
+        - label: I understand that thin evidence is recorded as NA and speculation is labelled separately.
           required: true
   - type: textarea
     id: additional_notes
     attributes:
-      label: Additional notes
-      description: Optional. Add constraints, intended audience or questions about the test service.
+      label: Audience, constraints or other notes
+      description: Optional. Add anything else needed to assess this test request.
     validations:
       required: false
