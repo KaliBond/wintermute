@@ -68,6 +68,7 @@ GROUPS = [
         'adversary-02-results', 'attractor-coherence-revisited',
         'p4-retrospective-validation',
         'cams-informational-perspective',
+        'cams-general-theory',
     ]),
     ('Country & Case Studies', 'Study', 'monthly', '0.6', [
         ('nations', 'Guide'), 'the-empty-pulpit', ('the-empty-pulpit-map', 'Map'), 'usa-empty-pulpit-perspectives',
