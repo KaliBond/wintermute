@@ -124,7 +124,10 @@ for fname in files:
     society = society.replace("Hong Kong", "Hong Kong")
 
     family = detect_family(fname)
-    is_envelope = family == "envelope"
+    # ENV files in cleaned_datasets/ are named *_ENV_* and carry C_sd/K_sd/... columns;
+    # the filename word "envelope" alone misses them.
+    is_envelope = (family == "envelope" or "_ENV_" in fname
+                   or has_col(cols, "C_sd", "Coherence_sd"))
 
     entry = {
         "filename": fname,
@@ -135,7 +138,7 @@ for fname in files:
         "family": family,
         "is_envelope": is_envelope,
         "has_bond_strength": has_col(cols, "Bond Strength", "Bond strength"),
-        "has_node_value": has_col(cols, "Node Value", "Node value"),
+        "has_node_value": has_col(cols, "Node Value", "Node value", "Node_Value"),
         "region": region_for(society),
         "github_url": f"{GITHUB_BASE}/{fname}",
     }
@@ -143,6 +146,31 @@ for fname in files:
     total_records += count
     yr_str = f"{yr_min}–{yr_max}" if yr_min else "?"
     print(f"  {society:25s} {yr_str:15s} {count:5d} rows  [{family}]")
+
+# Keep hand-curated fields from the existing datasets.json, so a rebuild does not wipe them:
+# envelope_status notes, manual ENS->ENV pairings, and family labels set by hand.
+try:
+    with open(OUTPUT, encoding="utf-8") as fh:
+        previous = {d["filename"]: d for d in json.load(fh).get("datasets", [])}
+except (OSError, ValueError):
+    previous = {}
+for d in datasets:
+    old = previous.get(d["filename"], {})
+    if "envelope_status" in old:
+        d["envelope_status"] = old["envelope_status"]
+    if "envelope" in old and (old["envelope"] is None
+                              or os.path.exists(os.path.join(CORPUS_DIR, old["envelope"]))):
+        d["envelope"] = old["envelope"]  # None = known to be missing (see envelope_status)
+    if old.get("family") and old["family"] != d["family"] and not d["is_envelope"]:
+        d["family"] = old["family"]
+
+# Link each ENS file to its ENV partner (same name with _ENS_ -> _ENV_), as datasets.html expects
+names = {d["filename"] for d in datasets}
+for d in datasets:
+    if not d["is_envelope"] and "_ENS_" in d["filename"]:
+        partner = d["filename"].replace("_ENS_", "_ENV_")
+        if partner in names:
+            d["envelope"] = partner
 
 # Sort: region → society → year_start
 REGION_ORDER = ["North America","South America","Europe","Asia-Pacific","Middle East","Historical","Non-State","Global","Other"]
