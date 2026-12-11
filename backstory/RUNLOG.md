@@ -2,6 +2,13 @@
 
 Every run, decision and deviation is recorded here, newest first.
 
+## 2026-12-11 — Grok 4.7 second pass filed (Run 4 follow-up)
+
+- `runs/grok-4.7/pass2/promptA_raw_scores.csv` and `promptB_raw_scores.csv` were imported from Kari's local folder (`C:\Kari\AAA`). `runs/grok-4.7/RUN.txt` was replaced with Grok's updated RUN.txt, which keeps the pass 1 text unchanged and adds pass 2.
+- SHA-256 values were checked on import and match RUN.txt: A bd3ea9b9…, B 7d5bdc53….
+- According to Grok's RUN.txt, each prompt was scored in its own conversation, from the prompt text only, with zero tool calls. This was one pass per prompt, not an ensemble. The parent session had already opened the README, TESTING.md and RUNLOG.md, but the scorers were not given them.
+- Not yet compared with pass 1 or with the Claude ensemble.
+
 ## 2026-10-02 — Write-up: DT-2 adoption and Kimi blind pass
 
 - `results/DT2_adoption_and_Kimi_blind_2026-10-02.md`: the DT-2 rulings and hashes; four items to settle before the DT-2 rescore (R1's one-sentence NA rule conflicts with the CSV-only contract; worked examples name two scored cells and two models; the prompts-only zip is still DT-1; run numbering); Kimi results.
