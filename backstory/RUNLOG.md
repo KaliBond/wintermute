@@ -18,7 +18,7 @@ Every run, decision and deviation is recorded here, newest first.
 | Mean offset (pass 2 − pass 1) | C +0.04, K +0.18, S −0.27, A −0.03 | C +0.45, K +0.21, S −0.18, A +0.04 |
 | NA nodes | 7 → 3 | 2 → 3 |
 
-- Pass 2 left fewer Prompt A cells NA: Harappan Shield and Stewards and Minoan Shield were NA in pass 1 and scored in pass 2. Under isolation it booked slightly less Stress and, on Prompt B, more Coherence.
+- Pass 2 left fewer Prompt A cells NA: Harappan Shield, Stewards and Archive, and Minoan Shield, were NA in pass 1 and scored in pass 2. Under isolation it booked slightly less Stress and, on Prompt B, more Coherence.
 - The hypothesis checks (`hypothesis_check.md`, `series_check.md`) have not been re-run with pass 2 and still reflect pass 1 only.
 
 ## 2026-10-02 — Write-up: DT-2 adoption and Kimi blind pass
