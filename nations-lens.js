@@ -1,458 +1,627 @@
-/* CAMS Nations Lens v1.0 — single-year fortune instrument.
-   Window 1900–2010. Eight paladins × four vitals (C, K, A, S) = one block of
-   8 rows × 4 numbers. Z = (A·C)·(K−S) is computed here, never by the model. */
+/* Nations Lens page. The reading itself lives in nations-lens/interpret.js. */
 "use strict";
 
-const NODES = ["Helm", "Shield", "Lore", "Stewards", "Craft", "Hands", "Archive", "Flow"];
-const VITALS = ["C", "K", "A", "S"];
-const YEAR_MIN = 1900, YEAR_MAX = 2010;
+const CFG = NationsLensConfig;
+const NL = NationsLens;
+const PR = NationsLensPrompt;
+const CAP = NationsLensCapture;
 
-const NATIONS = [
-  "Afghanistan","Algeria","Argentina","Australia","Austria-Hungary / Austria","Belgium","Brazil",
-  "Canada","Chile","China","Colombia","Congo (DRC)","Cuba","Czechoslovakia / Czechia","Denmark",
-  "Egypt","Ethiopia","Finland","France","Germany","Ghana","Greece","Hungary","Iceland","India",
-  "Indonesia","Iran (Persia)","Iraq","Ireland","Israel","Italy","Japan","Kenya","Korea / South Korea",
-  "Lebanon","Malaysia","Mexico","Mongolia","Morocco","Myanmar","Nepal","Netherlands","New Zealand",
-  "Nigeria","North Korea","Norway","Ottoman Empire / Türkiye","Pakistan","Peru","Philippines","Poland",
-  "Portugal","Russia / USSR","Saudi Arabia","Senegal","South Africa","Spain","Sri Lanka","Sweden",
-  "Switzerland","Syria","Tanzania","Thailand","Ukraine","United Kingdom","United States","Venezuela",
-  "Vietnam","Yugoslavia / Serbia","Zambia","Zimbabwe"
-];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = NL.formatNumber;
 
-const NODE_LINES = {
-  Helm:     "the executive core — direction, decision, command",
-  Shield:   "protection — defence, policing, courts, borders",
-  Lore:     "the knowledge keepers — schools, universities, science, press",
-  Stewards: "administration — the civil machinery: tax, census, registry",
-  Craft:    "making — industry, infrastructure, technique",
-  Hands:    "the working population — labour, skill, everyday wellbeing",
-  Archive:  "memory and record — statistics, heritage, collective self-knowledge",
-  Flow:     "exchange — trade, money, movement of goods, people, ideas"
+const state = {
+  subjects: null,
+  colour: { min: -8, max: 20 },
+  readings: {},
+  current: null,
+  index: 0,
+  scrubbed: false,
+  template: "",
+  seenCapture: "",
+  sourceDirty: { score: false, org: false }
 };
 
-function buildPrompt(nation, year, session) {
-  return `CAMS NATIONS LENS v1.0  |  NATION: ${nation}  |  YEAR: ${year}  |  SESSION: ${session}
-
-STEP 0 - SESSION CHECK
-If this conversation contains ANY earlier messages from me or from you, reply with
-the single word CONTAMINATED and nothing else. Otherwise continue.
-
-You are reading one nation in one year under the CAMS lens. Score the eight
-paladins below on the four vitals, for ${nation} in the year ${year}.
-
-RULES
-1. Score ${year} as it was, relative to other nations of the SAME DECADE.
-   1 = the lowest level of any nation that decade. 10 = the highest.
-2. Use only what was true up to the end of ${year}. Ignore everything after it.
-   The READ must speak of ${year}, never beyond it. No prophecy.
-3. The four vitals, scored for EACH paladin separately:
-   C Coherence  - how far the node's parts pull together
-   K Capacity   - the means available to it
-   A Abstraction - its reach of abstract machinery (writing, law, money, standard measures)
-   S Stress     - pressure on it this year. HIGH = MORE PRESSURE, not more failure.
-4. EVIDENCE GATE - the most important rule.
-   Every row carries one note of 15 words or fewer naming a specific DATED fact
-   the row rests on (an event, law, census, work, figure - with its year), and
-   one tier: A = direct record of the period, B = established scholarship,
-   C = inference from the named fact. If you cannot name a specific fact, every
-   score in the row is NA and the tier is NA. A vague impression is NOT evidence.
-5. Score each paladin independently. Judge structure and function, not virtue.
-   A nation's fame or present reputation is not evidence.
-6. If the nation's present borders did not hold in ${year}, score the polity that
-   held the territory, and say so in the note.
-
-THE EIGHT PALADINS
-${NODES.map((n) => ` ${n}: ${NODE_LINES[n]}`).join("\n")}
-
-OUTPUT
-First, one CSV code block and nothing before it, with this header once and rows
-in exactly this order:
-node,C,K,A,S,tier,note
-${NODES.join("\n")}
-(scores are integers 1-10 or NA; tier is A, B, C, or NA; notes have no commas)
-
-Then on their own lines:
-MOTIFS
-3 to 5 lines, each: motif name - one dated fact of ${year} behind it
-READ
-120 words or fewer. The spirit of ${year}: declarative, concrete, no hedging,
-no prophecy, tying the motifs to the numbers.
-Last line, alone: SESSION ${session}`;
+function sessionCode() {
+  const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes = crypto.getRandomValues(new Uint8Array(6));
+  return Array.from(bytes, (b) => abc[b % abc.length]).join("");
 }
 
-/* ---------- RFC-ish CSV (mirrors the observatory parser) ---------- */
-function parseCsvGrid(input) {
-  const s = input.replace(/^﻿/, "");
-  const rows = [];
-  let row = [], field = "", inQuotes = false;
-  for (let i = 0; i < s.length; i += 1) {
-    const c = s[i];
-    if (inQuotes) {
-      if (c === '"') {
-        if (s[i + 1] === '"') { field += '"'; i += 1; continue; }
-        inQuotes = false; continue;
-      }
-      field += c; continue;
-    }
-    if (c === '"') { inQuotes = true; continue; }
-    if (c === ",") { row.push(field); field = ""; continue; }
-    if (c === "\n" || c === "\r") {
-      if (c === "\r" && s[i + 1] === "\n") i += 1;
-      if (row.length > 0 || field.length > 0) { row.push(field); rows.push(row); }
-      field = ""; row = []; continue;
-    }
-    field += c;
-  }
-  if (field.length > 0 || row.length > 0) { row.push(field); rows.push(row); }
-  return rows;
+function noteRequest(fields) {
+  const key = ["route", "entity_name", "entity_type", "country", "sector", "snapshot_years", "start_year", "snapshot_count", "span_end"]
+    .map((k) => String(fields[k] == null ? "" : fields[k])).join("|");
+  if (key === state.seenCapture) return;
+  state.seenCapture = key;
+  CAP.captureRequest(fields, { endpoint: CFG.captureEndpoint });
 }
 
-const wordCount = (t) => (t.trim() ? t.trim().split(/\s+/).length : 0);
-const HEADER = ["node", "C", "K", "A", "S", "tier", "note"];
-
-function validateReply(raw, session) {
-  const problems = [], warnings = [];
-  if (raw.trim().toUpperCase() === "CONTAMINATED")
-    return { ok: false, problems: ["Model reported CONTAMINATED; start a fresh chat"], warnings };
-
-  const fence = /```(?:csv)?\s*\n([\s\S]*?)\n```/i.exec(raw);
-  if (!fence) return { ok: false, problems: ["No CSV code block found"], warnings };
-
-  const grid = parseCsvGrid((fence[1] || "").trim());
-  const head = grid[0] || [];
-  if (head.length !== HEADER.length || !HEADER.every((h, i) => head[i] === h))
-    problems.push("CSV header must be exactly: node,C,K,A,S,tier,note");
-  const data = grid.slice(1).filter((r) => r.length > 0);
-  if (data.length !== 8) problems.push(`Expected 8 rows (one per paladin), received ${data.length}`);
-
-  const rows = [];
-  data.forEach((cells, i) => {
-    const line = i + 1;
-    if (cells.length !== 7) { problems.push(`Row ${line}: expected 7 fields`); return; }
-    const [node, C, K, A, S, tier, note] = cells.map((x) => (x ?? "").trim());
-    if (node !== NODES[i]) problems.push(`Row ${line}: expected node ${NODES[i]}, received "${node}"`);
-    const scores = { C, K, A, S };
-    const allNA = VITALS.every((v) => scores[v] === "NA");
-    const anyNA = VITALS.some((v) => scores[v] === "NA");
-    if (anyNA && !allNA) problems.push(`Row ${line} (${node}): NA must cover all four vitals or none`);
-    if (!allNA) {
-      for (const v of VITALS) {
-        const s = scores[v];
-        if (!/^\d+$/.test(s) || +s < 1 || +s > 10) problems.push(`Row ${line} (${node}): ${v} must be 1-10 or NA`);
-      }
-      if (!["A", "B", "C"].includes(tier)) problems.push(`Row ${line} (${node}): tier must be A, B or C`);
-      if (!note) problems.push(`Row ${line} (${node}): evidence note missing`);
-    } else if (tier !== "NA") {
-      problems.push(`Row ${line} (${node}): NA scores require tier NA`);
-    }
-    if (wordCount(note) > 15) problems.push(`Row ${line} (${node}): note longer than 15 words`);
-    if (note && !/(1[0-9]{3}|20[0-1][0-9])/.test(note))
-      warnings.push(`Row ${line} (${node}): note names no year - the gate asks for dated facts`);
-    rows.push({ node, scores, tier, note });
-  });
-
-  if (!new RegExp(`^SESSION\\s+${session}\\s*$`, "m").test(raw))
-    problems.push(`Expected SESSION ${session} on its own line`);
-
-  const mMot = /(?:^|\n)MOTIFS\s*\n([\s\S]*?)(?=\nREAD\s*\n|$)/i.exec(raw);
-  const motifLines = mMot ? mMot[1].split("\n").map((l) => l.trim()).filter(Boolean) : [];
-  if (motifLines.length < 3 || motifLines.length > 5)
-    problems.push(`Expected 3-5 motif lines, found ${motifLines.length}`);
-  const motifs = motifLines.map((l) => {
-    const parts = l.split(/\s+[-–—]\s+/);
-    return { name: (parts[0] || l).trim(), fact: (parts.slice(1).join(" — ") || "").trim() };
-  });
-  motifs.forEach((m, i) => {
-    if (!m.fact) warnings.push(`Motif ${i + 1}: no dated fact after the dash`);
-    else if (!/(1[0-9]{3}|20[0-1][0-9])/.test(m.fact)) warnings.push(`Motif ${i + 1}: fact carries no year`);
-  });
-
-  const mRead = /(?:^|\n)READ\s*\n([\s\S]*?)(?=\n\s*SESSION|$)/i.exec(raw);
-  const read = mRead ? mRead[1].trim() : "";
-  if (!read) problems.push("READ section missing");
-  else if (wordCount(read) > 120) problems.push(`READ is ${wordCount(read)} words; the cap is 120`);
-
-  return { ok: problems.length === 0, rows, motifs, read, problems, warnings };
-}
-
-/* Z per paladin: (A·C)·(K−S). Void if any vital is NA. Range ±900. */
-function zOf(scores) {
-  if (VITALS.some((v) => scores[v] === "NA")) return null;
-  const [c, k, a, s] = VITALS.map((v) => +scores[v]);
-  return a * c * (k - s);
-}
-
-/* ---------- radar: four vitals as concentric octagons ---------- */
-function radarSVG(rows) {
-  const size = 300, cx = size / 2, cy = size / 2 - 6, R = 100;
-  const pt = (i, v) => {
-    const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 8;
-    const r = (v / 10) * R;
-    return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
+function colourOf(v) {
+  if (v == null || !isFinite(v)) return "rgba(23,28,22,.08)";
+  const mix = (a, b, t) => {
+    const p = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+    const A = p(a);
+    const B = p(b);
+    return "rgb(" + A.map((n, i) => Math.round(n + (B[i] - n) * t)).join(",") + ")";
   };
-  const poly = (vals) =>
-    vals.map((v, i) => (v == null ? [cx, cy] : pt(i, v)).map((n) => n.toFixed(1)).join(",")).join(" ");
-  let rings = "";
-  for (let g = 2; g <= 10; g += 2) {
-    rings += `<polygon points="${NODES.map((_, i) => pt(i, g).map((n) => n.toFixed(1)).join(",")).join(" ")}"
-      fill="none" stroke="rgba(23,28,22,.14)" stroke-width="1" ${g === 10 ? 'stroke-dasharray="none"' : 'stroke-dasharray="3 4"'}/>`;
+  if (v >= 0) return mix("#FBF8EF", "#1B2A33", Math.max(0, Math.min(1, v / Math.max(state.colour.max, 1))));
+  return mix("#fdf5f4", "#C84C3E", Math.max(0, Math.min(1, -v / Math.max(-state.colour.min, 1))));
+}
+
+function showCell(v) {
+  return v == null || !isFinite(v) ? "<span class=\"miss\">missing</span>" : esc(fmt(v));
+}
+
+function mountJourney(root, reading, opts) {
+  const options = opts || {};
+  let index = reading.open_index;
+  let scrubbed = false;
+  const n = reading.snapshots.length;
+  root.innerHTML = `
+    <p class="series">${esc(reading.series_narrative)}</p>
+    <div class="chart-card">
+      <p class="sec-label">Mean node value</p>
+      <div class="line-chart"></div>
+      <p class="sec-label" style="margin-top:16px">Eight functions</p>
+      <div class="heat-chart"></div>
+      <p class="hint">Colour uses the same node-value range for every nation in the JUNO v3 file. Empty stretches have no row.</p>
+    </div>
+    <div class="scrub">
+      <button type="button" class="btn btn-secondary year-prev" aria-label="Previous snapshot">Prev</button>
+      <div class="scrub-mid">
+        <p class="year-now"></p>
+        <input type="range" class="year-slider" min="0" max="${n - 1}" value="${index}" aria-label="Snapshot">
+      </div>
+      <button type="button" class="btn btn-secondary year-next" aria-label="Next snapshot">Next</button>
+    </div>
+    <div class="turns"></div>
+    <article class="reading" aria-live="polite"></article>
+    <p class="hint value-note"></p>`;
+  const ui = {
+    line: root.querySelector(".line-chart"),
+    heat: root.querySelector(".heat-chart"),
+    now: root.querySelector(".year-now"),
+    slider: root.querySelector(".year-slider"),
+    turns: root.querySelector(".turns"),
+    reading: root.querySelector(".reading"),
+    note: root.querySelector(".value-note")
+  };
+  function paint(i) {
+    index = i;
+    const snap = reading.snapshots[index];
+    ui.slider.value = String(index);
+    ui.now.textContent = snap.label;
+    const open = !scrubbed && index === reading.open_index;
+    const flag = snap.flags && snap.flags.length ? `<p class="jn-flag">The file says: ${esc(snap.flags[0])}</p>` : "";
+    const moves = snap.nodes.map((node) => {
+      const d = node.delta_value;
+      const word = d == null ? "" : d > 0.05 ? "up " + fmt(d) : d < -0.05 ? "down " + fmt(Math.abs(d)) : "holds";
+      return `<div class="move"><span>${esc(node.node)}</span><b>${showCell(node.value)}</b><i>${word}</i></div>`;
+    }).join("");
+    const ip = snap.interplay;
+    const couple = ip.tightest ? `<p class="couple">${esc(ip.tightest.a)} and ${esc(ip.tightest.b)}, bond ${fmt(ip.tightest.bond, 2)}. ${esc(ip.loosest.a)} and ${esc(ip.loosest.b)}, bond ${fmt(ip.loosest.bond, 2)}.</p>` : "";
+    ui.reading.innerHTML = `
+      ${open ? `<p class="open-note">Opened on the largest move in mean node value.</p>` : ""}
+      <p class="fortune">${esc(snap.narrative)}</p>
+      ${flag}
+      ${couple}
+      <div class="moves">${moves}</div>
+      <div class="nodes">${snap.nodes.map((node) => `<div class="node"><b>${esc(node.node)}</b><span>C ${showCell(node.C)}</span><span>K ${showCell(node.K)}</span><span>A ${showCell(node.A)}</span><span>S ${showCell(node.S)}</span></div>`).join("")}</div>`;
+    ui.note.textContent = reading.value_mode === "published"
+      ? "Node value is the published Node_Value_v2. A blank cell stays blank. Bonds are computed here with the JUNO bond operator."
+      : "Node value is computed here as C + K - S + 0.5A, and only when all four vitals are present. Bonds use the JUNO bond operator.";
+    ui.turns.innerHTML = reading.turning_points.map((t) =>
+      `<button type="button" class="chip${t.index === index ? " on" : ""}" data-i="${t.index}">${esc(t.label)}</button>`).join("");
+    ui.turns.querySelectorAll(".chip").forEach((btn) => btn.addEventListener("click", () => {
+      scrubbed = true;
+      paint(Number(btn.dataset.i));
+    }));
+    movePlayhead(ui, reading, snap);
+    if (options.onIndex) options.onIndex(snap, scrubbed);
   }
-  const spokes = NODES.map((_, i) => {
-    const [x, y] = pt(i, 10);
-    return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(23,28,22,.14)"/>`;
-  }).join("");
-  const labels = NODES.map((n, i) => {
-    const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 8;
-    const x = cx + (R + 22) * Math.cos(ang), y = cy + (R + 22) * Math.sin(ang);
-    const anchor = Math.abs(Math.cos(ang)) < 0.4 ? "middle" : Math.cos(ang) > 0 ? "start" : "end";
-    return `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${anchor}"
-      font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#2c332b" letter-spacing=".04em">${n}</text>`;
-  }).join("");
-  const fills = { C: "rgba(23,28,22,.16)", K: "none", A: "none", S: "rgba(201,44,80,.10)" };
-  const strokes = { C: "#171c16", K: "#55604f", A: "#8a7a4a", S: "#c92c50" };
-  const dash = { C: "none", K: "6 3", A: "2 3", S: "none" };
-  const polys = VITALS.map((v) => {
-    const vals = rows.map((r) => (r.scores[v] === "NA" ? null : +r.scores[v]));
-    return `<polygon points="${poly(vals)}" fill="${fills[v]}" stroke="${strokes[v]}"
-      stroke-width="${v === "C" || v === "S" ? 2 : 1.4}" stroke-dasharray="${dash[v]}" stroke-linejoin="round"/>`;
-  }).join("");
-  const legend = VITALS.map((v, i) => `
-    <line x1="${40 + i * 60}" y1="318" x2="${54 + i * 60}" y2="318"
-      stroke="${strokes[v]}" stroke-width="2" stroke-dasharray="${dash[v]}"/>
-    <text x="${58 + i * 60}" y="322" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#2c332b">${v}</text>`).join("");
-  return `<svg viewBox="-46 -6 392 332" width="100%" role="img" aria-label="Eight paladins, four vitals">${rings}${spokes}${polys}${labels}${legend}</svg>`;
+  drawCharts(ui, reading, index);
+  ui.slider.addEventListener("input", (e) => { scrubbed = true; paint(Number(e.target.value)); });
+  root.querySelector(".year-prev").addEventListener("click", () => { scrubbed = true; paint(Math.max(0, index - 1)); });
+  root.querySelector(".year-next").addEventListener("click", () => { scrubbed = true; paint(Math.min(n - 1, index + 1)); });
+  ui.heat.addEventListener("click", (event) => {
+    const svg = ui.heat.querySelector("svg");
+    if (!svg) return;
+    const rect = svg.getBoundingClientRect();
+    const a = reading.snapshots[0].year;
+    const b = reading.snapshots[reading.snapshots.length - 1].snapshot_end;
+    const x = ((event.clientX - rect.left) / rect.width) * 720;
+    if (x < 78) return;
+    const year = a + ((x - 78) / (720 - 78 - 8)) * Math.max(1, b - a);
+    let best = 0;
+    let dist = Infinity;
+    reading.snapshots.forEach((s, i) => {
+      const dd = Math.abs((s.year + s.snapshot_end) / 2 - year);
+      if (dd < dist) { dist = dd; best = i; }
+    });
+    scrubbed = true;
+    paint(best);
+  });
+  paint(index);
+  return { show: (i) => { scrubbed = true; paint(i); } };
 }
 
-/* ---------- jar (this device only) ---------- */
-const JAR_KEY = "cams-fortune-jar-v1";
-const loadJar = () => {
-  try { return JSON.parse(localStorage.getItem(JAR_KEY)) || []; } catch { return []; }
-};
-const saveJar = (j) => localStorage.setItem(JAR_KEY, JSON.stringify(j.slice(0, 60)));
-
-function meanZ(rows) {
-  const zs = rows.map((r) => zOf(r.scores)).filter((z) => z != null);
-  return zs.length ? zs.reduce((a, b) => a + b, 0) / zs.length : null;
-}
-const fmtZ = (z) => (z == null ? "void" : (z > 0 ? "+" : "") + Math.round(z));
-
-function ribbonSVG(entries) {
-  const w = 640, h = 120, pad = 30;
-  const pts = entries.filter((e) => e.zMean != null).sort((a, b) => a.year - b.year);
-  if (pts.length < 2) return "";
-  const xs = pts.map((p) => p.year), zs = pts.map((p) => p.zMean);
-  const x0 = Math.min(...xs), x1 = Math.max(...xs);
-  const zMax = Math.max(...zs.map(Math.abs), 100);
-  const X = (yr) => pad + ((yr - x0) / Math.max(1, x1 - x0)) * (w - 2 * pad);
-  const Y = (z) => h / 2 - (z / zMax) * (h / 2 - 14);
-  const path = pts.map((p, i) => `${i ? "L" : "M"}${X(p.year).toFixed(1)},${Y(p.zMean).toFixed(1)}`).join(" ");
-  const dots = pts.map((p) =>
-    `<circle cx="${X(p.year).toFixed(1)}" cy="${Y(p.zMean).toFixed(1)}" r="3.5"
-      fill="${p.zMean < 0 ? "#c92c50" : "#171c16"}"><title>${p.year}: ${fmtZ(p.zMean)}</title></circle>`).join("");
-  const labels = pts.map((p) =>
-    `<text x="${X(p.year).toFixed(1)}" y="${h - 4}" text-anchor="middle" font-size="9.5"
-      font-family="IBM Plex Mono,monospace" fill="#55604f">${p.year}</text>`).join("");
-  return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Zeitgeist ribbon">
-    <line x1="${pad}" y1="${h / 2}" x2="${w - pad}" y2="${h / 2}" stroke="rgba(23,28,22,.25)" stroke-dasharray="3 4"/>
-    <path d="${path}" fill="none" stroke="#171c16" stroke-width="1.8" stroke-linejoin="round"/>${dots}${labels}</svg>`;
+function xOf(year, reading, x0, x1) {
+  const a = reading.snapshots[0].year;
+  const b = reading.snapshots[reading.snapshots.length - 1].snapshot_end;
+  if (b === a) return (x0 + x1) / 2;
+  return x0 + ((year - a) / (b - a)) * (x1 - x0);
 }
 
-function renderJar() {
-  const zone = document.getElementById("jar-zone");
-  const jar = loadJar();
-  if (!jar.length) {
-    zone.innerHTML = `<div class="empty">The jar is empty. Crack a cookie above and it will keep itself here.</div>`;
+function movePlayhead(ui, reading, snap) {
+  const line = ui.line.querySelector(".ph");
+  const heat = ui.heat.querySelector(".ph");
+  if (line) {
+    const x = xOf(snap.year, reading, 36, 712);
+    line.setAttribute("x1", x.toFixed(1));
+    line.setAttribute("x2", x.toFixed(1));
+  }
+  if (heat) {
+    const a = reading.snapshots[0].year;
+    const b = reading.snapshots[reading.snapshots.length - 1].snapshot_end;
+    const x = 78 + ((snap.year - a) / Math.max(1, b - a)) * (720 - 78 - 8);
+    heat.setAttribute("x1", x.toFixed(1));
+    heat.setAttribute("x2", x.toFixed(1));
+  }
+}
+
+function drawCharts(ui, reading, index) {
+  const snaps = reading.snapshots;
+  const means = snaps.map((s) => s.interplay.mean_value).filter((v) => v != null && isFinite(v));
+  const y0 = Math.min(0, ...means);
+  const y1 = Math.max(0, ...means);
+  const padY = Math.max(1, (y1 - y0) * 0.08);
+  const min = y0 - padY;
+  const max = y1 + padY;
+  const W = 720;
+  const H = 168;
+  const L = 36;
+  const R = 8;
+  const T = 12;
+  const B = 22;
+  const X = (year) => xOf(year, reading, L, W - R);
+  const Y = (v) => T + (1 - (v - min) / (max - min)) * (H - T - B);
+  let d = "";
+  let pen = false;
+  snaps.forEach((s, i) => {
+    const v = s.interplay.mean_value;
+    const broken = i && s.year > snaps[i - 1].snapshot_end + 1;
+    if (v == null || broken) { pen = false; return; }
+    d += (pen ? "L" : "M") + X(s.year).toFixed(1) + "," + Y(v).toFixed(1);
+    pen = true;
+  });
+  const zero = Y(0);
+  const x0 = X(snaps[index].year);
+  ui.line.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Mean node value over time">
+    <line x1="${L}" y1="${zero.toFixed(1)}" x2="${W - R}" y2="${zero.toFixed(1)}" stroke="rgba(23,28,22,.25)" stroke-dasharray="3 4"/>
+    <path d="${d}" fill="none" stroke="#1B2A33" stroke-width="2" stroke-linejoin="round"/>
+    <line class="ph" x1="${x0}" y1="${T}" x2="${x0}" y2="${H - B}" stroke="#C84C3E" stroke-width="1.5"/>
+    <text x="4" y="${Y(max).toFixed(1)}" font-size="11" font-family="ui-monospace,Consolas,monospace" fill="#6B7480">${fmt(max)}</text>
+    <text x="4" y="${(H - 6)}" font-size="11" font-family="ui-monospace,Consolas,monospace" fill="#6B7480">${snaps[0].year}</text>
+    <text x="${W - 48}" y="${(H - 6)}" font-size="11" font-family="ui-monospace,Consolas,monospace" fill="#6B7480">${snaps[snaps.length - 1].year}</text>
+  </svg>`;
+
+  const rowH = 18;
+  const labelW = 78;
+  const top = 4;
+  const heatH = top + NODES().length * rowH + 8;
+  const a = snaps[0].year;
+  const b = snaps[snaps.length - 1].snapshot_end;
+  const span = Math.max(1, b - a);
+  let cells = "";
+  snaps.forEach((s) => {
+    const x = labelW + ((s.year - a) / span) * (W - labelW - 8);
+    const w = Math.max(1.2, ((s.snapshot_end - s.year + 1) / span) * (W - labelW - 8));
+    s.nodes.forEach((node, ni) => {
+      const y = top + ni * rowH;
+      cells += `<rect x="${x.toFixed(2)}" y="${y}" width="${w.toFixed(2)}" height="${rowH - 2}" fill="${colourOf(node.value)}"><title>${esc(node.node)} ${esc(s.label)} ${node.value == null ? "missing" : fmt(node.value)}</title></rect>`;
+    });
+  });
+  const hx = (labelW + ((snaps[index].year - a) / span) * (W - labelW - 8)).toFixed(1);
+  const labels = NODES().map((name, i) => `<text x="0" y="${top + i * rowH + 13}" font-size="11" font-family="ui-monospace,Consolas,monospace" fill="#1B2A33">${name}</text>`).join("");
+  ui.heat.innerHTML = `<svg viewBox="0 0 ${W} ${heatH}" width="100%" role="img" aria-label="Eight functions across the snapshots">
+    ${labels}${cells}
+    <line class="ph" x1="${hx}" y1="0" x2="${hx}" y2="${heatH}" stroke="#C84C3E" stroke-width="1.4"/>
+  </svg>`;
+}
+
+function NODES() { return NL.NODES; }
+
+function readSubject(name) {
+  if (state.readings[name]) return state.readings[name];
+  const pack = state.subjects[name];
+  const reading = NL.interpret(pack.rows, NL.recordOptions(pack.published, CFG.junoLabel));
+  state.readings[name] = reading;
+  return reading;
+}
+
+function selectNation(name) {
+  const reading = readSubject(name);
+  if (!reading.ok) {
+    $("journey").innerHTML = `<div class="problems"><h3>This subject could not be read</h3><ul>${reading.errors.map((e) => `<li>${esc(e.message)}</li>`).join("")}</ul></div>`;
     return;
   }
-  const items = jar.map((e, i) => `
-    <div class="jar-item">
-      <span class="ji-ny">${e.nation} · <em>${e.year}</em></span>
-      <span class="ji-z ${e.zMean != null && e.zMean < 0 ? "neg" : ""}">Z̄ ${fmtZ(e.zMean)}</span>
-      <button type="button" class="btn ghost" style="min-height:38px;padding:6px 14px;font-size:13px"
-        data-dl="${i}">Numbers CSV</button>
-    </div>`).join("");
-  const byNation = {};
-  jar.forEach((e) => (byNation[e.nation] ||= []).push(e));
-  const ribbons = Object.entries(byNation)
-    .filter(([, es]) => es.filter((x) => x.zMean != null).length >= 2)
-    .map(([n, es]) => `<div class="ribbon"><h4>${n} — the ribbon so far</h4>${ribbonSVG(es)}</div>`).join("");
-  zone.innerHTML = `<div class="jar-list">${items}</div>${ribbons}`;
-  zone.querySelectorAll("[data-dl]").forEach((b) =>
-    b.addEventListener("click", () => downloadCsv(jar[+b.dataset.dl])));
+  $("nation-select").value = name;
+  const first = reading.snapshots[0];
+  const last = reading.snapshots[reading.snapshots.length - 1];
+  noteRequest({
+    route: "nation run-on-empty",
+    entity_name: name,
+    entity_type: "nation",
+    snapshot_years: 1,
+    start_year: first.year,
+    snapshot_count: reading.snapshots.length,
+    span_end: last.snapshot_end
+  });
+  return mountJourney($("journey"), reading, {
+    onIndex: (snap) => {
+      const hash = "#" + reading.subject.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + snap.year;
+      if (location.hash !== hash) history.replaceState(null, "", hash);
+    }
+  });
 }
 
-/* ---------- downloads ---------- */
-function downloadText(name, text, type = "text/plain") {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([text], { type }));
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-}
-function longCsv(e) {
-  const head = "nation,year,session,receipt,model,model_version,node,vital,score,tier,note";
-  const lines = [];
-  e.rows.forEach((r) => VITALS.forEach((v) => {
-    lines.push([e.nation, e.year, e.session, e.receipt, e.model, e.version, r.node, v,
-      r.scores[v], r.tier, `"${r.note.replace(/"/g, '""')}"`].join(","));
-  }));
-  return head + "\n" + lines.join("\n");
-}
-const downloadCsv = (e) =>
-  downloadText(`${e.nation.replace(/\W+/g, "_")}_${e.year}_${e.session}.csv`, longCsv(e), "text/csv");
-
-/* ---------- the card ---------- */
-const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-
-function renderCard(e) {
-  const z = meanZ(e.rows);
-  const motifHtml = e.motifs.map((m) => `
-    <div class="motif"><span class="dot"></span><span><span class="m-name">${esc(m.name)}</span>
-      ${m.fact ? `<span class="m-fact"> — ${esc(m.fact)}</span>` : ""}</span></div>`).join("");
-  const tableRows = e.rows.map((r) => {
-    const zr = zOf(r.scores);
-    return `<tr><td style="font-weight:600">${r.node}</td>
-      ${VITALS.map((v) => `<td class="s">${r.scores[v]}</td>`).join("")}
-      <td class="t">${r.tier}</td>
-      <td class="s" style="${zr != null && zr < 0 ? "color:#c92c50" : ""}">${fmtZ(zr)}</td>
-      <td class="n">${esc(r.note)}</td></tr>`;
-  }).join("");
-  const sealZ = z == null
-    ? `<div class="zseal void"><span class="z">NA</span><span class="zlab">undeclared</span></div>`
-    : `<div class="zseal"><span class="z">${fmtZ(z)}</span><span class="zlab">mean Z</span></div>`;
-  document.getElementById("card-zone").innerHTML = `
-  <article class="cookie" id="cookie">
-    <div class="cookie-head">
-      <p class="ny">${esc(e.nation)} · <span class="yr">${e.year}</span></p>
-      <p class="meta">${esc(e.model)} ${esc(e.version)}<br>${e.utc} UTC<br>receipt ${e.receipt}</p>
-    </div>
-    <hr class="tear">
-    <div class="slip">
-      <p class="fortune">“${esc(e.read)}”</p>
-      <div class="motifs">${motifHtml}</div>
-      <div class="slip-foot">
-        <p class="sig">SESSION ${e.session} · sha256 ${e.hash.slice(0, 16)}…<br>
-          What one model said under one instrument on one day. Check the footnotes; argue.</p>
-        ${sealZ}
-      </div>
-    </div>
-    <hr class="tear">
-    <div class="ledger">
-      <h3>The ledger — we get the numbers</h3>
-      <div class="ledger-grid">
-        <div class="radar-box">${radarSVG(e.rows)}
-          <div class="zline"><span>Z̄ = mean (A·C)·(K−S)</span>
-            <span class="zv ${z != null && z < 0 ? "neg" : ""}">${z == null ? "void" : fmtZ(z)}</span></div>
-        </div>
-        <div style="overflow-x:auto">
-          <table class="scores">
-            <thead><tr><th>Paladin</th><th>C</th><th>K</th><th>A</th><th>S</th><th>tier</th><th>Z</th><th>evidence</th></tr></thead>
-            <tbody>${tableRows}</tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-    <div class="cookie-actions">
-      <button type="button" class="btn" id="dl-csv">Download the numbers (CSV)</button>
-      <button type="button" class="btn ghost" id="dl-json">Download the cookie (JSON)</button>
-    </div>
-  </article>`;
-  document.getElementById("dl-csv").addEventListener("click", () => downloadCsv(e));
-  document.getElementById("dl-json").addEventListener("click", () =>
-    downloadText(`${e.receipt}.json`, JSON.stringify(e, null, 2), "application/json"));
-  document.getElementById("cookie").scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-/* ---------- wiring ---------- */
-const $ = (id) => document.getElementById(id);
-const state = { session: null, nation: null, year: null, prompt: null };
-
-const newSession = () => {
-  const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  return Array.from(crypto.getRandomValues(new Uint8Array(6))).map((b) => abc[b % abc.length]).join("");
-};
-
-function fillNations() {
-  const sel = $("nation");
-  sel.innerHTML = `<option value="" selected disabled>Choose…</option>` +
-    NATIONS.map((n) => `<option>${n}</option>`).join("");
-}
-
-function draw(random) {
-  let nation = $("nation").value, year = $("year").value.trim();
-  if (random || !nation || !/^\d{4}$/.test(year) || +year < YEAR_MIN || +year > YEAR_MAX) {
-    nation = NATIONS[Math.floor(Math.random() * NATIONS.length)];
-    year = String(YEAR_MIN + Math.floor(Math.random() * (YEAR_MAX - YEAR_MIN + 1)));
-    $("nation").value = nation; $("year").value = year;
+function bootRecord(payload) {
+  state.subjects = payload.subjects;
+  let min = Infinity;
+  let max = -Infinity;
+  Object.keys(payload.subjects).forEach((name) => {
+    Object.keys(payload.subjects[name].published).forEach((key) => {
+      const v = payload.subjects[name].published[key];
+      if (typeof v === "number" && isFinite(v)) { min = Math.min(min, v); max = Math.max(max, v); }
+    });
+  });
+  if (isFinite(min) && isFinite(max)) state.colour = { min: min, max: max };
+  const names = NL.sortedSubjects(payload.subjects);
+  $("nation-select").innerHTML = names.map((n) => `<option>${esc(n)}</option>`).join("");
+  const hints = $("juno-nations");
+  if (hints) hints.innerHTML = names.map((n) => `<option value="${esc(n)}"></option>`).join("");
+  $("record-source").innerHTML = `Scores from <a href="${esc(CFG.junoFile)}">${esc(CFG.junoLabel)}</a>. This view uses that file only.`;
+  let name = names.includes("Russia") ? "Russia" : names[0];
+  let year = null;
+  const hash = decodeURIComponent(location.hash.replace(/^#/, ""));
+  const m = /^([a-z0-9-]+)-(\d{3,4})$/.exec(hash);
+  if (m) {
+    const found = names.find((n) => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") === m[1]);
+    if (found) { name = found; year = Number(m[2]); }
   }
-  state.session = newSession();
-  state.nation = nation; state.year = +year;
-  state.prompt = buildPrompt(nation, year, state.session);
-  $("session-code").textContent = state.session;
-  $("session-chip").hidden = false;
-  $("prompt-view").textContent = state.prompt;
-  $("prompt-details").hidden = false;
-  $("btn-copy").disabled = false;
-  $("btn-check").disabled = false;
-  $("btn-file").disabled = false;
-  $("card-zone").innerHTML = "";
-  $("verdict").innerHTML = "";
-  $("raw").value = "";
-}
-
-async function copyPrompt() {
-  if (!state.prompt) return;
-  try {
-    await navigator.clipboard.writeText(state.prompt);
-    $("btn-copy").textContent = "Copied";
-    setTimeout(() => ($("btn-copy").textContent = "Copy prompt"), 1500);
-  } catch {
-    $("prompt-details").open = true;
+  const view = selectNation(name);
+  if (year != null && view) {
+    const at = readSubject(name).snapshots.findIndex((s) => s.year === year);
+    if (at >= 0) view.show(at);
   }
 }
 
-function verdictHtml(problems, warnings) {
-  let h = "";
-  if (problems.length)
-    h += `<div class="problems" role="alert"><h3>Not yet — ${problems.length} structural ${problems.length === 1 ? "problem" : "problems"}</h3><ul>${problems.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>`;
-  if (warnings.length)
-    h += `<div class="warnings"><h3>Review notes</h3><ul>${warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>`;
-  return h;
+function problems(el, list) {
+  if (!list || !list.length) { el.innerHTML = ""; return; }
+  el.innerHTML = `<div class="problems" role="alert"><ul>${list.map((e) => `<li>${esc(e.message || e)}</li>`).join("")}</ul></div>`;
 }
 
-async function file(checkOnly) {
-  const v = $("verdict");
-  const fieldProblems = [];
-  if (!state.prompt) fieldProblems.push("Draw a prompt first.");
-  if ($("model").value.trim().length < 2 || !$("version").value.trim())
-    fieldProblems.push("Name the actual model and its version.");
-  if (!$("fresh").checked) fieldProblems.push("Fresh, memory-free chat attestation is required.");
-  const raw = $("raw").value;
-  if (raw.trim().length < 50) fieldProblems.push("Paste the model's whole reply.");
-  if (fieldProblems.length) { v.innerHTML = verdictHtml(fieldProblems, []); return; }
-  const res = validateReply(raw, state.session);
-  if (checkOnly || !res.ok) { v.innerHTML = verdictHtml(res.problems, res.warnings); return; }
-  const hashBuf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
-  const hash = Array.from(new Uint8Array(hashBuf)).map((b) => b.toString(16).padStart(2, "0")).join("");
-  const e = {
-    receipt: "CF-" + hash.slice(0, 8).toUpperCase(),
-    utc: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
-    nation: state.nation, year: state.year, session: state.session,
-    model: $("model").value.trim(), version: $("version").value.trim(),
-    hash, rows: res.rows, motifs: res.motifs, read: res.read, zMean: meanZ(res.rows),
-    warnings: res.warnings
+function identifierOf(id, country, sector) {
+  const parts = [id, country, sector].map((s) => String(s || "").trim()).filter(Boolean);
+  return parts.length ? parts.join("; ") : "none supplied";
+}
+
+function wireCount(prefix, yearMin, yearMax) {
+  const preview = $(prefix + "-preview");
+  const refresh = () => {
+    const scale = Number($(prefix + "-scale").value);
+    const start = Number($(prefix + "-start").value);
+    const count = Number($(prefix + "-count").value);
+    const fit = PR.maxFit(start, scale, yearMin, yearMax);
+    const cap = CFG.maxSnapshots == null ? fit : Math.min(fit, CFG.maxSnapshots);
+    $(prefix + "-count").max = String(Math.max(CFG.minSnapshots, cap));
+    const plan = PR.planSnapshots({
+      startYear: start, count: count, snapshotYears: scale,
+      yearMin: yearMin, yearMax: yearMax, minSnapshots: CFG.minSnapshots, maxSnapshots: CFG.maxSnapshots
+    });
+    if (!plan.ok) {
+      preview.textContent = plan.errors.map((e) => e.message).join(" ");
+      return null;
+    }
+    const batches = Math.ceil(plan.snapshots.length / CFG.promptBatch);
+    const head = plan.snapshots.slice(0, 3).map((s) => s.label).join(", ");
+    const tail = plan.snapshots[plan.snapshots.length - 1].label;
+    preview.textContent = plan.snapshots.length > 4
+      ? head + ", … " + tail + ". " + plan.count + " snapshots, " + batches + (batches === 1 ? " prompt." : " prompts of up to 10.")
+      : plan.snapshots.map((s) => s.label).join(", ") + ". " + batches + " prompt.";
+    return plan;
   };
-  const jar = loadJar();
-  if (!jar.some((x) => x.hash === hash)) { jar.unshift(e); saveJar(jar); }
-  v.innerHTML = verdictHtml([], res.warnings);
-  renderCard(e);
-  renderJar();
+  [prefix + "-scale", prefix + "-start", prefix + "-count"].forEach((id) => $(id).addEventListener("input", refresh));
+  refresh();
+  return refresh;
 }
 
-fillNations();
-renderJar();
-$("btn-random").addEventListener("click", () => draw(true));
-$("btn-draw").addEventListener("click", () => draw(false));
-$("btn-copy").addEventListener("click", copyPrompt);
-$("btn-check").addEventListener("click", () => file(true));
-$("btn-file").addEventListener("click", () => file(false));
+function renderPromptSet(box, built) {
+  box.innerHTML = built.prompts.map((prompt) => `
+    <details class="prompt-box" ${prompt.index === 0 ? "open" : ""}>
+      <summary>Prompt ${prompt.index + 1} of ${prompt.total}: ${esc(prompt.snapshots[0].label)} to ${esc(prompt.snapshots[prompt.snapshots.length - 1].label)}</summary>
+      <div class="btn-row"><button type="button" class="btn btn-secondary" data-copy="${prompt.index}">Copy prompt</button></div>
+      <pre class="prompt-view" id="prompt-text-${box.id}-${prompt.index}">${esc(prompt.text)}</pre>
+      <label class="f"><span class="lab">Paste the reply</span>
+        <textarea class="code" data-paste="${prompt.index}" placeholder="CSV, or CSV and run record."></textarea>
+      </label>
+      <div data-err="${prompt.index}"></div>
+    </details>`).join("");
+  box.querySelectorAll("[data-copy]").forEach((btn) => btn.addEventListener("click", async () => {
+    const text = built.prompts[Number(btn.dataset.copy)].text;
+    try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; }
+    catch { btn.textContent = "Select the prompt and copy"; }
+    setTimeout(() => { btn.textContent = "Copy prompt"; }, 1500);
+  }));
+}
+
+function watchPastes(box, built, readingEl, errEl, meta) {
+  const got = built.prompts.map(() => null);
+  const models = built.prompts.map(() => null);
+  const records = built.prompts.map(() => null);
+  const check = () => {
+    let waiting = false;
+    built.prompts.forEach((prompt, i) => {
+      const area = box.querySelector(`[data-paste="${i}"]`);
+      const slot = box.querySelector(`[data-err="${i}"]`);
+      if (!area.value.trim()) { got[i] = null; waiting = true; slot.innerHTML = ""; return; }
+      const parsed = PR.parseReply(area.value);
+      if (!parsed.ok) { got[i] = null; waiting = true; problems(slot, parsed.errors); return; }
+      const part = PR.stitchSnapshots([parsed.rows], { snapshots: prompt.snapshots });
+      if (!part.ok) { got[i] = null; waiting = true; problems(slot, part.errors); return; }
+      got[i] = parsed.rows;
+      models[i] = parsed.model;
+      records[i] = parsed.runRecord;
+      slot.innerHTML = "";
+    });
+    if (waiting || got.some((g) => !g)) { readingEl.innerHTML = ""; return; }
+    const whole = PR.stitchSnapshots(got, built.plan);
+    if (!whole.ok) { problems(errEl, whole.errors); return; }
+    errEl.innerHTML = "";
+    const named = models.filter(Boolean);
+    const unique = [...new Set(named)];
+    const typed = meta.modelField.value.trim();
+    const model = unique.length ? unique.join("; ") : typed || "not named";
+    const reading = NL.interpret(whole.rows, {
+      gaps: "reject",
+      enforceWindow: true,
+      yearMin: meta.yearMin,
+      yearMax: meta.yearMax,
+      minSnapshots: CFG.minSnapshots,
+      maxSnapshots: CFG.maxSnapshots,
+      requireAllNodes: true,
+      integerScores: true,
+      valueMode: "computed",
+      origin: meta.origin,
+      sourceLabel: "Visitor-supplied scores. Model: " + model + "."
+    });
+    if (!reading.ok) { problems(errEl, reading.errors); return; }
+    if (reading.subject.toLowerCase() !== meta.subject.toLowerCase()) {
+      problems(errEl, [{ message: "The reply names " + reading.subject + ". The prompt asked for " + meta.subject + ". The page has not merged them." }]);
+      return;
+    }
+    const kept = records.filter(Boolean).map(esc).join("<hr>");
+    readingEl.innerHTML = `
+      <p class="banner">Visitor-supplied scores for ${esc(meta.subject)}. Model: ${esc(model)}. ${esc(meta.apart)}</p>
+      <div class="visitor-journey"></div>
+      ${kept ? `<details class="prompt-box"><summary>Run record</summary><pre class="prompt-view">${kept}</pre></details>` : ""}`;
+    mountJourney(readingEl.querySelector(".visitor-journey"), reading);
+  };
+  box.querySelectorAll("[data-paste]").forEach((area) => area.addEventListener("input", check));
+}
+
+function generate(prefix, meta) {
+  const errEl = $(prefix + "-error");
+  const sources = $(prefix + "-sources").value.trim();
+  if (!sources) {
+    problems(errEl, [{ message: "Add a public source list before writing the prompt. The scorer stops when that list is missing." }]);
+    return;
+  }
+  if (!state.template) {
+    problems(errEl, [{ message: "The scorer template did not load. Nothing has been substituted." }]);
+    return;
+  }
+  const plan = PR.planSnapshots({
+    startYear: Number($(prefix + "-start").value),
+    count: Number($(prefix + "-count").value),
+    snapshotYears: Number($(prefix + "-scale").value),
+    yearMin: meta.yearMin,
+    yearMax: meta.yearMax,
+    minSnapshots: CFG.minSnapshots,
+    maxSnapshots: CFG.maxSnapshots
+  });
+  if (!plan.ok) { problems(errEl, plan.errors); return; }
+  const batches = Math.ceil(plan.snapshots.length / CFG.promptBatch);
+  const built = PR.buildPrompts({
+    template: state.template,
+    templateVersion: CFG.templateVersion,
+    plan: plan,
+    sessions: Array.from({ length: batches }, sessionCode),
+    batchSize: CFG.promptBatch,
+    subject: meta.subject,
+    subjectType: meta.subjectType,
+    identifier: meta.identifier,
+    question: $(prefix + "-question").value.trim() || CFG.defaultQuestion,
+    protocolRef: CFG.protocolRef,
+    publicSources: sources,
+    gloss: meta.gloss || ""
+  });
+  if (!built.ok) { problems(errEl, built.errors); return; }
+  errEl.innerHTML = "";
+  noteRequest({
+    route: meta.route,
+    entity_name: meta.subject,
+    entity_type: meta.entityType,
+    country: meta.country || null,
+    sector: meta.sector || null,
+    snapshot_years: plan.snapshotYears,
+    start_year: plan.snapshots[0].year,
+    snapshot_count: plan.count,
+    span_end: plan.snapshots[plan.snapshots.length - 1].snapshot_end
+  });
+  const box = $(prefix + "-prompts");
+  renderPromptSet(box, built);
+  watchPastes(box, built, $(prefix + "-reading"), errEl, {
+    subject: meta.subject,
+    modelField: $(prefix + "-model"),
+    yearMin: meta.yearMin,
+    yearMax: meta.yearMax,
+    origin: meta.origin,
+    apart: meta.apart
+  });
+}
+
+function setupScoreForms() {
+  $("score-question").value = CFG.defaultQuestion;
+  $("org-question").value = CFG.defaultQuestion;
+  $("score-sources").value = CFG.sourceDefaults.Nation;
+  $("org-sources").value = CFG.sourceDefaults.Corporation;
+  $("score-start").value = "2001";
+  $("org-start").value = "1970";
+  $("score-count").value = "10";
+  $("org-count").value = "10";
+  const refreshScore = wireCount("score", CFG.nationYearMin, CFG.nationYearMax);
+  const refreshOrg = wireCount("org", CFG.orgYearMin, CFG.orgYearMax);
+  $("org-type").addEventListener("change", () => {
+    if (!state.sourceDirty.org) {
+      $("org-sources").value = CFG.sourceDefaults[$("org-type").value] || "";
+      refreshOrg();
+    }
+  });
+  $("score-sources").addEventListener("input", () => { state.sourceDirty.score = true; });
+  $("org-sources").addEventListener("input", () => { state.sourceDirty.org = true; });
+  $("btn-score").addEventListener("click", () => {
+    const name = PR.sanitiseSubject($("score-nation").value);
+    if (!name) { problems($("score-error"), [{ message: "Name the nation." }]); return; }
+    $("score-nation").value = name;
+    refreshScore();
+    generate("score", {
+      subject: name,
+      subjectType: "Nation",
+      entityType: "nation",
+      identifier: identifierOf($("score-id").value, "", ""),
+      route: "nation prompt",
+      yearMin: CFG.nationYearMin,
+      yearMax: CFG.nationYearMax,
+      origin: "model",
+      apart: "Not from the JUNO v3 record, and not mixed with it.",
+      gloss: ""
+    });
+  });
+  $("btn-org").addEventListener("click", () => {
+    const name = PR.sanitiseSubject($("org-name").value);
+    $("org-name").value = name;
+    const type = $("org-type").value;
+    if (!name) { problems($("org-error"), [{ message: "Name the organisation." }]); return; }
+    refreshOrg();
+    generate("org", {
+      subject: name,
+      subjectType: type,
+      entityType: type,
+      identifier: identifierOf($("org-id").value, $("org-country").value, $("org-sector").value),
+      country: $("org-country").value.trim(),
+      sector: $("org-sector").value.trim(),
+      route: "organisation prompt",
+      yearMin: CFG.orgYearMin,
+      yearMax: CFG.orgYearMax,
+      origin: "model",
+      apart: "Not from the JUNO v3 record, and not mixed with it.",
+      gloss: CFG.orgGlosses[type] || ""
+    });
+  });
+}
+
+function setupUpload() {
+  $("btn-template").addEventListener("click", () => {
+    const blob = new Blob([PR.templateCsv()], { type: "text/csv" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "nations-lens-template.csv";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  $("upload-file").addEventListener("change", () => {
+    const file = $("upload-file").files && $("upload-file").files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => { $("upload-paste").value = String(reader.result || ""); };
+    reader.readAsText(file);
+  });
+  $("btn-upload").addEventListener("click", () => {
+    const errEl = $("upload-error");
+    const parsed = PR.parseReply($("upload-paste").value);
+    if (!parsed.ok) { problems(errEl, parsed.errors); return; }
+    const type = $("upload-type").value;
+    const nation = type === "nation";
+    const reading = NL.interpret(parsed.rows, {
+      gaps: "reject",
+      enforceWindow: true,
+      yearMin: nation ? CFG.nationYearMin : CFG.orgYearMin,
+      yearMax: nation ? CFG.nationYearMax : CFG.orgYearMax,
+      minSnapshots: CFG.minSnapshots,
+      maxSnapshots: CFG.maxSnapshots,
+      requireAllNodes: true,
+      integerScores: true,
+      valueMode: "computed",
+      origin: "upload",
+      sourceLabel: "Visitor-supplied scores from your file."
+    });
+    if (!reading.ok) { problems(errEl, reading.errors); return; }
+    errEl.innerHTML = "";
+    const first = reading.snapshots[0];
+    const last = reading.snapshots[reading.snapshots.length - 1];
+    noteRequest({
+      route: "own scores upload",
+      entity_name: reading.subject,
+      entity_type: type === "nation" ? "nation" : type,
+      snapshot_years: reading.snapshot_years,
+      start_year: first.year,
+      snapshot_count: reading.snapshots.length,
+      span_end: last.snapshot_end
+    });
+    const model = parsed.model || $("upload-model").value.trim() || "not named";
+    $("upload-reading").innerHTML = `
+      <p class="banner">Visitor-supplied scores for ${esc(reading.subject)}. Model: ${esc(model)}. Not from the JUNO v3 record, and not mixed with it.</p>
+      <div class="visitor-journey"></div>
+      ${parsed.runRecord ? `<details class="prompt-box"><summary>Run record</summary><pre class="prompt-view">${esc(parsed.runRecord)}</pre></details>` : ""}`;
+    mountJourney($("upload-reading").querySelector(".visitor-journey"), reading);
+  });
+}
+
+async function boot() {
+  setupScoreForms();
+  setupUpload();
+  $("btn-surprise").addEventListener("click", () => {
+    const names = Object.keys(state.subjects || {});
+    if (!names.length) return;
+    let pick = names[Math.floor(Math.random() * names.length)];
+    if (pick === $("nation-select").value && names.length > 1) {
+      pick = names[(names.indexOf(pick) + 1) % names.length];
+    }
+    selectNation(pick);
+  });
+  $("nation-select").addEventListener("change", () => {
+    selectNation($("nation-select").value);
+  });
+  try {
+    const [csvRes, templateRes] = await Promise.all([
+      fetch(CFG.junoFile),
+      fetch(CFG.templateFile)
+    ]);
+    if (!templateRes.ok) throw new Error("template");
+    state.template = await templateRes.text();
+    if (!csvRes.ok) throw new Error("record");
+    const csv = await csvRes.text();
+    bootRecord(NL.junoCsvToRows(csv));
+  } catch (e) {
+    if (!state.template) {
+      $("journey").innerHTML = `<div class="problems"><h3>The page could not load</h3><ul><li>The record file or the scorer template did not load. Nothing has been substituted.</li></ul></div>`;
+    } else if (e && e.message === "record") {
+      $("journey").innerHTML = `<div class="problems"><h3>The record did not load</h3><ul><li>JUNO v3 could not be read. You can still score a subject below. Nothing has been substituted.</li></ul></div>`;
+    } else {
+      $("journey").innerHTML = `<div class="problems"><h3>The record could not be read</h3><ul><li>${esc(e.message || "Unknown error")}</li></ul></div>`;
+    }
+  }
+}
+
+boot();

@@ -3,643 +3,210 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CAMS Nations Lens | One Nation. One Year. One Fortune.</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23b0c6b3'/%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%23171c16' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23c92c50'/%3E%3C/svg%3E">
-<meta name="description" content="Crack a cookie: an independent evidence-gated reading of one nation in one year, 1900–2010. We get the numbers. You get the fortune.">
+<title>CAMS Nations Lens | Neural Nations</title>
+<meta name="description" content="Pick a nation. The page reads the JUNO v3 scores and writes how the eight functions lead, lag, strain and recover.">
 <meta name="author" content="Kari McKern">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://neuralnations.org/nations-lens">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://neuralnations.org/nations-lens">
 <meta property="og:site_name" content="Neural Nations">
-<meta property="og:title" content="CAMS Nations Lens | One Nation. One Year. One Fortune.">
-<meta property="og:description" content="Draw a nation and a year, take the prompt to any AI, bring back the reply. The page checks the numbers; you keep the fortune cookie.">
+<meta property="og:locale" content="en_AU">
+<meta property="og:title" content="CAMS Nations Lens">
+<meta property="og:description" content="Pick a nation. The page reads the JUNO v3 scores and writes how the eight functions lead, lag, strain and recover.">
 <meta property="og:image" content="https://neuralnations.org/og-image.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
 <style>
-  :root{
-    --paper:#b0c6b3;
-    --paper-deep:#a3bba6;
-    --slip:#e9efe6;
-    --slip-edge:#d7e0d2;
-    --ink:#171c16;
-    --ink-2:#2c332b;
-    --ink-3:#55604f;
-    --line:rgba(23,28,22,.22);
-    --line-soft:rgba(23,28,22,.12);
-    --seal:#c92c50;
-    --seal-deep:#a3203f;
-    --grid:rgba(23,28,22,.055);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--paper);
-    color:var(--ink);
-    font-family:"Archivo",system-ui,sans-serif;
-    font-size:16px;line-height:1.6;
-    min-height:100dvh;
-    background-image:
-      repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 96px),
-      repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 96px);
-  }
-  ::selection{background:var(--ink);color:var(--paper)}
-  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
-  .serif{font-family:"Newsreader",Georgia,serif}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-  button{cursor:pointer;font:inherit}
-  :focus-visible{outline:2px solid var(--seal);outline-offset:3px}
-
-  /* hand-drawn underline */
-  .hu{position:relative;text-decoration:none;white-space:nowrap}
-  .hu::after{content:"";position:absolute;left:-4%;bottom:-.08em;width:108%;height:.09em;
-    background:var(--ink);transform:skewX(-14deg) rotate(-.6deg)}
-  .hu.v2::after{width:104%;left:-1%;transform:skewX(9deg) rotate(.4deg)}
-  .hu.v3::after{width:111%;left:-6%;transform:skewX(-24deg) rotate(-.9deg)}
-  .hu.seal::after{background:var(--seal)}
-
-  header.site{
-    position:static;z-index:30;
-    background:color-mix(in oklab,var(--paper) 88%,transparent);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);
-  }
-  header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-  .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
-  .brand .mark{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:13px;
-    border:1.5px solid var(--ink);padding:2px 7px;border-radius:999px;letter-spacing:.06em}
-  .brand .name{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:600;font-size:19px}
-  nav.top{display:flex;gap:4px}
-  nav.top a{
-    color:var(--ink-2);text-decoration:none;font-size:14px;font-weight:600;
-    padding:8px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
-  nav.top a:hover{background:rgba(23,28,22,.07)}
-
-  /* hero */
-  .hero{padding:72px 0 40px}
-  .hero .kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.18em;
-    text-transform:uppercase;color:var(--ink-3)}
-  .hero h1{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:clamp(38px,6.2vw,68px);
-    line-height:1.06;letter-spacing:-.01em;margin-top:14px;max-width:16ch}
-  .hero h1 em{font-style:italic}
-  .hero p.deal{margin-top:22px;max-width:52ch;font-size:18px;color:var(--ink-2)}
-  .hero p.deal strong{color:var(--ink)}
-  .hero p.deal + p.deal{margin-top:14px}
-  .hero .cta{margin-top:26px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  .hero .cta .btn{text-decoration:none}
-  .hero .cta-note{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--ink-3)}
-  ol.steps{margin:16px 0 0;padding-left:22px;max-width:62ch;color:var(--ink-2)}
-  ol.steps li{margin-bottom:8px}
-  ol.steps strong{color:var(--ink)}
-  .prose{max-width:66ch;margin-top:22px;color:var(--ink-2)}
-  .prose p{margin-bottom:14px}
-  .prose strong{color:var(--ink)}
-  #balcony,#jar{margin-top:20px}
-  .closing{margin-top:30px;font-family:"Newsreader",Georgia,serif;font-size:21px;line-height:1.45;color:var(--ink)}
-
-  section{padding:34px 0}
-  .sec-label{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.18em;
-    text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
-  h2{font-family:"Newsreader",Georgia,serif;font-weight:550;font-size:clamp(26px,3.4vw,36px);line-height:1.15}
-  .sec-sub{color:var(--ink-2);max-width:60ch;margin-top:8px}
-
-  /* crack panel */
-  .crack-grid{display:grid;gap:28px;margin-top:24px}
-  @media(min-width:900px){.crack-grid{grid-template-columns:5fr 7fr;align-items:start}}
-  .panel{background:var(--slip);border:1px solid var(--line);border-radius:14px;padding:22px}
-  label.f{display:block;margin-bottom:16px}
-  label.f .lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:12px;
-    letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
-  select,input[type=text],textarea{
-    width:100%;background:#f2f5ee;border:1px solid var(--line);border-radius:10px;
-    padding:11px 12px;font:inherit;color:var(--ink);min-height:46px}
-  select:focus,input:focus,textarea:focus{outline:2px solid var(--seal);outline-offset:1px;border-color:transparent}
-  .row2{display:grid;gap:14px}
-  @media(min-width:560px){.row2{grid-template-columns:1fr 1fr}}
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;
-    white-space:nowrap;
-    border-radius:999px;font-weight:600;font-size:15px;min-height:46px;padding:10px 22px;
-    border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);
-    transition:transform .16s ease-out,background .16s ease-out}
-  .btn:hover{transform:translateY(-1px)}
-  .btn:active{transform:translateY(0) scale(.98)}
-  .btn.ghost{background:transparent;color:var(--ink)}
-  .btn.ghost:hover{background:rgba(23,28,22,.07)}
-  .btn.seal{background:var(--seal);border-color:var(--seal);color:#fdf3f0}
-  .btn.seal:hover{background:var(--seal-deep)}
-  .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
-  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-  .hint{font-size:13.5px;color:var(--ink-3);margin-top:10px}
-  .session-chip{display:inline-flex;align-items:center;gap:8px;margin-top:14px;
-    font-family:"IBM Plex Mono",monospace;font-size:13px;border:1px dashed var(--line);
-    padding:7px 12px;border-radius:8px;color:var(--ink-2)}
-  .session-chip[hidden]{display:none}
-  textarea.code{font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.55;min-height:280px;resize:vertical}
-  details.draw{ margin-top:14px}
-  details.draw summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--ink-2);
-    min-height:44px;display:inline-flex;align-items:center}
-  .prompt-view{white-space:pre-wrap;font-family:"IBM Plex Mono",monospace;font-size:12px;line-height:1.55;
-    background:#f2f5ee;border:1px solid var(--line);border-radius:10px;padding:14px;
-    max-height:340px;overflow:auto;margin-top:10px}
-
-  /* problems */
-  .problems{margin-top:16px;border-left:3px solid var(--seal);background:#f6e8e5;
-    padding:14px 16px;border-radius:0 10px 10px 0}
-  .problems h3{font-size:15px;color:var(--seal-deep)}
-  .problems ul{margin:8px 0 0 18px;font-size:14px;color:var(--ink-2)}
-  .warnings{margin-top:16px;border-left:3px solid #8a6d1f;background:#f4eedd;
-    padding:14px 16px;border-radius:0 10px 10px 0}
-  .warnings h3{font-size:15px;color:#6d5616}
-  .warnings ul{margin:8px 0 0 18px;font-size:14px;color:var(--ink-2)}
-  .checkline{display:flex;gap:10px;align-items:flex-start;background:#f2f5ee;
-    border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:4px}
-  .checkline input{width:20px;height:20px;margin-top:3px;accent-color:var(--seal)}
-  .checkline span{font-size:14px;color:var(--ink-2)}
-
-  /* ===== the cookie card ===== */
-  #card-zone{margin-top:8px}
-  .cookie{
-    background:var(--slip);border:1px solid var(--line);border-radius:16px;
-    overflow:hidden;margin-top:26px;scroll-margin-top:76px;
-    animation:crack .5s cubic-bezier(.2,.9,.3,1) both}
-  @keyframes crack{from{opacity:0;transform:scale(.95) translateY(14px)}to{opacity:1;transform:none}}
-  .cookie-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
-    gap:8px;padding:22px 26px 14px}
-  .cookie-head .ny{font-family:"Newsreader",Georgia,serif;font-size:clamp(26px,3.6vw,40px);font-weight:550;line-height:1.1}
-  .cookie-head .ny .yr{font-style:italic}
-  .cookie-head .meta{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-3);text-align:right;line-height:1.7}
-  .tear{border:none;border-top:2px dashed var(--line);margin:0 18px}
-  /* slip */
-  .slip{position:relative;padding:30px 30px 26px;background:
-    linear-gradient(180deg,var(--slip) 0%,var(--slip-edge) 140%)}
-  .slip .fortune{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:450;
-    font-size:clamp(20px,2.8vw,27px);line-height:1.42;max-width:34ch}
-  .motifs{margin-top:24px;display:grid;gap:8px}
-  .motif{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;
-    font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-2)}
-  .motif .dot{width:8px;height:8px;border-radius:50%;background:var(--ink);transform:translateY(-1px)}
-  .motif .m-name{font-weight:600;color:var(--ink)}
-  .motif .m-fact{color:var(--ink-3)}
-  .slip-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-top:26px}
-  .slip-foot .sig{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-3);line-height:1.7}
-  .zseal{
-    width:86px;height:86px;border-radius:50%;flex:none;
-    background:var(--seal);color:#fdf3f0;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;transform:rotate(-7deg);
-    box-shadow:0 2px 0 rgba(23,28,22,.35);font-family:"IBM Plex Mono",monospace}
-  .zseal .z{font-size:24px;font-weight:600;line-height:1}
-  .zseal .zlab{font-size:9px;letter-spacing:.14em;margin-top:4px;text-transform:uppercase}
-  .zseal.void{background:var(--ink-3)}
-  /* ledger */
-  .ledger{padding:26px;background:#f2f5ee}
-  .ledger h3{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--ink-3);margin-bottom:16px}
-  .ledger-grid{display:grid;gap:26px}
-  @media(min-width:900px){.ledger-grid{grid-template-columns:340px 1fr;align-items:start}}
-  .radar-box{background:var(--slip);border:1px solid var(--line);border-radius:12px;padding:14px}
-  .vitals{display:grid;gap:10px;margin-top:4px}
-  .vital{display:grid;grid-template-columns:92px 1fr 56px;gap:10px;align-items:center;
-    font-family:"IBM Plex Mono",monospace;font-size:12.5px}
-  .vital .track{height:10px;background:rgba(23,28,22,.1);border-radius:99px;overflow:hidden}
-  .vital .fill{height:100%;background:var(--ink);border-radius:99px;
-    transition:width .5s ease-out}
-  .vital .fill.stress{background:var(--seal)}
-  .vital .val{text-align:right;font-weight:600}
-  .zline{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
-    display:flex;justify-content:space-between;align-items:baseline;
-    font-family:"IBM Plex Mono",monospace;font-size:13px}
-  .zline .zv{font-size:22px;font-weight:600}
-  .zline .zv.neg{color:var(--seal)}
-  table.scores{width:100%;border-collapse:collapse;font-family:"IBM Plex Mono",monospace;font-size:12.5px}
-  table.scores th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);
-    text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
-  table.scores td{padding:7px 8px;border-bottom:1px solid var(--line-soft);vertical-align:top}
-  table.scores td.s{font-weight:600;width:44px}
-  table.scores td.t{width:40px;color:var(--ink-3)}
-  table.scores td.n{color:var(--ink-2);font-size:12px}
-  .cookie-actions{display:flex;flex-wrap:wrap;gap:10px;padding:0 26px 24px;background:#f2f5ee}
-
-  /* deal + jar */
-  .deal-grid{display:grid;gap:22px;margin-top:24px}
-  @media(min-width:860px){.deal-grid{grid-template-columns:1fr 1fr}}
-  .deal-item h3{font-family:"Newsreader",Georgia,serif;font-size:21px;font-weight:600;margin-bottom:8px}
-  .deal-item p{color:var(--ink-2);font-size:15px}
-  .jar-list{display:grid;gap:10px;margin-top:22px}
-  .jar-item{display:flex;flex-wrap:wrap;align-items:center;gap:12px;
-    background:var(--slip);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
-  .jar-item .ji-ny{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:17px}
-  .jar-item .ji-z{font-family:"IBM Plex Mono",monospace;font-size:12px;margin-left:auto}
-  .jar-item .ji-z.neg{color:var(--seal)}
-  .jar-item button{margin-left:0}
-  .ribbon{margin-top:20px;background:var(--slip);border:1px solid var(--line);border-radius:12px;padding:16px}
-  .ribbon h4{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
-  .empty{border:1.5px dashed var(--line);border-radius:12px;padding:28px;text-align:center;
-    color:var(--ink-3);font-size:14.5px;margin-top:22px}
-  footer.site{border-top:1px solid var(--line);margin-top:44px;padding:28px 0 44px}
-  footer.site p{font-size:13.5px;color:var(--ink-3);max-width:70ch}
-  footer.site a{color:var(--ink-2)}
-  @media (prefers-reduced-motion:reduce){
-    *{animation:none!important;transition:none!important}
-    html{scroll-behavior:auto}
-  }
-  @media(max-width:640px){
-    .hero .kicker{font-size:11px;letter-spacing:.13em}
-    .btn-row .btn{flex:1 1 auto}
-    nav.top a{padding:8px 9px;font-size:13px}
-    .slip{padding:22px 18px}
-    .cookie-head{padding:18px 18px 12px}
-    .cookie-actions{padding:0 18px 20px}
-    .ledger{padding:18px}
-  }
-
-  /* ===== house chrome (navbar + mobile drawer), copied verbatim from style.css
-     so this page carries the site nav without inheriting style.css globals ===== */
-/* ── Navigation ──────────────────────────────────────────────── */
-  .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: #D0C4A8;
-      border-bottom: 1px solid #B8AC98;
-      box-shadow: 0 1px 0 rgba(27,42,51,0.04);
-  }
-  
-  .nav-container {
-      max-width: 1480px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 24px;
-      height: 60px;
-      gap: 16px;
-  }
-  
-  /* Logo */
-  .nav-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: #1B2A33;
-      flex-shrink: 0;
-  }
-  .nav-logo-badge {
-      width: 34px;
-      height: 34px;
-      background: #1B2A33;
-      color: #F5F1E4;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75em;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      flex-shrink: 0;
-  }
-  .nav-logo-text {
-      font-size: 1.1em;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: #1B2A33;
-  }
-  
-  /* Centre menu */
-  .nav-menu {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      flex: 1;
-      justify-content: center;
-  }
-  
-  .nav-link {
-      color: #5A6E78;
-      text-decoration: none;
-      padding: 6px 8px;
-      border-radius: 10px;
-      font-size: 0.875em;
-      font-weight: 500;
-      transition: color 0.15s, background 0.15s;
-      white-space: nowrap;
-  }
-  .nav-link:hover  { color: #1B2A33; background: #EDE7D4; }
-  .nav-link.active { color: #1B2A33; font-weight: 600; }
-  
-  /* Dropdown */
-  .nav-dropdown { position: relative; display: flex; align-items: center; }
-  .nav-dropdown-toggle {
-      cursor: pointer; user-select: none;
-      color: #4A5560; padding: 6px 12px; border-radius: 10px;
-      font-size: 0.875em; font-weight: 500; background: none; border: none;
-      transition: color 0.15s, background 0.15s; white-space: nowrap;
-      display: flex; align-items: center; gap: 4px;
-  }
-  .nav-dropdown-toggle:hover,
-  .nav-dropdown:hover .nav-dropdown-toggle { color: #1B2A33; background: rgba(27,42,51,0.06); }
-  
-  .nav-dropdown-menu {
-      display: none;
-      position: absolute;
-      top: calc(100% + 4px);
-      left: 50%;
-      transform: translateX(-50%);
-      background: white;
-      border-radius: 16px;
-      padding: 6px;
-      min-width: 220px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06);
-      z-index: 2000;
-      animation: navDropIn 0.18s cubic-bezier(0.4,0,0.2,1) forwards;
-  }
-  /* Invisible bridge fills the gap so the mouse doesn't lose hover */
-  .nav-dropdown-menu::before {
-      content: '';
-      position: absolute;
-      top: -12px;
-      left: 0;
-      right: 0;
-      height: 12px;
-  }
-  @keyframes navDropIn {
-      from { opacity:0; transform: translateX(-50%) translateY(-6px); }
-      to   { opacity:1; transform: translateX(-50%) translateY(0); }
-  }
-  .nav-dropdown.open .nav-dropdown-menu { display: block; }
-  .nav-dropdown-menu a {
-      display: block; padding: 9px 14px; color: #374151;
-      text-decoration: none; font-size: 0.875em; font-weight: 500;
-      border-radius: 10px; transition: background 0.12s, color 0.12s; white-space: nowrap;
-  }
-  .nav-dropdown-menu a:hover { background: #F0E9D2; color: #2F6F7D; }
-  .nav-dropdown-menu .menu-divider { border: none; border-top: 1px solid #f3f4f6; margin: 4px 0; }
-  
-  /* Right-side action buttons */
-  .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-  }
-  .nav-btn-github {
-      display: flex; align-items: center; gap: 6px;
-      padding: 6px 14px; border-radius: 10px;
-      background: transparent; color: #1B2A33; text-decoration: none;
-      border: 1px solid #DAD2B8;
-      font-size: 0.875em; font-weight: 500; transition: background 0.15s, border-color 0.15s; white-space: nowrap;
-  }
-  .nav-btn-github:hover { background: rgba(27,42,51,0.06); border-color: #1B2A33; }
-  .nav-btn-github svg  { width:15px; height:15px; flex-shrink:0; }
-  
-  .nav-btn-newsletter {
-      display: flex; align-items: center; gap: 6px;
-      padding: 0 16px; height: 34px; border-radius: 10px;
-      background: #1B2A33; color: #F5F1E4; text-decoration: none;
-      font-size: 0.875em; font-weight: 600; transition: background 0.15s; white-space: nowrap;
-  }
-  .nav-btn-newsletter:hover { background: #2F6F7D; }
-  .nav-btn-newsletter svg  { width:15px; height:15px; flex-shrink:0; }
-  
-  /* Hamburger */
-  .nav-hamburger {
-      display: none; flex-direction: column; justify-content: center;
-      align-items: center; width: 36px; height: 36px; border-radius: 10px;
-      background: transparent; border: 1px solid #DAD2B8; cursor: pointer;
-      gap: 5px; padding: 0; transition: background 0.15s;
-  }
-  .nav-hamburger:hover { background: rgba(27,42,51,0.06); }
-  .nav-hamburger span {
-      display: block; width: 18px; height: 2px; background: #1B2A33;
-      border-radius: 2px; transition: transform 0.22s, opacity 0.22s;
-  }
-  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-  
-  /* Mobile drawer */
-  .nav-mobile {
-      display: none;
-      background: #D0C4A8;
-      border-top: 1px solid #B8AC98;
-      padding: 10px 16px 18px;
-  }
-  .nav-mobile.open { display: block; }
-  .nav-mobile a {
-      display: block; padding: 10px 14px; color: #4A5560;
-      text-decoration: none; font-size: 0.9em; font-weight: 500;
-      border-radius: 10px; transition: background 0.15s;
-  }
-  .nav-mobile a:hover { background: rgba(27,42,51,0.06); color: #1B2A33; }
-  .mobile-section-title {
-      font-size: 0.7em; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-      color: #8A7E63; padding: 12px 14px 4px;
-  }
-  .mobile-divider { border: none; border-top: 1px solid #DAD2B8; margin: 8px 0; }
-  
-  /* Responsive — full menu needs ~1560px with Project Origins; compact it, then fall back to the hamburger */
-  @media (max-width: 1600px) {
-      .nav-link { padding: 5px 6px; font-size: 0.8em; }
-  }
-  /* Laptop widths: keep the full menu on one line by dropping the logo text
-     and the GitHub/Newsletter labels (icons stay), then fall back to the burger. */
-  @media (max-width: 1640px) {
-      .nav-container { padding: 0 14px; gap: 10px; }
-      .nav-logo-text { display: none; }
-      .nav-btn-github { font-size: 0; gap: 0; }
-      .nav-btn-newsletter .newsletter-text { display: none; }
-  }
-  /* Narrower windows: let the menu wrap onto a second row rather than hide it. */
-  @media (max-width: 1220px) {
-      .nav-container { height: auto; min-height: 60px; flex-wrap: wrap; padding: 6px 14px; row-gap: 4px; }
-      .nav-menu { flex: 1 1 100%; order: 3; flex-wrap: wrap; justify-content: center; }
-  }
-  /* Phones and very narrow windows: the burger menu. */
-  @media (max-width: 760px) {
-      .nav-container { height: 60px; flex-wrap: nowrap; padding: 0 14px; }
-      .nav-menu { display: none; }
-      .nav-hamburger { display: flex; }
-  }
-  @media (max-width: 600px) {
-      .nav-btn-newsletter .newsletter-text { display: none; }
-      .nav-logo-text { display: none; }
-  }
-  /* house footer (style.css .footer, margin-top zeroed: it follows the Lens footer) */
-  .footer { text-align:center; margin-top:0; color:#6B7480; padding:2rem 0; }
-  .footer p { font-size:13.5px; }
-  [id] { scroll-margin-top:76px; }
+.nl label { display:block; font-weight:600; font-size:0.9rem; margin:10px 0 4px; color:#1B2A33; }
+.nl input[type="text"], .nl input[type="number"], .nl select, .nl textarea {
+  width:100%; box-sizing:border-box; padding:8px 10px; font-size:1rem;
+  border:1px solid #DAD2B8; border-radius:6px; background:#fff; font-family:inherit; color:#1B2A33;
+}
+.nl textarea { font-family:ui-monospace, Consolas, monospace; font-size:0.82rem; min-height:88px; }
+.nl .row { display:flex; gap:16px; flex-wrap:wrap; }
+.nl .row > label { flex:1 1 220px; }
+.nl .muted { color:#6B7480; font-size:0.92rem; }
+.nl .chart { background:#fff; border:1px solid #DAD2B8; border-radius:8px; padding:12px 12px 4px; }
+.nl .scrub { display:grid; grid-template-columns:auto 1fr auto; gap:8px; align-items:center; margin-top:12px; }
+.nl .year-now { font-size:1.8rem; font-weight:700; color:#2c3e50; margin:0; }
+.nl input[type="range"] { width:100%; height:44px; }
+.nl .turns { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.nl .chip { border:1px solid #DAD2B8; background:#fff; color:#1B2A33; border-radius:25px; min-height:40px; padding:6px 12px; cursor:pointer; }
+.nl .chip.on { background:#1B2A33; color:#F5F1E4; border-color:#1B2A33; }
+.nl .fortune { font-size:1.05rem; line-height:1.7; color:#1B2A33; }
+.nl .moves, .nl .nodes { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+.nl .move, .nl .node { background:#FBF8EF; border:1px solid #DAD2B8; border-radius:8px; padding:8px 10px; font-size:0.88rem; }
+.nl .move { display:grid; grid-template-columns:1fr auto auto; gap:8px; }
+.nl .move i { font-style:normal; color:#6B7480; }
+.nl .node { display:flex; flex-wrap:wrap; gap:6px 12px; }
+.nl .miss { color:#6B7480; }
+.nl .problems { border-left:4px solid #C84C3E; background:#fdf5f4; padding:10px 14px; border-radius:4px; margin-top:12px; }
+.nl .problems ul { margin:6px 0 0; padding-left:1.2rem; }
+.nl .problems li { padding-left:0; margin-bottom:4px; }
+.nl .problems li:before { content:none; }
+.nl .prompt-view { background:#1B2A33; color:#F5F1E4; padding:12px; border-radius:6px; overflow:auto; max-height:280px; font-size:0.8rem; white-space:pre-wrap; }
+.nl .banner, .nl .jn-flag { background:#F0E9D2; border-left:4px solid #2F6F7D; padding:12px 16px; border-radius:0 8px 8px 0; margin:12px 0; }
+.nl .open-note, .nl .couple { color:#6B7480; font-size:0.88rem; }
+.nl .actions { margin-top:8px; }
+@media (max-width:640px) {
+  .nl .moves, .nl .nodes { grid-template-columns:1fr; }
+  .nl .scrub { grid-template-columns:1fr 1fr; }
+  .nl .scrub-mid { grid-column:1 / -1; order:-1; }
+}
 </style>
 </head>
 <body>
 <nav class="navbar" id="site-nav"></nav>
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="#top">
-      <span class="mark">CAMS</span>
-      <span class="name">Nations Lens</span>
-    </a>
-    <nav class="top" aria-label="Sections">
-      <a href="#crack">Crack</a>
-      <a href="#second">Crack it again</a>
-      <a href="#jar">Cookie jar</a>
-    </nav>
+<div class="container nl">
+  <div class="hero-section">
+    <h1>CAMS Nations Lens</h1>
+    <p class="hero-subtitle">Pick a nation. The scores are already here. This page writes how the eight functions lead, lag, strain and recover.</p>
   </div>
-</header>
 
-<main id="top">
-  <section class="hero wrap">
-    <p class="kicker">CAMS v1.0 · field lens · window 1900–2010</p>
-    <h1>One Nation. One Year.<br><em>One <span class="hu">Fortune</span>.</em></h1>
-    <p class="deal"><strong>Russia, 1917. Crack the cookie. Then make another AI defend a different reading.</strong></p>
-    <p class="deal">What held Russia together as the old order broke apart? Which institutions could still
-      get things done? Who could still move food, money and orders? Give two AIs the same prompt and see
-      where their accounts part company. Then check the evidence and decide which one you&rsquo;d back.</p>
-    <p class="deal">That&rsquo;s the <strong>CAMS Nations Lens</strong>. It&rsquo;s a fortune cookie with a ledger
-      underneath. Your first one takes about five minutes.</p>
-    <p class="cta"><a class="btn seal" href="#crack">Draw a nation and a year</a><span class="cta-note">1900&ndash;2010</span></p>
-  </section>
+  <div class="card" id="record">
+    <h2>A nation's journey</h2>
+    <p>Helm steers. Shield defends. Lore makes meaning. Stewards hold resources. Craft makes things. Hands do the work. Archive remembers. Flow moves goods, money and messages.</p>
+    <div class="row">
+      <label>Nation
+        <select id="nation-select" aria-label="Nation"></select>
+      </label>
+      <label>&nbsp;
+        <button type="button" class="btn" id="btn-surprise">Surprise me</button>
+      </label>
+    </div>
+    <p class="muted" id="record-source">Reading the JUNO v3 file.</p>
+    <div id="journey" aria-live="polite"><p class="muted">Reading the record.</p></div>
+  </div>
 
-  <section id="crack" class="wrap">
-    <p class="sec-label">01 · Start here</p>
-    <h2>Crack your first cookie</h2>
-    <ol class="steps">
-      <li><strong>Make your draw.</strong> Choose a nation and a year, or let chance deal you a pair.</li>
-      <li><strong>Give the prompt to your AI.</strong> Paste it unchanged into a fresh chat with Claude, GPT,
-        Grok, Gemini or Kimi. Switch off memory and custom instructions.</li>
-      <li><strong>Bring back the whole reply.</strong> Enter the model and version, then press <strong>Crack</strong>.</li>
-    </ol>
+  <div class="card" id="deal">
+    <h2>Same lens, every subject</h2>
+    <div class="grid">
+      <div><h3>Structure, not virtue</h3><p>A score describes how a function is organised, not whether a nation or an organisation is good.</p></div>
+      <div><h3>The same eight functions</h3><p>Helm, Shield, Lore, Stewards, Craft, Hands, Archive and Flow, on the same scale, for every subject.</p></div>
+      <div><h3>No ranking of states</h3><p>The page never lines nations up from best to worst. A high number is not a prize.</p></div>
+      <div><h3>One series at a time</h3><p>A visitor's scores stay in their own reading. They are not drawn on top of the record.</p></div>
+    </div>
+  </div>
 
-    <div class="crack-grid">
-      <div class="panel">
-        <label class="f">
-          <span class="lab">Nation</span>
-          <select id="nation"></select>
+  <p class="muted">Do it yourself, listed on the <a href="diy.html">DIY index</a>.</p>
+
+  <section id="org" class="diy-frame">
+    <p class="diy-kicker">Do it yourself</p>
+    <h2>Score a corporation, a department, or an NGO</h2>
+    <p>Name it, pick the snapshot scale, and copy the prompt into your own AI. The model scores. This page writes the reading. Organisation snapshots use 1950 to 2022. Nation scoring uses 1900 to 2022. The record chart shows only the years in the JUNO file.</p>
+    <div class="card">
+      <label>Name<input type="text" id="org-name" placeholder="e.g. Example Health"></label>
+      <div class="row">
+        <label>Type
+          <select id="org-type">
+            <option>Corporation</option>
+            <option>Government Department</option>
+            <option>NGO</option>
+          </select>
         </label>
-        <div class="row2">
-          <label class="f">
-            <span class="lab">Year (1900–2010)</span>
-            <input type="text" id="year" inputmode="numeric" maxlength="4" placeholder="e.g. 1906">
-          </label>
-          <label class="f">
-            <span class="lab">&nbsp;</span>
-            <button type="button" class="btn ghost" id="btn-random" style="width:100%">Let fate decide</button>
-          </label>
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn seal" id="btn-draw">Draw the prompt</button>
-          <button type="button" class="btn ghost" id="btn-copy" disabled>Copy prompt</button>
-        </div>
-        <p class="session-chip" id="session-chip" hidden>SESSION <strong id="session-code"></strong></p>
-        <p class="hint" id="draw-hint">The prompt is the instrument: unchanged wording every time,
-          bound to your draw by its session code. Copy it exactly.</p>
-        <details class="draw" id="prompt-details" hidden>
-          <summary>Preview the full prompt</summary>
-          <div class="prompt-view" id="prompt-view"></div>
-        </details>
+        <label>Identifier, optional<input type="text" id="org-id" placeholder="Company number or registry id"></label>
       </div>
+      <div class="row">
+        <label>Country, optional<input type="text" id="org-country" placeholder="e.g. Australia"></label>
+        <label>Sector, optional<input type="text" id="org-sector" placeholder="e.g. health"></label>
+      </div>
+      <label>Snapshot scale
+        <select id="org-scale">
+          <option value="1">One-year snapshots</option>
+          <option value="5">Five-year snapshots</option>
+        </select>
+      </label>
+      <div class="row">
+        <label>Start year<input type="text" id="org-start" inputmode="numeric" maxlength="4"></label>
+        <label>How many snapshots<input type="number" id="org-count" min="10" step="1"></label>
+      </div>
+      <p class="muted" id="org-preview"></p>
+      <label>Question<textarea id="org-question" rows="2"></textarea></label>
+      <label>Public sources<textarea id="org-sources" rows="4"></textarea></label>
+      <label>Model name, if the reply has no run record<input type="text" id="org-model" placeholder="e.g. Claude"></label>
+      <div class="actions"><button type="button" class="btn" id="btn-org">Write the prompt</button></div>
+      <div id="org-error"></div>
+      <div id="org-prompts"></div>
+      <div id="org-reading"></div>
+    </div>
+  </section>
 
-      <div class="panel">
-        <label class="f">
-          <span class="lab">Paste the model's whole reply</span>
-          <textarea class="code" id="raw" spellcheck="false"
-            placeholder="The CSV block, the MOTIFS, the READ, and the SESSION line."></textarea>
+  <section id="score" class="diy-frame">
+    <p class="diy-kicker">Do it yourself</p>
+    <h2>Ask your own AI for the scores</h2>
+    <p>Type any nation. Names from the record are suggestions only. A set is at least 10 snapshots, inside 1900 to 2022. A long set is split into prompts of 10. Paste each reply back. The page joins them only if they meet, with no gap and no overlap.</p>
+    <div class="card">
+      <div class="row">
+        <label>Nation
+          <input type="text" id="score-nation" list="juno-nations" placeholder="Any nation, for example Japan" autocomplete="off">
+          <datalist id="juno-nations"></datalist>
         </label>
-        <div class="row2">
-          <label class="f">
-            <span class="lab">Actual model</span>
-            <input type="text" id="model" placeholder="e.g. Claude">
-          </label>
-          <label class="f">
-            <span class="lab">Model version</span>
-            <input type="text" id="version" placeholder="as it reports itself">
-          </label>
-        </div>
-        <label class="checkline">
-          <input type="checkbox" id="fresh">
-          <span>I used a fresh chat with memory and custom instructions off, and pasted the prompt unchanged.</span>
+        <label>Identifier, optional<input type="text" id="score-id" placeholder="e.g. JP"></label>
+      </div>
+      <label>Snapshot scale
+        <select id="score-scale">
+          <option value="1">One-year snapshots</option>
+          <option value="5">Five-year snapshots</option>
+        </select>
+      </label>
+      <div class="row">
+        <label>Start year<input type="text" id="score-start" inputmode="numeric" maxlength="4"></label>
+        <label>How many snapshots<input type="number" id="score-count" min="10" step="1"></label>
+      </div>
+      <p class="muted" id="score-preview"></p>
+      <label>Question<textarea id="score-question" rows="2"></textarea></label>
+      <label>Public sources<textarea id="score-sources" rows="4"></textarea></label>
+      <label>Model name, if the reply has no run record<input type="text" id="score-model" placeholder="e.g. Claude"></label>
+      <div class="actions"><button type="button" class="btn" id="btn-score">Write the prompt</button></div>
+      <p class="muted">The prompt quotes Universal CAMS Scorer Template 0.2. The page fills only the named fields.</p>
+      <div id="score-error"></div>
+      <div id="score-prompts"></div>
+      <div id="score-reading"></div>
+    </div>
+  </section>
+
+  <section id="csv" class="diy-frame">
+    <p class="diy-kicker">Do it yourself</p>
+    <h2>Bring a CSV</h2>
+    <p>Same columns as the prompt: subject, snapshot_start, snapshot_end, node, Coherence, Capacity, Stress, Abstraction. At least 10 contiguous snapshots, one scale, no gaps and no overlaps.</p>
+    <div class="card">
+      <div class="actions"><button type="button" class="btn btn-secondary" id="btn-template">Download the template</button></div>
+      <label>Upload<input type="file" id="upload-file" accept=".csv,text/csv"></label>
+      <label>Or paste<textarea class="code" id="upload-paste" placeholder="Paste a CSV, or a CSV with its run record."></textarea></label>
+      <div class="row">
+        <label>Subject type
+          <select id="upload-type">
+            <option value="nation">Nation</option>
+            <option>Corporation</option>
+            <option>Government Department</option>
+            <option>NGO</option>
+          </select>
         </label>
-        <div class="btn-row">
-          <button type="button" class="btn ghost" id="btn-check" disabled>Check structure</button>
-          <button type="button" class="btn seal" id="btn-file" disabled>Crack</button>
-        </div>
-        <div id="verdict"></div>
+        <label>Model name, if the file has no run record<input type="text" id="upload-model" placeholder="Optional"></label>
       </div>
-    </div>
-
-    <div id="card-zone" aria-live="polite"></div>
-
-    <div class="prose">
-      <p>The fortune gives you a reading of the year through eight jobs a society has to do.
-        <strong>Helm</strong> steers. <strong>Shield</strong> defends. <strong>Lore</strong> makes meaning.
-        <strong>Stewards</strong> hold resources. <strong>Craft</strong> makes things. <strong>Hands</strong> do the work.
-        <strong>Archive</strong> remembers. <strong>Flow</strong> moves goods, money and messages.</p>
-      <p>Each paladin gets four vitals: Coherence, Capacity, Stress and Abstraction. <strong>Every score has to
-        show its work.</strong> Look under the fortune for the evidence tier and dated fact behind each number.
-        The page calculates each paladin&rsquo;s Zeitgeist from the vitals. If the model can&rsquo;t supply evidence,
-        it has to say so. A missing vital leaves that Zeitgeist uncomputed. The session code ties the reply to
-        your draw, and the cookie comes with a receipt.</p>
+      <div class="actions"><button type="button" class="btn" id="btn-upload">Read these scores</button></div>
+      <div id="upload-error"></div>
+      <div id="upload-reading"></div>
     </div>
   </section>
 
-  <section id="second" class="wrap">
-    <p class="sec-label">02 · Crack it again</p>
-    <h2>The second cookie is where it gets interesting</h2>
-    <div class="deal-grid">
-      <div class="deal-item">
-        <h3>Same nation. Same year. Different AI.</h3>
-        <p>Say both models give Russia&rsquo;s Shield high Stress. Does one cite desertions while the other leans
-          on battlefield losses? Those are different accounts of what was under pressure, even if the scores
-          match. And if the scores diverge, you can go straight to the facts each model used and see which
-          reading holds up.</p>
-      </div>
-      <div class="deal-item">
-        <h3>Same nation. Different years.</h3>
-        <p>Try Russia in 1913, 1917 and 1921. Follow Britain through two world wars, or China from the last
-          emperor to the Olympic year. Collect the cookies and a ribbon begins to form. Watch which functions
-          come under strain first, which keep working through the shock and which take longest to recover.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="balcony" class="wrap">
-    <p class="sec-label">03 · What the lens looks at</p>
-    <h2>Look past the balcony</h2>
-    <div class="prose">
-      <p>History gives us plenty of kings, presidents and generals. CAMS asks what they could actually get done.
-        Could the centre get orders carried out? Could the roads and railways keep food moving? Could officials
-        find the records they needed? A leader can sign a decree in an afternoon. Getting a country to act on it
-        is a different proposition.</p>
-      <p>The same questions apply in Washington, London, Beijing and Moscow. The scores describe how the society
-        was organised. High Stress means pressure, and a function can keep working under a great deal of it.</p>
-      <p>Each cookie is one model&rsquo;s reading on one run. Two models can agree and still lean on the same weak
-        evidence. That&rsquo;s a reason to open the ledger.</p>
-    </div>
-  </section>
-
-  <section id="jar" class="wrap">
-    <p class="sec-label">04 · Cookie jar</p>
-    <h2>Fortunes kept on this device</h2>
-    <p class="sec-sub">Your cookies stay in a jar on your device. There&rsquo;s no account or tracking on the Lens.
-      If you want to work beyond 2010, the scripts, datasets, formulas and protocols are open at
-      <a href="https://neuralnations.org" rel="noopener">neuralnations.org</a>.</p>
-    <div id="jar-zone"></div>
-    <p class="closing"><strong>Pick a year you think you know. Crack it twice. See what you&rsquo;d argue with.</strong><br>Peace, people.</p>
-  </section>
-
-  <footer class="site">
-    <div class="wrap">
-      <p>CAMS Nations Lens v1.0 · window 1900–2010 · eight paladins, each scored on the four vitals;
-        per-paladin Z = (A·C)·(K−S) computed on this page, never by the model. Datasets, formulas and protocols are
-        published openly at <a href="https://neuralnations.org" rel="noopener">neuralnations.org</a>.
-        A reading is a replicate under a named model, not a finding.</p>
-    </div>
-  </footer>
-</main>
+  <div class="card">
+    <details>
+      <summary>How this reading is written</summary>
+      <p>The record is JUNO Unified Dataset v3, 19 October 2026, and that file only. Node value there is the published Node_Value_v2. A blank cell stays blank.</p>
+      <p>For scores you supply, node value is computed on this page as C + K - S + 0.5A, and only when all four vitals are present. Bonds use the JUNO bond operator on Coherence, Abstraction and Stress. A bond that needs a missing vital is left out.</p>
+      <p>The record opens on the snapshot with the largest change in mean node value. A function leads a move when, on the previous snapshot, its node value had already shifted by at least 0.5 in the same direction. Change is from one snapshot to the next. A five-year snapshot is one reading for its span, not a yearly rate.</p>
+      <p>Requests may be recorded to improve the research: the name, the kind of subject, the snapshot scale and the years. Scores, model replies and the reading stay in this browser unless you download them. No account and no cookies.</p>
+      <p>Record file: <a href="juno/v3/JUNO_Unified_Dataset_v3_2026-10-19.csv">JUNO Unified Dataset v3</a>. Scorer: <a href="templates/Universal_CAMS_Scorer_v0.2.txt">template 0.2</a>, from the supplied <a href="templates/Universal_CAMS_Scorer_v0.1.txt">0.1 text</a>.</p>
+    </details>
+  </div>
+</div>
 <footer class="footer" id="site-footer"></footer>
+<script src="nations-lens/config.js"></script>
+<script src="nations-lens/interpret.js"></script>
+<script src="nations-lens/prompt.js"></script>
+<script src="nations-lens/capture.js"></script>
 <script src="site-chrome.js"></script>
 <script src="nav.js"></script>
 <script src="nations-lens.js"></script>
