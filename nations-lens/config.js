@@ -35,10 +35,10 @@
     junoFile: "juno/v3/JUNO_Unified_Dataset_v3_2026-10-19.csv",
     junoLabel: "JUNO Unified Dataset v3 (19 October 2026)",
     nationYearMin: 1900,
-    nationYearMax: 2010,
-    /* 10 five-year snapshots need 50 years. 1950 to 2026 leaves room for that set. */
+    nationYearMax: 2022,
+    /* 10 five-year snapshots need 50 years. 1950 to 2022 still fits that set. */
     orgYearMin: 1950,
-    orgYearMax: 2026,
+    orgYearMax: 2022,
     minSnapshots: 10,
     maxSnapshots: null,
     promptBatch: 10,

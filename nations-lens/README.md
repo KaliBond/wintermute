@@ -38,7 +38,7 @@ Flat object. Omitted keys use `DEFAULT_CONFIG`.
 | `publishedNodeValues` | `null` | Map of `"year\|node"` to a number or null. Record view only. |
 | `gaps` | `"reject"` | `"mark"` leaves a hole and names the previous scored snapshot. The record view uses `"mark"` because the published file has holes and filling them would invent scores. |
 | `enforceWindow` | `true` | When true, every snapshot must sit inside `yearMin` and `yearMax`. |
-| `yearMin`, `yearMax` | 1900, 2010 | Nation scoring window. The page passes 1950 and 2026 for organisations. |
+| `yearMin`, `yearMax` | 1900, 2022 | Nation scoring window. The page passes 1950 and 2022 for organisations. The record view does not use this cap. It shows the years present in the file. |
 | `minSnapshots` | 10 | The record view passes 1. |
 | `maxSnapshots` | `null` | Null means the window is the only cap. |
 | `integerScores` | `true` | Visitor scores must be whole numbers from 1 to 10, or null. The record view turns this off. |

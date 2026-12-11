@@ -94,8 +94,20 @@ test("sets shorter than 10 are refused and the window caps the count", function 
   const late = P.planSnapshots({ startYear: 2005, count: 10, snapshotYears: 1, yearMin: 1900, yearMax: 2010 });
   assert.strictEqual(late.ok, false);
   assert.strictEqual(P.maxFit(1900, 5, 1900, 2010) >= 10, true);
-  assert.strictEqual(P.maxFit(1977, 5, 1950, 2026) >= 10, true);
-  assert.strictEqual(P.maxFit(2000, 5, 1950, 2026) < 10, true);
+  const CFG = require("../nations-lens/config.js");
+  assert.strictEqual(CFG.nationYearMax, 2022);
+  assert.strictEqual(CFG.orgYearMin, 1950);
+  assert.strictEqual(CFG.orgYearMax, 2022);
+  assert.ok(P.maxFit(CFG.nationYearMin, 1, CFG.nationYearMin, CFG.nationYearMax) >= 10);
+  assert.ok(P.maxFit(CFG.nationYearMin, 5, CFG.nationYearMin, CFG.nationYearMax) >= 10);
+  assert.ok(P.maxFit(CFG.orgYearMin, 1, CFG.orgYearMin, CFG.orgYearMax) >= 10);
+  assert.ok(P.maxFit(CFG.orgYearMin, 5, CFG.orgYearMin, CFG.orgYearMax) >= 10);
+  assert.ok(P.maxFit(1970, 5, CFG.orgYearMin, CFG.orgYearMax) >= 10);
+  const edge = P.planSnapshots({ startYear: 2013, count: 10, snapshotYears: 1, yearMin: CFG.nationYearMin, yearMax: CFG.nationYearMax });
+  assert.strictEqual(edge.ok, true);
+  assert.strictEqual(edge.snapshots[9].snapshot_end, 2022);
+  const past = P.planSnapshots({ startYear: 2014, count: 10, snapshotYears: 1, yearMin: CFG.nationYearMin, yearMax: CFG.nationYearMax });
+  assert.strictEqual(past.ok, false);
 });
 
 test("long sets split into prompts of 10 and stitch without a gap", function () {
@@ -292,6 +304,9 @@ test("JUNO v3 Russia 1917 is read from the file and not invented", function () {
   const shield = y1917.nodes.find(function (n) { return n.node === "Shield"; });
   assert.strictEqual(shield.S, 10);
   assert.strictEqual(shield.value, russia.published["1917|Shield"]);
+  const fileLast = Math.max.apply(null, russia.rows.map(function (r) { return r.year; }));
+  assert.strictEqual(reading.snapshots[reading.snapshots.length - 1].year, fileLast);
+  assert.ok(fileLast > 2022);
   const story = y1917.narrative;
   assert.ok(!/revolution|bolshevik|validated/i.test(story));
   assert.ok(!/\bNA\b/.test(story));
