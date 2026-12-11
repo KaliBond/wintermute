@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CAMS Nations Lens | One Nation. One Year. One Fortune.</title>
+<title>CAMS Nations Lens | The functions tell the story.</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23b0c6b3'/%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%23171c16' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23c92c50'/%3E%3C/svg%3E">
-<meta name="description" content="Crack a cookie: an independent evidence-gated reading of one nation in one year, 1900–2010. We get the numbers. You get the fortune.">
+<meta name="description" content="Pick a nation. The page reads the JUNO v3 scores and writes how the eight functions lead, lag, strain and recover.">
 <meta name="author" content="Kari McKern">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://neuralnations.org/nations-lens">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://neuralnations.org/nations-lens">
 <meta property="og:site_name" content="Neural Nations">
-<meta property="og:title" content="CAMS Nations Lens | One Nation. One Year. One Fortune.">
-<meta property="og:description" content="Draw a nation and a year, take the prompt to any AI, bring back the reply. The page checks the numbers; you keep the fortune cookie.">
+<meta property="og:title" content="CAMS Nations Lens | The functions tell the story.">
+<meta property="og:description" content="Pick a nation. The page reads the JUNO v3 scores and writes how the eight functions lead, lag, strain and recover.">
 <meta property="og:image" content="https://neuralnations.org/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,7 +112,7 @@
   label.f{display:block;margin-bottom:16px}
   label.f .lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:12px;
     letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
-  select,input[type=text],textarea{
+  select,input[type=text],input[type=number],textarea{
     width:100%;background:#f2f5ee;border:1px solid var(--line);border-radius:10px;
     padding:11px 12px;font:inherit;color:var(--ink);min-height:46px}
   select:focus,input:focus,textarea:focus{outline:2px solid var(--seal);outline-offset:1px;border-color:transparent}
@@ -246,6 +246,10 @@
     *{animation:none!important;transition:none!important}
     html{scroll-behavior:auto}
   }
+  @media(max-width:720px){
+    header.site .wrap{height:auto;flex-wrap:wrap;align-items:flex-start;padding-top:10px;padding-bottom:8px}
+    nav.top{width:100%;flex-wrap:wrap}
+  }
   @media(max-width:640px){
     .hero .kicker{font-size:11px;letter-spacing:.13em}
     .btn-row .btn{flex:1 1 auto}
@@ -254,6 +258,35 @@
     .cookie-head{padding:18px 18px 12px}
     .cookie-actions{padding:0 18px 20px}
     .ledger{padding:18px}
+  }
+
+  .jn-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+  .jn-bar label.f{flex:1 1 240px;margin:0}
+  .series{font-family:"Newsreader",Georgia,serif;font-size:clamp(18px,2.4vw,22px);line-height:1.45;margin:18px 0}
+  .chart-card{background:var(--slip);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .scrub{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:16px}
+  .year-now{font-family:"Newsreader",Georgia,serif;font-size:clamp(28px,4vw,40px);line-height:1.1}
+  input[type=range]{width:100%;accent-color:var(--seal);height:44px}
+  .turns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{border:1px solid var(--line);background:transparent;border-radius:999px;min-height:40px;padding:6px 12px;font-family:"IBM Plex Mono",monospace;font-size:12px}
+  .chip.on{background:var(--ink);color:var(--paper)}
+  .fortune{font-family:"Newsreader",Georgia,serif;font-size:clamp(18px,2.3vw,23px);line-height:1.45;margin-top:8px}
+  .moves{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+  .move{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:baseline;font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:#f2f5ee;border-radius:8px;padding:8px 10px}
+  .move i{font-style:normal;color:var(--ink-3)}
+  .nodes{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:14px}
+  .node{display:flex;flex-wrap:wrap;gap:6px 12px;border-top:1px solid var(--line-soft);padding-top:8px;font-family:"IBM Plex Mono",monospace;font-size:12.5px}
+  .miss{color:var(--ink-3)}
+  .jn-flag,.banner{margin-top:12px;border:1px solid var(--line);background:var(--slip);border-radius:12px;padding:12px 14px;font-size:14.5px}
+  .open-note,.couple{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-3);margin-top:8px}
+  .prompt-box{margin-top:14px;background:var(--slip);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .prompt-box summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+  textarea.code{min-height:140px}
+  @media(max-width:640px){
+    .moves,.nodes{grid-template-columns:1fr}
+    .jn-bar .btn{width:100%}
+    .scrub{grid-template-columns:1fr 1fr}
+    .scrub-mid{grid-column:1 / -1;order:-1}
   }
 
   /* ===== house chrome (navbar + mobile drawer), copied verbatim from style.css
@@ -441,7 +474,7 @@
   }
   .mobile-divider { border: none; border-top: 1px solid #DAD2B8; margin: 8px 0; }
   
-  /* Responsive — full menu needs ~1560px with Project Origins; compact it, then fall back to the hamburger */
+  /* Responsive: full menu needs ~1560px with Project Origins; compact it, then fall back to the hamburger */
   @media (max-width: 1600px) {
       .nav-link { padding: 5px 6px; font-size: 0.8em; }
   }
@@ -483,163 +516,165 @@
       <span class="name">Nations Lens</span>
     </a>
     <nav class="top" aria-label="Sections">
-      <a href="#crack">Crack</a>
-      <a href="#second">Crack it again</a>
-      <a href="#jar">Cookie jar</a>
+      <a href="#record">Record</a>
+      <a href="#org">Organisation</a>
+      <a href="#score">Score</a>
+      <a href="#csv">Your CSV</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
   <section class="hero wrap">
-    <p class="kicker">CAMS v1.0 · field lens · window 1900–2010</p>
-    <h1>One Nation. One Year.<br><em>One <span class="hu">Fortune</span>.</em></h1>
-    <p class="deal"><strong>Russia, 1917. Crack the cookie. Then make another AI defend a different reading.</strong></p>
-    <p class="deal">What held Russia together as the old order broke apart? Which institutions could still
-      get things done? Who could still move food, money and orders? Give two AIs the same prompt and see
-      where their accounts part company. Then check the evidence and decide which one you&rsquo;d back.</p>
-    <p class="deal">That&rsquo;s the <strong>CAMS Nations Lens</strong>. It&rsquo;s a fortune cookie with a ledger
-      underneath. Your first one takes about five minutes.</p>
-    <p class="cta"><a class="btn seal" href="#crack">Draw a nation and a year</a><span class="cta-note">1900&ndash;2010</span></p>
+    <p class="kicker">CAMS Nations Lens</p>
+    <h1>The functions tell the story.</h1>
+    <p class="deal">Pick a nation. The scores are already here. This page writes how the eight functions lead, lag, strain and recover.</p>
+    <p class="deal">Helm steers. Shield defends. Lore makes meaning. Stewards hold resources. Craft makes things. Hands do the work. Archive remembers. Flow moves goods, money and messages.</p>
+    <p class="cta"><a class="btn ghost" href="#org">Score an organisation</a></p>
   </section>
 
-  <section id="crack" class="wrap">
-    <p class="sec-label">01 · Start here</p>
-    <h2>Crack your first cookie</h2>
-    <ol class="steps">
-      <li><strong>Make your draw.</strong> Choose a nation and a year, or let chance deal you a pair.</li>
-      <li><strong>Give the prompt to your AI.</strong> Paste it unchanged into a fresh chat with Claude, GPT,
-        Grok, Gemini or Kimi. Switch off memory and custom instructions.</li>
-      <li><strong>Bring back the whole reply.</strong> Enter the model and version, then press <strong>Crack</strong>.</li>
-    </ol>
-
-    <div class="crack-grid">
-      <div class="panel">
-        <label class="f">
-          <span class="lab">Nation</span>
-          <select id="nation"></select>
-        </label>
-        <div class="row2">
-          <label class="f">
-            <span class="lab">Year (1900–2010)</span>
-            <input type="text" id="year" inputmode="numeric" maxlength="4" placeholder="e.g. 1906">
-          </label>
-          <label class="f">
-            <span class="lab">&nbsp;</span>
-            <button type="button" class="btn ghost" id="btn-random" style="width:100%">Let fate decide</button>
-          </label>
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn seal" id="btn-draw">Draw the prompt</button>
-          <button type="button" class="btn ghost" id="btn-copy" disabled>Copy prompt</button>
-        </div>
-        <p class="session-chip" id="session-chip" hidden>SESSION <strong id="session-code"></strong></p>
-        <p class="hint" id="draw-hint">The prompt is the instrument: unchanged wording every time,
-          bound to your draw by its session code. Copy it exactly.</p>
-        <details class="draw" id="prompt-details" hidden>
-          <summary>Preview the full prompt</summary>
-          <div class="prompt-view" id="prompt-view"></div>
-        </details>
-      </div>
-
-      <div class="panel">
-        <label class="f">
-          <span class="lab">Paste the model's whole reply</span>
-          <textarea class="code" id="raw" spellcheck="false"
-            placeholder="The CSV block, the MOTIFS, the READ, and the SESSION line."></textarea>
-        </label>
-        <div class="row2">
-          <label class="f">
-            <span class="lab">Actual model</span>
-            <input type="text" id="model" placeholder="e.g. Claude">
-          </label>
-          <label class="f">
-            <span class="lab">Model version</span>
-            <input type="text" id="version" placeholder="as it reports itself">
-          </label>
-        </div>
-        <label class="checkline">
-          <input type="checkbox" id="fresh">
-          <span>I used a fresh chat with memory and custom instructions off, and pasted the prompt unchanged.</span>
-        </label>
-        <div class="btn-row">
-          <button type="button" class="btn ghost" id="btn-check" disabled>Check structure</button>
-          <button type="button" class="btn seal" id="btn-file" disabled>Crack</button>
-        </div>
-        <div id="verdict"></div>
-      </div>
+  <section id="record" class="wrap">
+    <p class="sec-label">The record</p>
+    <h2>A nation's journey</h2>
+    <div class="jn-bar">
+      <label class="f"><span class="lab">Nation</span><select id="nation-select" aria-label="Nation"></select></label>
+      <button type="button" class="btn seal" id="btn-surprise">Surprise me</button>
     </div>
-
-    <div id="card-zone" aria-live="polite"></div>
-
-    <div class="prose">
-      <p>The fortune gives you a reading of the year through eight jobs a society has to do.
-        <strong>Helm</strong> steers. <strong>Shield</strong> defends. <strong>Lore</strong> makes meaning.
-        <strong>Stewards</strong> hold resources. <strong>Craft</strong> makes things. <strong>Hands</strong> do the work.
-        <strong>Archive</strong> remembers. <strong>Flow</strong> moves goods, money and messages.</p>
-      <p>Each paladin gets four vitals: Coherence, Capacity, Stress and Abstraction. <strong>Every score has to
-        show its work.</strong> Look under the fortune for the evidence tier and dated fact behind each number.
-        The page calculates each paladin&rsquo;s Zeitgeist from the vitals. If the model can&rsquo;t supply evidence,
-        it has to say so. A missing vital leaves that Zeitgeist uncomputed. The session code ties the reply to
-        your draw, and the cookie comes with a receipt.</p>
-    </div>
+    <p class="hint" id="record-source">Reading the JUNO v3 file.</p>
+    <div id="journey" aria-live="polite"><p class="hint">Reading the record.</p></div>
   </section>
 
-  <section id="second" class="wrap">
-    <p class="sec-label">02 · Crack it again</p>
-    <h2>The second cookie is where it gets interesting</h2>
+  <section id="deal" class="wrap">
+    <p class="sec-label">The deal</p>
+    <h2>Same lens, every subject</h2>
     <div class="deal-grid">
-      <div class="deal-item">
-        <h3>Same nation. Same year. Different AI.</h3>
-        <p>Say both models give Russia&rsquo;s Shield high Stress. Does one cite desertions while the other leans
-          on battlefield losses? Those are different accounts of what was under pressure, even if the scores
-          match. And if the scores diverge, you can go straight to the facts each model used and see which
-          reading holds up.</p>
-      </div>
-      <div class="deal-item">
-        <h3>Same nation. Different years.</h3>
-        <p>Try Russia in 1913, 1917 and 1921. Follow Britain through two world wars, or China from the last
-          emperor to the Olympic year. Collect the cookies and a ribbon begins to form. Watch which functions
-          come under strain first, which keep working through the shock and which take longest to recover.</p>
-      </div>
+      <div class="deal-item"><h3>Structure, not virtue</h3><p>A score describes how a function is organised, not whether a nation or an organisation is good.</p></div>
+      <div class="deal-item"><h3>The same eight functions</h3><p>Helm, Shield, Lore, Stewards, Craft, Hands, Archive and Flow, on the same scale, for every subject.</p></div>
+      <div class="deal-item"><h3>No ranking of states</h3><p>The page never lines nations up from best to worst. A high number is not a prize.</p></div>
+      <div class="deal-item"><h3>One series at a time</h3><p>A visitor's scores stay in their own reading. They are not drawn on top of the record.</p></div>
     </div>
   </section>
 
-  <section id="balcony" class="wrap">
-    <p class="sec-label">03 · What the lens looks at</p>
-    <h2>Look past the balcony</h2>
-    <div class="prose">
-      <p>History gives us plenty of kings, presidents and generals. CAMS asks what they could actually get done.
-        Could the centre get orders carried out? Could the roads and railways keep food moving? Could officials
-        find the records they needed? A leader can sign a decree in an afternoon. Getting a country to act on it
-        is a different proposition.</p>
-      <p>The same questions apply in Washington, London, Beijing and Moscow. The scores describe how the society
-        was organised. High Stress means pressure, and a function can keep working under a great deal of it.</p>
-      <p>Each cookie is one model&rsquo;s reading on one run. Two models can agree and still lean on the same weak
-        evidence. That&rsquo;s a reason to open the ledger.</p>
+  <section id="org" class="wrap">
+    <p class="sec-label">An organisation</p>
+    <h2>Score a corporation, a department, or an NGO</h2>
+    <p class="sec-sub">Name it, pick the snapshot scale, and copy the prompt into your own AI. The model scores. This page writes the reading. Organisation snapshots use 1950 to 2026, not the 1900 to 2010 nation window.</p>
+    <div class="panel">
+      <label class="f"><span class="lab">Name</span><input type="text" id="org-name" placeholder="e.g. Example Health"></label>
+      <div class="row2">
+        <label class="f"><span class="lab">Type</span>
+          <select id="org-type">
+            <option>Corporation</option>
+            <option>Government Department</option>
+            <option>NGO</option>
+          </select>
+        </label>
+        <label class="f"><span class="lab">Identifier, optional</span><input type="text" id="org-id" placeholder="Company number or registry id"></label>
+      </div>
+      <div class="row2">
+        <label class="f"><span class="lab">Country, optional</span><input type="text" id="org-country" placeholder="e.g. Australia"></label>
+        <label class="f"><span class="lab">Sector, optional</span><input type="text" id="org-sector" placeholder="e.g. health"></label>
+      </div>
+      <label class="f"><span class="lab">Snapshot scale</span>
+        <select id="org-scale">
+          <option value="1">One-year snapshots</option>
+          <option value="5">Five-year snapshots</option>
+        </select>
+      </label>
+      <div class="row2">
+        <label class="f"><span class="lab">Start year</span><input type="text" id="org-start" inputmode="numeric" maxlength="4"></label>
+        <label class="f"><span class="lab">How many snapshots</span><input type="number" id="org-count" min="10" step="1"></label>
+      </div>
+      <p class="hint" id="org-preview"></p>
+      <label class="f"><span class="lab">Question</span><textarea id="org-question" rows="2"></textarea></label>
+      <label class="f"><span class="lab">Public sources</span><textarea id="org-sources" rows="4"></textarea></label>
+      <label class="f"><span class="lab">Model name, if the reply has no run record</span><input type="text" id="org-model" placeholder="e.g. Claude"></label>
+      <div class="btn-row"><button type="button" class="btn seal" id="btn-org">Write the prompt</button></div>
+      <div id="org-error"></div>
+      <div id="org-prompts"></div>
+      <div id="org-reading"></div>
     </div>
   </section>
 
-  <section id="jar" class="wrap">
-    <p class="sec-label">04 · Cookie jar</p>
-    <h2>Fortunes kept on this device</h2>
-    <p class="sec-sub">Your cookies stay in a jar on your device. There&rsquo;s no account or tracking on the Lens.
-      If you want to work beyond 2010, the scripts, datasets, formulas and protocols are open at
-      <a href="https://neuralnations.org" rel="noopener">neuralnations.org</a>.</p>
-    <div id="jar-zone"></div>
-    <p class="closing"><strong>Pick a year you think you know. Crack it twice. See what you&rsquo;d argue with.</strong><br>Peace, people.</p>
+  <section id="score" class="wrap">
+    <p class="sec-label">Score a nation</p>
+    <h2>Ask your own AI for the scores</h2>
+    <p class="sec-sub">Choose a nation, a start year and a scale. A set is at least 10 snapshots, inside 1900 to 2010. A long set is split into prompts of 10 so a model can finish one sitting. Paste each reply back. The page joins them only if they meet, with no gap and no overlap.</p>
+    <div class="panel">
+      <div class="row2">
+        <label class="f"><span class="lab">Nation</span><input type="text" id="score-nation" placeholder="e.g. Japan"></label>
+        <label class="f"><span class="lab">Identifier, optional</span><input type="text" id="score-id" placeholder="e.g. JP"></label>
+      </div>
+      <label class="f"><span class="lab">Snapshot scale</span>
+        <select id="score-scale">
+          <option value="1">One-year snapshots</option>
+          <option value="5">Five-year snapshots</option>
+        </select>
+      </label>
+      <div class="row2">
+        <label class="f"><span class="lab">Start year</span><input type="text" id="score-start" inputmode="numeric" maxlength="4"></label>
+        <label class="f"><span class="lab">How many snapshots</span><input type="number" id="score-count" min="10" step="1"></label>
+      </div>
+      <p class="hint" id="score-preview"></p>
+      <label class="f"><span class="lab">Question</span><textarea id="score-question" rows="2"></textarea></label>
+      <label class="f"><span class="lab">Public sources</span><textarea id="score-sources" rows="4"></textarea></label>
+      <label class="f"><span class="lab">Model name, if the reply has no run record</span><input type="text" id="score-model" placeholder="e.g. Claude"></label>
+      <div class="btn-row"><button type="button" class="btn seal" id="btn-score">Write the prompt</button></div>
+      <p class="hint">The prompt quotes Universal CAMS Scorer Template 0.2. The page fills only the named fields.</p>
+      <div id="score-error"></div>
+      <div id="score-prompts"></div>
+      <div id="score-reading"></div>
+    </div>
+  </section>
+
+  <section id="csv" class="wrap">
+    <p class="sec-label">Your own scores</p>
+    <h2>Bring a CSV</h2>
+    <p class="sec-sub">Same columns as the prompt: subject, snapshot_start, snapshot_end, node, Coherence, Capacity, Stress, Abstraction. At least 10 contiguous snapshots, one scale, no gaps and no overlaps.</p>
+    <div class="panel">
+      <div class="btn-row"><button type="button" class="btn ghost" id="btn-template">Download the template</button></div>
+      <label class="f"><span class="lab">Upload</span><input type="file" id="upload-file" accept=".csv,text/csv"></label>
+      <label class="f"><span class="lab">Or paste</span><textarea class="code" id="upload-paste" placeholder="Paste a CSV, or a CSV with its run record."></textarea></label>
+      <div class="row2">
+        <label class="f"><span class="lab">Subject type</span>
+          <select id="upload-type">
+            <option value="nation">Nation</option>
+            <option>Corporation</option>
+            <option>Government Department</option>
+            <option>NGO</option>
+          </select>
+        </label>
+        <label class="f"><span class="lab">Model name, if the file has no run record</span><input type="text" id="upload-model" placeholder="Optional"></label>
+      </div>
+      <div class="btn-row"><button type="button" class="btn seal" id="btn-upload">Read these scores</button></div>
+      <div id="upload-error"></div>
+      <div id="upload-reading"></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <details class="prompt-box">
+      <summary>How this reading is written</summary>
+      <div class="prose">
+        <p>The record is JUNO Unified Dataset v3, 19 October 2026, and that file only. Node value there is the published Node_Value_v2. A blank cell stays blank.</p>
+        <p>For scores you supply, node value is computed on this page as C + K - S + 0.5A, and only when all four vitals are present. Bonds use the JUNO bond operator on Coherence, Abstraction and Stress. A bond that needs a missing vital is left out.</p>
+        <p>The record opens on the snapshot with the largest change in mean node value. A function leads a move when, on the previous snapshot, its node value had already shifted by at least 0.5 in the same direction. Change is from one snapshot to the next. A five-year snapshot is one reading for its span, not a yearly rate.</p>
+        <p>Requests may be recorded to improve the research: the name, the kind of subject, the snapshot scale and the years. Scores, model replies and the reading stay in this browser unless you download them.</p>
+      </div>
+    </details>
   </section>
 
   <footer class="site">
     <div class="wrap">
-      <p>CAMS Nations Lens v1.0 · window 1900–2010 · eight paladins, each scored on the four vitals;
-        per-paladin Z = (A·C)·(K−S) computed on this page, never by the model. Datasets, formulas and protocols are
-        published openly at <a href="https://neuralnations.org" rel="noopener">neuralnations.org</a>.
-        A reading is a replicate under a named model, not a finding.</p>
+      <p>CAMS Nations Lens. Record: <a href="juno/v3/JUNO_Unified_Dataset_v3_2026-10-19.csv">JUNO Unified Dataset v3 (19 October 2026)</a>. Scorer: <a href="templates/Universal_CAMS_Scorer_v0.2.txt">Universal CAMS Scorer Template 0.2</a>, from the supplied <a href="templates/Universal_CAMS_Scorer_v0.1.txt">0.1 text</a>. Requests may be recorded to improve the research. Scores, model replies and the reading stay in this browser unless you download them. No account and no cookies.</p>
     </div>
   </footer>
 </main>
 <footer class="footer" id="site-footer"></footer>
+<script src="nations-lens/config.js"></script>
+<script src="nations-lens/interpret.js"></script>
+<script src="nations-lens/prompt.js"></script>
+<script src="nations-lens/capture.js"></script>
 <script src="site-chrome.js"></script>
 <script src="nav.js"></script>
 <script src="nations-lens.js"></script>
