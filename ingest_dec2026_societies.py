@@ -44,6 +44,23 @@ SOURCES = [
     ("France (cam5 ensemble)", "cleaned_datasets/France_ENS_1850_2026_cleaned.csv"),
     ("Iran (cam5 ensemble)", "cleaned_datasets/Iran_ENS_1875_2026_cleaned.csv"),
     ("New Zealand (cam5 ensemble)", "cleaned_datasets/NewZealand_ENS_1875_2026_cleaned.csv"),
+    # Batch 2 (11 Dec 2026): further ensemble runs, each its own entry beside the others for the
+    # same country. Labels carry years + source so the menu tells them apart. Provenance:
+    # cleaned_datasets/README_ensembles_2026-12-11.md
+    ("Japan (cam5 ensemble 1850-2026)", "cleaned_datasets/Japan_ENS_1850_2026_cleaned.csv"),
+    ("Japan (ensemble 1875-2026)", "cleaned_datasets/Japan_ENS_1875_2026_cam5.csv"),
+    ("India (ensemble 1850-2026)", "cleaned_datasets/India_ENS_1850_2026_cam5.csv"),
+    ("Ukraine (ensemble 1950-2026)", "cleaned_datasets/Ukraine_ENS_1950_2026_cam5.csv"),
+    ("United States (CAMNATIONS5 1900-2026)", "cleaned_datasets/USA_ENS_1900_2026_camnations5.csv"),
+    ("United States (Kimi ensemble 2000-2010)", "cleaned_datasets/USA_ENS_2000_2010_kimi.csv"),
+    ("Germany (Kimi ensemble 1980-2026)", "cleaned_datasets/Germany_ENS_1980_2026_kimi.csv"),
+    ("France (ensemble 1770-1820, final)", "cleaned_datasets/France_ENS_1770_1820_final.csv"),
+    ("France (ensemble 1770-1830)", "cleaned_datasets/France_ENS_1770_1830.csv"),
+    ("France (Claude cam5 1800-1830)", "cleaned_datasets/France_ENS_1800_1830_claude_cam5.csv"),
+    ("Australia (CAMNATIONS5 1800-1899)", "cleaned_datasets/Australia_ENS_1800_1899_camnations5.csv"),
+    ("Australia (CAMNATIONS5 1900-1930)", "cleaned_datasets/Australia_ENS_1900_1930_camnations5.csv"),
+    ("Australia (ensemble 1900-2026)", "cleaned_datasets/Australia_ENS_1900_2026_ensemble.csv"),
+    ("Canada (cam5 ensemble 1900-1950)", "cleaned_datasets/Canada_ENS_1900_1950_cam5.csv"),
 ]
 
 
