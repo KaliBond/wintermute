@@ -748,9 +748,16 @@
     }, extra || {});
   }
 
+  function sortedSubjects(subjects) {
+    return Object.keys(subjects || {}).sort(function (a, b) {
+      return a.localeCompare(b, "en");
+    });
+  }
+
   return {
     NODES: NODES,
     DEFAULT_CONFIG: DEFAULT_CONFIG,
+    sortedSubjects: sortedSubjects,
     parseCsv: parseCsv,
     interpret: interpret,
     junoCsvToRows: junoCsvToRows,

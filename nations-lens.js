@@ -44,8 +44,8 @@ function colourOf(v) {
     const B = p(b);
     return "rgb(" + A.map((n, i) => Math.round(n + (B[i] - n) * t)).join(",") + ")";
   };
-  if (v >= 0) return mix("#e7eee4", "#171c16", Math.max(0, Math.min(1, v / Math.max(state.colour.max, 1))));
-  return mix("#f6e4e1", "#c92c50", Math.max(0, Math.min(1, -v / Math.max(-state.colour.min, 1))));
+  if (v >= 0) return mix("#FBF8EF", "#1B2A33", Math.max(0, Math.min(1, v / Math.max(state.colour.max, 1))));
+  return mix("#fdf5f4", "#C84C3E", Math.max(0, Math.min(1, -v / Math.max(-state.colour.min, 1))));
 }
 
 function showCell(v) {
@@ -67,12 +67,12 @@ function mountJourney(root, reading, opts) {
       <p class="hint">Colour uses the same node-value range for every nation in the JUNO v3 file. Empty stretches have no row.</p>
     </div>
     <div class="scrub">
-      <button type="button" class="btn ghost year-prev" aria-label="Previous snapshot">Prev</button>
+      <button type="button" class="btn btn-secondary year-prev" aria-label="Previous snapshot">Prev</button>
       <div class="scrub-mid">
         <p class="year-now"></p>
         <input type="range" class="year-slider" min="0" max="${n - 1}" value="${index}" aria-label="Snapshot">
       </div>
-      <button type="button" class="btn ghost year-next" aria-label="Next snapshot">Next</button>
+      <button type="button" class="btn btn-secondary year-next" aria-label="Next snapshot">Next</button>
     </div>
     <div class="turns"></div>
     <article class="reading" aria-live="polite"></article>
@@ -198,11 +198,11 @@ function drawCharts(ui, reading, index) {
   const x0 = X(snaps[index].year);
   ui.line.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Mean node value over time">
     <line x1="${L}" y1="${zero.toFixed(1)}" x2="${W - R}" y2="${zero.toFixed(1)}" stroke="rgba(23,28,22,.25)" stroke-dasharray="3 4"/>
-    <path d="${d}" fill="none" stroke="#171c16" stroke-width="2" stroke-linejoin="round"/>
-    <line class="ph" x1="${x0}" y1="${T}" x2="${x0}" y2="${H - B}" stroke="#c92c50" stroke-width="1.5"/>
-    <text x="4" y="${Y(max).toFixed(1)}" font-size="11" font-family="IBM Plex Mono,monospace" fill="#55604f">${fmt(max)}</text>
-    <text x="4" y="${(H - 6)}" font-size="11" font-family="IBM Plex Mono,monospace" fill="#55604f">${snaps[0].year}</text>
-    <text x="${W - 48}" y="${(H - 6)}" font-size="11" font-family="IBM Plex Mono,monospace" fill="#55604f">${snaps[snaps.length - 1].year}</text>
+    <path d="${d}" fill="none" stroke="#1B2A33" stroke-width="2" stroke-linejoin="round"/>
+    <line class="ph" x1="${x0}" y1="${T}" x2="${x0}" y2="${H - B}" stroke="#C84C3E" stroke-width="1.5"/>
+    <text x="4" y="${Y(max).toFixed(1)}" font-size="11" font-family="ui-monospace,Consolas,monospace" fill="#6B7480">${fmt(max)}</text>
+    <text x="4" y="${(H - 6)}" font-size="11" font-family="ui-monospace,Consolas,monospace" fill="#6B7480">${snaps[0].year}</text>
+    <text x="${W - 48}" y="${(H - 6)}" font-size="11" font-family="ui-monospace,Consolas,monospace" fill="#6B7480">${snaps[snaps.length - 1].year}</text>
   </svg>`;
 
   const rowH = 18;
@@ -222,10 +222,10 @@ function drawCharts(ui, reading, index) {
     });
   });
   const hx = (labelW + ((snaps[index].year - a) / span) * (W - labelW - 8)).toFixed(1);
-  const labels = NODES().map((name, i) => `<text x="0" y="${top + i * rowH + 13}" font-size="11" font-family="IBM Plex Mono,monospace" fill="#2c332b">${name}</text>`).join("");
+  const labels = NODES().map((name, i) => `<text x="0" y="${top + i * rowH + 13}" font-size="11" font-family="ui-monospace,Consolas,monospace" fill="#1B2A33">${name}</text>`).join("");
   ui.heat.innerHTML = `<svg viewBox="0 0 ${W} ${heatH}" width="100%" role="img" aria-label="Eight functions across the snapshots">
     ${labels}${cells}
-    <line class="ph" x1="${hx}" y1="0" x2="${hx}" y2="${heatH}" stroke="#c92c50" stroke-width="1.4"/>
+    <line class="ph" x1="${hx}" y1="0" x2="${hx}" y2="${heatH}" stroke="#C84C3E" stroke-width="1.4"/>
   </svg>`;
 }
 
@@ -276,8 +276,10 @@ function bootRecord(payload) {
     });
   });
   if (isFinite(min) && isFinite(max)) state.colour = { min: min, max: max };
-  const names = Object.keys(payload.subjects).sort((a, b) => a.localeCompare(b));
+  const names = NL.sortedSubjects(payload.subjects);
   $("nation-select").innerHTML = names.map((n) => `<option>${esc(n)}</option>`).join("");
+  const hints = $("juno-nations");
+  if (hints) hints.innerHTML = names.map((n) => `<option value="${esc(n)}"></option>`).join("");
   $("record-source").innerHTML = `Scores from <a href="${esc(CFG.junoFile)}">${esc(CFG.junoLabel)}</a>. This view uses that file only.`;
   let name = names.includes("Russia") ? "Russia" : names[0];
   let year = null;
@@ -338,7 +340,7 @@ function renderPromptSet(box, built) {
   box.innerHTML = built.prompts.map((prompt) => `
     <details class="prompt-box" ${prompt.index === 0 ? "open" : ""}>
       <summary>Prompt ${prompt.index + 1} of ${prompt.total}: ${esc(prompt.snapshots[0].label)} to ${esc(prompt.snapshots[prompt.snapshots.length - 1].label)}</summary>
-      <div class="btn-row"><button type="button" class="btn ghost" data-copy="${prompt.index}">Copy prompt</button></div>
+      <div class="btn-row"><button type="button" class="btn btn-secondary" data-copy="${prompt.index}">Copy prompt</button></div>
       <pre class="prompt-view" id="prompt-text-${box.id}-${prompt.index}">${esc(prompt.text)}</pre>
       <label class="f"><span class="lab">Paste the reply</span>
         <textarea class="code" data-paste="${prompt.index}" placeholder="CSV, or CSV and run record."></textarea>
@@ -489,8 +491,9 @@ function setupScoreForms() {
   $("score-sources").addEventListener("input", () => { state.sourceDirty.score = true; });
   $("org-sources").addEventListener("input", () => { state.sourceDirty.org = true; });
   $("btn-score").addEventListener("click", () => {
-    const name = $("score-nation").value.trim();
+    const name = PR.sanitiseSubject($("score-nation").value);
     if (!name) { problems($("score-error"), [{ message: "Name the nation." }]); return; }
+    $("score-nation").value = name;
     refreshScore();
     generate("score", {
       subject: name,
@@ -506,7 +509,8 @@ function setupScoreForms() {
     });
   });
   $("btn-org").addEventListener("click", () => {
-    const name = $("org-name").value.trim();
+    const name = PR.sanitiseSubject($("org-name").value);
+    $("org-name").value = name;
     const type = $("org-type").value;
     if (!name) { problems($("org-error"), [{ message: "Name the organisation." }]); return; }
     refreshOrg();

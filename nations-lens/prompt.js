@@ -29,6 +29,16 @@
     return { code: code, message: message };
   }
 
+  /* Free-text subject for the scoring prompt. Not limited to the record. */
+  function sanitiseSubject(name) {
+    return String(name || "")
+      .replace(/[\u0000-\u001F\u007F]/g, " ")
+      .replace(/[{}<>]/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 120);
+  }
+
   function longStart(year) {
     return "1 January " + year;
   }
@@ -299,6 +309,7 @@
     PLACEHOLDERS: PLACEHOLDERS,
     CSV_HEADER: CSV_HEADER,
     SCHEMA_TEXT: SCHEMA_TEXT,
+    sanitiseSubject: sanitiseSubject,
     maxFit: maxFit,
     planSnapshots: planSnapshots,
     fillTemplate: fillTemplate,

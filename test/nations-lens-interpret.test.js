@@ -224,6 +224,62 @@ test("lead threshold is read from options", function () {
   assert.ok(loose.snapshots.every(function (s) { return s.interplay.leaders.length === 0; }));
 });
 
+test("the nation list is every society in JUNO v3, sorted, with Russia included", function () {
+  const text = fs.readFileSync(path.join(ROOT, "juno/v3/JUNO_Unified_Dataset_v3_2026-10-19.csv"), "utf8");
+  const packed = NL.junoCsvToRows(text);
+  const names = NL.sortedSubjects(packed.subjects);
+  const fromFile = new Set();
+  NL.parseCsv(text).slice(1).forEach(function (cells) {
+    const society = String(cells[0] || "").trim();
+    if (society) fromFile.add(society);
+  });
+  const expected = Array.from(fromFile).sort(function (a, b) { return a.localeCompare(b, "en"); });
+  assert.deepStrictEqual(names, expected);
+  assert.ok(names.includes("Russia"));
+  assert.ok(names.length >= 42);
+  const page = fs.readFileSync(path.join(ROOT, "nations-lens.js"), "utf8");
+  assert.ok(page.includes("NL.sortedSubjects"));
+  assert.ok(!/const NATIONS = \[/.test(page));
+  const canada = NL.interpret(packed.subjects.Canada.rows, NL.recordOptions(packed.subjects.Canada.published, "JUNO v3"));
+  assert.strictEqual(canada.ok, true);
+  const span = canada.snapshots[canada.snapshots.length - 1].year - canada.snapshots[0].year + 1;
+  assert.ok(canada.snapshots.length < span);
+  assert.ok(canada.series_narrative.includes(String(canada.snapshots[0].year)));
+  assert.ok(canada.series_narrative.includes(String(canada.snapshots[canada.snapshots.length - 1].year)));
+});
+
+test("a typed nation is sanitised, put in the prompt, and is not limited to the record", function () {
+  assert.strictEqual(P.sanitiseSubject("  New   Atlantis \n{RUN_ID}<b> "), "New Atlantis RUN_IDb");
+  assert.strictEqual(P.sanitiseSubject("   "), "");
+  const template = fs.readFileSync(path.join(ROOT, "templates/Universal_CAMS_Scorer_v0.2.txt"), "utf8");
+  const subject = P.sanitiseSubject("  Republic of Atlantis\n");
+  const plan = P.planSnapshots({ startYear: 1900, count: 10, snapshotYears: 1, yearMin: 1900, yearMax: 2010 });
+  const built = P.buildPrompts({
+    template: template,
+    templateVersion: "0.2",
+    plan: plan,
+    sessions: ["RUNX"],
+    subject: subject,
+    subjectType: "Nation",
+    question: "Score the subject on the eight functions for each listed snapshot. Do not write an interpretation.",
+    protocolRef: "CAMS Scoring Protocol v2.1.",
+    publicSources: "a public history"
+  });
+  assert.strictEqual(built.ok, true);
+  assert.ok(built.prompts[0].text.includes("SUBJECT: Republic of Atlantis"));
+  assert.ok(!built.prompts[0].text.includes("SUBJECT: {SUBJECT}"));
+  const page = fs.readFileSync(path.join(ROOT, "nations-lens.html"), "utf8");
+  assert.ok(page.includes('id="score-nation"'));
+  assert.ok(page.includes('list="juno-nations"'));
+  assert.ok(!/id="score-nation"[\s\S]{0,80}<select/.test(page));
+  assert.strictEqual((page.match(/class="diy-frame"/g) || []).length, 3);
+  assert.ok(fs.readFileSync(path.join(ROOT, "style.css"), "utf8").includes(".diy-frame"));
+  const diy = fs.readFileSync(path.join(ROOT, "diy.html"), "utf8");
+  assert.ok(diy.includes("nations-lens.html#score"));
+  assert.ok(diy.includes("nations-lens.html#org"));
+  assert.ok(diy.includes("nations-lens.html#csv"));
+});
+
 test("JUNO v3 Russia 1917 is read from the file and not invented", function () {
   const text = fs.readFileSync(path.join(ROOT, "juno/v3/JUNO_Unified_Dataset_v3_2026-10-19.csv"), "utf8");
   const packed = NL.junoCsvToRows(text);
