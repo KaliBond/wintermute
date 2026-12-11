@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAMS Validation Register — Neural Nations</title>
+<meta name="description" content="One register of every CAMS claim: what was tested, how, by whom and when, what came of it, and what is still open. Includes the 44 prospective predictions and their scoring dates.">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F8F5EE;
+    --bg2: #F0EBE0;
+    --bg3: #E8E1D4;
+    --ink: #1A1A18;
+    --ink2: #4A4A44;
+    --ink3: #888880;
+    --rule: #D8D2C4;
+    --teal: #2A5F5A;
+    --teal-bg: #E8F2F0;
+    --amber: #9B7420;
+    --amber-bg: #FFF3CD;
+    --red: #8B2020;
+    --red-bg: #FDEAEA;
+    --green: #2A6B30;
+    --green-bg: #E8F4E8;
+    --blue: #2D5986;
+    --blue-bg: #E8EEF8;
+    --grey: #6A6A62;
+    --grey-bg: #ECEAE4;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  a { color: var(--teal); }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 48px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo { font-weight: 700; font-size: 15px; letter-spacing: 0.04em; color: var(--ink); text-decoration: none; }
+  nav a { font-size: 13px; color: var(--ink2); text-decoration: none; }
+  nav a:hover { color: var(--ink); }
+  .nav-spacer { flex: 1; }
+  .nav-back { font-size: 12px; color: var(--ink3); text-decoration: none; }
+  .nav-back:hover { color: var(--ink); }
+
+  /* ── HERO ── */
+  .hero { padding: 52px 24px 32px; max-width: 900px; margin: 0 auto; border-bottom: 1px solid var(--rule); }
+  .hero h1 { font-size: clamp(24px, 4vw, 36px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 10px; }
+  .hero p { font-size: 15px; color: var(--ink2); max-width: 640px; line-height: 1.65; }
+  .hero p + p { margin-top: 10px; }
+  .hero-meta { margin-top: 14px; font-size: 12px; color: var(--ink3); }
+  .hero-meta a { color: inherit; }
+
+  /* ── SCORECARD ── */
+  .scorecard {
+    max-width: 900px; margin: 0 auto; padding: 24px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .score-cell { background: var(--bg2); border: 1px solid var(--rule); border-radius: 4px; padding: 14px 16px; }
+  .score-num { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+  .score-label { font-size: 11px; color: var(--ink2); line-height: 1.4; }
+  .s-sup .score-num { color: var(--green); }
+  .s-mix .score-num { color: var(--amber); }
+  .s-fail .score-num { color: var(--red); }
+  .s-pend .score-num { color: var(--blue); }
+  .s-unt .score-num { color: var(--grey); }
+  .s-pred .score-num { color: var(--teal); }
+
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    position: sticky; top: 48px; background: var(--bg); border-bottom: 1px solid var(--rule);
+    padding: 0 24px; z-index: 90; overflow-x: auto; scrollbar-width: none;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-tabs { display: flex; min-width: max-content; max-width: 852px; margin: 0 auto; }
+  .filter-tab {
+    padding: 10px 16px; font-size: 13px; color: var(--ink2); cursor: pointer; border: none; background: none;
+    border-bottom: 2px solid transparent; white-space: nowrap; font-family: inherit;
+  }
+  .filter-tab:hover { color: var(--ink); }
+  .filter-tab.active { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+  .filter-tab .count { margin-left: 5px; font-size: 11px; color: var(--ink3); font-weight: 400; }
+
+  /* ── MAIN ── */
+  .main { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; }
+  .section { padding-top: 44px; }
+  .section.hidden { display: none; }
+  .section-header { margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+  .section-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); margin-bottom: 2px; }
+  .section-label { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+  .section-desc { font-size: 13px; color: var(--ink2); margin-top: 4px; font-style: italic; }
+  .prose { font-size: 14px; color: var(--ink2); line-height: 1.65; }
+  .prose p + p, .prose ul + p, .prose p + ul { margin-top: 10px; }
+  .prose ul { padding-left: 20px; }
+  .prose li + li { margin-top: 4px; }
+  .prose strong { color: var(--ink); }
+
+  /* ── COMPONENT BARS ── */
+  .comp-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .comp-table td { padding: 6px 0; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+  .comp-name { width: 150px; color: var(--ink); font-weight: 600; padding-right: 12px !important; }
+  .comp-n { width: 36px; text-align: right; color: var(--ink3); font-variant-numeric: tabular-nums; }
+  .bar { display: flex; height: 14px; border-radius: 2px; overflow: hidden; background: var(--bg2); margin-right: 12px; }
+  .bar span { display: block; height: 100%; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--ink2); margin-top: 12px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .c-sup { background: var(--green); } .c-mix { background: var(--amber); } .c-fail { background: var(--red); }
+  .c-pend { background: var(--blue); } .c-unt { background: #B8B4AA; }
+
+  /* ── CONTROLS ── */
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
+  .controls label { font-size: 12px; color: var(--ink3); }
+  .controls select, .controls input {
+    font-family: inherit; font-size: 13px; color: var(--ink); background: var(--bg);
+    border: 1px solid var(--rule); border-radius: 3px; padding: 5px 8px;
+  }
+  .controls input { min-width: 180px; }
+  .shown { font-size: 12px; color: var(--ink3); margin-left: auto; }
+
+  /* ── CLAIM CARDS ── */
+  .cards-grid { display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+  .card { background: var(--bg); padding: 16px 18px; }
+  .card:hover { background: var(--bg2); }
+  .badges { display: flex; gap: 5px; margin-bottom: 6px; flex-wrap: wrap; }
+  .badge {
+    display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 2px 6px; border-radius: 2px; line-height: 1.4;
+  }
+  .b-sup { background: var(--green-bg); color: var(--green); }
+  .b-mix { background: var(--amber-bg); color: var(--amber); }
+  .b-fail { background: var(--red-bg); color: var(--red); }
+  .b-pend { background: var(--blue-bg); color: var(--blue); }
+  .b-unt { background: var(--grey-bg); color: var(--grey); }
+  .b-type { background: var(--bg2); color: var(--ink2); border: 1px solid var(--rule); }
+  .b-high { background: var(--teal-bg); color: var(--teal); }
+  .card-title { font-size: 14px; font-weight: 600; line-height: 1.35; margin-bottom: 6px; }
+  .card-title .cid { color: var(--ink3); font-weight: 500; margin-right: 6px; font-variant-numeric: tabular-nums; }
+  .kv { display: grid; grid-template-columns: 76px 1fr; gap: 3px 12px; font-size: 13px; line-height: 1.5; }
+  .kv dt { color: var(--ink3); font-size: 12px; padding-top: 1px; }
+  .kv dd { color: var(--ink2); }
+  .kv dd.gap { color: var(--ink); }
+  .empty { padding: 18px; font-size: 13px; color: var(--ink3); background: var(--bg); }
+
+  /* ── PREDICTIONS ── */
+  .tl { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .tl-cell { flex: 1 1 110px; background: var(--bg2); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 12px; }
+  .tl-date { font-size: 12px; color: var(--ink3); }
+  .tl-n { font-size: 20px; font-weight: 700; color: var(--teal); font-variant-numeric: tabular-nums; }
+  .tl-what { font-size: 11px; color: var(--ink2); }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 4px; }
+  table.preds { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px; }
+  .preds th { text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink3); background: var(--bg2); padding: 8px 10px; border-bottom: 1px solid var(--rule); }
+  .preds td { padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--ink2); }
+  .preds tr:last-child td { border-bottom: none; }
+  .preds td.pid { font-weight: 600; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .preds td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  /* ── GAPS ── */
+  .gap-list { list-style: none; counter-reset: g; display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+  .gap-item { background: var(--bg); padding: 16px 18px 16px 54px; position: relative; }
+  .gap-item::before { counter-increment: g; content: counter(g); position: absolute; left: 18px; top: 16px; font-weight: 700; font-size: 16px; color: var(--red); }
+  .gap-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .gap-detail { font-size: 13px; color: var(--ink2); line-height: 1.55; }
+  .gap-fix { font-size: 13px; color: var(--ink); margin-top: 6px; }
+  .gap-fix b { color: var(--teal); font-weight: 600; }
+
+  .note-box { background: var(--bg2); border: 1px solid var(--rule); border-left: 3px solid var(--teal); border-radius: 0 4px 4px 0; padding: 14px 16px; font-size: 13px; color: var(--ink2); margin-top: 16px; }
+
+  /* ── FOOTER ── */
+  .page-footer {
+    max-width: 900px; margin: 0 auto; padding: 24px 24px 48px; border-top: 1px solid var(--rule);
+    font-size: 12px; color: var(--ink3); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  .page-footer a { color: var(--ink3); }
+  .page-footer a:hover { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .kv { grid-template-columns: 1fr; }
+    .kv dt { padding-top: 6px; }
+    .comp-name { width: 110px; }
+    .shown { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">NN</a>
+  <a href="explore.html">Explore</a>
+  <a href="papers-and-research.html">Papers</a>
+  <a href="blind-testing.html">Blind Testing</a>
+  <div class="nav-spacer"></div>
+  <a href="explore.html" class="nav-back">← Back to Explore</a>
+</nav>
+
+<div class="hero">
+  <h1>CAMS Validation Register</h1>
+  <p>One place for every claim CAMS makes about itself: what was tested, how, by whom and when, what came of it, and what is still open. Failed and untested claims are listed alongside the ones that held up.</p>
+  <p id="takeaway">Of 46 claims, 11 are supported, and only 3 of those rest on high-weight evidence. 6 have failed, and none of the 44 prospective predictions can be scored before January 2027.</p>
+  <div class="hero-meta">Kari Freyr McKern · compiled <span id="compiled">11 Dec 2026</span> from the <a href="blind-testing.html">Blind Testing register</a>, the <a href="predictions-2027-2028.html">prediction registers</a> and an internal review of open gaps · <a href="peer-review.html">Open validation invite →</a></div>
+</div>
+
+<div class="scorecard">
+  <div class="score-cell s-sup"><div class="score-num" data-n="Supported">11</div><div class="score-label">Supported</div></div>
+  <div class="score-cell s-mix"><div class="score-num" data-n="Mixed">14</div><div class="score-label">Mixed</div></div>
+  <div class="score-cell s-fail"><div class="score-num" data-n="Failed">6</div><div class="score-label">Failed</div></div>
+  <div class="score-cell s-pend"><div class="score-num" data-n="Pending">8</div><div class="score-label">Pending (test run or locked, not yet scored)</div></div>
+  <div class="score-cell s-unt"><div class="score-num" data-n="Untested">7</div><div class="score-label">Untested</div></div>
+  <div class="score-cell s-pred"><div class="score-num" data-n="predictions">44</div><div class="score-label">Prospective predictions awaiting resolution</div></div>
+</div>
+
+<div class="filter-bar">
+  <div class="filter-tabs">
+    <button class="filter-tab active" data-filter="all">All</button>
+    <button class="filter-tab" data-filter="overview">Overview</button>
+    <button class="filter-tab" data-filter="claims">Claims<span class="count" id="tab-claims">46</span></button>
+    <button class="filter-tab" data-filter="predictions">Predictions<span class="count" id="tab-preds">44</span></button>
+    <button class="filter-tab" data-filter="gaps">Open gaps<span class="count" id="tab-gaps">9</span></button>
+    <button class="filter-tab" data-filter="method">How to read this</button>
+  </div>
+</div>
+
+<div class="main">
+
+  <section class="section" data-section="overview">
+    <div class="section-header">
+      <div class="section-eyebrow">Overview</div>
+      <div class="section-label">Where the evidence stands, by part of the framework</div>
+      <div class="section-desc">Each bar counts the claims about one part of CAMS, coloured by result.</div>
+    </div>
+    <table class="comp-table" id="comp-table"><tbody></tbody></table>
+    <div class="legend">
+      <span><i class="c-sup"></i>Supported</span><span><i class="c-mix"></i>Mixed</span><span><i class="c-fail"></i>Failed</span>
+      <span><i class="c-pend"></i>Pending</span><span><i class="c-unt"></i>Untested</span>
+    </div>
+    <div class="note-box" id="strong-note"></div>
+  </section>
+
+  <section class="section" data-section="claims">
+    <div class="section-header">
+      <div class="section-eyebrow">Claims</div>
+      <div class="section-label">Every claim, its test and its result</div>
+      <div class="section-desc">Weight says how much the evidence can carry: high for blind, pre-registered or outside-data tests, low for in-sample or single-scorer work.</div>
+    </div>
+    <div class="controls">
+      <label for="f-comp">Part</label><select id="f-comp"><option value="">All parts</option></select>
+      <label for="f-status">Result</label><select id="f-status"><option value="">All results</option></select>
+      <label for="f-weight">Weight</label><select id="f-weight"><option value="">Any weight</option></select>
+      <input id="f-text" type="search" placeholder="Search claims" aria-label="Search claims">
+      <span class="shown" id="claims-shown"></span>
+    </div>
+    <div class="cards-grid" id="claims"></div>
+  </section>
+
+  <section class="section" data-section="predictions">
+    <div class="section-header">
+      <div class="section-eyebrow">Prospective predictions</div>
+      <div class="section-label">Locked before the outcome, scored when the date comes</div>
+      <div class="section-desc">The 32-claim register (8 Nov 2026) and the 12-claim register. Each row shows when it can first be checked.</div>
+    </div>
+    <div class="tl" id="timeline"></div>
+    <div class="controls">
+      <label for="p-reg">Register</label><select id="p-reg"><option value="">Both registers</option></select>
+      <label for="p-soc">Society</label><select id="p-soc"><option value="">All</option></select>
+      <span class="shown" id="preds-shown"></span>
+    </div>
+    <div class="table-wrap">
+      <table class="preds">
+        <thead><tr><th>ID</th><th>Society</th><th>Prediction</th><th>Prob.</th><th>Window</th><th>First check</th><th>Status</th></tr></thead>
+        <tbody id="preds"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" data-section="gaps">
+    <div class="section-header">
+      <div class="section-eyebrow">Open gaps</div>
+      <div class="section-label">What would most strengthen the evidence</div>
+      <div class="section-desc">The weak points an outside reviewer would raise first, with what would close each one.</div>
+    </div>
+    <ol class="gap-list" id="gaps"></ol>
+  </section>
+
+  <section class="section" data-section="method">
+    <div class="section-header">
+      <div class="section-eyebrow">Method</div>
+      <div class="section-label">How to read this register</div>
+    </div>
+    <div class="prose">
+      <p><strong>Results.</strong></p>
+      <ul>
+        <li><strong>Supported:</strong> the test was run and the claim held on the stated criterion.</li>
+        <li><strong>Mixed:</strong> it held in part, held only in-sample, or held on one measure and not another.</li>
+        <li><strong>Failed:</strong> the test was run and the claim did not hold. Failed claims stay on the register.</li>
+        <li><strong>Pending:</strong> a test is designed, locked or running, and has not been scored.</li>
+        <li><strong>Untested:</strong> the claim is made in the papers but no test of it has been run yet.</li>
+      </ul>
+      <p><strong>Who scored it.</strong> Most CAMS scoring so far has been done by AI scorers working to a written protocol, with the author designing the tests. Where this is so, the "By" line says so. Agreement between AI scorers shows repeatability, not accuracy. Independent human review is still the largest open gap.</p>
+      <p><strong>Predictions.</strong> Probabilities are the ones written into each register when it was locked. Nothing is rescored or reworded after the fact. When a prediction's first check date arrives, its row gets an outcome and a status of Hit, Miss or Partial.</p>
+      <p><strong>Updating.</strong> All the rows on this page come from one data block near the end of the page source, marked <code>VALIDATION REGISTER DATA</code>. Edit a row there, or add one, and the counts, bars and tables update themselves.</p>
+      <p>Found an error, or want to run one of the open tests yourself? See the <a href="peer-review.html">open validation invite</a>.</p>
+    </div>
+  </section>
+
+</div>
+
+<div class="page-footer">
+  <span>Neural Nations · <a href="index.html">neuralnations.org</a></span>
+  <span>Kari Freyr McKern · 2026 · <a href="https://github.com/KaliBond/wintermute">Open science</a></span>
+</div>
+
+<!-- ═════ VALIDATION REGISTER DATA ═════
+     Edit rows here. claims: id, component, claim, test, method, by, date, status
+     (Supported | Mixed | Failed | Pending | Untested), weight (High | Medium | Low),
+     result, gap, evidence, url. predictions: id, register, society, claim, probability,
+     tier, window, first_check, final_check, status, outcome, note. gaps: n, title,
+     detail, fix, claim. Set "compiled" to the date of the last edit. -->
+<script type="application/json" id="register-data">
+{
+ "compiled": "2026-12-11",
+ "claims": [
+  {
+   "id": "M1",
+   "component": "Measurement",
+   "claim": "AI scorers give repeatable scores",
+   "test": "Human–AI Scientific Record: three blind raters on a casebook, files hash-verified",
+   "method": "Inter-rater reliability",
+   "by": "Kari McKern with GPT; three AI raters",
+   "date": "2026-10-30",
+   "status": "Supported",
+   "weight": "Medium",
+   "result": "ICC 0.869 (n=175), blind-rater r 0.89–0.93; all 13 files match their hashes",
+   "gap": "Shows repeatability, not accuracy. The raters are AIs and the verifier is also one of them.",
+   "evidence": "Human–AI Scientific Record",
+   "url": "human-ai-scientific-record.html"
+  },
+  {
+   "id": "M2",
+   "component": "Measurement",
+   "claim": "Averaging five scorers reduces scoring noise",
+   "test": "Ensemble Validation (the Wright thesis): Germany and USA 1880–2026, five scorers",
+   "method": "In-sample analysis",
+   "by": "Kari McKern with AI scorers",
+   "date": "2026-05-01",
+   "status": "Supported",
+   "weight": "Low",
+   "result": "Variance falls roughly as 1/√N; Contestation Index introduced",
+   "gap": "In-sample, two countries, AI scorers only.",
+   "evidence": "Ensemble Validation",
+   "url": "ensemble-validation.html"
+  },
+  {
+   "id": "M3",
+   "component": "Measurement",
+   "claim": "Different AI models recover the same structure",
+   "test": "Cross-LLM Structural Concordance across independent AI assessors",
+   "method": "Cross-model concordance",
+   "by": "AI assessors",
+   "date": "2026-07-01",
+   "status": "Supported",
+   "weight": "Low",
+   "result": "Consistent coordination structure, not identical scores",
+   "gap": "Models share training corpora and usually know the outcomes, so agreement is not independent confirmation.",
+   "evidence": "Cross-LLM Concordance",
+   "url": "https://claude.ai/public/artifacts/5025a38a-da7c-487c-9be1-bd40f370e295"
+  },
+  {
+   "id": "M4",
+   "component": "Measurement",
+   "claim": "CAMS scores agree with human expert scoring",
+   "test": "No study has had human specialists score the same cases",
+   "method": "None yet",
+   "by": "—",
+   "date": "",
+   "status": "Untested",
+   "weight": "High",
+   "result": "No result",
+   "gap": "Every scorer on the site is a large language model. A small human-expert round on a few societies is the single most useful missing test.",
+   "evidence": "Ranking doc, gap 5",
+   "url": ""
+  },
+  {
+   "id": "M5",
+   "component": "Measurement",
+   "claim": "Absolute capacity (Kabs) measures real structural complexity",
+   "test": "Sweet Sixteen (CAMN16): Kabs compared with Seshat social complexity coding",
+   "method": "External-data comparison",
+   "by": "Kari McKern with AI raters",
+   "date": "2026-12-06",
+   "status": "Supported",
+   "weight": "High",
+   "result": "Kabs tracks Seshat complexity at r 0.83–0.94 across regions (0.85–0.90 in the home-page summary)",
+   "gap": "Not pre-registered; the one blind arm leaked (40/40 identities guessed); single-vendor raters. The only CAMS result anchored to an outside dataset.",
+   "evidence": "Sweet Sixteen",
+   "url": "sweet-sixteen-camn16.html"
+  },
+  {
+   "id": "M6",
+   "component": "Measurement",
+   "claim": "Stress metrics measure real stress",
+   "test": "Sweet Sixteen (CAMN16): stress metrics compared with outside series",
+   "method": "External-data comparison",
+   "by": "Kari McKern with AI raters",
+   "date": "2026-12-06",
+   "status": "Failed",
+   "weight": "High",
+   "result": "S4 partial r 0.11; environmental stress vs temperature r −0.09; external threat vs Russian war counts ρ −0.60 (wrong direction)",
+   "gap": "Several headline findings rest on Stress (see Gaps). Stress has also been redefined over time.",
+   "evidence": "Sweet Sixteen",
+   "url": "sweet-sixteen-camn16.html"
+  },
+  {
+   "id": "M7",
+   "component": "Measurement",
+   "claim": "Core formulas are computed correctly",
+   "test": "CAMS v1.1 named assessment and Phase A re-run after the bond-column fix",
+   "method": "Reproduction check",
+   "by": "Kari McKern with AI",
+   "date": "2026-08-28",
+   "status": "Mixed",
+   "weight": "Low",
+   "result": "Formulas reproduce at machine precision (1 Jul). After realignment, World Bank T1 and Shield × V-Dem reproduce; SIPRI-real and the Australia V-Dem pilot do not",
+   "gap": "A computation check, not validation. The original Phase A pipeline was never committed.",
+   "evidence": "Phase A re-run",
+   "url": "https://github.com/KaliBond/wintermute/blob/main/juno/PhaseA_Rerun_BondAlignment_2026-08-28.md"
+  },
+  {
+   "id": "M8",
+   "component": "Measurement",
+   "claim": "Formulas and notation are consistent across papers",
+   "test": "Cross-reading of 66 site papers",
+   "method": "Document review",
+   "by": "Claude (ranking review)",
+   "date": "2026-12-11",
+   "status": "Mixed",
+   "weight": "Medium",
+   "result": "Node value drifts (A/2 term missing in crisis work); sigma differs by a factor of 100; state space called 32 and 40 dimensions",
+   "gap": "Fixable with dated errata and one line on each older page.",
+   "evidence": "Ranking doc, gap 1",
+   "url": ""
+  },
+  {
+   "id": "B1",
+   "component": "Coupling",
+   "claim": "Bond strength carries pair-specific information",
+   "test": "JUNO Structural Audit of the v1.2 bond matrix (36 societies, 32,361 node-years)",
+   "method": "Algebraic audit",
+   "by": "Kari McKern with AI",
+   "date": "2026-08-15",
+   "status": "Failed",
+   "weight": "High",
+   "result": "The v1.2 bond matrix is rank-1: bonds carry no pair-specific information and λ₂ is fixed by the formula",
+   "gap": "At least five later papers still report bond strength or λ₂ as findings without addressing this.",
+   "evidence": "JUNO Structural Audit",
+   "url": "CAMS_Lab_Note_2026-08-15.pdf"
+  },
+  {
+   "id": "B2",
+   "component": "Coupling",
+   "claim": "Stewards is the best single leading node for political economy",
+   "test": "JUNO Structural Audit",
+   "method": "In-sample classification",
+   "by": "Kari McKern with AI",
+   "date": "2026-08-15",
+   "status": "Mixed",
+   "weight": "Low",
+   "result": "Stewards AUC 0.930, Helm 0.928",
+   "gap": "No confidence intervals; the margin over Helm is negligible.",
+   "evidence": "JUNO Structural Audit",
+   "url": "CAMS_Lab_Note_2026-08-15.pdf"
+  },
+  {
+   "id": "B3",
+   "component": "Coupling",
+   "claim": "Temporal inelasticity can replace the rank-1 bond",
+   "test": "Pilot on three societies (Stewards–Flow I = 0.822)",
+   "method": "Pilot",
+   "by": "Kari McKern with AI",
+   "date": "2026-08-15",
+   "status": "Pending",
+   "weight": "Low",
+   "result": "Pilot value only",
+   "gap": "Three societies; needs a pre-registered test.",
+   "evidence": "JUNO Structural Audit",
+   "url": "CAMS_Lab_Note_2026-08-15.pdf"
+  },
+  {
+   "id": "B4",
+   "component": "Coupling",
+   "claim": "Relational inelasticity ranks societies correctly",
+   "test": "Relational Inelasticity blind test on a 12-society holdout",
+   "method": "Pre-registered blind test",
+   "by": "Not stated",
+   "date": "2026-09-01",
+   "status": "Supported",
+   "weight": "Medium",
+   "result": "Spearman ρ = 0.7017 (p reported as 0.0000248)",
+   "gap": "Scorer not named; p is reported beyond the permutation test's resolution. A kill test the project said it would stop on.",
+   "evidence": "Response to Critics",
+   "url": "response-to-critics.html"
+  },
+  {
+   "id": "I1",
+   "component": "National signature",
+   "claim": "Anonymised CAMS panels carry enough structure to name the society",
+   "test": "Blind Experiment Report: guesses locked before reveal",
+   "method": "Blind panel",
+   "by": "Kari McKern and Fable 5",
+   "date": "2026-07-01",
+   "status": "Supported",
+   "weight": "High",
+   "result": "13/24 exact against 3 expected (p ≈ 1e-6); family right in all cases. A pre-registered morphospace prediction failed and is reported",
+   "gap": "Panel scorers knew identities; families defined after unblinding; 'seven times chance' works out at about 4.3.",
+   "evidence": "Blind Experiment Report",
+   "url": "blind-test/CAMS_Blind_Experiment_Report.pdf"
+  },
+  {
+   "id": "I2",
+   "component": "National signature",
+   "claim": "An era's profile matches its own society's long-run profile",
+   "test": "Persistent national topology, blind rounds B4 and B5 (6 societies, JUNO v3)",
+   "method": "Pre-registered blind rounds",
+   "by": "AI systems (Diogenes, Hermes), commissioned by Kari McKern",
+   "date": "2026-11-15",
+   "status": "Supported",
+   "weight": "High",
+   "result": "B4 5/12 rank-1 (p = 0.036); B5 7/12 (p = 0.0013). In each round the baseline method beat the primary by one hit",
+   "gap": "12 items a round; six societies; Appendix A logs a matcher editing hashed files (that folder was voided).",
+   "evidence": "Persistent national topology",
+   "url": "persistent-topology.html"
+  },
+  {
+   "id": "I3",
+   "component": "National signature",
+   "claim": "Crisis-level stress swamps the σ signature",
+   "test": "Persistent topology round B6 (Russia 1986–1991, crisis masking)",
+   "method": "Pre-registered blind round",
+   "by": "AI systems (Diogenes, Hermes)",
+   "date": "2026-11-15",
+   "status": "Failed",
+   "weight": "Medium",
+   "result": "Hypothesis falsified: masking left σ at rank 5",
+   "gap": "Single case; designer had seen the raw Russia values.",
+   "evidence": "Persistent national topology",
+   "url": "persistent-topology.html"
+  },
+  {
+   "id": "I4",
+   "component": "National signature",
+   "claim": "One node or term carries the national match",
+   "test": "Persistent topology round B7 (ablation)",
+   "method": "Pre-registered blind round",
+   "by": "AI systems (Diogenes, Hermes)",
+   "date": "2026-11-15",
+   "status": "Failed",
+   "weight": "Medium",
+   "result": "Falsified: no node or term moved Russia from rank 2; the signal is distributed",
+   "gap": "Single case, no multiplicity correction.",
+   "evidence": "Persistent national topology",
+   "url": "persistent-topology.html"
+  },
+  {
+   "id": "I5",
+   "component": "National signature",
+   "claim": "Helm is σ's blind spot",
+   "test": "Exploratory manipulation in the topology series",
+   "method": "Exploratory",
+   "by": "AI systems (Diogenes, Hermes)",
+   "date": "2026-11-15",
+   "status": "Pending",
+   "weight": "Low",
+   "result": "Dropping Helm moved Russia from rank 4 to rank 1",
+   "gap": "One case, one of 32 uncorrected manipulations. A pre-registered Helm-lead round is proposed.",
+   "evidence": "Persistent national topology",
+   "url": "persistent-topology.html"
+  },
+  {
+   "id": "I6",
+   "component": "National signature",
+   "claim": "Splitting activation into cognitive and affective parts improves identification",
+   "test": "Protocol v1.1.1, three blind sets, 24 societies",
+   "method": "Blind test",
+   "by": "Kari McKern with GPT",
+   "date": "2026-08-01",
+   "status": "Mixed",
+   "weight": "Medium",
+   "result": "Mean reciprocal rank 0.667 → 0.833; a calibration gate failed and is published",
+   "gap": "Sign test p = 0.0625; gains in one set only; not in the production classifier.",
+   "evidence": "Protocol v1.1.1",
+   "url": "blind-protocol-v111.html"
+  },
+  {
+   "id": "I7",
+   "component": "National signature",
+   "claim": "A society's crises resemble each other more than other societies' crises",
+   "test": "Attractor Coherence, Revisited (Blind Sets 1–6 re-run on 53 societies)",
+   "method": "Consistency check",
+   "by": "Kari McKern with AI",
+   "date": "2026-11-09",
+   "status": "Mixed",
+   "weight": "Low",
+   "result": "Holds in part; Set 5 failed in the original run",
+   "gap": "Not blind; only 14 societies qualify; pairs not independent.",
+   "evidence": "Attractor Coherence, Revisited",
+   "url": "attractor-coherence-revisited.html"
+  },
+  {
+   "id": "I8",
+   "component": "National signature",
+   "claim": "AI models recover historical eras from σ portraits (national personality)",
+   "test": "Independent AI replication: 126 eras, six models",
+   "method": "Replication (AI)",
+   "by": "Six AI models",
+   "date": "2026-11-07",
+   "status": "Mixed",
+   "weight": "Low",
+   "result": "Claude and Gemini 56/56 on the core panel; some models failed and are reported",
+   "gap": "Pre-registered nulls never run; Arm A contaminated; models share corpora. Report itself not read directly here.",
+   "evidence": "Personality replication report",
+   "url": "https://github.com/KaliBond/wintermute/blob/main/analysis/cams_personality_independent_ai_replication_2026-11-07/CAMS_Personality_Independent_AI_Replication_Report_2026-11-07.md"
+  },
+  {
+   "id": "I9",
+   "component": "National signature",
+   "claim": "CAMS can read ancient societies without their stories",
+   "test": "Deep-time test: 20 ancient society-windows, 22 blind passes per prompt, three model families",
+   "method": "Pre-registered (partial), blind passes",
+   "by": "Claude, Grok and GPT",
+   "date": "2026-10-02",
+   "status": "Mixed",
+   "weight": "Medium",
+   "result": "Collapse drains 7 of 8 functions at once; Aegean recovers more slowly than it falls; H4 failed",
+   "gap": "H5 cut-off set after a non-blind pass; only two collapse series.",
+   "evidence": "Reading Societies Without Their Stories",
+   "url": "backstory-deep-time.html"
+  },
+  {
+   "id": "K1",
+   "component": "Crisis detection",
+   "claim": "A sealed rule types crises as epistemological or economic",
+   "test": "Crisis Typology cluster-gap rule v1.0 on canonical ensemble data",
+   "method": "Sealed rule, in-sample",
+   "by": "Kari McKern with AI",
+   "date": "2026-11-05",
+   "status": "Supported",
+   "weight": "Low",
+   "result": "13/15 claimed (strictly 12/15)",
+   "gap": "Applied to the data it was built on; uses V without the A/2 term.",
+   "evidence": "Crisis typology rule",
+   "url": "https://github.com/KaliBond/wintermute/blob/main/crisis_typology_rule_v1.md"
+  },
+  {
+   "id": "K2",
+   "component": "Crisis detection",
+   "claim": "The national crisis rule transfers to firms",
+   "test": "P4: Boeing, Theranos, WorldCom against six matched controls",
+   "method": "Sealed rule, new cases",
+   "by": "Kari McKern with AI",
+   "date": "2026-11-10",
+   "status": "Pending",
+   "weight": "High",
+   "result": "Interim: rule fires on 60% of case-years and 54% of control-years",
+   "gap": "No registered pass criterion; baselines pending; 480 of 832 scores carried forward. Interim reading is not encouraging.",
+   "evidence": "P4 retrospective",
+   "url": "p4-retrospective-validation.html"
+  },
+  {
+   "id": "K3",
+   "component": "Crisis detection",
+   "claim": "Sealed predictions on China and seven Chinese firms",
+   "test": "ADVERSARY-02: 15 predictions sealed before 2021–2024 scoring",
+   "method": "Pre-registered",
+   "by": "Seven-run primary scorer pool (AI)",
+   "date": "2026-11-06",
+   "status": "Mixed",
+   "weight": "High",
+   "result": "6 passed, 9 failed; kill-switch not triggered. Passes include Evergrande collapse and Huawei's reversal",
+   "gap": "No persistence baseline; the author notes 11 non-coupling calls would pass with no change; scorers may know outcomes.",
+   "evidence": "ADVERSARY-02 results",
+   "url": "adversary-02-results.html"
+  },
+  {
+   "id": "K4",
+   "component": "Crisis detection",
+   "claim": "Stress and cognition predict ruptures across societies",
+   "test": "PR-GAP-2: 44 societies, 4,541 society-years, 126 events, leave-one-society-out",
+   "method": "Retrospective, cross-validated",
+   "by": "Kari McKern with AI",
+   "date": "2026-08-01",
+   "status": "Failed",
+   "weight": "Medium",
+   "result": "Pooled AUC fell from 0.652 to 0.563 (near chance). A deficit-only split reaches 0.740",
+   "gap": "The 0.740 subset was chosen after the null and its label is CAMS-derived. Rests on Stress.",
+   "evidence": "PR-GAP-2 full paper",
+   "url": "pr-gap2-full-paper.html"
+  },
+  {
+   "id": "K5",
+   "component": "Crisis detection",
+   "claim": "Frozen pathology signatures cluster in crisis windows",
+   "test": "Organisational Pathologies interim: six frozen signatures, 37 societies, circular-shift null",
+   "method": "Pre-registered thresholds",
+   "by": "Kari McKern with AI",
+   "date": "2026-10-20",
+   "status": "Supported",
+   "weight": "Medium",
+   "result": "Archive Amnesia 15 firings vs 0.75 expected",
+   "gap": "Holm-corrected values claimed but not shown; no rater blinding; crisis windows chosen by the author.",
+   "evidence": "Organisational Pathologies",
+   "url": "organisational-pathologies.html"
+  },
+  {
+   "id": "K6",
+   "component": "Crisis detection",
+   "claim": "An agency-failure signature shows in the Robodebt period",
+   "test": "Robodebt register: timestamped questions on hash-frozen panels",
+   "method": "Pre-registered register, not blind",
+   "by": "Kimi (Moonshot AI) ensemble; checks by Claude Code",
+   "date": "2026-11-14",
+   "status": "Mixed",
+   "weight": "Medium",
+   "result": "Agency signature held (Q01, Q04, Q05); Q03 and the joint coherence-capacity test failed; Q06 scorer-dependent",
+   "gap": "Scorers knew outcomes; only Q01–Q40 are in the frozen register; one control agency.",
+   "evidence": "Robodebt register",
+   "url": "robodebt-cams-register.html"
+  },
+  {
+   "id": "K7",
+   "component": "Crisis detection",
+   "claim": "Graph-theoretic fingerprints match known crises",
+   "test": "Graph-Theoretic Diagnosis: 18 societies, 7,880 node-years",
+   "method": "In-sample",
+   "by": "Kari McKern with AI",
+   "date": "2026-06-10",
+   "status": "Supported",
+   "weight": "Low",
+   "result": "PC1 explains 72.7% of variance; 17 crisis fingerprints matched",
+   "gap": "No null for the cosine matches; superseded by later blind tests.",
+   "evidence": "Graph-Theoretic Diagnosis",
+   "url": "research/cams-validation-2026.html"
+  },
+  {
+   "id": "K8",
+   "component": "Crisis detection",
+   "claim": "The energy term (K − S) tracks crises; the cognition term adds forecast value",
+   "test": "CAMS5 thesis tests on Australia and Argentina",
+   "method": "Retrospective with nulls",
+   "by": "Kari McKern with AI",
+   "date": "2026-07-19",
+   "status": "Mixed",
+   "weight": "Low",
+   "result": "Energy term tracks crises; cognition term adds no forecast value",
+   "gap": "Not pre-registered; two countries.",
+   "evidence": "Does a Society Think and Feel?",
+   "url": "cams5-thesis-validation-report.html"
+  },
+  {
+   "id": "D1",
+   "component": "Discourse",
+   "claim": "Weak Lore with stable Shield raises threat discourse in Australia",
+   "test": "Epiphenomenon@Trove falsification v5",
+   "method": "Pre-registered, corrected for multiple tests",
+   "by": "Kari McKern with AI",
+   "date": "2026-05-01",
+   "status": "Mixed",
+   "weight": "Medium",
+   "result": "H1 partial pass; crowding-out (H2) fails; Lore Granger-leads class discourse",
+   "gap": "Unit roots in most series; nine years meet the joint condition; the continuous Lore result misses significance after correction.",
+   "evidence": "Falsification Results v5",
+   "url": "Epiphenomenon_Trove_Falsification_Results_v5.pdf"
+  },
+  {
+   "id": "D2",
+   "component": "Discourse",
+   "claim": "Hostile discourse about other nations tracks strain at home",
+   "test": "Epiphenomenon summary: Sinophobic discourse 1900–1954 vs Russophobic discourse",
+   "method": "Retrospective time series",
+   "by": "Kari McKern with AI",
+   "date": "2026-05-01",
+   "status": "Supported",
+   "weight": "Low",
+   "result": "Sinophobic discourse tracks domestic institutional strain; Russophobic discourse tracks events",
+   "gap": "Australia only; read from the summary, needs checking against v5 before citing.",
+   "evidence": "Epiphenomenon summary",
+   "url": "Epiphenomenon_Trove_Summary.pdf"
+  },
+  {
+   "id": "P1",
+   "component": "Metaphor layer",
+   "claim": "Paladin renderings add predictive information",
+   "test": "Paladin validation on 3,002 blind and 4,033 complete society-years",
+   "method": "Adversarial test",
+   "by": "Kari McKern with AI",
+   "date": "2026-07-20",
+   "status": "Failed",
+   "weight": "Medium",
+   "result": "Alignment is stable but not predictive (AUC 0.47–0.49); three of four renderings are relabelled extremes",
+   "gap": "Concerns the rendering layer only. A clean, honestly reported null.",
+   "evidence": "Paladin validation",
+   "url": "paladin-validation.html"
+  },
+  {
+   "id": "T1",
+   "component": "Theory",
+   "claim": "Every persistent cooperative system must perform eight functions",
+   "test": "General Theory of Emergent Organisation (Draft 1.0)",
+   "method": "None yet (theoretical synthesis)",
+   "by": "—",
+   "date": "2026-12-11",
+   "status": "Untested",
+   "weight": "High",
+   "result": "No result; the paper calls itself 'a theoretical synthesis, not an empirical validation'",
+   "gap": "Independent identification of the eight functions is its own objective 1. Compare against rival decompositions (Parsons, Beer, Miller).",
+   "evidence": "General Theory",
+   "url": "cams-general-theory.html"
+  },
+  {
+   "id": "T2",
+   "component": "Theory",
+   "claim": "Functions recur across scales (scale covariance)",
+   "test": "Operator Portability Synthesis; P4 firm test",
+   "method": "Cross-panel comparison",
+   "by": "Kari McKern with AI",
+   "date": "2026-07-01",
+   "status": "Mixed",
+   "weight": "Low",
+   "result": "Operators portable across firm and national panels, but not parametrically invariant; P4 interim negative",
+   "gap": "The site moves between 'scale-invariant' and 'scale-covariant'.",
+   "evidence": "Operator Portability",
+   "url": "operator-portability-synthesis.html"
+  },
+  {
+   "id": "T3",
+   "component": "Theory",
+   "claim": "CAMS time series are scale-invariant",
+   "test": "Scale Invariance Experiment: five blinded series as an open challenge",
+   "method": "Open challenge",
+   "by": "—",
+   "date": "",
+   "status": "Untested",
+   "weight": "Medium",
+   "result": "No results shown, yet the page claims strong evidence",
+   "gap": "Generator script could leak answers.",
+   "evidence": "Scale Invariance Experiment",
+   "url": "scale-invariance.html"
+  },
+  {
+   "id": "T4",
+   "component": "Theory",
+   "claim": "Late Abstraction Collapse precedes falls",
+   "test": "Organisational Pathologies interim; General Theory",
+   "method": "Retrospective",
+   "by": "Kari McKern with AI",
+   "date": "2026-10-20",
+   "status": "Pending",
+   "weight": "Low",
+   "result": "Reported as preceding falls in the interim results",
+   "gap": "The General Theory calls it 'a candidate pathology'; it partly overlaps its own outcome.",
+   "evidence": "General Theory",
+   "url": "cams-general-theory.html"
+  },
+  {
+   "id": "T5",
+   "component": "Theory",
+   "claim": "Each function has deficit and excess pathologies (Table 4)",
+   "test": "General Theory pathology mapping",
+   "method": "None yet",
+   "by": "—",
+   "date": "2026-12-11",
+   "status": "Untested",
+   "weight": "Medium",
+   "result": "No result",
+   "gap": "Called a theoretical classification that remains to be tested.",
+   "evidence": "General Theory",
+   "url": "cams-general-theory.html"
+  },
+  {
+   "id": "T6",
+   "component": "Theory",
+   "claim": "Stress and capacity are universally anti-correlated",
+   "test": "Paper 1: five datasets, 634 society-years",
+   "method": "In-sample",
+   "by": "Kari McKern with AI",
+   "date": "2026-04-01",
+   "status": "Mixed",
+   "weight": "Low",
+   "result": "Anti-correlation reported in-sample",
+   "gap": "'Universal' on five datasets; depends on Stress, which is not yet valid.",
+   "evidence": "Paper 1",
+   "url": "CAMS_Paper1_Introducing_CAMS.pdf"
+  },
+  {
+   "id": "F1",
+   "component": "Prediction",
+   "claim": "CAMS forecasts national states (32-claim register)",
+   "test": "32 probability-weighted claims for USA, China, Australia, lodged on Zenodo",
+   "method": "Prospective, pre-registered",
+   "by": "Kari McKern",
+   "date": "2026-11-08",
+   "status": "Pending",
+   "weight": "High",
+   "result": "Unscored; first claims can be scored once 2027 closes",
+   "gap": "Built on JUNO v1.2-Final while analyses use v3; several claims sit close to persistence; scorer independence unstated.",
+   "evidence": "Predictions 2027–2028",
+   "url": "predictions-2027-2028.html"
+  },
+  {
+   "id": "F2",
+   "component": "Prediction",
+   "claim": "Twelve frozen out-of-sample claims (P-01 to P-12)",
+   "test": "Frozen OOS register, locked 10 Jun 2026, frozen 28 Aug 2026",
+   "method": "Prospective, frozen",
+   "by": "Kari McKern",
+   "date": "2026-08-28",
+   "status": "Pending",
+   "weight": "High",
+   "result": "Unscored; some can be checked when 2026 closes",
+   "gap": "No probabilities; P-03, P-05 and P-12 may be unscorable; P-07's dates conflict.",
+   "evidence": "Frozen OOS register",
+   "url": "https://github.com/KaliBond/wintermute/blob/main/juno/OOS_PREDICTIONS_2026-2028.md"
+  },
+  {
+   "id": "F3",
+   "component": "Prediction",
+   "claim": "Predictions from the June instrument test battery",
+   "test": "CAMS v1.0.1 Instrument Test Battery",
+   "method": "Prospective, pre-registered",
+   "by": "Kari McKern with AI",
+   "date": "2026-06-01",
+   "status": "Pending",
+   "weight": "Medium",
+   "result": "Unscored",
+   "gap": "Scored separately from the two registers; count not stated on the register page.",
+   "evidence": "Instrument Test Battery",
+   "url": "cams-testing-report-june2026.html"
+  },
+  {
+   "id": "F4",
+   "component": "Prediction",
+   "claim": "CAMS beats simple baselines",
+   "test": "No comparison with persistence or simpler indicators yet",
+   "method": "None yet",
+   "by": "—",
+   "date": "",
+   "status": "Untested",
+   "weight": "High",
+   "result": "No result",
+   "gap": "The validation page lists 'no better than simpler indicators' as a weakening result. ADVERSARY-02 and P4 lack baselines.",
+   "evidence": "Validation page",
+   "url": "validation.html"
+  },
+  {
+   "id": "E1",
+   "component": "External review",
+   "claim": "Formal peer review",
+   "test": "None",
+   "method": "None yet",
+   "by": "—",
+   "date": "",
+   "status": "Untested",
+   "weight": "High",
+   "result": "Not formally peer reviewed (validation page)",
+   "gap": "An invitation is open.",
+   "evidence": "Peer Review invite",
+   "url": "peer-review.html"
+  },
+  {
+   "id": "E2",
+   "component": "External review",
+   "claim": "Independent human replication",
+   "test": "Open challenges: Blind Analysis Challenge, personality kit, peer-review invite, scale-invariance challenge",
+   "method": "Open challenges",
+   "by": "—",
+   "date": "",
+   "status": "Untested",
+   "weight": "High",
+   "result": "No results returned yet",
+   "gap": "TPV-1 third-party protocol exists (Jul 2026) but has no results.",
+   "evidence": "Blind Testing register",
+   "url": "blind-testing.html"
+  },
+  {
+   "id": "E3",
+   "component": "External review",
+   "claim": "An outside AI reads the evidence",
+   "test": "Carbon evaluates CAMS",
+   "method": "External AI review",
+   "by": "Carbon (AI), with the author's checks",
+   "date": "2026-11-11",
+   "status": "Mixed",
+   "weight": "Low",
+   "result": "Praises simplicity and open science; checks corrected overstated era recognition, the missing /100 in sigma and an unverifiable hash",
+   "gap": "An AI review is not peer review and not an endorsement.",
+   "evidence": "Carbon evaluation",
+   "url": "carbon-evaluation.html"
+  },
+  {
+   "id": "E4",
+   "component": "External review",
+   "claim": "The instrument reads a new, small organisation",
+   "test": "CAMS-CYMRU: Your Party Cymru, four runs, evidence frozen 8 Dec 2026",
+   "method": "Partly pre-registered, two blind runs",
+   "by": "Claude Opus 5.5, Grok 4.7, Kimi K2.8 (×2)",
+   "date": "2026-12-08",
+   "status": "Pending",
+   "weight": "Low",
+   "result": "Shape unanimous (Stewards weakest, every function declined); levels split; no compiled result yet",
+   "gap": "Only two of four runs independent; thin public record; exploratory, not predictions.",
+   "evidence": "CAMS-CYMRU report",
+   "url": "reports/cams-cymru-2026/"
+  }
+ ],
+ "predictions": [
+  {
+   "id": "US-1",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "USA",
+   "claim": "Neither Strained nor Stable Adaptive in 2027 or 2028",
+   "probability": 0.95,
+   "tier": "Tier A",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": ""
+  },
+  {
+   "id": "US-2",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "USA",
+   "claim": "Shield among top two V nodes in both years",
+   "probability": 0.95,
+   "tier": "Tier A",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": ""
+  },
+  {
+   "id": "US-3",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "USA",
+   "claim": "Lore V < 4.0 in both years",
+   "probability": 0.95,
+   "tier": "Tier B",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Tier B: a verdict only if all datasets agree"
+  },
+  {
+   "id": "US-4",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "USA",
+   "claim": "Helm V < 4.0 in 2027",
+   "probability": 0.71,
+   "tier": "Tier B",
+   "window": "2027",
+   "first_check": "2028-01",
+   "final_check": "2028-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Tier B: a verdict only if all datasets agree"
+  },
+  {
+   "id": "US-5",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "USA",
+   "claim": "System B̄ < 0.20 in both years",
+   "probability": 0.95,
+   "tier": "Tier B",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Tier B: a verdict only if all datasets agree"
+  },
+  {
+   "id": "US-6",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "USA",
+   "claim": "Mean stress S̄ ≥ 6.0 in both years",
+   "probability": 0.95,
+   "tier": "Tier A",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": ""
+  },
+  {
+   "id": "US-7",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "USA",
+   "claim": "Shield V minus mean of Helm and Lore V ≥ 5.0 in both years",
+   "probability": 0.58,
+   "tier": "Tier B",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Tier B: a verdict only if all datasets agree"
+  },
+  {
+   "id": "US-8",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "USA",
+   "claim": "V̄ in 2028 within 2.0 of 2026",
+   "probability": 0.88,
+   "tier": "Tier A",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": ""
+  },
+  {
+   "id": "US-9",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "USA",
+   "claim": "Helm and Lore not both ≥ 4.0 in the same year",
+   "probability": 0.95,
+   "tier": "Tier A",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": ""
+  },
+  {
+   "id": "US-10",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "USA",
+   "claim": "One-year fall in V̄ of 2.0 or more in 2027 or 2028",
+   "probability": 0.08,
+   "tier": "Tier A",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": ""
+  },
+  {
+   "id": "US-11",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "USA",
+   "claim": "If US-10 happens, Flow is the largest single-node faller",
+   "probability": 0.5,
+   "tier": "Conditional",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Unscorable if US-10 does not happen"
+  },
+  {
+   "id": "US-12",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "USA",
+   "claim": "Classified Systemic Crisis in both 2027 and 2028",
+   "probability": 0.45,
+   "tier": "Tier B",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Tier B: a verdict only if all datasets agree"
+  },
+  {
+   "id": "CN-1",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "China",
+   "claim": "Never a severe regime in 2027 or 2028",
+   "probability": 0.79,
+   "tier": "Tier B",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Tier B: a verdict only if all datasets agree"
+  },
+  {
+   "id": "CN-2",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "China",
+   "claim": "Stable Adaptive in both years",
+   "probability": 0.58,
+   "tier": "Tier B",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Tier B: a verdict only if all datasets agree"
+  },
+  {
+   "id": "CN-3",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "China",
+   "claim": "System mean V̄ > 10.0 in both years",
+   "probability": 0.95,
+   "tier": "Tier B",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Tier B: a verdict only if all datasets agree"
+  },
+  {
+   "id": "CN-4",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "China",
+   "claim": "Hands among three lowest-V nodes in both years",
+   "probability": 0.84,
+   "tier": "Tier A",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": ""
+  },
+  {
+   "id": "CN-5",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "China",
+   "claim": "Stewards among three lowest-V nodes in both years",
+   "probability": 0.79,
+   "tier": "Tier A",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": ""
+  },
+  {
+   "id": "CN-6",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "China",
+   "claim": "Archive among three highest-V nodes in both years",
+   "probability": 0.64,
+   "tier": "Tier B",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Tier B: a verdict only if all datasets agree"
+  },
+  {
+   "id": "CN-7",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "China",
+   "claim": "System B̄ > 0.28 in both years",
+   "probability": 0.94,
+   "tier": "Tier B",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Tier B: a verdict only if all datasets agree"
+  },
+  {
+   "id": "CN-8",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "China",
+   "claim": "V̄ in 2028 within 2.0 of base year",
+   "probability": 0.72,
+   "tier": "Tier B",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Tier B: a verdict only if all datasets agree"
+  },
+  {
+   "id": "CN-9",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "China",
+   "claim": "V_min < 4.0 in 2027 or 2028",
+   "probability": 0.05,
+   "tier": "Tier B",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Tier B: a verdict only if all datasets agree"
+  },
+  {
+   "id": "CN-10",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "China",
+   "claim": "Highest-V node is Shield or Craft in both years",
+   "probability": 0.56,
+   "tier": "Tier B",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Tier B: a verdict only if all datasets agree"
+  },
+  {
+   "id": "CN-11",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "China",
+   "claim": "One-year fall in V̄ of 2.0 or more (2026→27 or 2027→28)",
+   "probability": 0.16,
+   "tier": "Tier A",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": ""
+  },
+  {
+   "id": "AU-1",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "Australia",
+   "claim": "Never a severe regime in 2027 or 2028",
+   "probability": 0.62,
+   "tier": "Tier B",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Tier B: a verdict only if all datasets agree"
+  },
+  {
+   "id": "AU-2",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "Australia",
+   "claim": "V̄ ≥ 7.0 in 2027 and ≥ 7.5 in 2028 (overlaps P-09)",
+   "probability": 0.76,
+   "tier": "Tier A",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": ""
+  },
+  {
+   "id": "AU-3",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "Australia",
+   "claim": "Craft V ≥ 8.08 in 2028",
+   "probability": 0.33,
+   "tier": "Tier B",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Tier B: a verdict only if all datasets agree"
+  },
+  {
+   "id": "AU-4",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "Australia",
+   "claim": "Archive among three highest-V nodes in both years",
+   "probability": 0.88,
+   "tier": "Tier B",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Tier B: a verdict only if all datasets agree"
+  },
+  {
+   "id": "AU-5",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "Australia",
+   "claim": "System B̄ > 0.28 in both years",
+   "probability": 0.36,
+   "tier": "Tier B",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Tier B: a verdict only if all datasets agree"
+  },
+  {
+   "id": "AU-6",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "Australia",
+   "claim": "V_min ≥ 5.0 in both years",
+   "probability": 0.58,
+   "tier": "Tier B",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Tier B: a verdict only if all datasets agree"
+  },
+  {
+   "id": "AU-7",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "Australia",
+   "claim": "Stable Adaptive in at least one of the two years",
+   "probability": 0.33,
+   "tier": "Tier B",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Tier B: a verdict only if all datasets agree"
+  },
+  {
+   "id": "AU-8",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "Australia",
+   "claim": "V̄ in 2028 within 2.0 of 2026",
+   "probability": 0.69,
+   "tier": "Tier B",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Tier B: a verdict only if all datasets agree"
+  },
+  {
+   "id": "AU-9",
+   "register": "32-claim register (8 Nov 2026)",
+   "society": "Australia",
+   "claim": "One-year fall in V̄ of 2.0 or more in 2027 or 2028",
+   "probability": 0.15,
+   "tier": "Tier A",
+   "window": "2027–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": ""
+  },
+  {
+   "id": "P-01",
+   "register": "12-claim frozen register (28 Aug 2026)",
+   "society": "USA",
+   "claim": "Aggregate node value stays low: 5-year mean ≤ 5.0 through 2030, no year above 6.0 before 2029",
+   "probability": null,
+   "tier": "Threshold",
+   "window": "2026–2030",
+   "first_check": "2027-01",
+   "final_check": "2031-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": ""
+  },
+  {
+   "id": "P-02",
+   "register": "12-claim frozen register (28 Aug 2026)",
+   "society": "USA",
+   "claim": "Stewards and Flow stay the two lowest nodes through 2028; Helm overtakes Flow by 2030",
+   "probability": null,
+   "tier": "Threshold",
+   "window": "2026–2031",
+   "first_check": "2027-01",
+   "final_check": "2032-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Erratum on wording logged 16 Jul 2026"
+  },
+  {
+   "id": "P-03",
+   "register": "12-claim frozen register (28 Aug 2026)",
+   "society": "Germany",
+   "claim": "Enters a recovery or consolidation path by end 2027 (Archive and Lore thresholds)",
+   "probability": null,
+   "tier": "Threshold",
+   "window": "2026–2028",
+   "first_check": "2028-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "'Declining SD' series not named; may be unscorable"
+  },
+  {
+   "id": "P-04",
+   "register": "12-claim frozen register (28 Aug 2026)",
+   "society": "Germany",
+   "claim": "If consolidation (P-03b), Helm rises before Lore",
+   "probability": null,
+   "tier": "Threshold",
+   "window": "2026–2034",
+   "first_check": "2035-01",
+   "final_check": "2035-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Conditional on P-03b"
+  },
+  {
+   "id": "P-05",
+   "register": "12-claim frozen register (28 Aug 2026)",
+   "society": "UK",
+   "claim": "Recovery with devolution pressure; Hands recovers before Flow",
+   "probability": null,
+   "tier": "Threshold",
+   "window": "2026–2031",
+   "first_check": "2032-01",
+   "final_check": "2032-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Devolution metrics have no numeric threshold"
+  },
+  {
+   "id": "P-06",
+   "register": "12-claim frozen register (28 Aug 2026)",
+   "society": "Ukraine",
+   "claim": "Shield node value decides resilience (≥ 1.0 through 2026) or fragmentation (< 0)",
+   "probability": null,
+   "tier": "Threshold",
+   "window": "2026–2027",
+   "first_check": "2027-01",
+   "final_check": "2028-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": ""
+  },
+  {
+   "id": "P-07",
+   "register": "12-claim frozen register (28 Aug 2026)",
+   "society": "Ukraine",
+   "claim": "If resilient, mean node value stays ≤ 4.0 before 2030, then 5.0–6.0 by 2034 with EU support",
+   "probability": null,
+   "tier": "Threshold",
+   "window": "2028–2034",
+   "first_check": "2035-01",
+   "final_check": "2035-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Conditional on P-06; claim says 2030, fail rule says 2028"
+  },
+  {
+   "id": "P-08",
+   "register": "12-claim frozen register (28 Aug 2026)",
+   "society": "Russia",
+   "claim": "Path resolved by Craft/Flow versus Helm/Lore ordering of gains",
+   "probability": null,
+   "tier": "Threshold",
+   "window": "2026–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": ""
+  },
+  {
+   "id": "P-09",
+   "register": "12-claim frozen register (28 Aug 2026)",
+   "society": "Australia",
+   "claim": "Mean node value ≥ 7.0 by 2027 and ≥ 7.5 by 2028",
+   "probability": null,
+   "tier": "Threshold",
+   "window": "2026–2028",
+   "first_check": "2028-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Overlaps AU-2"
+  },
+  {
+   "id": "P-10",
+   "register": "12-claim frozen register (28 Aug 2026)",
+   "society": "China",
+   "claim": "Managed stress stays non-acute: aggregate ≥ 3.0 every year, Helm > 2.5",
+   "probability": null,
+   "tier": "Threshold",
+   "window": "2026–2031",
+   "first_check": "2027-01",
+   "final_check": "2032-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": ""
+  },
+  {
+   "id": "P-11",
+   "register": "12-claim frozen register (28 Aug 2026)",
+   "society": "Germany",
+   "claim": "Coupling range diverges by path (> 0.70 or < 0.45 by 2028; baseline 0.55)",
+   "probability": null,
+   "tier": "Threshold",
+   "window": "2026–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "Rests on bond/coupling values (see rank-1 audit)"
+  },
+  {
+   "id": "P-12",
+   "register": "12-claim frozen register (28 Aug 2026)",
+   "society": "Cross-corpus",
+   "claim": "Tightly coupled societies change faster than loosely coupled ones (≥ 1.0 NV/year)",
+   "probability": null,
+   "tier": "Threshold",
+   "window": "2026–2028",
+   "first_check": "2029-01",
+   "final_check": "2029-01",
+   "status": "Awaiting resolution",
+   "outcome": "",
+   "note": "No significance test named; may be unscorable"
+  }
+ ],
+ "gaps": [
+  {
+   "n": 1,
+   "title": "Stress is relied on before it is validated",
+   "detail": "Sweet Sixteen finds the stress metrics not yet valid, yet the Synchronised Slide, US Legitimacy Study 2, PR-GAP-2 and the Anxiety Machine rest on Stress, and Stress has been redefined over time.",
+   "fix": "Validate Stress against outside series, or mark Stress-based findings as provisional.",
+   "claim": "M6"
+  },
+  {
+   "n": 2,
+   "title": "All scoring is done by AI",
+   "detail": "Every scorer is a large language model; models share corpora and usually know the outcome. Agreement shows repeatability, not accuracy.",
+   "fix": "A small human-expert scoring round on a few societies.",
+   "claim": "M4"
+  },
+  {
+   "n": 3,
+   "title": "Bond strength is rank-1",
+   "detail": "The August audit shows bonds carry no pair-specific information, but several papers still report bond strength or λ₂, and five constructs share the name.",
+   "fix": "Retire or rename bond-based findings; test temporal inelasticity pre-registered.",
+   "claim": "B1"
+  },
+  {
+   "n": 4,
+   "title": "Missing baselines and nulls",
+   "detail": "ADVERSARY-02 has no persistence baseline; P4 baselines pending; fingerprint matches have no null; Natural History nulls never returned.",
+   "fix": "Add persistence and simple-indicator baselines to every test and the prediction registers.",
+   "claim": "F4"
+  },
+  {
+   "n": 5,
+   "title": "Formulas drift between papers",
+   "detail": "Node value with and without A/2; sigma with and without /100; 32 vs 40 dimensions.",
+   "fix": "Dated errata and one line on each older page.",
+   "claim": "M8"
+  },
+  {
+   "n": 6,
+   "title": "Data lineage",
+   "detail": "The 32-claim register uses JUNO v1.2-Final while analyses use v3; society counts change from paper to paper (18 to 53; 229 vs 238 polities).",
+   "fix": "State which dataset each claim will be scored on and keep a frozen copy.",
+   "claim": "F1"
+  },
+  {
+   "n": 7,
+   "title": "Universal claims outrun the evidence",
+   "detail": "The General Theory says every persistent system 'must' perform eight functions; tests cover a few dozen societies and a handful of firms, and the firm transfer is so far negative.",
+   "fix": "Phrase as hypotheses with defeat conditions until cross-scale tests return.",
+   "claim": "T1"
+  },
+  {
+   "n": 8,
+   "title": "Numbers quoted inconsistently",
+   "detail": "PR-GAP-2 0.740 cited as the cognition AUC; crisis typology 13/15 is strictly 12/15; 'seven times chance' is about 4.3.",
+   "fix": "Correct at source and in the papers that cite them.",
+   "claim": "K4"
+  },
+  {
+   "n": 9,
+   "title": "No external human review yet",
+   "detail": "No formal peer review and no returned independent replication; the open challenges have no results.",
+   "fix": "Seek one external replication of a flagship test (for example the Blind Experiment Report).",
+   "claim": "E1"
+  }
+ ]
+}
+</script>
+
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('register-data').textContent);
+  var STATUSES = ['Supported', 'Mixed', 'Failed', 'Pending', 'Untested'];
+  var CLS = { Supported: 'sup', Mixed: 'mix', Failed: 'fail', Pending: 'pend', Untested: 'unt' };
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fmtDate(s) {
+    if (!s) return '';
+    var p = String(s).split('-');
+    if (p.length === 3) return (+p[2]) + ' ' + MONTHS[+p[1] - 1] + ' ' + p[0];
+    if (p.length === 2) return MONTHS[+p[1] - 1] + ' ' + p[0];
+    return s;
+  }
+  function uniq(arr) { var o = []; arr.forEach(function (x) { if (x && o.indexOf(x) < 0) o.push(x); }); return o; }
+  function fill(sel, vals) { vals.forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); }); }
+  function safeUrl(u) { return /^(https:\/\/|[a-z0-9])/i.test(u || '') && !/^javascript:/i.test(u) ? u : ''; }
+
+  var claims = D.claims, preds = D.predictions, gaps = D.gaps;
+  var count = {}; STATUSES.forEach(function (s) { count[s] = 0; });
+  claims.forEach(function (c) { count[c.status] = (count[c.status] || 0) + 1; });
+  var strong = claims.filter(function (c) { return c.status === 'Supported' && c.weight === 'High'; });
+  var open = preds.filter(function (p) { return !/hit|miss|partial/i.test(p.status); });
+  var firstDue = open.map(function (p) { return p.first_check; }).sort()[0];
+
+  // Scorecard, tabs and takeaway
+  document.querySelectorAll('.score-num[data-n]').forEach(function (el) {
+    var k = el.getAttribute('data-n');
+    el.textContent = k === 'predictions' ? open.length : (count[k] || 0);
+  });
+  document.getElementById('tab-claims').textContent = claims.length;
+  document.getElementById('tab-preds').textContent = preds.length;
+  document.getElementById('tab-gaps').textContent = gaps.length;
+  document.getElementById('compiled').textContent = fmtDate(D.compiled);
+  document.getElementById('takeaway').textContent =
+    'Of ' + claims.length + ' claims, ' + count.Supported + ' are supported, and only ' + strong.length +
+    ' of those rest on high-weight evidence. ' + count.Failed + ' have failed' +
+    (open.length ? ', and none of the ' + open.length + ' open prospective predictions can be scored before ' + fmtDate(firstDue) + '.' : '.');
+
+  // Overview bars
+  var comps = uniq(claims.map(function (c) { return c.component; }));
+  var tb = document.querySelector('#comp-table tbody');
+  comps.forEach(function (comp) {
+    var rows = claims.filter(function (c) { return c.component === comp; });
+    var bar = STATUSES.map(function (s) {
+      var n = rows.filter(function (c) { return c.status === s; }).length;
+      return n ? '<span class="c-' + CLS[s] + '" style="width:' + (100 * n / rows.length) + '%" title="' + s + ': ' + n + '"></span>' : '';
+    }).join('');
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td class="comp-name">' + esc(comp) + '</td><td><div class="bar" role="img" aria-label="' +
+      esc(comp + ': ' + STATUSES.map(function (s) { return s + ' ' + rows.filter(function (c) { return c.status === s; }).length; }).join(', ')) +
+      '">' + bar + '</div></td><td class="comp-n">' + rows.length + '</td>';
+    tb.appendChild(tr);
+  });
+  document.getElementById('strong-note').innerHTML = '<b>Supported on high-weight evidence:</b> ' +
+    (strong.length ? strong.map(function (c) { return esc(c.id) + ', ' + esc(c.claim.charAt(0).toLowerCase() + c.claim.slice(1)); }).join('; ') + '.' : 'none yet.');
+
+  // Claims
+  var fComp = document.getElementById('f-comp'), fStatus = document.getElementById('f-status'),
+      fWeight = document.getElementById('f-weight'), fText = document.getElementById('f-text');
+  fill(fComp, comps); fill(fStatus, STATUSES); fill(fWeight, uniq(['High', 'Medium', 'Low'].concat(claims.map(function (c) { return c.weight; }))));
+  function renderClaims() {
+    var q = fText.value.trim().toLowerCase();
+    var rows = claims.filter(function (c) {
+      return (!fComp.value || c.component === fComp.value) && (!fStatus.value || c.status === fStatus.value) &&
+        (!fWeight.value || c.weight === fWeight.value) &&
+        (!q || [c.id, c.claim, c.test, c.result, c.gap, c.evidence].join(' ').toLowerCase().indexOf(q) >= 0);
+    });
+    var box = document.getElementById('claims');
+    box.innerHTML = rows.length ? rows.map(function (c) {
+      var u = safeUrl(c.url);
+      var ev = c.evidence ? (u ? '<a href="' + esc(u) + '">' + esc(c.evidence) + '</a>' : esc(c.evidence)) : '';
+      var kv = [
+        ['Test', esc(c.test) + (c.method ? ' <span style="color:var(--ink3)">(' + esc(c.method) + ')</span>' : '')],
+        ['By', esc(c.by) + (c.date ? ' · ' + esc(fmtDate(c.date)) : '')],
+        ['Result', esc(c.result)],
+        ['Open gap', esc(c.gap), 'gap'],
+        ['Evidence', ev]
+      ].filter(function (r) { return r[1]; })
+       .map(function (r) { return '<dt>' + r[0] + '</dt><dd' + (r[2] ? ' class="' + r[2] + '"' : '') + '>' + r[1] + '</dd>'; }).join('');
+      return '<article class="card"><div class="badges"><span class="badge b-' + (CLS[c.status] || 'unt') + '">' + esc(c.status) + '</span>' +
+        '<span class="badge ' + (c.weight === 'High' ? 'b-high' : 'b-type') + '">' + esc(c.weight) + ' weight</span>' +
+        '<span class="badge b-type">' + esc(c.component) + '</span></div>' +
+        '<div class="card-title"><span class="cid">' + esc(c.id) + '</span>' + esc(c.claim) + '</div><dl class="kv">' + kv + '</dl></article>';
+    }).join('') : '<div class="empty">No claims match these filters.</div>';
+    document.getElementById('claims-shown').textContent = 'Showing ' + rows.length + ' of ' + claims.length;
+  }
+  [fComp, fStatus, fWeight].forEach(function (el) { el.addEventListener('change', renderClaims); });
+  fText.addEventListener('input', renderClaims);
+  renderClaims();
+
+  // Predictions timeline
+  var byDate = {};
+  open.forEach(function (p) { byDate[p.first_check] = (byDate[p.first_check] || 0) + 1; });
+  document.getElementById('timeline').innerHTML = Object.keys(byDate).sort().map(function (d) {
+    return '<div class="tl-cell"><div class="tl-date">From ' + esc(fmtDate(d)) + '</div><div class="tl-n">' + byDate[d] +
+      '</div><div class="tl-what">prediction' + (byDate[d] === 1 ? '' : 's') + ' can be scored</div></div>';
+  }).join('');
+  var pReg = document.getElementById('p-reg'), pSoc = document.getElementById('p-soc');
+  fill(pReg, uniq(preds.map(function (p) { return p.register; })));
+  fill(pSoc, uniq(preds.map(function (p) { return p.society; })));
+  function renderPreds() {
+    var rows = preds.filter(function (p) { return (!pReg.value || p.register === pReg.value) && (!pSoc.value || p.society === pSoc.value); });
+    document.getElementById('preds').innerHTML = rows.map(function (p) {
+      var prob = (p.probability === '' || p.probability == null) ? '' : Math.round(p.probability * 100) + '%';
+      var st = esc(p.status) + (p.outcome ? '<br><span style="color:var(--ink)">' + esc(p.outcome) + '</span>' : '');
+      return '<tr><td class="pid">' + esc(p.id) + '</td><td>' + esc(p.society) + '</td><td>' + esc(p.claim) +
+        (p.note ? '<br><span style="color:var(--ink3)">' + esc(p.note) + '</span>' : '') + '</td><td class="num">' + prob +
+        '</td><td class="num">' + esc(p.window) + '</td><td class="num">' + esc(fmtDate(p.first_check)) + '</td><td>' + st + '</td></tr>';
+    }).join('');
+    document.getElementById('preds-shown').textContent = 'Showing ' + rows.length + ' of ' + preds.length;
+  }
+  [pReg, pSoc].forEach(function (el) { el.addEventListener('change', renderPreds); });
+  renderPreds();
+
+  // Gaps
+  document.getElementById('gaps').innerHTML = gaps.map(function (g) {
+    return '<li class="gap-item"><div class="gap-title">' + esc(g.title) + '</div><div class="gap-detail">' + esc(g.detail) +
+      '</div>' + (g.fix ? '<div class="gap-fix"><b>What would close it:</b> ' + esc(g.fix) + '</div>' : '') + '</li>';
+  }).join('');
+
+  // Section tabs
+  var tabs = document.querySelectorAll('.filter-tab'), secs = document.querySelectorAll('.section[data-section]');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x) { x.classList.remove('active'); });
+      t.classList.add('active');
+      var f = t.getAttribute('data-filter');
+      secs.forEach(function (s) { s.classList.toggle('hidden', f !== 'all' && s.getAttribute('data-section') !== f); });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
