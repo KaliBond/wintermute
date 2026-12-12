@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Social Cognition in Real Time — Eight Sub-Brains — Neural Nations</title>
-    <meta name="description" content="Watch a society think. The eight CAMS nodes rendered as sub-brains, each firing on its ESCH activation σ = A·C·(K−S). Play the timeline and see the distributed institutional mind coordinate, desynchronise, and go dark. 35 nations, 1800–2026.">
+    <title>Social Cognition in Real Time — The Organismal Trajectory — Neural Nations</title>
+    <meta name="description" content="Trace activation, capacity margins and modelled bonds across eight CAMS functions in 36 societies. Compare any two observed years.">
     <meta name="keywords" content="extended social cognition, ESCH, CAMS, distributed cognition, sigma activation, Neural Nations, Kari McKern, social cognition real time">
     <meta name="author" content="Kari McKern">
     <meta name="robots" content="index, follow">
@@ -15,96 +15,119 @@
     <meta property="og:url" content="https://neuralnations.org/social-cognition">
     <meta property="og:site_name" content="Neural Nations">
     <meta property="og:locale" content="en_AU">
-    <meta property="og:title" content="Social Cognition in Real Time — Eight Sub-Brains">
-    <meta property="og:description" content="The eight CAMS nodes as sub-brains, each firing on σ = A·C·(K−S). Play the timeline and watch a society think.">
+    <meta property="og:title" content="Social Cognition in Real Time — The Organismal Trajectory">
+    <meta property="og:description" content="Trace activation, capacity margins and modelled bonds across eight CAMS functions in 36 societies. Compare any two observed years.">
     <meta property="og:image" content="https://neuralnations.org/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Social Cognition in Real Time">
-    <meta name="twitter:description" content="Eight institutional sub-brains, firing on σ = A·C·(K−S). Watch a society think.">
+    <meta name="twitter:description" content="Trace activation, capacity margins and modelled bonds across eight CAMS functions in 36 societies. Compare any two observed years.">
 
     <link rel="stylesheet" href="style.css">
 
-    <script>
-      window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['$$', '$$']] }, startup: { typeset: true } };
-    </script>
-    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
     <style>
-    .sc-hero { max-width: 760px; margin: 0 auto 4px; }
-    .sc-eyebrow { font: 700 0.72rem ui-monospace, monospace; letter-spacing: 0.16em; text-transform: uppercase; color: #2F6F7D; margin-bottom: 14px; }
-    .sc-hero h1 { text-align: left; font-size: 2.3rem; line-height: 1.1; letter-spacing: -0.025em; color: #1B2A33; margin: 0 0 16px; }
-    .sc-hero .sc-sub { font-size: 1.08rem; line-height: 1.7; color: #3a4750; max-width: 64ch; margin: 0; }
-
-    .sc-formula { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; background: #F4EEDD; border: 1px solid #E3DAC0; border-left: 3px solid #2F6F7D; border-radius: 0 10px 10px 0; padding: 16px 22px; margin: 22px auto; max-width: 760px; }
-    .sc-formula .sf-eq { font-size: 1.05rem; color: #1B2A33; }
-    .sc-formula .sf-gloss { font-size: 0.9rem; color: #55606a; line-height: 1.55; flex: 1; min-width: 240px; }
-    .sc-formula .sf-gloss b { color: #1B2A33; }
-
-    /* ── Instrument panel (dark) ─────────────────────────────────────────── */
-    .instrument { background: #131c24; border: 1px solid #243038; border-radius: 16px; padding: 0; overflow: hidden; box-shadow: 0 12px 40px rgba(19,28,36,0.28); }
-    .inst-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid #243038; background: #0f161c; }
-    .inst-title { font: 700 0.72rem ui-monospace, monospace; letter-spacing: 0.12em; text-transform: uppercase; color: #6FB3C0; }
-    .inst-nations { display: flex; overflow-x: auto; gap: 6px; padding: 10px 20px; border-bottom: 1px solid #243038; scrollbar-width: thin; scrollbar-color: #2c3a44 transparent; }
-    .inst-nations::-webkit-scrollbar { height: 3px; }
-    .inst-nations::-webkit-scrollbar-thumb { background: #2c3a44; border-radius: 2px; }
-    .soc-switch { display: contents; }
-    .soc-switch button, .sc-play {
-        font: 600 0.82rem -apple-system, sans-serif; padding: 6px 14px; border-radius: 18px; cursor: pointer;
-        border: 1px solid #2c3a44; background: #1a242c; color: #C9D4D8; transition: .14s; white-space: nowrap; flex-shrink: 0;
+    .sc { max-width: 1100px; color: #1b2a33; }
+    .sc * { box-sizing: border-box; }
+    .sc-hero { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 10px 0 24px; }
+    .sc-eyebrow, .inst-bar label { font: 700 .7rem ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: #2f6f7d; }
+    .sc h1, .sc h2 { color: #1b2a33; text-align: left; letter-spacing: -.025em; line-height: 1.15; margin: 8px 0; }
+    .sc h1 { font-size: clamp(1.75rem, 4vw, 2.45rem); }
+    .sc h2 { font-size: 1.42rem; }
+    .sc p { margin: 8px 0; max-width: 71ch; }
+    .sc button, .sc select, .sc summary, .sc input { cursor: pointer; }
+    .sc button, .sc select { font: 600 .9rem Arial, sans-serif; padding: 8px 12px; border: 1px solid #b4ced0; color: #255f69; background: #f1f7f6; border-radius: 7px; }
+    .sc button:disabled { opacity: .55; cursor: default; }
+    .sc :focus-visible { outline: 3px solid #e39b31; outline-offset: 2px; }
+    .sc a { color: #235f6e; font-weight: 600; }
+    .examples { display: grid; gap: 8px; flex-shrink: 0; }
+    .examples span { display: inline-block; margin-left: 4px; }
+    .examples button:hover, .provenance button:hover { background: #d9eeec; }
+    .instrument { background: #131c24; border-radius: 14px; color: #e6ebeb; overflow: hidden; }
+    .inst-bar, .transport, .field-legend, .provenance { display: flex; align-items: center; gap: 14px; }
+    .inst-bar { display: grid; grid-template-columns: 1.4fr 1fr 1fr auto 1.4fr; padding: 16px 20px 12px; background: #10181f; align-items: flex-end; }
+    .inst-bar label { color: #94c0c8; }
+    .instrument select, #sc-play { background: #1e2b36; color: #f1f4f4; border-color: #394953; padding: 7px; min-height: 38px; }
+    .inst-bar select { display: block; width: 100%; margin-top: 5px; }
+    #sc-play { width: 92px; color: #0b3037; background: #8dd2d5; }
+    .transport { padding: 5px 20px 12px; font: 600 .78rem ui-monospace, monospace; background: #10181f; border-bottom: 1px solid #2b3843; }
+    #sc-slider { flex: 1; accent-color: #8dd2d5; }
+    .inst-body { display: grid; grid-template-columns: 1.3fr 1fr; }
+    .readout { padding: 14px 12px; border-right: 1px solid #2b3843; min-width: 0; }
+    .sc .sc-row { display: grid; align-items: center; grid-template-columns: 86px minmax(0, 1fr) repeat(3, 64px); gap: 6px; text-align: right; width: 100%; font: .84rem ui-monospace, monospace; color: #e6ebeb; padding: 4px 7px; border: 1px solid transparent; background: transparent; font-variant-numeric: tabular-nums; }
+    .sc .sc-row span:first-child { text-align: left; font: 600 .85rem Arial, sans-serif; }
+    .sc-row svg { width: 100%; height: 37px; display: block; }
+    .sc-row i, .field-legend i { display: inline-block; vertical-align: middle; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; }
+    #sc-heading, #sc-heading span:first-child { color: #a3c6cd; font: 600 .76rem ui-monospace, monospace; }
+    #sc-heading span:nth-child(2) { display: flex; justify-content: space-between; }
+    .sc button.sc-row:hover, .sc .sc-row[aria-pressed=true] { background: #20303c; border-color: #456473; }
+    .sc .sc-row[aria-pressed=true] { border-color: #88bec6; }
+    .sc-up { color: #9cded8; }
+    .sc-down { color: #ff998c; }
+    .sc .hint, .field-legend { font-size: .78rem; line-height: 1.5; color: #b3c4cf; }
+    .sc .hint { margin: 7px 7px 0; }
+    .field-wrap { align-self: center; min-width: 0; }
+    #sc-field { width: 100%; height: 414px; display: block; }
+    .field-legend { display: grid; grid-template-columns: auto auto auto; justify-content: center; flex-wrap: wrap; padding: 4px 10px 12px; gap: 10px; }
+    .footer nav a { padding: 0 5px; }
+    .field-legend i { background: #9cded8; }
+    .field-legend span + span i { background: #ff998c; }
+    .field-legend select { font-size: .78rem; }
+    .sc-stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #2b3843; background: #10181f; }
+    .stat { padding: 14px 20px; border-right: 1px solid #2b3843; }
+    .stat small { display: block; font: 600 .8rem ui-monospace, monospace; color: #9ac5cb; margin-bottom: 5px; }
+    .stat strong { font-size: 1.13rem; font-variant-numeric: tabular-nums; }
+    #sc-source { margin-right: 6px; }
+    .provenance { font-size: .86rem; flex-wrap: wrap; margin: 16px 0 20px; }
+    #sc-coverage { margin-right: auto; }
+    .warnings, #sc-fallback { color: #6d4110; background: #fff3d9; margin-bottom: 16px; padding: 12px; border-radius: 6px; font-size: .88rem; }
+    .analysis { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .sc .card { min-width: 0; padding: 23px; margin-bottom: 18px; font-size: .95rem; }
+    .sc summary { color: #235f6e; font-weight: 650; }
+    .analysis details { margin-top: 14px; }
+    .methods p { max-width: 95ch; }
+    .sc dl { display: grid; grid-template-columns: 1fr auto; }
+    .sc dt, .sc dd, .sc td, .sc th { font-variant-numeric: tabular-nums; text-align: right; padding: 5px 0; border-bottom: 1px solid #e4decb; }
+    .sc dd { margin: 0; font-weight: 600; }
+    .sc dt, .sc th:first-child { text-align: left; }
+    .sc table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+    .sc th { font-weight: 600; }
+    @media (max-width: 935px) {
+        .inst-body, .analysis { grid-template-columns: 1fr; }
+        .sc-hero { display: block; }
+        .inst-bar { grid-template-columns: 1fr 1fr 1fr; }
+        .examples { display: flex; flex-wrap: wrap; }
+        .inst-bar label:last-child { grid-column: span 2; }
+        #sc-play { width: 100%; }
+        .readout { border-right: 0; border-bottom: 1px solid #2b3843; }
+        .sc-stats { grid-template-columns: 1fr 1fr; }
+        #sc-field { height: 360px; }
     }
-    .soc-switch button.on { background: #6FB3C0; color: #0f161c; border-color: #6FB3C0; }
-    .soc-switch button:hover, .sc-play:hover { border-color: #6FB3C0; color: #EDE7D4; }
-    .sc-play { background: #2F6F7D; color: #F5F1E4; border-color: #2F6F7D; }
-    .sc-play:hover { background: #387f8e; color: #fff; }
-
-    .inst-body { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0; }
-    @media (max-width: 820px) { .inst-body { grid-template-columns: 1fr; } }
-    .field-wrap { position: relative; padding: 8px; }
-    #sc-field { width: 100%; height: 460px; display: block; }
-    @media (max-width: 820px) { #sc-field { height: 380px; } }
-    .field-legend { position: absolute; left: 16px; bottom: 12px; display: flex; gap: 14px; font: 600 0.66rem ui-monospace, monospace; color: #8aa0ab; }
-    .field-legend span { display: flex; align-items: center; gap: 5px; }
-    .field-legend i { width: 22px; height: 7px; border-radius: 4px; display: inline-block; }
-
-    .readout { border-left: 1px solid #243038; padding: 16px 20px 20px; }
-    @media (max-width: 820px) { .readout { border-left: none; border-top: 1px solid #243038; } }
-    .ro-stats { display: flex; gap: 8px; margin-bottom: 8px; }
-    .ro-stat { flex: 1; background: #0f161c; border: 1px solid #243038; border-radius: 9px; padding: 9px 11px; }
-    .ro-stat .k { font: 700 0.58rem ui-monospace, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #6FB3C0; }
-    .ro-stat .v { font: 700 1.25rem -apple-system, sans-serif; color: #EDE7D4; letter-spacing: -0.02em; }
-    .ro-state-row { display: flex; align-items: center; gap: 9px; margin: 10px 0 4px; }
-    #sc-state { font: 700 0.78rem -apple-system, sans-serif; color: #0f161c; padding: 4px 12px; border-radius: 14px; background: #6FB3C0; }
-    #sc-state-note { font-size: 0.8rem; color: #9fb0ba; line-height: 1.4; }
-
-    .ro-bars { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
-    .sc-bar-row { display: grid; grid-template-columns: 130px 1fr 42px; align-items: center; gap: 9px; }
-    .sc-bar-name { font: 600 0.78rem -apple-system, sans-serif; color: #DCE4E8; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
-    .sc-bar-name i { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-    .sc-bar-name em { font-style: normal; font-size: 0.62rem; color: #6f828d; font-family: ui-monospace, monospace; }
-    .sc-bar-track { height: 7px; background: #0f161c; border-radius: 5px; overflow: hidden; }
-    .sc-bar-fill { display: block; height: 100%; border-radius: 5px; }
-    .sc-bar-fill.pos { background: linear-gradient(90deg, #2F6F7D, #6FB3C0); }
-    .sc-bar-fill.neg { background: linear-gradient(90deg, #7a2a22, #e0564d); }
-    .sc-bar-val { font: 700 0.74rem ui-monospace, monospace; color: #9FC7CF; text-align: right; }
-    .sc-bar-val.neg { color: #e0796f; }
-
-    .transport { display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-top: 1px solid #243038; background: #0f161c; }
-    #sc-slider { flex: 1; accent-color: #6FB3C0; }
-    .transport .yr { font: 700 0.95rem ui-monospace, monospace; color: #EDE7D4; min-width: 52px; text-align: center; }
-    #sc-fallback { display: none; background: #2a1813; border: 1px solid #5a352a; color: #e0a08f; padding: 11px 16px; border-radius: 8px; font-size: 0.88rem; margin: 12px 20px; }
-
-    /* interpretation cards */
-    .states-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 22px 0 4px; }
-    .state-card { background: #FBF8EF; border: 1px solid #E3DAC0; border-radius: 11px; padding: 16px 18px; border-top: 4px solid; }
-    .state-card h3 { font-size: 0.98rem; margin: 0 0 5px; color: #1B2A33; }
-    .state-card p { font-size: 0.86rem; color: #55606a; line-height: 1.55; margin: 0; }
-    .state-card .sc-math { font: 700 0.72rem ui-monospace, monospace; color: #2F6F7D; margin-top: 8px; }
-
-    .lede { font-size: 1.04rem; line-height: 1.76; color: #3a4750; max-width: 70ch; }
-    .lede.center { margin: 0 auto; }
-    .section-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #2F6F7D; margin: 0 0 12px; }
-
-    @media (max-width: 600px) { .sc-hero h1 { font-size: 1.7rem; } }
+    @media (max-width: 580px) {
+        .sc { padding: 12px; }
+        .sc-hero { font-size: .93rem; margin: 8px 4px 16px; }
+        .inst-bar { gap: 10px; grid-template-columns: 1fr 1fr; padding: 14px; }
+        .inst-bar label:first-child { grid-column: span 2; }
+        .inst-bar label:last-child { grid-column: auto; }
+        .inst-bar select { font-size: .85rem; min-width: 0; }
+        .inst-bar label { min-width: 0; }
+        .sc .sc-row { grid-template-columns: 69px minmax(0, 1fr) repeat(3, 49px); padding: 3px; gap: 2px; font-size: .72rem; }
+        .sc .sc-row span:first-child, #sc-heading, #sc-heading span:first-child { font-size: .71rem; }
+        .sc-row i { width: 5px; height: 5px; margin-right: 3px; }
+        .readout { padding: 9px 6px; }
+        .stat { padding: 10px 12px; }
+        .stat strong { font-size: .92rem; }
+        .stat small { font-size: .64rem; }
+        .field-legend { grid-template-columns: auto auto; }
+        .field-legend label { grid-column: span 2; justify-self: center; }
+        .examples { display: grid; grid-template-columns: 1fr 1fr; }
+        .sc .examples span { display: block; margin: 3px 0 0; }
+        .sc .examples button { padding: 7px; font-size: .81rem; }
+        .sc .card { padding: 16px; }
+        .sc table { font-size: .79rem; }
+    }
+    @media (max-width: 355px) {
+        .sc .sc-row { grid-template-columns: 66px minmax(0, 1fr) repeat(3, 44px); font-size: .65rem; }
+        #sc-heading span:nth-child(2) { font-size: .6rem; }
+    }
     </style>
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ESZ16XVVNN"></script>
@@ -188,139 +211,108 @@
     </div>
 </nav>
 
-<div class="container" style="max-width:1040px;">
-
-    <div class="card" style="padding:34px 32px 30px;">
-        <div class="sc-hero">
-            <div class="sc-eyebrow">Neural Nations · CAMS v3.2-R · 35 Societies · Explore</div>
-            <h1>Social Cognition in Real Time</h1>
-            <p class="sc-sub">A society is a mind it cannot see. The eight CAMS nodes are its exteriorised cognitive functions — eight sub-brains, each thinking its own thought. Here they are wired back together and set running. Play the timeline and watch the distributed mind coordinate, strain, desynchronise, and go dark.</p>
+<main class="container sc">
+    <header class="sc-hero">
+        <div>
+            <div class="sc-eyebrow">CAMS &nbsp; / &nbsp; Social cognition in real time</div>
+            <h1>Reading the organismal trajectory</h1>
+            <p>A society can regain its average score while the balance between its institutions changes. Trace its eight functions over time, then select one to see what changed.</p>
         </div>
-
-        <div class="sc-formula">
-            <div class="sf-eq">\( \sigma_i = A_i \cdot C_i \cdot (K_i - S_i) \)</div>
-            <div class="sf-gloss"><b>A·C</b> is coherent symbolic processing — ideas that are sophisticated <em>and</em> hold together. <b>(K−S)</b> is the free energy left after a node pays its stress bill. A sub-brain only <b>fires</b> where both align: that intersection is cognition happening, not cognition stored. Recomputed every year — activation in real time.</div>
+        <div class="examples">
+            <button id="sc-example">Australia <span>1973–1994</span></button>
+            <button id="sc-masked">Germany <span>1944–1945</span></button>
         </div>
-    </div>
+    </header>
 
-    <!-- ── Instrument ─────────────────────────────────────────────── -->
-    <div class="instrument">
+    <section class="instrument" aria-label="CAMS trajectory reader">
         <div class="inst-bar">
-            <span class="inst-title">⛓ Distributed Mind · ESCH activation field</span>
-            <button class="sc-play" id="sc-play">▶&nbsp; Play timeline</button>
+            <label>Society<select id="sc-society"></select></label>
+            <label>Compare from<select id="sc-from"></select></label>
+            <label>End year<select id="sc-to"></select></label>
+            <button id="sc-play" disabled>Play</button>
+            <label>Trace each function<select id="sc-metric">
+                <option value="sigma">Activation σ</option>
+                <option value="margin">Margin K − S</option>
+                <option value="integration">Integration A × C</option>
+                <option value="value">Node value V</option>
+                <option value="bond">Mean bond</option>
+            </select></label>
         </div>
-        <div class="inst-nations">
-            <div class="soc-switch">
-                <button data-sc-soc="Germany"   class="on">Germany</button>
-                <button data-sc-soc="Argentina">Argentina</button>
-                <button data-sc-soc="Australia">Australia</button>
-                <button data-sc-soc="Canada">Canada</button>
-                <button data-sc-soc="Chile">Chile</button>
-                <button data-sc-soc="China">China</button>
-                <button data-sc-soc="Colombia">Colombia</button>
-                <button data-sc-soc="France">France</button>
-                <button data-sc-soc="India">India</button>
-                <button data-sc-soc="Iran">Iran</button>
-                <button data-sc-soc="Japan">Japan</button>
-                <button data-sc-soc="Norway">Norway</button>
-                <button data-sc-soc="Poland">Poland</button>
-                <button data-sc-soc="Russia">Russia</button>
-                <button data-sc-soc="Sweden">Sweden</button>
-                <button data-sc-soc="USA">USA</button>
-                <button data-sc-soc="Brazil">Brazil</button>
-                <button data-sc-soc="Denmark">Denmark</button>
-                <button data-sc-soc="Hong Kong">Hong Kong</button>
-                <button data-sc-soc="Indonesia">Indonesia</button>
-                <button data-sc-soc="Iraq">Iraq</button>
-                <button data-sc-soc="Israel">Israel</button>
-                <button data-sc-soc="Italy">Italy</button>
-                <button data-sc-soc="Lebanon">Lebanon</button>
-                <button data-sc-soc="Netherlands">Netherlands</button>
-                <button data-sc-soc="Pakistan">Pakistan</button>
-                <button data-sc-soc="Saudi Arabia">Saudi Arabia</button>
-                <button data-sc-soc="Singapore">Singapore</button>
-                <button data-sc-soc="South Africa">South Africa</button>
-                <button data-sc-soc="Syria">Syria</button>
-                <button data-sc-soc="Thailand">Thailand</button>
-                <button data-sc-soc="Turkiye">Turkiye</button>
-                <button data-sc-soc="UAE">UAE</button>
-                <button data-sc-soc="UK">UK</button>
-                <button data-sc-soc="Ukraine">Ukraine</button>
-                <button data-sc-soc="Venezuela">Venezuela</button>
-            </div>
-        </div>
-        <div id="sc-fallback"></div>
-        <div class="inst-body">
-            <div class="field-wrap">
-                <canvas id="sc-field"></canvas>
-                <div class="field-legend">
-                    <span><i style="background:linear-gradient(90deg,#132028,#6FB3C0)"></i>firing (σ&gt;0)</span>
-                    <span><i style="background:linear-gradient(90deg,#132028,#e0564d)"></i>strained (σ&lt;0)</span>
-                    <span><i style="background:#2a3640;border:1px dashed #6f828d"></i>dark</span>
-                </div>
-            </div>
-            <div class="readout">
-                <div class="ro-stats">
-                    <div class="ro-stat"><div class="k">Mean σ̄</div><div class="v" id="sc-sigbar">—</div></div>
-                    <div class="ro-stat"><div class="k">Mean V̄</div><div class="v" id="sc-vbar">—</div></div>
-                    <div class="ro-stat"><div class="k">Dark nodes</div><div class="v" id="sc-dark">—</div></div>
-                </div>
-                <div class="ro-state-row">
-                    <span id="sc-state">—</span><span id="sc-state-note"></span>
-                </div>
-                <div class="ro-bars" id="sc-bars"></div>
-            </div>
-        </div>
+        <div id="sc-fallback" role="alert" hidden></div>
         <div class="transport">
-            <span class="yr" id="sc-year-label">—</span>
-            <input type="range" id="sc-slider" min="0" max="1" value="0">
+            <span id="sc-first"></span>
+            <input id="sc-slider" type="range" min="0" max="1" value="0" aria-label="Observation year" disabled>
+            <span id="sc-last"></span>
         </div>
-    </div>
-
-    <!-- ── How to read it ─────────────────────────────────────────── -->
-    <div class="card" style="margin-top:30px;">
-        <p class="section-label">Four ways a mind can be</p>
-        <p class="lede" style="margin:0 0 6px;">The classifier under the field names the society's cognitive state. The same four quadrants the Zeitgeist Detector reads at the aggregate, here resolved per node.</p>
-        <div class="states-grid">
-            <div class="state-card" style="border-top-color:#2F6F7D;">
-                <h3>Vital thought</h3>
-                <p>Coherent ideas backed by free energy. The mind is doing real work — expansive, integrated, confident.</p>
-                <div class="sc-math">A·C high · (K−S) &gt; 0</div>
-            </div>
-            <div class="state-card" style="border-top-color:#d97706;">
-                <h3>Brilliant but fragile</h3>
-                <p>Peak abstraction over an eroding substrate. The thoughts are dazzling; there is no headroom to enact them.</p>
-                <div class="sc-math">A·C high · (K−S) &lt; 0</div>
-            </div>
-            <div class="state-card" style="border-top-color:#c0392b;">
-                <h3>Decoupled &amp; anxious</h3>
-                <p>Stress exceeds capacity. σ goes negative — the node thinks against itself. Entropy rises, coordination thrashes.</p>
-                <div class="sc-math">A·C low · (K−S) &lt; 0</div>
-            </div>
-            <div class="state-card" style="border-top-color:#6B7480;">
-                <h3>Nascent / dim</h3>
-                <p>Capacity present, coherence thin. <em>Alive but not thinking</em> — the dark ring. A node waiting to come online.</p>
-                <div class="sc-math">A·C low · (K−S) ≥ 0</div>
+        <div class="inst-body">
+            <section class="readout" aria-label="Trajectories of the eight functions">
+                <div id="sc-heading" class="sc-row"></div>
+                <div id="sc-traces"></div>
+                <p class="hint" id="sc-scale"></p>
+            </section>
+            <div class="field-wrap">
+                <canvas id="sc-field" role="img" aria-label="Functional activation and modelled bonds"></canvas>
+                <div class="field-legend">
+                    <span><i></i>Positive σ</span><span><i></i>Negative σ</span>
+                    <label>Links <select id="sc-links">
+                        <option value="bonds">JUNO bonds</option>
+                        <option value="positive">Co-activation</option>
+                    </select></label>
+                </div>
             </div>
         </div>
+        <div class="sc-stats" id="sc-stats"></div>
+    </section>
+    <div class="provenance">
+        <span id="sc-coverage"></span>
+        <a id="sc-source">Source CSV</a>
+        <button id="sc-export" disabled>Download JSON</button>
+    </div>
+    <div class="warnings" id="sc-warnings" hidden></div>
+
+    <div class="analysis">
+        <section class="card">
+            <div class="sc-eyebrow">Across the eight functions</div>
+            <h2 id="sc-interval">Movement</h2>
+            <p id="sc-story"></p>
+            <p id="sc-caution" class="warnings" hidden></p>
+            <dl id="sc-geometry"></dl>
+            <p id="sc-path"></p>
+            <details><summary>What does the average hide?</summary>
+                <p id="sc-pooling"></p>
+                <p>The residual is the mean of the eight products minus the product of the means. It reflects how the scores vary together across functions. The <a href="cams-zeitgeist.html">Zeitgeist Detector</a> uses a separate normalisation and draws abstraction from Lore and Archive.</p>
+            </details>
+        </section>
+        <section class="card">
+            <div class="sc-eyebrow">Selected function</div>
+            <h2 id="sc-focus"></h2>
+            <p id="sc-regime"></p>
+            <div id="sc-factors"></div>
+            <p id="sc-attribution"></p>
+            <details><summary>Seven modelled bonds</summary><div id="sc-pairs"></div></details>
+        </section>
     </div>
 
-    <!-- ── Relationship to Zeitgeist + backbone ───────────────────── -->
-    <div class="card" style="background:#1B2A33;border-color:#1B2A33;">
-        <p class="section-label" style="color:#6FB3C0;">The map and the index</p>
-        <p class="lede" style="color:#C9D4D8;max-width:74ch;">This field is the neural map; the <a href="cams-zeitgeist.html" style="color:#6FB3C0;font-weight:600;">Zeitgeist Detector</a> is its single needle. Average these eight sub-brains and you get the Zeitgeist Index \( Z(t) = \bar A\cdot\bar C\cdot(\bar K - \bar S) \) — symbolic richness × coherence × thermodynamic surplus. The Detector tells you <em>what the whole culture feels like</em>; this page shows you <em>which sub-brains are doing the feeling</em>. The formal grounding for σ and the dual index \((V_i,\sigma_i)\) is in the <a href="canonical-definitions.html" style="color:#6FB3C0;font-weight:600;">Mathematical Backbone</a>, §2 and §10; the argument that institutions <em>are</em> exteriorised cognition is the Extended Social Cognition Hypothesis.</p>
-        <p class="lede" style="color:#9fb0ba;max-width:74ch;font-size:0.92rem;margin-bottom:0;">Read it with care: σ is an activation index over AI-ensemble scores, not a claim that institutions are literally conscious. The metaphor earns its keep by being measurable and falsifiable — watch Germany 1914 hold high V while its σ̄ collapses, or Argentina's Archive sub-brain sit dark from 1976 on.</p>
-    </div>
+    <details class="card methods">
+        <summary>How to read the trajectory</summary>
+        <p><b>Each mark is a scored observation.</b> Choose two dates, or use “Previous” for successive observations. The slider steps through available dates. The traces use calendar spacing. Dashed spans connect observations more than a year apart. The scores between them are unknown.</p>
+        <p><b>One function.</b> Integration G = A × C combines abstraction and coherence. Margin M = K − S compares capacity with stress. Signed activation σ = G × M can be small because the margin is narrow or because integration is weak. With a negative margin, a falling G can make σ look better. Inspect both factors and node value V = C + K − S + A/2 before interpreting a change.</p>
+        <p><b>Four descriptions.</b> Above the median G of the eight functions at that date, a positive margin reads as “Vital” and a negative one as “Brilliant but fragile”. Below it, the corresponding readings are “Nascent / dim” and “Decoupled &amp; anxious”. Exact balance, median ties and zero multipliers have separate labels. A peer moving can change the label of an unchanged function.</p>
+        <p><b>Movement.</b> Compare the same eight names at each date. The root mean square (RMS) of their changes in σ gives displacement. Subtract the mean change from each change before taking the RMS to isolate redistribution. The two components satisfy distance² = mean change² + redistribution². Path length adds displacements over all observed steps. Coarse sampling can hide excursions.</p>
+        <p><b>Accounting.</b> At each function, split Δσ into contributions from capacity, stress and integration. The first two are the midpoint G times ΔK and −ΔS. The last is the midpoint M times ΔG. This exact accounting identity leaves causal interpretation open.</p>
+        <p><b>Links.</b> JUNO estimates 28 bonds from the node scores. Line width represents bond strength. Each node’s mean uses its seven neighbours. Co-activation instead highlights pairs with positive σ above 8% of the display scale. The field’s brightness uses the society’s 80th percentile of absolute σ. A dotted outline indicates less than 10% of that scale. Neither view measures actual traffic along a link.</p>
+        <p><b>Scope.</b> The organismal reading follows the pattern of coordination in CAMS scores. Testing whether the society learned or recovered requires independent evidence. This display uses raw σ, leaves JUNO’s production classifier unchanged and makes no collapse forecast. See the <a href="canonical-definitions.html">definitions</a> and <a href="https://github.com/KaliBond/wintermute/blob/main/analysis/organismal_trajectory.md">technical note</a>.</p>
+    </details>
 
     <div class="card" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
-        <div style="font-size:0.92em;color:#55606a;">Keep exploring the instrument.</div>
+        <div style="font-size:0.92em;color:#55606a;">Related CAMS tools</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <a href="cams-zeitgeist.html" style="color:#2F6F7D;font-weight:600;text-decoration:none;padding:9px 16px;border:1px solid #B9D2D6;border-radius:8px;background:#F0E9D2;">Zeitgeist Detector →</a>
+            <a href="cams-zeitgeist.html" style="color:#2F6F7D;font-weight:600;text-decoration:none;padding:9px 16px;border:1px solid #B9D2D6;border-radius:8px;background:#F0E9D2;">Zeitgeist Detector</a>
             <a href="canonical-definitions.html" style="color:#2F6F7D;font-weight:600;text-decoration:none;padding:9px 16px;border:1px solid #B9D2D6;border-radius:8px;background:#F0E9D2;">Canonical Definitions</a>
             <a href="argentina-cams-story.html" style="color:#fff;font-weight:600;text-decoration:none;padding:9px 16px;border-radius:8px;background:#1B2A33;">Argentina: The Country That Never Dies</a>
         </div>
     </div>
-</div>
+</main>
 
 <footer class="footer">
     <nav style="margin-bottom:10px;display:flex;gap:20px;justify-content:center;flex-wrap:wrap;">
@@ -329,10 +321,12 @@
         <a href="cams-zeitgeist.html" style="color:#2F6F7D;text-decoration:none;font-size:0.9em;font-weight:600;">Zeitgeist</a>
         <a href="canonical-definitions.html" style="color:#2F6F7D;text-decoration:none;font-size:0.9em;font-weight:600;">Definitions</a>
     </nav>
-    <p>&copy; 2026 Kari McKern — Neural Nations CAMS Research. σ = A·C·(K−S), ESCH activation, computed live from open ensemble data. Open science — <a href="https://github.com/KaliBond/wintermute" target="_blank">KaliBond/wintermute</a>.</p>
+    <p>&copy; 2026 Kari McKern — Neural Nations CAMS Research. σ = A·C·(K−S), ESCH activation, computed from recorded CAMS scores. Open science — <a href="https://github.com/KaliBond/wintermute" target="_blank">KaliBond/wintermute</a>.</p>
 </footer>
 
 <script src="nav.js"></script>
+<script src="nations-lens/interpret.js"></script>
+<script src="organismal-trajectory.js"></script>
 <script src="social-cognition.js"></script>
 </body>
 </html>
