@@ -173,10 +173,12 @@ eleven consecutive dates and includes 26,144 function comparisons. On the
 synthetic seed-42 mean run the same two rules reach 95.0% and 99.1%.
 Persistence alone gives no reason to prefer the longer memory rule.
 
-Explicit zeros appear in 170 complete groups across Denmark, the Netherlands
-and Ukraine. Their meaning needs source review. The reader retains and flags
-them. The 1–10 sensitivity omits affected endpoints without joining across
-them. Blank, invalid and duplicate records never silently become zeros.
+Scores below 1 occur in 170 complete groups across Denmark, the Netherlands
+and Ukraine. Of those, 168 contain an explicit zero. The remaining two
+are Dutch observations in 1865 and 1870 with minima of 0.2 and 0.4.
+Their meaning needs source review. The reader retains and flags all 170.
+The 1–10 sensitivity omits affected endpoints without joining across them.
+Blank, invalid and duplicate records never silently become zeros.
 The JSON export includes exclusions, flagged years, dated states, all bonds,
 adjacent changes and the selected comparison.
 

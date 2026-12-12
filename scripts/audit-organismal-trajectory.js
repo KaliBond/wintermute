@@ -13,7 +13,11 @@ function audit(series, strict) {
   const {points, lowYears} = series;
   const allowed = p => !strict || !lowYears.includes(p.year);
   const valid = points.filter(allowed);
-  const results = {observations: valid.length, intervals: 0, annual: 0,
+  const zeroYears = valid.filter(p => NODES.some(n => {
+    const {C, K, S, A} = p.nodes[n];
+    return [C, K, S, A].includes(0);
+  }));
+  const results = {observations: valid.length, explicitZeroYears: zeroYears.length, intervals: 0, annual: 0,
     oppositeSigns: valid.filter(p => sign(p.sigma) * sign(p.pooled) < 0).length,
     nodeSteps: 0, deeperDeficit: 0, masked: 0, fixedMargin: 0,
     unequalSignalsAtFixedMargin: 0, signComparisons: 0, tenVote: 0, lastSign: 0,
