@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Every relative address on this page is from the site root, so the shared
+         site menu (site-chrome.js) and the shared core load from this folder too. -->
+    <base href="/">
+
+    <title>Score a Society — CAMS scoring read with JUNO v1.2-Final — Neural Nations</title>
+    <meta name="description" content="Score any country, company or city on the eight CAMS nodes, online, on your own machine or by hand, and read the scores with JUNO v1.2-Final from the shared core and the 48-society panel.">
+    <meta name="author" content="Kari McKern">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://neuralnations.org/score-a-society/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://neuralnations.org/score-a-society/">
+    <meta property="og:site_name" content="Neural Nations">
+    <meta property="og:locale" content="en_AU">
+    <meta property="og:title" content="Score a Society">
+    <meta property="og:description" content="Score a society on the eight CAMS nodes and read the scores with JUNO v1.2-Final.">
+    <meta property="og:image" content="https://neuralnations.org/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="score-a-society/styles.css">
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ESZ16XVVNN"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-ESZ16XVVNN');
+    </script>
+</head>
+<body>
+<nav class="navbar" id="site-nav"></nav>
+
+<div class="container sas">
+
+    <div class="card sas-hero">
+        <div class="sas-eyebrow">Neural Nations · Explore · Score a Society</div>
+        <h1>Score a Society</h1>
+        <p class="sas-sub">Score any country, company or city on the eight CAMS nodes, then read the scores with JUNO v1.2-Final. The reading uses the same shared kernel and the same 48-society panel as every rebuilt Explore tool, so a verdict here means what it means in the Society Instrument.</p>
+        <p class="sas-boot" id="sas-boot" role="status">Loading the shared panel…</p>
+    </div>
+
+    <section class="sas-routes" aria-label="Three ways to score">
+        <div class="card sas-route">
+            <span class="sas-step">Route 1 · online</span>
+            <h2>Score it here</h2>
+            <p>Three isolated Kimi passes run on the Neural Nations server and are averaged. No key and no install. Runs are capped at 10 years and rate-limited per visitor.</p>
+            <p class="sas-rubric">Rubric: CAMS RAW SCORER v1.2-OPT</p>
+        </div>
+        <div class="card sas-route">
+            <span class="sas-step">Route 2 · your own machine</span>
+            <h2>Local Edition</h2>
+            <p>A Windows app that runs the same raw-scoring ensemble with your own key for OpenAI, Grok, Claude or Kimi: 1, 3 or 5 passes, up to 9 years. Paste its <code>_cams_scores.csv</code> below to read it.</p>
+            <p><a href="cams-scorer-local.html">Download the Local Edition</a></p>
+            <p class="sas-rubric">Rubric: the same raw-scoring ensemble as the online Scorer</p>
+        </div>
+        <div class="card sas-route">
+            <span class="sas-step">Route 3 · by hand</span>
+            <h2>DIY Kit or Score One</h2>
+            <p>Run the rubric yourself in a Claude Project with the <a href="cams-diy-kit.html">CAMS-CAN DIY Kit</a>, or score one society-year in any model with <a href="score-one.html">Score one yourself</a>. Paste the CSV below to read it.</p>
+            <p class="sas-rubric">Rubric: DIY Kit v1.2-OPT; Score One quotes Scoring Protocol v2.1</p>
+        </div>
+    </section>
+    <p class="sas-note sas-rubric-note">The three routes don't yet share one rubric version: the online Scorer and the DIY Kit use CAMS RAW SCORER v1.2-OPT, while Score One quotes CAMS Scoring Protocol v2.1. Both ask for the same eight nodes on the same four 1&ndash;10 scores, so the reading below works on either, but scores from the two rubrics are not strictly comparable.</p>
+
+    <div class="card">
+        <span class="sas-step">Route 1</span>
+        <h2>Score it here</h2>
+        <form id="sas-form" autocomplete="off">
+            <div class="sas-form">
+                <div class="sas-field">
+                    <label for="sas-variant">Variant</label>
+                    <select id="sas-variant">
+                        <option value="country" selected>Country</option>
+                        <option value="company">Company</option>
+                        <option value="city">City</option>
+                    </select>
+                </div>
+                <div class="sas-field sas-span2">
+                    <label for="sas-entity">Entity</label>
+                    <input type="text" id="sas-entity" placeholder="e.g. Australia, Tesla, Detroit" maxlength="120" required>
+                </div>
+                <div class="sas-field">
+                    <label for="sas-passes">Passes</label>
+                    <select id="sas-passes">
+                        <option value="3" selected>3</option>
+                    </select>
+                </div>
+                <div class="sas-field">
+                    <label for="sas-start">Start year</label>
+                    <input type="number" id="sas-start" value="2024" required>
+                </div>
+                <div class="sas-field">
+                    <label for="sas-end">End year (optional)</label>
+                    <input type="number" id="sas-end" placeholder="same as start">
+                </div>
+            </div>
+            <div class="sas-actions">
+                <button type="submit" class="sas-btn" id="sas-run" disabled>Run scoring pass</button>
+                <span class="sas-status" id="sas-status" role="status"></span>
+            </div>
+        </form>
+        <p class="sas-fine">Passes run one at a time; a 3-pass run usually takes 2 to 4 minutes, longer for more years. Leave the tab open until it finishes.</p>
+    </div>
+
+    <div class="card">
+        <span class="sas-step">Routes 2 and 3</span>
+        <h2>Read scores you already have</h2>
+        <p>Paste a CSV, or a whole model reply that contains one, from the Local Edition, the DIY Kit, Score One or the online Scorer. The header needs <code>Entity</code> (or <code>Society</code>), <code>Year</code>, <code>Node</code>, <code>Coherence</code>, <code>Capacity</code>, <code>Stress</code> and <code>Abstraction</code>. Score One&rsquo;s one-line wide CSV works too. Nothing is sent anywhere.</p>
+        <label class="sas-label" for="sas-paste">Scores</label>
+        <textarea id="sas-paste" rows="9" spellcheck="false" placeholder="Entity,Year,Node,Coherence,Capacity,Stress,Abstraction&#10;Australia,2024,Helm,6,7,5,6&#10;…"></textarea>
+        <label class="sas-label" for="sas-file">or upload a .csv or .txt file</label>
+        <input type="file" id="sas-file" accept=".csv,.txt,text/csv,text/plain">
+        <div class="sas-actions">
+            <button type="button" class="sas-btn" id="sas-read" disabled>Read these scores</button>
+            <span class="sas-status" id="sas-read-status" role="status"></span>
+        </div>
+    </div>
+
+    <div class="card sas-results" id="sas-results" hidden>
+        <div class="sas-results-head">
+            <div>
+                <h2 id="sas-results-title">Reading</h2>
+                <p class="sas-fine" id="sas-results-source"></p>
+            </div>
+            <div class="sas-downloads">
+                <a class="sas-dl" id="sas-dl-raw" aria-disabled="true">Download raw scores</a>
+                <a class="sas-dl" id="sas-dl-reading" aria-disabled="true">Download reading</a>
+            </div>
+        </div>
+        <div class="sas-problems" id="sas-problems" hidden></div>
+
+        <div class="sas-pick" id="sas-entity-pick" hidden>
+            <label class="sas-label" for="sas-entity-select">Entity</label>
+            <select id="sas-entity-select"></select>
+        </div>
+
+        <div class="sas-year" id="sas-year-row">
+            <label class="sas-label" for="sas-year-slider">Year</label>
+            <input type="range" id="sas-year-slider" min="0" max="0" step="1" value="0" aria-describedby="sas-year-out">
+            <output id="sas-year-out" class="sas-year-out">&nbsp;</output>
+        </div>
+
+        <div class="sas-summary" id="sas-summary">
+            <div class="sas-verdict-row">
+                <span class="sas-k">JUNO regime</span>
+                <span class="verdict" id="sas-verdict">&nbsp;</span>
+                <span class="sas-k">basin reading</span>
+                <span class="basin" id="sas-basin">&nbsp;</span>
+            </div>
+            <dl class="sas-metrics" id="sas-metrics"></dl>
+            <p class="sas-compare" id="sas-compare"></p>
+        </div>
+
+        <div class="sas-table-wrap"><table class="sas-table" id="sas-nodes" aria-label="Eight nodes for the selected year"></table></div>
+
+        <h3 class="sas-h3">Every year read</h3>
+        <div class="sas-table-wrap"><table class="sas-table" id="sas-years" aria-label="Reading for every year"></table></div>
+        <p class="sas-note">One run is one reading. The site&rsquo;s panels use larger, cross-checked ensembles, so treat a single run as indicative, not canonical. The regime is the JUNO v1.2-Final verdict; the basin is the Reference Library&rsquo;s dashboard heuristic, shown beside it and never in its place, and the two can differ. A year missing any of its 32 scores is listed but not read; nothing is filled from neighbouring years.</p>
+    </div>
+</div>
+
+<footer class="footer sas-foot">
+    <p id="sas-foot-panel">Panel details appear once the shared panel has loaded.</p>
+    <p class="sas-formulas">JUNO v1.2-Final · V<sub>i</sub> = C + K &minus; S + 0.5A · q<sub>i</sub> = (0.6C + 0.4A)/10 · B<sub>ij</sub> = &radic;(q<sub>i</sub>q<sub>j</sub>)&middot;2<sup>&minus;(S<sub>i</sub>+S<sub>j</sub>)/10</sup>, B<sub>ii</sub> = 0 · B&#772; = mean of the 28 bonds · &lambda;&#8322; on L = D &minus; W · <a href="https://github.com/KaliBond/wintermute/blob/main/core/README.md" target="_blank" rel="noopener">core/README.md</a></p>
+    <p>&copy; 2026 Kari McKern — Neural Nations CAMS Research. Open science — <a href="https://github.com/KaliBond/wintermute" target="_blank" rel="noopener">KaliBond/wintermute</a>.</p>
+</footer>
+
+<script src="core/juno-v12.js"></script>
+<script src="score-a-society/reader.js"></script>
+<script src="score-a-society/app.js"></script>
+<script src="site-chrome.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>
