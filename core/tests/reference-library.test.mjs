@@ -88,3 +88,15 @@ test("spot checks: the society-years the rebuild plan names", () => {
   assert.equal(evalAt("Latvia", 2025).regime, "Local Node Failure");
   assert.equal(evalAt("Philippines", 2016).regime, "Strained");
 });
+
+test("the library's year slider stays put: the verdict chip fits the longest label", async () => {
+  const fs = await import("node:fs"); const path = await import("node:path"); const vm = await import("node:vm");
+  const ctx = {}; vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(REPO, "sdrl/data/data.js"), "utf8") + ";this.D = CAMS_DATA;", ctx);
+  const longest = Math.max(...ctx.D.regimes.map((r) => r.label.length));
+  const css = fs.readFileSync(path.join(REPO, "sdrl/styles.css"), "utf8");
+  const m = css.match(/\.year-chip em \{[^}]*width: calc\((\d+)ch/);
+  assert.ok(m, "the verdict text has a fixed width");
+  assert.ok(Number(m[1]) >= longest, `chip width ${m[1]}ch fits the longest verdict (${longest} characters)`);
+  assert.match(fs.readFileSync(path.join(REPO, "sdrl/repair.css"), "utf8"), /\.ctl-year \{[^}]*flex: 0 0 340px/);
+});
