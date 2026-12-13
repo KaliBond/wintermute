@@ -113,3 +113,16 @@ test("the page loads the shared kernel and loader, not its own data copy", () =>
   assert.ok(loader.includes('"../core/data/cams-panel-48.json"'));
   assert.ok(!fs.existsSync(path.join(REPO, "society-instrument/data")), "no local data copy");
 });
+
+test("the year controls stay put: the verdict chip fits the longest label and playback is labelled", () => {
+  const css = fs.readFileSync(path.join(REPO, "society-instrument/styles.css"), "utf8");
+  const longest = Math.max(...REGIME_ORDER.map((r) => r.length));
+  const m = css.match(/\.year-chip em \{[^}]*width: calc\((\d+)ch/);
+  assert.ok(m, "the verdict text has a fixed width");
+  assert.ok(Number(m[1]) >= longest, `chip width ${m[1]}ch fits the longest verdict (${longest} characters)`);
+  assert.match(fs.readFileSync(path.join(REPO, "society-instrument/repair.css"), "utf8"), /\.ctl-year \{[^}]*flex: 0 0 340px/);
+  const html = fs.readFileSync(path.join(REPO, "society-instrument/index.html"), "utf8");
+  assert.match(html, /<span class="play-text" id="playText">Play<\/span>/);
+  const speeds = [...html.matchAll(/<option value="([\d.]+)"/g)].map((x) => Number(x[1]));
+  assert.deepEqual(speeds, [0.5, 1, 2, 4]);
+});

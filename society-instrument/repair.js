@@ -254,8 +254,12 @@
     baseTogglePlay(force);
     const button = document.getElementById("playBtn");
     if (button) {
-      const label = state.playing ? "Pause this society" : "Follow this society";
+      const label = state.playing ? "Pause playback" : "Play through this society's years";
       button.setAttribute("aria-label", label); button.title = label;
+      button.setAttribute("aria-pressed", state.playing ? "true" : "false");
+      button.classList.toggle("playing", state.playing);
+      const text = document.getElementById("playText");
+      if (text) text.textContent = state.playing ? "Pause" : "Play";
     }
   };
 
@@ -306,7 +310,7 @@
       updateProbeSource();
     });
     const play = document.getElementById("playBtn");
-    if (play) { play.title = "Follow this society"; play.setAttribute("aria-label", "Follow this society"); }
+    if (play) { play.title = "Play through this society's years"; play.setAttribute("aria-label", "Play through this society's years"); }
     updateFooter();
     syncYearSliderRepaired();
     updateProbeSource();

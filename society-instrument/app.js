@@ -43,7 +43,7 @@ const canon = (() => {
 const SOC_NAMES = Object.keys(D.societies).sort();
 const state = {
   society: SOC_NAMES.includes("Australia") ? "Australia" : SOC_NAMES[0],
-  lo: 0, hi: 0, year: 0, playing: false,
+  lo: 0, hi: 0, year: 0, playing: false, speed: 1,
   hidden: new Set(), probe: null, probeShow: true, tab: "dynamics",
 };
 const soc = () => D.societies[state.society];
@@ -546,7 +546,9 @@ let raf = null, lastT = 0;
 function tick(t) {
   if (!state.playing) return;
   const s = soc();
-  const interval = Math.max(250, 60000 / s.years.length);  // full sweep runs no faster than one minute
+  // Normal speed: a full sweep takes about a minute, and no step is shorter than 250 ms.
+  // The speed selector divides that interval (Slow 0.5, Normal 1, Fast 2, Fastest 4).
+  const interval = Math.max(250, 60000 / s.years.length) / (state.speed || 1);
   if (t - lastT > interval) {
     lastT = t;
     const k = yidx();
@@ -583,6 +585,11 @@ function init() {
   initSkScrub();
 
   document.getElementById("playBtn").addEventListener("click", () => togglePlay());
+  const speedSel = document.getElementById("playSpeed");
+  if (speedSel) speedSel.addEventListener("change", e => {
+    const v = Number(e.target.value);
+    state.speed = v > 0 ? v : 1;
+  });
 
   // year slider: manual year selection; snaps to the nearest sampled year
   document.getElementById("yearSlider").addEventListener("input", e =>

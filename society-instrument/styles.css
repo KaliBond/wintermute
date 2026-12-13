@@ -93,13 +93,25 @@ canvas { display: block; }
 select:focus-visible, button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 input[type="range"] { width: 110px; accent-color: var(--amber); height: 20px; }
 .ctl-year input[type="range"] { width: 150px; }
+.ctl-play { flex: none; }
+.play-row { display: flex; align-items: center; gap: 6px; }
+/* A labelled Play / Pause button with a fixed width, so the text change never moves the controls.
+   While playing it turns the accent teal, so the Pause state is plain to see. */
 .btn-play {
-  width: 36px; height: 36px; border-radius: 50%; border: none;
-  background: var(--text); color: #f5f1e4; cursor: pointer;
-  display: grid; place-items: center; transition: background 150ms ease, transform 120ms ease;
+  width: 92px; height: 32px; border-radius: 16px; border: 1px solid var(--text);
+  background: var(--text); color: #f5f1e4; cursor: pointer; padding: 0 12px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  font: 600 13px var(--font-d); letter-spacing: 0.02em;
+  transition: background 150ms ease, border-color 150ms ease;
 }
-.btn-play:hover { background: var(--amber); transform: scale(1.06); }
-.btn-play svg { width: 15px; height: 15px; }
+.btn-play:hover { background: #33454f; border-color: #33454f; }
+.btn-play.playing { background: var(--amber); border-color: var(--amber); color: #f5f1e4; }
+.btn-play.playing:hover { background: #255a66; border-color: #255a66; }
+.btn-play svg { width: 13px; height: 13px; flex: none; }
+.play-speed {
+  height: 32px; padding: 2px 6px; border: 1px solid var(--navline); border-radius: 7px;
+  background: var(--panel); color: var(--text); font: 600 12px var(--font-d); cursor: pointer;
+}
 .year-chip {
   font-family: var(--font-m); font-size: 14px; background: var(--panel);
   border: 1px solid var(--navline); border-radius: 10px; padding: 5px 12px;
@@ -107,6 +119,11 @@ input[type="range"] { width: 110px; accent-color: var(--amber); height: 20px; }
 }
 .year-chip span { font-size: 16px; color: var(--text); font-weight: 600; }
 .year-chip em { font-style: normal; font-size: 11px; letter-spacing: 0.06em; }
+/* Fixed widths keep the year slider still as the verdict text changes length:
+   the year takes 4 digits and the verdict the longest label, "Local Node Failure" (18 characters). */
+.year-chip { flex: none; white-space: nowrap; }
+.year-chip span { display: inline-block; min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }
+.year-chip em { display: inline-block; width: calc(18ch + 18 * 0.06em); }
 
 /* ---------- layout ---------- */
 .grid {
