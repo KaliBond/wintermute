@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare and Panel</title>
+<meta name="description" content="Two societies side by side, and the whole 48-society panel at a glance, 1750 to 2026, read with JUNO v1.2-Final from one shared, versioned panel.">
+<link rel="canonical" href="https://neuralnations.org/compare-panel/">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/explore.html" title="Back to Explore">
+    <span class="brand-badge" aria-hidden="true">NN</span>
+    <span class="brand-text"><h1>Compare and Panel</h1><span class="tagline">Two societies side by side, and the whole panel</span></span>
+  </a>
+  <nav class="views" role="tablist" aria-label="View">
+    <button type="button" role="tab" id="tabCompare" class="view-tab active" aria-selected="true" aria-controls="viewCompare" data-view="compare">Compare</button>
+    <button type="button" role="tab" id="tabPanel" class="view-tab" aria-selected="false" aria-controls="viewPanel" data-view="panel">Panel</button>
+  </nav>
+</header>
+
+<div class="intro">
+  <p><strong>What this is.</strong> Pick two societies and move through the years to see where their institutional states agree and where they part. The Panel view shows all 48 societies in the shared panel at once.</p>
+  <p class="intro-note">Every number comes from one shared, versioned panel and the shared JUNO v1.2-Final kernel. The JUNO regime is the verdict; the basin reading beside it is a secondary dashboard label and the two can differ. Years without a score are left empty and never filled from neighbouring years. These scores describe coordination, not the worth of a society.</p>
+</div>
+<div class="boot-status" id="bootStatus" role="status">Loading the shared panel…</div>
+
+<main id="app" hidden>
+
+<!-- ======================= COMPARE ======================= -->
+<section id="viewCompare" class="view" role="tabpanel" aria-labelledby="tabCompare">
+  <div class="controls" id="compareControls">
+    <div class="ctl ctl-soc">
+      <label for="selA"><span class="swatch sw-a" aria-hidden="true"></span>Society A</label>
+      <select id="selA"></select>
+    </div>
+    <span class="vs" aria-hidden="true">and</span>
+    <div class="ctl ctl-soc">
+      <label for="selB"><span class="swatch sw-b" aria-hidden="true"></span>Society B</label>
+      <select id="selB"></select>
+    </div>
+    <div class="ctl ctl-year">
+      <div class="year-head">
+        <label for="yearInput">Year</label>
+        <input type="number" id="yearInput" inputmode="numeric" step="1" aria-label="Year">
+      </div>
+      <div class="year-track">
+        <button type="button" id="yearPrev" class="year-step" aria-label="Previous scored year">&#8249;</button>
+        <input type="range" id="yearSlider" min="0" max="0" step="1" value="0" aria-label="Scored year of either society">
+        <button type="button" id="yearNext" class="year-step" aria-label="Next scored year">&#8250;</button>
+      </div>
+      <span class="year-note" id="yearNote">Years either society has a score for</span>
+    </div>
+    <div class="ctl ctl-play">
+      <span class="ctl-label">Playback</span>
+      <div class="play-row">
+        <button type="button" id="playBtn" class="btn-play" aria-pressed="false" aria-label="Play through the years" title="Play through the years">
+          <svg viewBox="0 0 16 16" class="ic-play" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+          <svg viewBox="0 0 16 16" class="ic-pause" aria-hidden="true" hidden><path d="M3.5 2.5h3.4v11H3.5zM9.1 2.5h3.4v11H9.1z" fill="currentColor"/></svg>
+          <span class="play-text" id="playText">Play</span>
+        </button>
+        <select id="playSpeed" class="play-speed" aria-label="Playback speed" title="Playback speed">
+          <option value="0.5">Slow</option>
+          <option value="1" selected>Normal</option>
+          <option value="2">Fast</option>
+          <option value="4">Fastest</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="cards">
+    <article class="soc-card card-a" id="cardA" aria-live="polite"></article>
+    <article class="soc-card card-b" id="cardB" aria-live="polite"></article>
+  </div>
+
+  <section class="block">
+    <h2>Regime through time</h2>
+    <p class="sub">Each strip is one society's JUNO v1.2-Final regime, year by year. Blank stretches are years without a score. Click a strip to jump to that year.</p>
+    <div id="ribbons"></div>
+    <div class="legend" id="regimeLegend"></div>
+  </section>
+
+  <section class="block">
+    <h2>System readouts</h2>
+    <p class="sub">The four classifier inputs and λ₂ for both societies. The dashed line is the selected year; dotted lines are the classifier's thresholds where one applies.</p>
+    <div class="charts" id="charts"></div>
+  </section>
+
+  <div class="two">
+    <section class="block">
+      <h2>Node values in <span class="yr-label" id="nodeYear">—</span></h2>
+      <p class="sub">V<sub>i</sub> = C + K − S + 0.5A for each of the eight functions. The dotted line at 4 is the Local Node Failure threshold for the weakest node.</p>
+      <div id="nodeBars"></div>
+    </section>
+    <section class="block">
+      <h2>Gap in mean node value</h2>
+      <p class="sub" id="divSub">V̄ of Society A minus V̄ of Society B, over the years both have a score.</p>
+      <div id="divChart"></div>
+    </section>
+  </div>
+
+  <div class="two">
+    <section class="block">
+      <h2>Regime changes</h2>
+      <p class="sub">Years the regime differs from the previous scored year. Click a year to go there.</p>
+      <div class="events">
+        <div><h3 class="ev-head head-a" id="evHeadA">—</h3><ol class="ev-list" id="evA"></ol></div>
+        <div><h3 class="ev-head head-b" id="evHeadB">—</h3><ol class="ev-list" id="evB"></ol></div>
+      </div>
+    </section>
+    <section class="block">
+      <h2>Nearest states elsewhere in the panel</h2>
+      <p class="sub">For each society in the selected year, the five other societies with the closest single year on V̄, V<sub>min</sub>, s<sub>min</sub> and B̄ (each scaled by its spread across the panel). A look-up of similar states, not a forecast.</p>
+      <div class="events">
+        <div><h3 class="ev-head head-a" id="anHeadA">—</h3><ol class="an-list" id="anA"></ol></div>
+        <div><h3 class="ev-head head-b" id="anHeadB">—</h3><ol class="an-list" id="anB"></ol></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ======================= PANEL ======================= -->
+<section id="viewPanel" class="view" role="tabpanel" aria-labelledby="tabPanel" hidden>
+  <div class="controls">
+    <div class="ctl ctl-year">
+      <div class="year-head">
+        <label for="pYearInput">Year</label>
+        <input type="number" id="pYearInput" inputmode="numeric" step="1" aria-label="Panel year">
+      </div>
+      <div class="year-track">
+        <button type="button" id="pYearPrev" class="year-step" aria-label="Previous year">&#8249;</button>
+        <input type="range" id="pYearSlider" step="1" aria-label="Panel year">
+        <button type="button" id="pYearNext" class="year-step" aria-label="Next year">&#8250;</button>
+      </div>
+      <span class="year-note" id="pYearNote">&nbsp;</span>
+    </div>
+    <div class="ctl ctl-mode">
+      <span class="ctl-label">Show</span>
+      <div class="seg" role="radiogroup" aria-label="Which year for each society">
+        <label><input type="radio" name="pMode" value="latest" checked> Each society's latest score</label>
+        <label><input type="radio" name="pMode" value="year"> Only societies scored in this year</label>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <h2 id="countsTitle">Regimes</h2>
+    <div id="countBar" class="count-bar"></div>
+    <p class="sub" id="countsNote"></p>
+  </section>
+
+  <section class="block">
+    <h2 id="tableTitle">The panel</h2>
+    <p class="sub">Click a column heading to sort. "Compare" opens a society as Society A in the Compare view.</p>
+    <div class="table-wrap">
+      <table class="panel-table" id="panelTable">
+        <thead><tr>
+          <th scope="col" data-sort="society" class="t-left">Society</th>
+          <th scope="col" data-sort="year">Year</th>
+          <th scope="col" data-sort="regime" class="t-left">JUNO regime</th>
+          <th scope="col" data-sort="basin" class="t-left">Basin reading</th>
+          <th scope="col" data-sort="Vbar">V̄</th>
+          <th scope="col" data-sort="Vmin">V<sub>min</sub></th>
+          <th scope="col" data-sort="smin">s<sub>min</sub></th>
+          <th scope="col" data-sort="Bbar">B̄</th>
+          <th scope="col" data-sort="lambda2">λ₂</th>
+          <th scope="col"><span class="sr-only">Open</span></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="sub" id="missingNote"></p>
+  </section>
+
+  <section class="block">
+    <h2>The panel's history</h2>
+    <p class="sub">Every society's regime from 1750 to 2026, one row per society. Blank cells are years without a score. Click a row to compare that society; the dashed line is the panel year.</p>
+    <div id="heatmap" class="heatmap"></div>
+    <h3 class="mini-head">How many societies were in each regime</h3>
+    <div id="historyChart"></div>
+  </section>
+</section>
+
+</main>
+
+<footer class="foot">
+  <span id="sourceFoot">Panel details appear once the shared panel has loaded.</span>
+  <span>V<sub>i</sub> = C+K&minus;S+0.5A &middot; s<sub>i</sub> = (AC/100)&middot;sign(K&minus;S)&middot;max(|K&minus;S|,0.1) &middot; B<sub>ij</sub> = &radic;(q<sub>i</sub>q<sub>j</sub>)&middot;2<sup>&minus;(S<sub>i</sub>+S<sub>j</sub>)/10</sup>, q<sub>i</sub> = (0.6C+0.4A)/10, B<sub>ii</sub> = 0 &middot; &lambda;&#8322; on L = D&minus;W</span>
+  <span>The formulas and regime thresholds are documented in <a href="https://github.com/KaliBond/wintermute/blob/main/core/README.md">core/README.md</a>. <a href="/explore.html">All Explore tools</a></span>
+</footer>
+
+<script src="../core/juno-v12.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
