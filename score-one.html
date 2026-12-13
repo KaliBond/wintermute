@@ -54,7 +54,7 @@
 <div class="container so">
     <div class="hero-section">
         <h1>Score one yourself</h1>
-        <p class="hero-subtitle">Pick a society and a year. This page writes a scoring prompt from CAMS Scoring Protocol v2.1; you run it in a fresh chat with any AI model, paste the reply back, and leave with two CSV files. Everything happens in your browser: no account, no server, no API key.</p>
+        <p class="hero-subtitle">Pick a society and a year. This page writes a scoring prompt from CAMS RAW SCORER v1.2-OPT, the rubric all three <a href="score-a-society/">Score a Society</a> routes use; you run it in a fresh chat with any AI model, paste the reply back, and leave with two CSV files. Everything happens in your browser: no account, no server, no API key.</p>
     </div>
 
     <div class="card">
@@ -93,7 +93,7 @@
         <span class="step">Step 4</span>
         <h2 style="margin-top:4px;">Your scores</h2>
         <h3>Long CSV (8 rows)</h3>
-        <p class="muted">Same columns as the JUNO datasets and the <a href="juno_calculator.html">JUNO Calculator</a>. Node Value and Bond Strength use the Calculator&rsquo;s JUNO v1.2-Final formulas: V = C + K &minus; S + 0.5&middot;A; bond strength is the mean of &radic;(q<sub>i</sub>q<sub>j</sub>)&middot;2<sup>&minus;(S<sub>i</sub>+S<sub>j</sub>)/10</sup> over the other seven nodes, with q = (0.6&middot;C + 0.4&middot;A)/10.</p>
+        <p class="muted">Same columns as the JUNO datasets and the <a href="juno_calculator.html">JUNO Calculator</a>. Node Value and Bond Strength use the Calculator&rsquo;s JUNO v1.2-Final formulas: V = C + K &minus; S + 0.5&middot;A; bond strength is the mean of &radic;(q<sub>i</sub>q<sub>j</sub>)&middot;2<sup>&minus;(S<sub>i</sub>+S<sub>j</sub>)/10</sup> over the other seven nodes, with q = (0.6&middot;C + 0.4&middot;A)/10. The rubric lets the model answer NA where evidence is too thin. An NA is never filled: a node with any NA gets no Node Value, and Bond Strength needs all 32 scores.</p>
         <div id="table"></div>
         <pre id="longOut"></pre>
         <button id="copyLong">Copy long CSV</button><button class="secondary" id="saveLong">Download long CSV</button>
@@ -106,9 +106,9 @@
 
     <div class="card">
         <h2>The protocol</h2>
-        <p>The prompt quotes <strong>CAMS Scoring Protocol v2.1</strong> verbatim, from <a href="CAMS_SCORING_PROTOCOL_V2_1.md">CAMS_SCORING_PROTOCOL_V2_1.md</a>, then adds the society, the year, a contamination check and the session code.</p>
-        <details><summary>Read Protocol v2.1 as quoted</summary><pre class="protocol" id="protocolText"></pre></details>
-        <p class="note" style="margin-top:12px;"><strong>Note added 20 November 2026.</strong> The site now describes results in the thermodynamic CAS lexicon: coupling, coordination efficiency, stress levels, and failure modes along the Holling cycle (exploitation, conservation, release, reorganisation). The protocol above is quoted as published and keeps its original wording, including in the Lore row.</p>
+        <p>The prompt quotes <strong>CAMS RAW SCORER v1.2-OPT</strong> (countries) verbatim, from <a href="CAMS_RAW_SCORER_V1_2_OPT.md">CAMS_RAW_SCORER_V1_2_OPT.md</a>, with the society and the year filled in. It then adds a one-year assignment, a contamination check and the session code. This is the same rubric as the online Scorer, the Local Edition and the DIY Kit.</p>
+        <details><summary>Read the rubric as quoted</summary><pre class="protocol" id="protocolText"></pre></details>
+        <p class="note" style="margin-top:12px;"><strong>Note added 14 December 2026.</strong> Until this date the prompt quoted <a href="CAMS_SCORING_PROTOCOL_V2_1.md">CAMS Scoring Protocol v2.1</a>, which asks for whole numbers only, with no NA and no evidence rules. Scores made with it are not strictly comparable with scores made under v1.2-OPT. The site describes results in the thermodynamic CAS lexicon: coupling, coordination efficiency, stress levels, and failure modes along the Holling cycle. The rubric above is quoted as published and keeps its own wording.</p>
     </div>
 </div>
 
@@ -180,7 +180,10 @@
       $('checkOut').innerHTML = html + '</div>';
       return;
     }
-    $('checkOut').innerHTML = '<div class="okbox">All 8 nodes present, 32 values in range, society, year and SESSION code match.</div>';
+    var nNa = S.missingCount(res.rows);
+    $('checkOut').innerHTML = '<div class="okbox">All 8 nodes present, society, year and SESSION code match. '
+      + (nNa ? nNa + ' of 32 scores are NA. They are kept as NA, not filled in: a node with an NA has no Node Value, and Bond Strength needs all 32 scores.'
+             : 'All 32 values in range.') + '</div>';
     longText = S.longCsv(res.rows, req);
     wideText = S.wideCsv(res.rows, req, $('model').value, today());
     // table, after cams-scorer.js renderTable

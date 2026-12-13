@@ -210,3 +210,38 @@ test("the verdict and basin labels have a fixed width wide enough for the longes
   assert.match(css, /\.sas-year \{[^}]*grid-template-columns: 6ch minmax\(160px, 1fr\) 7ch/);
   assert.match(css, /\.sas-year-out \{[^}]*width: 7ch/);
 });
+
+test("all three routes name one rubric, CAMS RAW SCORER v1.2-OPT, and Score One quotes it from the rubric file", () => {
+  const page = read("score-a-society/index.html");
+  const rubrics = [...page.matchAll(/class="sas-rubric">([^<]*)</g)].map((m) => m[1]);
+  assert.equal(rubrics.length, 3, "one rubric line per route");
+  for (const r of rubrics) assert.doesNotMatch(r, /v2\.1/, r);
+  assert.match(page, /<a href="CAMS_RAW_SCORER_V1_2_OPT\.md">CAMS RAW SCORER v1\.2-OPT<\/a>/);
+  assert.match(read("cams-scorer.html"), /CAMS RAW SCORER v1\.2-OPT/);
+  assert.match(read("cams-diy-kit.html"), /Rubric: CAMS RAW SCORER v1\.2-OPT/);
+  const md = read("CAMS_RAW_SCORER_V1_2_OPT.md").replace(/\r\n/g, "\n");
+  const block = /\n```text\n([\s\S]*?)\n```\n/.exec(md)[1];
+  assert.equal(ScoreOne.PROTOCOL, block + "\n");
+  assert.equal(ScoreOne.RUBRIC_VERSION, "CAMS RAW SCORER v1.2-OPT");
+  const explore = read("explore.html");
+  assert.doesNotMatch(explore, /CAMS_SCORING_PROTOCOL_V2_1\.md/, "Explore links the shared rubric, not Protocol v2.1");
+  assert.match(explore, /blob\/main\/CAMS_RAW_SCORER_V1_2_OPT\.md/);
+});
+
+test("a Score One reply with NA is kept as NA by both Score One and the reader, never filled", () => {
+  const s = panel.societies.France, k = s.years.indexOf(2020);
+  const rows = R.RUBRIC_NODES.map((n) => {
+    const i = panel.nodes.indexOf(n);
+    return { Node: n, C: s.C[k][i], K: s.K[k][i], S: s.S[k][i], A: s.A[k][i] };
+  });
+  rows[2].S = null;
+  const req = { society: "France", year: "2020", session: "ABC234" };
+  const nv = ScoreOne.nodeValues(rows);
+  assert.equal(nv.V.Lore, null);
+  assert.equal(nv.BS.Helm, null);
+  for (const text of [ScoreOne.longCsv(rows, req), ScoreOne.wideCsv(rows, req, "test", "2026-12-14")]) {
+    const [e] = R.readAll(JUNO, panel, R.parseScores(text));
+    assert.equal(e.years[0].reading, null);
+    assert.equal(e.years[0].missingCount, 1);
+  }
+});
