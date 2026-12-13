@@ -159,3 +159,17 @@ test("year and verdict labels keep a fixed width so the sliders do not move", ()
   const longest = Math.max(...JUNO.REGIMES.map((r) => r.length));
   assert.ok(longest <= 18, `longest regime label is ${longest} characters`);
 });
+
+test("node descriptions follow Table 1 of the Functional Continuity working paper", () => {
+  const TABLE1 = {
+    Helm: "collective direction", Shield: "protection and security", Lore: "interpretation and legitimacy",
+    Stewards: "allocation of resources", Craft: "specialised production", Hands: "practical execution",
+    Archive: "institutional memory", Flow: "circulation and exchange"
+  };
+  for (const [node, work] of Object.entries(TABLE1)) {
+    assert.equal(N.ROLE[node].what, work, node);
+  }
+  const file = game.blindFile(game.deal("line", "easy", 1));
+  for (const [node, work] of Object.entries(TABLE1)) assert.ok(file.includes(`${node} (${work})`), node);
+  assert.ok(!/schooling|administration/.test(read("narratives/story.js")));
+});

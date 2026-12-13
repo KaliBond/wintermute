@@ -24,15 +24,17 @@
   /* Top row of the causal map. A layout choice only; the basin's cognitive layer
      (Archive, Lore, Stewards) comes from the kernel. */
   const SLOW = ["Lore", "Archive", "Helm", "Stewards"];
+  /* Work each function performs, from Table 1 of "Functional Continuity through Organisational
+     Change" (K. F. McKern, working paper, 13 December 2026). */
   const ROLE = {
-    Helm: { np: "the helm", cap: "The helm", what: "steering and decision" },
-    Shield: { np: "the shield", cap: "The shield", what: "security and enforcement" },
-    Lore: { np: "the keepers of the story", cap: "The keepers of the story", what: "shared meaning and legitimacy" },
-    Stewards: { np: "the stewards", cap: "The stewards", what: "institutions and administration" },
-    Archive: { np: "the archive", cap: "The archive", what: "knowledge and schooling" },
-    Craft: { np: "the makers", cap: "The makers", what: "production and skill" },
-    Hands: { np: "the working hands", cap: "The working hands", what: "labour and daily livelihood" },
-    Flow: { np: "the carriers of trade and signal", cap: "The carriers of trade and signal", what: "money, goods and information" }
+    Helm: { np: "the helm", cap: "The helm", what: "collective direction" },
+    Shield: { np: "the shield", cap: "The shield", what: "protection and security" },
+    Lore: { np: "the keepers of the story", cap: "The keepers of the story", what: "interpretation and legitimacy" },
+    Stewards: { np: "the stewards", cap: "The stewards", what: "allocation of resources" },
+    Archive: { np: "the archive", cap: "The archive", what: "institutional memory" },
+    Craft: { np: "the makers", cap: "The makers", what: "specialised production" },
+    Hands: { np: "the working hands", cap: "The working hands", what: "practical execution" },
+    Flow: { np: "the carriers of trade and signal", cap: "The carriers of trade and signal", what: "circulation and exchange" }
   };
   /* Panel keys that read better with an article or in full. */
   const DISPLAY = {
@@ -191,27 +193,27 @@
   /* Five loops of the causal map (unchanged from the Aha! Story Maker). */
   const EDGES = [
     ["e1", "Lore", "Helm", 1, "Legitimacy", "Shared meaning lends the helm its authority."],
-    ["e2", "Helm", "Stewards", 1, "Direction", "The helm sets what institutions are asked to do."],
+    ["e2", "Helm", "Stewards", 1, "Direction", "The helm's direction sets where resources are allocated."],
     ["e3", "Helm", "Shield", 1, "Command", "The helm directs security capacity."],
-    ["e4", "Shield", "Stewards", -1, "Crowding", "Security demands can crowd out civil administration."],
-    ["e5", "Archive", "Craft", 1, "Skills", "Knowledge feeds the makers."],
+    ["e4", "Shield", "Stewards", -1, "Crowding", "Security demands can crowd out resources for other work."],
+    ["e5", "Archive", "Craft", 1, "Method", "Earlier records carry method to the makers."],
     ["e6", "Craft", "Flow", 1, "Goods", "What is made moves through trade and signal."],
     ["e7", "Flow", "Hands", 1, "Livelihood", "Flows of money and goods become wages and food."],
-    ["e8", "Hands", "Craft", 1, "Labour", "Working hands turn knowledge into product."],
+    ["e8", "Hands", "Craft", 1, "Labour", "Working hands carry out the production."],
     ["e9", "Hands", "Lore", 1, "Belief", "Lived experience confirms or breaks the shared story."],
-    ["e10", "Stewards", "Flow", 1, "Rules", "Institutions keep roads, courts and markets working."],
-    ["e11", "Lore", "Archive", 1, "Curation", "Meaning decides what is preserved and taught."],
-    ["e12", "Archive", "Helm", 1, "Advice", "Knowledge informs decisions."],
-    ["e13", "Stewards", "Helm", 1, "Reporting", "Administrators tell the helm what is happening."],
-    ["e14", "Stewards", "Craft", 1, "Standards", "Rules and licences shape production."],
-    ["e15", "Craft", "Archive", 1, "Practice", "Practice turns into taught knowledge."]
+    ["e10", "Stewards", "Flow", 1, "Funding", "Committed resources keep goods, payments and services moving."],
+    ["e11", "Lore", "Archive", 1, "Curation", "Interpretation decides what is recorded and kept."],
+    ["e12", "Archive", "Helm", 1, "Precedent", "Earlier records inform decisions."],
+    ["e13", "Stewards", "Helm", 1, "Reporting", "The stewards report what has been committed and released."],
+    ["e14", "Stewards", "Craft", 1, "Investment", "Released resources decide what can be produced."],
+    ["e15", "Craft", "Archive", 1, "Record", "Completed work enters the institutional memory."]
   ];
   const LOOPS = [
     ["Livelihood spiral", ["Craft", "Flow", "Hands"], ["e6", "e7", "e8"], "Making feeds trade, trade feeds households, households feed making."],
     ["Legitimacy circuit", ["Helm", "Stewards", "Flow", "Hands", "Lore"], ["e2", "e10", "e7", "e9", "e1"], "Orders become services, services become belief, belief returns authority to the helm."],
     ["Command check", ["Helm", "Shield", "Stewards"], ["e3", "e4", "e13"], "The helm arms the shield, the shield crowds the stewards, the stewards report back and the helm adjusts."],
-    ["Learning loop", ["Lore", "Archive", "Craft", "Hands"], ["e11", "e5", "e8", "e9"], "Meaning shapes teaching, teaching shapes work, work reshapes meaning."],
-    ["Stewardship loop", ["Archive", "Helm", "Stewards", "Craft"], ["e12", "e2", "e14", "e15"], "Knowledge informs the helm, the helm directs the stewards, the stewards set standards that practice then teaches back."]
+    ["Learning loop", ["Lore", "Archive", "Craft", "Hands"], ["e11", "e5", "e8", "e9"], "Interpretation shapes what is recorded, the record shapes the work, and the work reshapes interpretation."],
+    ["Stewardship loop", ["Archive", "Helm", "Stewards", "Craft"], ["e12", "e2", "e14", "e15"], "The record informs the helm, the helm directs allocation, released resources fund production, and completed work enters the record."]
   ];
   const LM = (() => {
     let r = 0, b = 0;
@@ -451,7 +453,7 @@
       s += `You are a panelist in a deduction game. Below is anonymised data about ${box ? 'four human societies ("boxes" A to D)' : 'one human society (the "mystery guest")'}, measured with the CAMS framework, which scores how a society coordinates itself through eight functional nodes. The names have been removed. Work out `;
       s += box ? "which society sits in which box, using only the numbers and your general knowledge of world history.\n\n" : "who the mystery guest is, using only the numbers and your general knowledge of world history.\n\n";
       s += `RULES\n1. Do not ask questions, search the web, or run code. Reason from the data in this message.\n2. Treat the numbers as estimates from scoring panels, not exact facts.\n3. Be fair and even-handed. Judge every society by the same structural yardstick. Do not guess on the basis of stereotypes, only on patterns that show in the data and in history.\n4. Be honest about uncertainty. Probabilities must reflect how sure you are. A wrong guess made with humility beats a lucky one made with false certainty.\n5. ${yearsNote}\n\n`;
-      s += "GLOSSARY\nEach row is one scored year, between 1750 and 2026. The eight nodes are: Helm (governance and decision), Shield (security and enforcement), Lore (shared meaning and legitimacy), Stewards (institutions and administration), Archive (knowledge and schooling), Craft (production and skill), Hands (labour and livelihood), Flow (money, goods and information).\nFor each node (columns Node.C etc): C = coherence 1-10 (how aligned it is), K = capacity 1-10 (what it can do), S = stress 1-10 (load on it), A = abstraction 1-10 (how far it operates from direct reality), V = node viability = C + K - S + 0.5*A (higher is healthier).\nSystem columns, computed with the JUNO v1.2-Final operators and independent of node names: Vbar = mean viability of the eight nodes; Vmin = viability of the weakest node; Bbar = mean bond strength between node pairs, 0 to 1 (higher means the nodes hold each other more tightly; stress weakens bonds); lambda2 = algebraic connectivity of the bond network (higher is more tightly knit); smin = lowest cognitive activation of any node (negative means a node whose stress exceeds its capacity).\n\n";
+      s += "GLOSSARY\nEach row is one scored year, between 1750 and 2026. The eight nodes are: Helm (collective direction), Shield (protection and security), Lore (interpretation and legitimacy), Stewards (allocation of resources), Archive (institutional memory), Craft (specialised production), Hands (practical execution), Flow (circulation and exchange).\nFor each node (columns Node.C etc): C = coherence 1-10 (how aligned it is), K = capacity 1-10 (what it can do), S = stress 1-10 (load on it), A = abstraction 1-10 (how far it operates from direct reality), V = node viability = C + K - S + 0.5*A (higher is healthier).\nSystem columns, computed with the JUNO v1.2-Final operators and independent of node names: Vbar = mean viability of the eight nodes; Vmin = viability of the weakest node; Bbar = mean bond strength between node pairs, 0 to 1 (higher means the nodes hold each other more tightly; stress weakens bonds); lambda2 = algebraic connectivity of the bond network (higher is more tightly knit); smin = lowest cognitive activation of any node (negative means a node whose stress exceeds its capacity).\n\n";
       s += 'HOW TO PLAY\nThink like a panelist on "What\'s My Line". First list the strongest clues in the data: falls in Vbar or Vmin, sudden collapses or jumps in Bbar, a strongly negative smin, which nodes lead and which lag, long calm stretches, and so on. Match each clue to what you know of history. Eliminate candidates, then commit.\n\n';
       if (box) {
         s += `CANDIDATES (each box is exactly one of these, and no candidate is used twice; two names are decoys that appear in no box):\n${g.candidates.join(", ")}\n\n`;
