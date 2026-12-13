@@ -53,6 +53,7 @@
     .cs-results-head h2 { font-size: 1.15rem; margin: 0; color: #1B2A33; }
     .cs-dl { font: 600 0.8rem -apple-system, sans-serif; color: #2F6F7D; text-decoration: none; border: 1px solid #B9D2D6; border-radius: 7px; padding: 6px 12px; background: #F0E9D2; }
     .cs-dl:hover { background: #e6dcbc; }
+    .cs-dl[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
     .cs-table-wrap { overflow-x: auto; border: 1px solid #E3DAC0; border-radius: 10px; }
     table.cs-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     table.cs-table th, table.cs-table td { padding: 8px 12px; text-align: left; border-bottom: 1px solid #EDE6CE; white-space: nowrap; }
@@ -203,7 +204,7 @@
     <div class="card cs-results" id="cs-results" style="display:none;">
         <div class="cs-results-head">
             <h2 id="cs-results-title">Results</h2>
-            <a href="#" class="cs-dl" id="cs-dl-mean" download="cams-scores.csv">Download CSV</a>
+            <a class="cs-dl" id="cs-dl-mean" download="cams-scores.csv" aria-disabled="true">Download CSV</a>
         </div>
         <div class="cs-skel" id="cs-skel">
             <div class="cs-skel-line" style="width:100%"></div>
