@@ -1,6 +1,6 @@
 # Shared core for the Explore tools
 
-One panel file, one compute kernel and one regime classifier, for every rebuilt tool on neuralnations.org/explore. This is the first step of the Explore tools rebuild plan (13 December 2026). No live page reads it yet.
+One panel file, one compute kernel and one regime classifier, for every rebuilt tool on neuralnations.org/explore. This is the first step of the Explore tools rebuild plan (13 December 2026). The first page built on it is the Society Instrument (`society-instrument/`).
 
 | File | What it is |
 |---|---|
@@ -107,6 +107,7 @@ Every page that reads the panel prints its id, version and build date in its foo
 | `kernel.test.mjs` | Every operator against hand-worked values; zero diagonal and rank-1 bonds; λ₂ = 8b on a uniform graph; 6 dp rounding at thresholds; classifier precedence. |
 | `unified-panel.test.mjs` | V, per-node bond, B̄, λ₂, V̄ and V_min for all 5,425 society-years of the unified panel, within the precision those columns were stored at. |
 | `classifier.test.mjs` | All 3,002 v1.2-Final labels in `juno/juno_v12_final_panel.csv` (the blind corpus) reproduce. |
+| `society-instrument.test.mjs` | The Society Instrument's loader gives every row the kernel's v1.2-Final verdict and basin, its V̄, σV, V_min, B̄ and λ₂ equal the library's, its `app.js` takes its maths from the kernel (zero diagonal), and the page loads the shared kernel and panel rather than a copy. |
 | `reference-library.test.mjs` | Runs the Reference Library's own `sdrl/bootstrap.js` in a sandbox and checks the panel holds the same raw scores, and the core gives the same V̄, V_min, B̄, λ₂ and basin for all 5,548 society-years; regimes agree wherever the library already uses v1.2-Final. Spot checks Australia 2026 (V̄ 8.90, λ₂ 2.008, Strained, Early strain), Germany 2026, USA 2025, Latvia 2025 and the Philippines 2016. |
 | `panel-build.test.mjs` | The committed panel file is exactly what the builder makes from the current sources. |
 
