@@ -53,6 +53,7 @@ GROUPS = [
         ('cams-telescope/guide', 'Guide'), 'cams-instrument', 'cams-field', 'cams-morphospace-atlas', 'mind-reader', 'story-maker', 'test/story_maker',
         ('cams-diy-kit', 'Guide'), 'nations-lens', 'score-one',
         'cams-history', 'cams-history/app/', 'cams-history/app/primer/', 'cams-history/app/prophet/',
+        'society-instrument/', ('diy', 'Guide'),
     ]),
     ('Papers & Validation', 'Paper', 'monthly', '0.7', [
         'research/', 'research/cams-validation-2026', 'research/pr-gap2-findings', 'pr-gap2-full-paper',
@@ -66,6 +67,7 @@ GROUPS = [
         'coupled-cattle', 'meta-animal-under-the-microscope', 'backstory-deep-time', 'organisational-pathologies', 'canonical-definitions',
         'natural-history-of-civilisations', 'geopolitics-as-group-adaptation', 'synchronised-slide', 'human-ai-scientific-record',
         'adversary-02-results', 'attractor-coherence-revisited',
+        'validation-register',
         'p4-retrospective-validation',
         'cams-informational-perspective',
         'cams-general-theory',
