@@ -54,6 +54,7 @@ GROUPS = [
         ('cams-diy-kit', 'Guide'), 'nations-lens', 'score-one',
         'cams-history', 'cams-history/app/', 'cams-history/app/primer/', 'cams-history/app/prophet/',
         'society-instrument/', ('diy', 'Guide'),
+        'score-a-society/', 'compare-panel/', 'dynamics-lab/',
     ]),
     ('Papers & Validation', 'Paper', 'monthly', '0.7', [
         'research/', 'research/cams-validation-2026', 'research/pr-gap2-findings', 'pr-gap2-full-paper',
