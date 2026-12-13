@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Narratives: CAMS stories and blind files on JUNO v1.2-Final</title>
+<meta name="description" content="Narratives tells the story of a society's stretch of years from the CAMS scores, and deals blind files for model panels. 48 societies, 1750 to 2026, one shared panel, every verdict from JUNO v1.2-Final.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../explore.html">Explore</a> / Narratives</nav>
+  <header>
+    <h1>Narratives</h1>
+    <p>Pick a society and a stretch of years. Narratives reads the CAMS scores for the eight coordination nodes, finds the plot in them, and tells it as a story with the causal map beside it. Every regime it names is the JUNO v1.2-Final verdict from the shared core, with the basin reading as a second label, and every sentence traces back to a number you can see on the right.</p>
+  </header>
+
+  <div class="boot" id="boot" role="status">Loading the shared panel before telling any story…</div>
+
+  <div id="app" hidden>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" id="tabStory" aria-selected="true" type="button">Story</button><button class="tab" role="tab" id="tabGame" aria-selected="false" type="button">Blind box game</button></div>
+  <div id="viewStory">
+  <section class="bar" aria-label="Story controls">
+    <div><label for="soc">Society</label><select id="soc"></select></div>
+    <div><label for="y0">From <span class="yr" id="y0v"></span></label><input type="range" id="y0" min="0" max="10" step="1"><span class="vchip verdict" id="y0r" aria-live="polite"></span></div>
+    <div><label for="y1">To <span class="yr" id="y1v"></span></label><input type="range" id="y1" min="0" max="10" step="1"><span class="vchip verdict" id="y1r" aria-live="polite"></span></div>
+    <div><label for="tone">Voice</label>
+      <select id="tone"><option value="elegiac">Elegiac</option><option value="hopeful">Hopeful</option><option value="plain">Plain</option></select></div>
+    <div><label for="plot">Plot</label>
+      <select id="plot"><option value="auto">Let the data choose</option><option value="rebirth">Rebirth</option><option value="tragedy">Descent</option><option value="quest">Quest</option><option value="monster">Overcoming the Monster</option><option value="voyage">Voyage and Return</option></select></div>
+    <div class="btns">
+      <button class="primary" id="retell" type="button">Retell</button>
+      <button id="copyStory" type="button">Copy story</button>
+      <button id="copyMap" type="button">Copy map JSON</button>
+    </div>
+  </section>
+
+  <main class="grid">
+    <article class="story" id="story" aria-live="polite"></article>
+    <aside class="side">
+      <div class="card"><h3>Stress, bond and verdict</h3><div id="chart"></div>
+        <div class="rlegend" id="rlegend"></div>
+        <p class="note">Top: S/K ratio, stress per unit of capacity; the dashed line marks 1, where stress equals capacity. Middle: mean bond B̄. Bottom strip: the JUNO v1.2-Final regime for each scored year. The shaded span is the story window. Gaps between scored years are never filled.</p></div>
+      <div class="card"><h3>Causal map, <span id="mapYears"></span></h3><div id="map"></div>
+        <div class="legend"><span><i style="background:var(--teal)"></i>turning freely</span><span><i style="background:var(--amber)"></i>friction</span><span><i style="background:var(--red)"></i>grinding</span><span>node size: capacity · line weight: bond of the two nodes</span></div>
+        <div class="loops" id="loops"></div></div>
+      <div class="card tbl"><h3>The eight parts, start to end</h3><div id="parts"></div></div>
+      <div class="card tbl"><h3>Why this story</h3><table class="ev" id="evid"></table></div>
+    </aside>
+  </main>
+  </div>
+  <div id="viewGame" hidden>
+    <div class="game">
+      <div>
+        <h2>Pick a Box, What's My Line</h2>
+        <p class="lede">Deal a blind file: real CAMS time series from the shared panel with the society's name removed. Paste it into any frontier model and let it play panelist. The prompt at the top of the file explains the game, so the model needs nothing else.</p>
+        <div class="opts">
+          <div><span class="lbl">Game</span><div class="seg" id="gMode"><button type="button" data-v="line" aria-pressed="true">What's My Line</button><button type="button" data-v="box" aria-pressed="false">Pick a Box</button></div></div>
+          <div><span class="lbl">Years shown</span><div class="seg" id="gDiff"><button type="button" data-v="easy" aria-pressed="true">Real</button><button type="button" data-v="mid" aria-pressed="false">Shifted</button><button type="button" data-v="hard" aria-pressed="false">Hidden</button></div></div>
+          <div style="grid-column:1/-1"><span class="lbl">Arm</span><div class="seg" id="gArm"><button type="button" data-v="game" aria-pressed="true">Game</button><button type="button" data-v="real" aria-pressed="false">Pilot: real</button><button type="button" data-v="perm" aria-pressed="false">Pilot: order permuted</button><button type="button" data-v="shuf" aria-pressed="false">Pilot: nodes shuffled</button></div></div>
+        </div>
+        <div class="btns"><button class="primary" id="gDeal" type="button">Deal new file</button><button id="gLoadBtn" type="button">Load deal ID</button></div>
+        <div class="deal" id="gDealId"></div>
+        <div id="gLoadWrap" hidden class="step"><label for="gLoadIn">Deal ID</label><input id="gLoadIn" type="text" placeholder="N-LE-1-48213" style="width:100%;padding:7px 8px;background:var(--bg);border:1px solid var(--line);border-radius:4px;font-family:var(--font-m)"><div class="btns" style="margin-top:8px"><button id="gLoadGo" type="button">Load</button></div></div>
+        <div class="steps">
+          <div class="step"><h3>1. Take the blind file</h3><p>Copy it and paste it into a fresh chat with a model. No web or tools needed.</p>
+            <div class="btns"><button class="primary" id="gCopy" type="button">Copy blind file</button><button id="gDl" type="button">Download .md</button></div><div class="note" id="gSize"></div></div>
+          <div class="step"><h3>2. Paste the model's answer</h3><p>The model ends with a JSON block. Paste its whole reply, or just the block.</p>
+            <textarea id="gAns" placeholder='{"mode": "whats_my_line", ...}' aria-label="Model answer"></textarea>
+            <div class="btns" style="margin-top:8px"><button class="primary" id="gScore" type="button">Score it</button><button id="gReveal" type="button">Reveal key</button></div></div>
+          <div class="step res" id="gRes" hidden></div>
+        </div>
+      </div>
+      <div class="card"><h3>Blind file preview</h3><textarea class="big" id="gFile" readonly aria-label="Blind file text"></textarea>
+        <p class="note">Society names are removed. Depending on the setting, years are real, shifted by a hidden offset, or replaced by step numbers. System columns come from the shared JUNO v1.2-Final kernel. In the Game and Pilot: real arms the scores are untouched. The two control arms deliberately scramble row order or node labels. Deal IDs start with N; IDs from the older Aha! Story Maker dealt from a different pool and do not load here.</p></div>
+    </div>
+  </div>
+
+  <section class="more" aria-label="More narrative tools" style="margin-top:32px">
+    <a class="card" href="../story-maker.html"><span class="tag">Blind protocol</span><h3>Story Maker packets</h3><p>Download a name-masked packet, with data, an AI prompt and reading rules, for a fresh AI session to recover a story from the eight nodes. It works under its own blind protocol and states no JUNO regime, so it is unchanged.</p></a>
+    <a class="card" href="../cams-history.html"><span class="tag">Game</span><h3>CAMS History: Blind Prophet</h3><p>Atlas, Blind Prophet and Primer on the 48-society panel: call the crisis before the year arrives.</p></a>
+    <a class="card" href="../mindscapes.html"><span class="tag">Reports</span><h3>Mindscapes</h3><p>National mood and mythic attractor reports. They stay as written until they are regenerated on the shared core.</p></a>
+  </section>
+  </div>
+
+  <footer class="foot">
+    <span>Panel: <code id="panelInfo">loads from ../core/data/cams-panel-48.json</code></span>
+    <span>Core: <code id="coreInfo">../core/juno-v12.js</code></span>
+    <span>These are scored estimates, not facts, and the stories are a way of asking better questions of them.</span>
+  </footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="../core/juno-v12.js"></script>
+<script src="story.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
