@@ -45,10 +45,22 @@
       </div>
       <span class="year-sampling" id="yearSampling">Checking source sampling</span>
     </div>
-    <button id="playBtn" class="btn-play" aria-label="Follow this society" title="Follow this society">
-      <svg viewBox="0 0 16 16" class="ic-play" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
-      <svg viewBox="0 0 16 16" class="ic-pause" aria-hidden="true" style="display:none"><path d="M3.5 2.5h3.4v11H3.5zM9.1 2.5h3.4v11H9.1z" fill="currentColor"/></svg>
-    </button>
+    <div class="ctl ctl-play">
+      <span class="ctl-label">Playback</span>
+      <div class="play-row">
+        <button type="button" id="playBtn" class="btn-play" aria-pressed="false" aria-label="Play through this society's years" title="Play through this society's years">
+          <svg viewBox="0 0 16 16" class="ic-play" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+          <svg viewBox="0 0 16 16" class="ic-pause" aria-hidden="true" style="display:none"><path d="M3.5 2.5h3.4v11H3.5zM9.1 2.5h3.4v11H9.1z" fill="currentColor"/></svg>
+          <span class="play-text" id="playText">Play</span>
+        </button>
+        <select id="playSpeed" class="play-speed" aria-label="Playback speed" title="Playback speed">
+          <option value="0.5">Slow</option>
+          <option value="1" selected>Normal</option>
+          <option value="2">Fast</option>
+          <option value="4">Fastest</option>
+        </select>
+      </div>
+    </div>
     <div class="year-chip"><span id="yearNow">—</span><em id="regimeChip">—</em></div>
   </div>
 </header>
