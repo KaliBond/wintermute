@@ -115,7 +115,7 @@
         var r = y.reading, p = y.panel;
         if (!r) {
           return "<tr class=\"sas-skip\"><td class=\"num\">" + y.year + "</td><td><span class=\"verdict\" data-regime=\"\">Not read</span></td><td colspan=\"5\">" +
-            esc(y.invalid ? "a score is outside 0 to 10" : y.missing.length + " missing scores, not filled") + "</td><td>" + (p ? esc(p.regime) : "") + "</td></tr>";
+            esc(y.invalid ? "a score is outside 0 to 10" : y.missingCount + " of 32 scores missing, not filled") + "</td><td>" + (p ? esc(p.regime) : "") + "</td></tr>";
         }
         return "<tr><td class=\"num\">" + y.year + "</td><td><span class=\"verdict\" data-regime=\"" + esc(r.regime) + "\">" + esc(r.regime) + "</span></td>" +
           "<td><span class=\"basin\">" + esc(r.basin) + "</span></td>" +
@@ -129,7 +129,9 @@
 
     var slider = $("sas-year-slider");
     slider.max = String(Math.max(0, e.years.length - 1));
+    // Open on the latest year that could be read.
     state.yearIndex = e.years.length - 1;
+    for (var i = e.years.length - 1; i >= 0; i--) if (e.years[i].reading) { state.yearIndex = i; break; }
     slider.value = String(state.yearIndex);
     slider.disabled = e.years.length < 2;
     renderYear();

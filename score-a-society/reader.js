@@ -139,17 +139,18 @@
     for (const rec of byKey.values()) {
       problems.push(...rec.bad.map((b) => b + " (scores must be numbers from 0 to 10, or NA)."));
       const missing = [];
+      let missingCount = 0;
       for (const n of RUBRIC_NODES) {
         const s = rec.scores[n];
-        if (!s) { missing.push(n); continue; }
-        for (const [d] of DIMS) if (!Number.isFinite(s[d])) missing.push(n + " " + d);
+        if (!s) { missing.push(n); missingCount += DIMS.length; continue; }
+        for (const [d] of DIMS) if (!Number.isFinite(s[d])) { missing.push(n + " " + d); missingCount++; }
       }
       if (!byName.has(rec.name.toLowerCase())) {
         const e = { name: rec.name, years: [] };
         byName.set(rec.name.toLowerCase(), e); entities.push(e);
       }
       byName.get(rec.name.toLowerCase()).years.push({
-        year: rec.year, scores: rec.scores, missing, invalid: rec.bad.length > 0,
+        year: rec.year, scores: rec.scores, missing, missingCount, invalid: rec.bad.length > 0,
       });
     }
     for (const e of entities) e.years.sort((a, b) => a.year - b.year);
@@ -231,6 +232,7 @@
         years: e.years.map((y) => ({
           year: y.year,
           missing: y.missing,
+          missingCount: y.missingCount,
           invalid: y.invalid,
           reading: readYear(JUNO, panel.nodes, y),
           panel: panelReading(JUNO, panel, soc, y.year),
@@ -251,7 +253,7 @@
       const r = y.reading, p = y.panel;
       lines.push([
         q(e.name), y.year,
-        r ? q(r.regime) : (y.invalid ? "not read: invalid score" : "not read: incomplete (" + y.missing.length + " missing)"),
+        r ? q(r.regime) : (y.invalid ? "not read: invalid score" : "not read: " + y.missingCount + " of 32 scores missing"),
         r ? q(r.basin) : "", r ? f(r.Vbar, 3) : "", r ? f(r.Vmin, 3) : "", r ? r.weakest : "",
         r ? f(r.smin, 4) : "", r ? f(r.Bbar, 4) : "", r ? f(r.lambda2, 4) : "",
         p ? q(p.society) : "", p ? q(p.regime) : "", p ? f(p.Vbar, 3) : "",

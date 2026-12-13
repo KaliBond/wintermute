@@ -133,12 +133,14 @@ test("a year with any score missing is listed but not read, and never filled fro
   assert.equal(e.years[0].reading, null);
   assert.deepEqual(e.years[0].missing, ["Helm C"]);
   assert.equal(e.years[1].reading, null);
+  assert.equal(e.years[0].missingCount, 1);
   assert.equal(e.years[1].missing.length, 7);
+  assert.equal(e.years[1].missingCount, 28);
   assert.ok(e.years[2].reading);
   const csvOut = R.readingCsv([e], panel).trim().split("\n");
   assert.equal(csvOut[0], R.READING_HEADER.join(","));
   assert.equal(csvOut.length, 4);
-  assert.match(csvOut[1], /not read: incomplete/);
+  assert.match(csvOut[1], /not read: 1 of 32 scores missing/);
   assert.match(csvOut[3], /^Australia,2026,Strained,Early strain,8\.900,/);
 });
 
