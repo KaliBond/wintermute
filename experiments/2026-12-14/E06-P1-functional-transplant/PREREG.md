@@ -34,3 +34,19 @@ Interpret the result as recoverability of prespecified equivalences conditional 
 
 ## Deliverables
 Cited process inventory and sealed key, packet versions A/B, randomisation manifest, six raw response files, adjudication script, scores and confusion/error analysis, report, deviations ledger. No scorer-facing material should contain this protocol's function names or example solutions.
+
+---
+
+## v1.0 addendum (14 December 2026 AEDT; written before any corpus item was selected or any packet built)
+
+Kari asked on 14 December 2026 (AEDT) for the pilots to be designed and executed. The draft above stands; this addendum settles what it left open.
+
+1. **Corpus source.** The sealed BIO-005 Stage 1 corpus (180 cited items, 60 per domain) and its sealed CAMS key (sha256 5659b761…) are the source, because they are already cited and keyed independently of this test. Neither is in the repository; Kari holds them. If they cannot be supplied, a new cited corpus is compiled instead and this point is amended before any packet is built.
+2. **Trial construction (deterministic, seed 20261218).** For each direction (cell→colony, colony→institution, institution→cell) and each of the eight functions: the source is drawn from source-domain items keyed to that function; the correct candidate from target-domain items keyed to it; the decoy from target-domain items keyed to a decoy function. Decoy functions follow a cyclic shift of the canonical order (Helm, Shield, Lore, Stewards, Craft, Hands, Archive, Flow) by 1, 3 and 5 places for the three directions, so each function is a decoy exactly once per direction. Among eligible decoy items, the one closest in word count to the correct candidate is used. No item appears in two trials. Items the key marks as multi-function or uncertain are not used.
+3. **Packets.** Packet A uses the items' own descriptions. Packet B is a mechanism-only rewrite (input, operation, output, consequence for the parent system) with domain words, organism and institution names, and CAMS terms removed, both candidates rewritten to similar length. Candidate positions and trial order are randomised separately per arm from the seed; the assignment stays in the sealed key.
+4. **Wording review and adjudication.** A fresh Claude session that has not seen the key reviews packet B for lexical, length and style cues; a second fresh Claude session checks the key against the cited items. This is a deviation from "independent reviewer" because both share a provider with the compiler; recorded in DEVIATIONS.md.
+5. **Scoring.** Three providers, one fresh session per provider per arm (six sessions), with the common prompt as written. Claude is the compiler, so scorers are drawn from other providers (default: OpenAI, Google, xAI). Kari runs the sessions and saves each reply exactly as returned. Response hashes are recorded before the key is opened.
+6. **Majority** needs two of three providers agreeing on a trial; a missing or malformed answer after the one permitted format-only repair counts as no vote.
+7. **Position null**: 10,000 draws, each trial's correct letter flipped with probability ½, all votes in a trial kept together. Thresholds as drafted.
+
+Frozen scoring code: `score.py`.
