@@ -5,8 +5,9 @@ Two routes, same output (wdi_observations.csv: iso3, indicator, year, value):
 
   python3 -I retrieve_wdi.py api  <crosswalk.csv> <out_dir>
       World Bank Indicators API v2, source 2 (WDI), one request per indicator.
-  python3 -I retrieve_wdi.py bulk <WDICSV.csv>  <crosswalk.csv> <out_dir>
-      The WDI bulk CSV (WDI_CSV.zip from the World Bank DataBank download page).
+  python3 -I retrieve_wdi.py bulk <csv> [<csv> ...] <crosswalk.csv> <out_dir>
+      The WDI bulk CSV (WDICSV.csv), or the four per-indicator CSV downloads
+      (API_<indicator>_DS2_en_csv_*.csv) from data.worldbank.org.
 
 Writes the raw response(s) or the extracted rows, wdi_observations.csv and
 retrieval_log.json (route, URLs or file hash, UTC time, WDI lastupdated).
@@ -32,7 +33,7 @@ def write(out, rows, log):
 
 
 def api(xw, out):
-    cs = codes(xw); rows = []; log = {'route': 'api', 'utc': datetime.datetime.utcnow().isoformat(), 'requests': []}
+    cs = codes(xw); rows = []; log = {'route': 'api', 'utc': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'requests': []}
     for ind in IND:
         url = (f'https://api.worldbank.org/v2/country/{";".join(cs)}/indicator/{ind}'
                f'?source=2&format=json&per_page=20000&date={YEARS[0]}:{YEARS[1]}')
@@ -49,19 +50,25 @@ def api(xw, out):
     write(out, rows, log)
 
 
-def bulk(path, xw, out):
-    cs = set(codes(xw)); rows = []
-    h = hashlib.sha256(open(path, 'rb').read()).hexdigest()
-    with open(path, newline='', encoding='utf-8-sig') as f:
-        rd = csv.DictReader(f)
-        for r in rd:
+def _reader(path):
+    """WDI bulk CSV, or a per-indicator download (API_<code>_DS2_*.csv) whose header row follows 4 metadata lines."""
+    lines = open(path, newline='', encoding='utf-8-sig').read().splitlines()
+    start = next(i for i, l in enumerate(lines) if l.lstrip('"').startswith('Country Name'))
+    return csv.DictReader(lines[start:])
+
+
+def bulk(paths, xw, out):
+    cs = set(codes(xw)); rows = []; hashes = {}
+    for path in paths:
+      hashes[os.path.basename(path)] = hashlib.sha256(open(path, 'rb').read()).hexdigest()
+      for r in _reader(path):
             if r['Country Code'] in cs and r['Indicator Code'] in IND:
                 for y in range(YEARS[0], YEARS[1] + 1):
                     v = r.get(str(y), '')
                     if v not in ('', None):
                         rows.append([r['Country Code'], r['Indicator Code'], y, float(v)])
-    write(out, rows, {'route': 'bulk', 'file': os.path.basename(path), 'file_sha256': h,
-                      'utc': datetime.datetime.utcnow().isoformat()})
+    write(out, rows, {'route': 'bulk', 'files_sha256': hashes,
+                      'utc': datetime.datetime.now(datetime.timezone.utc).isoformat()})
 
 
 if __name__ == '__main__':
@@ -69,4 +76,4 @@ if __name__ == '__main__':
     if sys.argv[1] == 'api':
         api(sys.argv[2], sys.argv[3])
     else:
-        bulk(sys.argv[2], sys.argv[3], sys.argv[4])
+        bulk(sys.argv[2:-2], sys.argv[-2], sys.argv[-1])

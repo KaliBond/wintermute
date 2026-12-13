@@ -4,3 +4,4 @@
 |---|---|---|---|---|
 | 2026-12-13 23:10 | 2026-12-14 10:10 | v1.0 addendum; predictions made and frozen (158/158 reproduce roster); code debugged on synthetic WDI only; freeze commit before any WDI retrieval | (this commit) | Claude (Opus 5.5) for Kari McKern |
 | 2026-12-13 23:15 | 2026-12-14 10:15 | Correction: the freeze row's time was first written as 23:10 UTC; the freeze commit was made at 23:03 UTC | 62f0809 | Claude (Opus 5.5) |
+| 2026-12-13 23:20 | 2026-12-14 10:20 | retrieve_wdi.py extended to read per-indicator WDI downloads (deviation logged); no WDI data seen | (this commit) | Claude (Opus 5.5) |
