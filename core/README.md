@@ -113,8 +113,8 @@ Every page that reads the panel prints its id, version and build date in its foo
 ## Known differences from tools as they run today
 
 - **Regime verdicts in the Reference Library.** The library uses v1.2-Final only for its three annual societies. For the other 45 it shows the unified panel's older CAMS v1 labels (`CAMS_v1_Regime`, which includes "Intermediate/uncertain"). Under v1.2-Final, 1,626 of its 5,548 society-years get a different verdict, including the latest year of 15 societies. Germany 2026 is one: shown as "Local node failure", but V_min is 5.2, so v1.2-Final reads Strained.
-- **λ₂ in the library's dossier panels.** `sdrl/app.js` puts the self-bond B_ii = 1 into the Laplacian diagonal, which adds exactly 1 to λ₂ in its probe and dossier panels (Australia 2026 shows 3.008 there, 2.008 on its chart). The bootstrap's chart values are correct.
-- **η floor.** The library's η floor averages each node's bonds over eight entries including B_ii = 1. It is not part of the formalism, so the core does not compute it.
+- **λ₂ in the library's base code.** `sdrl/app.js` on its own puts the self-bond B_ii = 1 into the Laplacian degree, which would add exactly 1 to λ₂. `sdrl/repair.js` replaces that function with the bootstrap's correct one when the page loads, so the live page shows the right value. Any tool that copies `app.js` without `repair.js` would carry the error.
+- **η floor.** The library's η floor (in both `app.js` and `bootstrap.js`) averages each node's bonds over eight entries including B_ii = 1. It is not part of the formalism, so the core does not compute it.
 - **Basin labels match exactly.** The core reproduces the library's basin for every society-year.
 
 See `reconcile/RECONCILIATION.md` for how the other tools' data compares.
