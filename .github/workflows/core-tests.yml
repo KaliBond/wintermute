@@ -1,0 +1,35 @@
+name: Explore core reference checks
+
+on:
+  pull_request:
+    paths:
+      - "core/**"
+      - "sdrl/**"
+      - "society-instrument/**"
+      - "juno/JUNO_Unified_Dataset.csv"
+      - "juno/juno_v12_final_panel.csv"
+      - "data/nations/**"
+      - ".github/workflows/core-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "core/**"
+      - "sdrl/**"
+      - "society-instrument/**"
+      - "juno/JUNO_Unified_Dataset.csv"
+      - "juno/juno_v12_final_panel.csv"
+      - "data/nations/**"
+
+permissions:
+  contents: read
+
+jobs:
+  core-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run reference checks
+        run: node --test "core/tests/*.test.mjs"
