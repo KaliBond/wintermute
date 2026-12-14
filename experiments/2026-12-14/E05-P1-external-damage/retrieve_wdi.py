@@ -8,6 +8,10 @@ Two routes, same output (wdi_observations.csv: iso3, indicator, year, value):
   python3 -I retrieve_wdi.py bulk <csv> [<csv> ...] <crosswalk.csv> <out_dir>
       The WDI bulk CSV (WDICSV.csv), or the four per-indicator CSV downloads
       (API_<indicator>_DS2_en_csv_*.csv) from data.worldbank.org.
+  python3 -I retrieve_wdi.py long <wdi_four_indicators_long.csv> <crosswalk.csv> <out_dir>
+      A tidy extract of WDICSV.csv with one row per country-year and the four
+      series as columns (unemployment, trade_share, manufacturing_share,
+      gov_revenue). Values are copied as published.
 
 Writes the raw response(s) or the extracted rows, wdi_observations.csv and
 retrieval_log.json (route, URLs or file hash, UTC time, WDI lastupdated).
@@ -71,9 +75,27 @@ def bulk(paths, xw, out):
                       'utc': datetime.datetime.now(datetime.timezone.utc).isoformat()})
 
 
+LONG_COLS = {'unemployment': 'SL.UEM.TOTL.ZS', 'trade_share': 'NE.TRD.GNFS.ZS',
+             'manufacturing_share': 'NV.IND.MANF.ZS', 'gov_revenue': 'GC.REV.XGRT.GD.ZS'}
+
+
+def long(path, xw, out):
+    cs = set(codes(xw)); rows = []
+    h = hashlib.sha256(open(path, 'rb').read()).hexdigest()
+    for r in csv.DictReader(open(path, newline='', encoding='utf-8-sig')):
+        if r['iso3'] in cs and YEARS[0] <= int(r['year']) <= YEARS[1]:
+            for col, ind in LONG_COLS.items():
+                if r[col] not in ('', None):
+                    rows.append([r['iso3'], ind, int(r['year']), float(r[col])])
+    write(out, rows, {'route': 'long', 'files_sha256': {os.path.basename(path): h},
+                      'utc': datetime.datetime.now(datetime.timezone.utc).isoformat()})
+
+
 if __name__ == '__main__':
     os.makedirs(sys.argv[-1], exist_ok=True)
     if sys.argv[1] == 'api':
         api(sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == 'long':
+        long(sys.argv[2], sys.argv[3], sys.argv[4])
     else:
         bulk(sys.argv[2:-2], sys.argv[-2], sys.argv[-1])
