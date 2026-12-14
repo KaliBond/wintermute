@@ -164,10 +164,10 @@
     <div class="card" data-track="both">
         <p class="section-label">The eight nodes<span class="dk-track-tag both">Both tracks</span></p>
         <p style="color:#3a4750;line-height:1.7;">Every entity is scored on the same eight nodes,
-        split into two coordination loops. The split feeds directly into the Bond Strength formula
-        below: two fast-loop nodes bond at full strength, two slow-loop nodes bond at 0.8, and a
-        fast/slow pair bonds at a discounted 0.6. See <a href="model.html">the model page</a> for
-        the full framework.</p>
+        split into two coordination loops, fast and slow. The loops describe how quickly each
+        node moves. In JUNO v1.2-Final, which the site&rsquo;s tools use, they do not weight the Bond
+        Strength formula below: every pair of nodes is calculated the same way. See
+        <a href="model.html">the model page</a> for the full framework.</p>
 
         <div class="dk-node-grid">
             <div class="dk-node-card fast"><div class="dk-node-name">Helm</div><div class="dk-node-loop">Fast loop</div><div class="dk-node-fn">Executive / strategic leadership &mdash; head of state, cabinet, board.</div></div>
@@ -295,19 +295,23 @@ Return CSV only, no prose:
 Society,Year,Node,Coherence,Capacity,Stress,Abstraction
 One row per node, eight rows per year, nodes in the canonical order above.
 
-## FORMULAS — CALCULATION (JUNO v1.2-Final — operators unchanged since v1.0)
+## FORMULAS — CALCULATION (JUNO v1.2-Final)
 Node Value:
   NV_i = C_i + K_i - S_i + 0.5*A_i
 
 Bond Strength (per node, mean bond to the other seven):
-  q_i  = clamp((0.6*C_i + 0.4*A_i) / 10, 0, 1)
-  B_ij = T_ij * sqrt(q_i * q_j) * 2^(-(S_i+S_j)/10)
+  q_i  = (0.6*C_i + 0.4*A_i) / 10
+  B_ij = sqrt(q_i * q_j) * 2^(-(S_i+S_j)/10)
   BS_i = mean(B_ij for all j != i)
 
-  T_ij topology weight:
-    1.0  both nodes in the fast loop  {Helm, Shield, Craft, Hands, Flow}
-    0.8  both nodes in the slow loop  {Lore, Stewards, Archive}
-    0.6  one fast, one slow (cross-layer)
+  Every pair uses the same formula: there is no topology weight. B_ij always
+  lies between 0 and 1.
+
+Missing scores:
+  If a node has NA in any dimension, its Node Value is NA.
+  Bond Strength needs all 32 scores for the year. If any score in the year is
+  NA, Bond Strength is NA for every node that year.
+  Never replace NA with a number to complete a calculation.
 
 Stress is the dominant lever: raising S on any node drives its bond to every
 other node down exponentially, regardless of how strong its own Coherence
@@ -465,8 +469,8 @@ official Neural Nations release.</code></pre>
         Capacity, penalises Stress directly, and gives Abstraction half weight.</p>
 
         <div class="dk-formula">
-            <div><strong>q_i</strong> = clamp((0.6 &times; C_i + 0.4 &times; A_i) / 10, 0, 1)</div>
-            <div><strong>B_ij</strong> = T_ij &times; &radic;(q_i &times; q_j) &times; 2<sup>&minus;(S_i+S_j)/10</sup></div>
+            <div><strong>q_i</strong> = (0.6 &times; C_i + 0.4 &times; A_i) / 10</div>
+            <div><strong>B_ij</strong> = &radic;(q_i &times; q_j) &times; 2<sup>&minus;(S_i+S_j)/10</sup></div>
             <div><strong>BS_i</strong> = mean(B_ij for all j &ne; i)</div>
         </div>
         <p style="color:#55606a;font-size:0.9rem;line-height:1.6;">Bond Strength is the mean bond
@@ -474,20 +478,18 @@ official Neural Nations release.</code></pre>
         node drives its bond to <em>every</em> other node down exponentially, regardless of how
         strong its own Coherence and Abstraction are.</p>
 
-        <div class="dk-table-wrap">
-            <table class="dk-table">
-                <caption>Topology weight T_ij &mdash; the fast/slow split from the node grid above</caption>
-                <thead><tr><th>Pair</th><th class="num">Weight</th></tr></thead>
-                <tbody>
-                    <tr><td>Both nodes in the fast loop {Helm, Shield, Craft, Hands, Flow}</td><td class="num">1.0</td></tr>
-                    <tr><td>Both nodes in the slow loop {Lore, Stewards, Archive}</td><td class="num">0.8</td></tr>
-                    <tr><td>One fast, one slow (cross-layer)</td><td class="num">0.6</td></tr>
-                </tbody>
-            </table>
-        </div>
-        <p style="color:#7f8c8d;font-size:0.82rem;">Formula version: JUNO v1.2-Final (Node Value and
-        Bond Strength operators unchanged since v1.0 — see <a href="juno-v1-2.html" style="color:#2F6F7D;">production spec</a>).
+        <p style="color:#55606a;font-size:0.9rem;line-height:1.6;">Every pair of nodes uses the same
+        formula, with no topology weight, so B_ij always lies between 0 and 1. If a node has NA in any
+        dimension, its Node Value is NA. Bond Strength needs all 32 scores for the year, so one NA makes
+        Bond Strength NA for every node that year. NA is never replaced with a number.</p>
+        <p style="color:#7f8c8d;font-size:0.82rem;">Formula version: JUNO v1.2-Final, the same equations
+        the site&rsquo;s Explore tools use (see the <a href="juno-v1-2.html" style="color:#2F6F7D;">production spec</a>).
         Node Value reported to 1 decimal place, Bond Strength to 4.</p>
+        <p style="color:#7f8c8d;font-size:0.82rem;">Note added 14 December 2026: until then this kit
+        calculated with JUNO v1.0-Final, which multiplied each bond by a topology weight (1.0 for two
+        fast-loop nodes, 0.8 for two slow-loop nodes, 0.6 for a fast/slow pair). Node Value is
+        unchanged. Bond Strength from the earlier kit is lower than the site&rsquo;s figures and is not
+        comparable with them; recalculate it from the raw scores with the formulas above.</p>
     </div>
 
     <!-- CTA -->
