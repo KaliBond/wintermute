@@ -76,6 +76,9 @@ SOURCES = [
     # of the index only; the CSV keeps them as NA.
     ("Thailand (Claude m5n 1890-2026)", "cleaned_datasets/Thailand_ENS_1890_2026_claude_m5n.csv",
      {"skip_na_years": True}),
+    # Batch 4 (16-17 Dec 2026): USA, same Claude-only continuous design as Denmark and Estonia.
+    # 1861-1865 are scored on the Union (the rubric's contested-polity rule); see the README.
+    ("USA (Claude m5n 1800-2026)", "cleaned_datasets/USA_ENS_1800_2026_claude_m5n.csv"),
 ]
 
 
