@@ -32,6 +32,8 @@ NATIONS = [
     ('Norway', 'Europe', r'Norw(?:ay|egian)'),
     ('Sweden', 'Europe', r'Swed(?:en|ish)'),
     ('Denmark', 'Europe', r'Denmark|Danish'),
+    ('Estonia', 'Europe', r'Estonia'),
+    ('Iceland', 'Europe', r'Iceland'),
     ('Finland', 'Europe', r'Finland|Finnish'),
     ('Italy', 'Europe', r'Ital(?:y|ian)'),
     ('Spain', 'Europe', r'Spain|Spanish'),

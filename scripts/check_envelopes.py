@@ -47,6 +47,9 @@ NO_ENVELOPE = {
     'data/nations/Sweden_ENS.csv': MISSING + ' (annual series; the 5-year run and its envelope are in data/nations/5yr/)',
     'cleaned_datasets/Latvia_ENS_1901_2025_cleaned.csv': MISSING,
     'cleaned_datasets/Philippines_ENS_1880_2016_cleaned.csv': MISSING,
+    # 11 Dec 2026 batch: README_ensembles_2026-12-11.md records no envelope was found.
+    'cleaned_datasets/France_ENS_1800_1830_claude_cam5.csv': MISSING,
+    'cleaned_datasets/Germany_ENS_1980_2026_kimi.csv': MISSING,
     'cleaned_datasets/LatimVetus_ENS_460_2010_cleaned.csv': MISSING + ' (the old ENV file was empty and has been removed)',
     'cleaned_datasets/MARKER_USA_1900_2026_ENSEMBLE_MEAN_cleaned.csv': MISSING,
 }
