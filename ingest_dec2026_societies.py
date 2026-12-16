@@ -61,6 +61,21 @@ SOURCES = [
     ("Australia (CAMNATIONS5 1900-1930)", "cleaned_datasets/Australia_ENS_1900_1930_camnations5.csv"),
     ("Australia (ensemble 1900-2026)", "cleaned_datasets/Australia_ENS_1900_2026_ensemble.csv"),
     ("Canada (cam5 ensemble 1900-1950)", "cleaned_datasets/Canada_ENS_1900_1950_cam5.csv"),
+    # Batch 3 (16 Dec 2026): Claude-only CAMNATIONSM5N runs (five independent Claude passes,
+    # rubric v1.2-OPT). Each is its own labelled entry beside any older series for the country.
+    # Provenance, method and seam notes: cleaned_datasets/README_claude_m5n_2026-12-16.md
+    ("Sweden (Claude m5n 1880-2026)", "cleaned_datasets/Sweden_ENS_1880_2026_claude_m5n.csv"),
+    ("Denmark (Claude m5n 1880-2026)", "cleaned_datasets/Denmark_ENS_1880_2026_claude_m5n.csv"),
+    ("Iceland (Claude m5n 1880-2026)", "cleaned_datasets/Iceland_ENS_1880_2026_claude_m5n.csv"),
+    ("Iceland (Claude m5n 1990-2026)", "cleaned_datasets/Iceland_ENS_1990_2026_claude_m5n.csv"),
+    ("Estonia (Claude m5n 1950-2025)", "cleaned_datasets/Estonia_ENS_1950_2025_claude_m5n.csv"),
+    ("Iran (Claude m5n 1880-2026)", "cleaned_datasets/Iran_ENS_1880_2026_claude_m5n.csv"),
+    ("Iraq (Claude m5n 1880-2026)", "cleaned_datasets/Iraq_ENS_1880_2026_claude_m5n.csv"),
+    # Thailand has NA cells in 1915 and 1916 (all five passes could not clear the evidence gate
+    # for some nodes). The index needs all 8 nodes with numbers, so those two years are left out
+    # of the index only; the CSV keeps them as NA.
+    ("Thailand (Claude m5n 1890-2026)", "cleaned_datasets/Thailand_ENS_1890_2026_claude_m5n.csv",
+     {"skip_na_years": True}),
 ]
 
 
@@ -69,15 +84,22 @@ def num(v):
     return int(f) if f == int(f) else f
 
 
-def load(path):
+def load(path, skip_na_years=False):
     out = {}
+    na_years = set()
     with open(ROOT / path, newline="", encoding="utf-8-sig") as fh:
         for r in csv.DictReader(fh):
             node = (r.get("Node") or "").strip()
             if node not in NODES:
                 raise ValueError(f"{path}: unexpected node {node!r}")
             year = str(int(float(r["Year"])))
+            if skip_na_years and any(r[d].strip().upper() == "NA" for d in DIMS):
+                na_years.add(year)
+                continue
             out.setdefault(year, {})[node] = [num(r[d]) for d in DIMS]
+    for year in sorted(na_years, key=int):
+        out.pop(year, None)
+        print(f"       {path}: {year} has NA cells, left out of the index")
     for year, nodes in out.items():
         missing = [n for n in NODES if n not in nodes]
         if missing:
@@ -90,11 +112,11 @@ def main():
     bom = raw.startswith(b"\xef\xbb\xbf")
     index = json.loads(raw.decode("utf-8-sig"))
     added = 0
-    for key, path in SOURCES:
+    for key, path, *opts in SOURCES:
         if key in index:
             print(f"skip   {key}: already in index")
             continue
-        series = load(path)
+        series = load(path, **(opts[0] if opts else {}))
         index[key] = series
         added += 1
         years = list(series)

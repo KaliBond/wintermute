@@ -46,6 +46,22 @@ Whether Italy/Netherlands here should supersede the published rows, and
 whether Burma should be merged in as a 49th society, is still an open
 methodology decision — not made by this import.
 
+## camnationsm5n_claude_2026-12/ — Claude-only five-pass runs, December 2026
+| Nation | Range |
+|---|---|
+| Sweden (v2 rerun) | 1880–2026 |
+| Denmark | 1880–2026 |
+| Iceland | 1880–2026, and a separate 1990–2026 run |
+| Estonia | 1950–2025 |
+| Iran | 1880–2026 |
+| Iraq | 1880–2026 |
+| Thailand | 1890–2026 |
+
+**Status: standalone Claude-only output** (Opus 5.5, no human scorer), added to the
+tools' index and `datasets.json` as "(Claude m5n …)" entries. Not part of the
+48-society panel. Iran, Iraq and Thailand were scored in six overlapping batches
+per pass, so check batch seams. See the folder's README and each run's README.
+
 ## camnationsmfin/ — final/seam-diagnostic variant
 | Nation | Range |
 |---|---|

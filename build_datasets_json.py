@@ -18,7 +18,7 @@ REGION_MAP = {
     "England": "Europe", "UK": "Europe", "France": "Europe",
     "Germany": "Europe", "Italy": "Europe", "Spain": "Europe",
     "Netherlands": "Europe", "Denmark": "Europe", "Norway": "Europe",
-    "Sweden": "Europe", "Russia": "Europe",
+    "Sweden": "Europe", "Russia": "Europe", "Iceland": "Europe", "Estonia": "Europe",
     "Australia": "Asia-Pacific", "IndigenousAustralia": "Asia-Pacific",
     "New_Zealand": "Asia-Pacific", "NewZealand": "Asia-Pacific",
     "Japan": "Asia-Pacific", "China": "Asia-Pacific",

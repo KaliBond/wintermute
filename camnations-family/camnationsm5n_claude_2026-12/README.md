@@ -1,0 +1,23 @@
+# camnationsm5n Claude-only runs, December 2026
+
+Eight CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
+(CAMS RAW SCORER: COUNTRIES v1.2-OPT), five independent passes each. No human
+scorer took part. Every run folder has its own README with method notes and cautions.
+
+| Folder | Society and years | How the years were run | Tool index entry |
+|---|---|---|---|
+| sweden_1880_2026/ | Sweden 1880–2026 | continuous passes; v1 had a seam, use `aggregated_v2/` | Sweden (Claude m5n 1880-2026) |
+| denmark_1880_2026/ | Denmark 1880–2026 | continuous passes | Denmark (Claude m5n 1880-2026) |
+| iceland_1880_2026/ | Iceland 1880–2026 | continuous passes | Iceland (Claude m5n 1880-2026) |
+| iceland_1990_2026/ | Iceland 1990–2026 | separate shorter run | Iceland (Claude m5n 1990-2026) |
+| estonia_1950_2025/ | Estonia 1950–2025 | continuous passes | Estonia (Claude m5n 1950-2025) |
+| iran_1880_2026/ | Iran 1880–2026 | six overlapping batches per pass | Iran (Claude m5n 1880-2026) |
+| iraq_1880_2026/ | Iraq 1880–2026 | six overlapping batches per pass | Iraq (Claude m5n 1880-2026) |
+| thailand_1890_2026/ | Thailand 1890–2026 | six overlapping batches per pass | Thailand (Claude m5n 1890-2026) |
+
+The tool-ready copies are in `cleaned_datasets/*_claude_m5n.csv`, listed in
+`datasets.json` (family "Claude") and in `cleaned_datasets/cams_index.json`.
+See `cleaned_datasets/README_claude_m5n_2026-12-16.md` for the summary table.
+
+**Status:** standalone Claude runs. None of these is part of the shared
+48-society panel (`core/data/cams-panel-48.json`) or `JUNO_Unified_Dataset.csv`.
