@@ -4,7 +4,7 @@ SC=['u_a3','u_h7','u_p2','u_w5','u_z8']
 BATCHES=['1990Q1_1997Q4','1997Q4_2004Q4','2004Q4_2012Q4','2012Q4_2019Q4','2019Q4_2026Q4']
 Q=[f'{y}Q{q}' for y in range(1990,2027) for q in range(1,5)]
 b1=list(csv.DictReader(open(f'{base}/aggregated/ukraine_1990Q1_2026Q4_block1_ensemble.csv')))
-b2=list(csv.DictReader(open(f'{base}/aggregated/ukraine_1990Q1_2026Q4_block2_envelope.csv')))
+b2=[x for x in csv.DictReader(open(f'{base}/aggregated/ukraine_1990Q1_2026Q4_block2_envelope.csv')) if not x['Society'].startswith('#')]
 sysv={q:st.mean(float(x['Node Value']) for x in b1 if x['Year']==q) for q in Q}
 def V(row): c,k,t,a=(int(row[d]) for d in ['Coherence','Capacity','Stress','Abstraction']); return c+k-t+0.5*a
 # per scorer, per batch, system V by quarter
