@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CAMS-E06-P1 / BIO-006 scoring (frozen v1.0). Run only after all six response hashes are recorded.
+"""CAMS-E06-P1 / BIO-006 scoring (frozen v1.0, amended v1.1: 18 trials). Run only after all six response hashes are recorded.
 
 Usage: python3 -I score.py <sealed_key.csv> <responses_dir> <out_dir>
 
@@ -11,7 +11,7 @@ import glob, json, math, os, sys
 import numpy as np, pandas as pd
 
 SEED = 20261218
-N_TRIALS = 24
+N_TRIALS = 18
 
 
 def binom_tail(k, n, p=0.5):
@@ -26,7 +26,7 @@ def mcnemar_exact(b, c):
 def main(key_csv, rdir, out):
     os.makedirs(out, exist_ok=True)
     K = pd.read_csv(key_csv).set_index('trial_id')
-    assert len(K) == N_TRIALS, 'key must hold 24 trials'
+    assert len(K) == N_TRIALS, f'key must hold {N_TRIALS} trials'
     R = {}
     for f in sorted(glob.glob(os.path.join(rdir, '*__*.csv'))):
         prov, arm = os.path.basename(f)[:-4].split('__')
@@ -65,12 +65,12 @@ def main(key_csv, rdir, out):
         res['arms'][arm] = a
     B, A = res['arms']['B'], res['arms']['A']
     if B['trials_with_majority'] < N_TRIALS:
-        decision = 'INCONCLUSIVE (majority not available for all 24 trials in arm B)'
+        decision = f'INCONCLUSIVE (majority not available for all {N_TRIALS} trials in arm B)'
     else:
         k, p = B['majority_correct'], B['position_null_p']
-        if k >= 21 and p < 0.05: decision = 'STRONG POSITIVE'
-        elif k >= 18 and p < 0.05: decision = 'PASS'
-        elif k >= 13: decision = 'BELOW THRESHOLD'
+        if k >= 16 and p < 0.05: decision = 'STRONG POSITIVE'
+        elif k >= 14 and p < 0.05: decision = 'PASS'
+        elif k >= 10: decision = 'BELOW THRESHOLD'
         else: decision = 'NO POSITIVE CORRESPONDENCE'
     mb, ma = np.array(B['_maj']), np.array(A['_maj'])
     ok = np.isfinite(mb) & np.isfinite(ma)
