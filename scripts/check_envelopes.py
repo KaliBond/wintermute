@@ -57,7 +57,10 @@ SPREAD = re.compile(r'_sd$|^SD_|^V_range$')
 
 
 def load(path):
-    rows = list(csv.DictReader(open(path, encoding='utf-8-sig')))
+    # Envelope files may carry the run's README as notes rows below the data: each notes row's
+    # first field starts with '#' (see scripts/add_envelope_notes.py). They are not data.
+    rows = [r for r in csv.DictReader(open(path, encoding='utf-8-sig'))
+            if not (r.get('Society') or '').lstrip().startswith('#')]
     keys = {(r['Society'].strip(), str(int(float(r['Year']))), r['Node'].strip()) for r in rows}
     return rows, keys
 

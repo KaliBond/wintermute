@@ -53,6 +53,9 @@ GROUPS = [
         'camnations-family/camnationsm5n_claude_2026-12/iraq_1880_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/thailand_1890_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/usa_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/russia_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/china_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/italy_1861_2026/',
         'cams/', 'epiphenomenon/data', 'repository-access', 'request-access',
     ]),
     ('Tools & Explorers', 'Tool', 'monthly', '0.7', [

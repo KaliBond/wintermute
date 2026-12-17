@@ -79,6 +79,11 @@ SOURCES = [
     # Batch 4 (16-17 Dec 2026): USA, same Claude-only continuous design as Denmark and Estonia.
     # 1861-1865 are scored on the Union (the rubric's contested-polity rule); see the README.
     ("USA (Claude m5n 1800-2026)", "cleaned_datasets/USA_ENS_1800_2026_claude_m5n.csv"),
+    # Italy, China, Russia (17 Dec 2026): Claude-only m5n runs, five passes each. Run folders and
+    # READMEs: camnations-family/camnationsm5n_claude_2026-12/{italy_1861_2026,china_1800_2026,russia_1800_2026}/
+    ("Italy (Claude m5n 1861-2026)", "cleaned_datasets/Italy_ENS_1861_2026_claude_m5n.csv"),
+    ("China (Claude m5n 1800-2026)", "cleaned_datasets/China_ENS_1800_2026_claude_m5n.csv"),
+    ("Russia (Claude m5n 1800-2026)", "cleaned_datasets/Russia_ENS_1800_2026_claude_m5n.csv"),
 ]
 
 

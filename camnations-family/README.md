@@ -57,6 +57,9 @@ methodology decision — not made by this import.
 | Iraq | 1880–2026 |
 | Thailand | 1890–2026 |
 | USA | 1800–2026 |
+| Russia | 1800–2026 |
+| China | 1800–2026 |
+| Italy | 1861–2026 |
 
 **Status: standalone Claude-only output** (Opus 5.5, no human scorer), added to the
 tools' index and `datasets.json` as "(Claude m5n …)" entries. Not part of the
