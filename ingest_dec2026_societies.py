@@ -79,6 +79,10 @@ SOURCES = [
     # Batch 4 (16-17 Dec 2026): USA, same Claude-only continuous design as Denmark and Estonia.
     # 1861-1865 are scored on the Union (the rubric's contested-polity rule); see the README.
     ("USA (Claude m5n 1800-2026)", "cleaned_datasets/USA_ENS_1800_2026_claude_m5n.csv"),
+    # Batch 5 (17 Dec 2026): Ukraine, scored quarterly 1990Q1-2026Q4 (Claude-only m5n). The index is
+    # keyed by year, so this entry holds the Q4 rows only (31 December, as in the annual runs).
+    # The full quarterly blocks: camnations-family/camnationsm5n_claude_2026-12/ukraine_1990Q1_2026Q4/
+    ("Ukraine (Claude m5n 1990-2026, Q4)", "cleaned_datasets/Ukraine_ENS_1990_2026_Q4annual_claude_m5n.csv"),
 ]
 
 
