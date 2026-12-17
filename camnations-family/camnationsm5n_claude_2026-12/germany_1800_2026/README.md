@@ -1,6 +1,6 @@
 # Germany 1800–2026, yearly — CAMNATIONSM5N run (Claude-only scores), with a GDR 1949–1990 side series
 
-These are one model's reading: every pass was scored by Claude (Opus 5.5) subagents, not by human raters or other models. Treat as a Claude baseline for comparison, not a consensus. Scored 17 December 2026 (UTC).
+These are one model's reading: every pass was scored by Claude subagents, not by human raters or other models. Treat as a Claude baseline for comparison, not a consensus. Scored 17 December 2026 (UTC).
 
 ## Method
 - Same design as `usa_1800_2026` in `camnations-family/camnationsm5n_claude_2026-12/`. Prompt: CAMS RAW SCORER: COUNTRIES v1.2-OPT, verbatim (the USA prompt with the country changed), plus one appended section, SOCIETY DEFINITION, which sets out what "Germany" means in each period (below). `prompts/scorer_prompt_1800_2026.txt` holds the full text.
@@ -30,6 +30,7 @@ The Society column reads "Germany" throughout and the series runs unbroken. What
 - `aggregated/germany_1800_2026_block2_envelope.csv` — Block 2, envelope (per-dimension SD, V range, n_eff, NA rate, bond_n)
 - `cleaned_datasets/Germany_ENS_1800_2026_claude_m5n.csv`, `Germany_ENV_1800_2026_claude_m5n.csv` (repo root) — the same two blocks under tool-style names
 - `aggregated/gdr_1949_1990_block1_ensemble.csv`, `gdr_1949_1990_block2_envelope.csv`, with tool-style copies `cleaned_datasets/GDR_ENS_1949_1990_claude_m5n.csv` and `GDR_ENV_1949_1990_claude_m5n.csv`
+- Both envelope files for each series (Block 2 here and the `cleaned_datasets/` ENV copy) carry this README as notes below the data: each note line is one quoted cell in the first column that starts with `#`, so the 1,816 (Germany) or 336 (GDR) data rows above are unchanged. To read the data alone, drop rows whose first field starts with `#` (pandas: `df = df[~df['Society'].str.startswith('#')]`).
 - `aggregated/seam_check.txt` — steps at every part boundary, at 2000, at the definition changes, and the largest year steps
 - `aggregated/germany_1800_2026_seam.txt`, `gdr_1949_1990_seam.txt` — SEAM lines (n/a, no overlaps)
 - `raw/<scorer>/` — each Germany pass as written (part files and the joined file); `raw_gdr/<scorer>/1949_1990.csv` — each GDR pass

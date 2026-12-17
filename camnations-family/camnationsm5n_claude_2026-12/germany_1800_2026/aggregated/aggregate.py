@@ -60,8 +60,16 @@ seamline=f"SEAM: n_overlap_cells=0 (each scorer ran {R['y0']}-{R['y1']} in one c
 o=f'{base}/aggregated'; st=R['stem']
 open(f'{o}/{st}_block1_ensemble.csv','w').write('\n'.join(out1)+'\n')
 open(f'{o}/{st}_block2_envelope.csv','w').write('\n'.join(out2)+'\n')
+# README as notes below the envelope data; every note line starts with '#'
+import io
+def readme_notes(path):
+    buf=io.StringIO(); w=csv.writer(buf,lineterminator='\n',quoting=csv.QUOTE_ALL)
+    w.writerow(['# NOTES: README.md for this run, below the data. Data rows above are unchanged.'])
+    for line in open(path,encoding='utf-8').read().splitlines(): w.writerow(['# '+line if line else '#'])
+    return buf.getvalue()
+open(f'{o}/{st}_block2_envelope.csv','a').write(readme_notes(f'{base}/README.md'))
 open(f'{o}/{st}_seam.txt','w').write(seamline+'\n')
-v=list(csv.DictReader(open(f'{o}/{st}_block2_envelope.csv')))
+v=[x for x in csv.DictReader(open(f'{o}/{st}_block2_envelope.csv')) if not x['Society'].startswith('#')]
 assert len(set(x['V_range'] for x in v))>1
 for x in v: assert (int(x['n_eff'])<5)==(float(x['NA_rate'])>0)
 assert len(out1)==len(out2)==len(years)*8+1
