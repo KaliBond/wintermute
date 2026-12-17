@@ -63,6 +63,14 @@ seamline=f"SEAM: n_overlap_cells={len(diffs)}, mean_abs_diff={statistics.mean(di
 o=f'{base}/aggregated'
 open(f'{o}/ukraine_1990Q1_2026Q4_block1_ensemble.csv','w').write('\n'.join(out1)+'\n')
 open(f'{o}/ukraine_1990Q1_2026Q4_block2_envelope.csv','w').write('\n'.join(out2)+'\n')
+# README as notes below the envelope data; every note line starts with '#'
+import io
+def readme_notes(path):
+    buf=io.StringIO(); w=csv.writer(buf,lineterminator='\n',quoting=csv.QUOTE_ALL)
+    w.writerow(['# NOTES: README.md for this run, below the data. Data rows above are unchanged.'])
+    for line in open(path,encoding='utf-8').read().splitlines(): w.writerow(['# '+line if line else '#'])
+    return buf.getvalue()
+open(f'{o}/ukraine_1990Q1_2026Q4_block2_envelope.csv','a').write(readme_notes(f'{base}/README.md'))
 with open(f'{o}/ukraine_1990Q1_2026Q4_seam.txt','w') as fh:
     fh.write(seamline+'\n\nOverlap quarters (scored at the end of one batch and again at the start of the next, same scorer): 1997Q4, 2004Q4, 2012Q4, 2019Q4\n')
     for oq in ['1997Q4','2004Q4','2012Q4','2019Q4']:
@@ -70,7 +78,8 @@ with open(f'{o}/ukraine_1990Q1_2026Q4_seam.txt','w') as fh:
         fh.write(f'  {oq}: cells={len(dd)} mean_abs_diff={statistics.mean(x[4] for x in dd):.2f} max={max(x[4] for x in dd)} cells_differing={sum(1 for x in dd if x[4]>0)}\n')
         for s in SC:
             ds=[x[4] for x in dd if x[0]==s]; fh.write(f'      {s}: mean_abs_diff={statistics.mean(ds):.2f}\n')
-v=list(csv.DictReader(open(f'{o}/ukraine_1990Q1_2026Q4_block2_envelope.csv')))
+v=[x for x in csv.DictReader(open(f'{o}/ukraine_1990Q1_2026Q4_block2_envelope.csv')) if not x['Society'].startswith('#')]
+assert len(v)==148*8
 assert len(set(x['V_range'] for x in v))>1
 for x in v: assert (int(x['n_eff'])<5)==(float(x['NA_rate'])>0)
 assert len(out1)==len(out2)==148*8+1
