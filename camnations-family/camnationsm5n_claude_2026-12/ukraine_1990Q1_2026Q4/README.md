@@ -15,7 +15,7 @@ This is the first quarterly nation run in this family. All the earlier camnation
 ## Files
 - `aggregated/ukraine_1990Q1_2026Q4_block1_ensemble.csv` — Block 1, ensemble mean (C, K, S, A, Node Value, Bond Strength), 1,184 rows
 - `aggregated/ukraine_1990Q1_2026Q4_block2_envelope.csv` — Block 2, envelope (per-dimension SD, V range, n_eff, NA rate, bond_n)
-- Both envelope files (Block 2 here and the `cleaned_datasets/` ENV copy) carry this README as notes below the data: each note line is one quoted cell in the first column that starts with `#`, so the 1,184 (or 296) data rows above are unchanged. To read the data alone, drop rows whose first field starts with `#` (pandas: `df = df[~df['Society'].str.startswith('#')]`).
+- Both envelope files (Block 2 here and the `cleaned_datasets/` ENV copy) carry this README as notes below the data, in the repository's standard form (`scripts/add_envelope_notes.py`): every notes row's first field starts with `#` and the other fields are empty, so the 1,184 (or 296) data rows above are unchanged. To read the data alone, drop rows whose first field starts with `#` (pandas: `df = df[~df.iloc[:, 0].astype(str).str.startswith('#')]`).
 - `aggregated/ukraine_1990Q1_2026Q4_seam.txt` — SEAM line and the overlap discrepancy for each join and scorer
 - `aggregated/seam_check.txt` — steps at each batch join, the year 2000, and the largest quarter-on-quarter steps
 - `cleaned_datasets/Ukraine_ENS_1990_2026_Q4annual_claude_m5n.csv`, `cleaned_datasets/Ukraine_ENV_1990_2026_Q4annual_claude_m5n.csv` — the Q4 rows only, with the Year column as a plain year (Q4 = 31 December, the same date convention as the annual runs). Values are unchanged. These are the tool copies: the year-keyed index and `datasets.json` read them as they stand.
