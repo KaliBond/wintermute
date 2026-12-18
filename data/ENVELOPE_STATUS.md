@@ -8,7 +8,7 @@ Some older single-scorer series keep the ENS filename because the JUNO tools and
 
 Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the same society/year/node rows, and no ENV exists without its ENS. Scope: `cleaned_datasets/` and `data/nations/` (the published data).
 
-## Paired (86)
+## Paired (87)
 
 | Ensemble | Envelope | Rows |
 |---|---|---|
@@ -73,6 +73,7 @@ Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the sam
 | `cleaned_datasets/USA_ENS_2000_2010_kimi.csv` | `cleaned_datasets/USA_ENV_2000_2010_kimi.csv` | 88 |
 | `cleaned_datasets/Ukraine_ENS_1950_2026_cam5.csv` | `cleaned_datasets/Ukraine_ENV_1950_2026_cam5.csv` | 616 |
 | `cleaned_datasets/Ukraine_ENS_1990_2026_Q4annual_claude_m5n.csv` | `cleaned_datasets/Ukraine_ENV_1990_2026_Q4annual_claude_m5n.csv` | 296 |
+| `cleaned_datasets/Vietnam_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/Vietnam_ENV_1800_2026_claude_m5n.csv` | 1,816 |
 | `data/nations/5yr/France_ENS.csv` | `data/nations/5yr/France_ENV.csv` | 248 |
 | `data/nations/5yr/Japan_ENS.csv` | `data/nations/5yr/Japan_ENV.csv` | 248 |
 | `data/nations/5yr/Sweden_ENS.csv` | `data/nations/5yr/Sweden_ENV.csv` | 248 |

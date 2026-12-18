@@ -110,6 +110,8 @@ SOURCES = [
     # whole Habsburg monarchy; 1938-1944 is Austria as annexed territory. See the run README:
     # camnations-family/camnationsm5n_claude_2026-12/austria_1800_2026/
     ("Austria (Claude m5n 1800-2026)", "cleaned_datasets/Austria_ENS_1800_2026_claude_m5n.csv"),
+    # Vietnam 1800-2026 (18 Dec 2026), same design.
+    ("Vietnam (Claude m5n 1800-2026)", "cleaned_datasets/Vietnam_ENS_1800_2026_claude_m5n.csv"),
 ]
 
 

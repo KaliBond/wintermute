@@ -1,6 +1,6 @@
 # camnationsm5n Claude-only runs, December 2026
 
-Twenty CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
+Twenty-one CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
 (CAMS RAW SCORER: COUNTRIES v1.2-OPT), five independent passes each. No human
 scorer took part. Every run folder has its own README with method notes and cautions.
 
@@ -21,6 +21,7 @@ scorer took part. Every run folder has its own README with method notes and caut
 | egypt_1800_2026/ | Egypt 1800–2026 | continuous passes | Egypt (Claude m5n 1800-2026) |
 | afghanistan_1800_2026/ | Afghanistan 1800–2026 | continuous passes; NA cells in 1819–1825 | Afghanistan (Claude m5n 1800-2026) |
 | iran_1800_2026/ | Iran 1800–2026 | continuous passes; a second Iran run, beside iran_1880_2026 | Iran (Claude m5n 1800-2026) |
+| vietnam_1800_2026/ | Vietnam 1800–2026 | continuous passes; both zones scored as one society in 1955–75 | Vietnam (Claude m5n 1800-2026) |
 | maori_1800_2020/ | Māori of Aotearoa New Zealand 1800–2020, **five-yearly** | continuous passes, 45 points; the people, not the settler state | Maori (Claude m5n 1800-2020, 5-yearly) |
 | aboriginal_tsi_1800_2020/ | Aboriginal and Torres Strait Islander peoples of Australia 1800–2020, **five-yearly** | continuous passes, 45 points; the people, not the settler state | Aboriginal and Torres Strait Islander (Claude m5n 1800-2020, 5-yearly) |
 | ukraine_1990Q1_2026Q4/ | Ukraine 1990Q1–2026Q4, **quarterly** | five overlapping batches per pass (one-quarter overlap); likely seam at the 1997Q4 join | Ukraine (Claude m5n 1990-2026, Q4) — Q4 rows only |

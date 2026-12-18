@@ -68,6 +68,9 @@ TARGETS = [
                            'aggregated/gdr_1949_1990_block2_envelope.csv']),
     ('austria_1800_2026', ['cleaned_datasets/Austria_ENV_1800_2026_claude_m5n.csv',
                            'aggregated/austria_1800_2026_block2_envelope.csv']),
+    # Vietnam 1800-2026 (18 Dec 2026), same design.
+    ('vietnam_1800_2026', ['cleaned_datasets/Vietnam_ENV_1800_2026_claude_m5n.csv',
+                           'aggregated/vietnam_1800_2026_block2_envelope.csv']),
 ]
 
 

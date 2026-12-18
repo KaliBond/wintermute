@@ -28,6 +28,7 @@ NATIONS = [
     ('United Kingdom', 'Europe', r'\bUK\b|United Kingdom|Brit(?:ain|ish)|\bEngland\b|Soft Landing'),
     ('France', 'Europe', r'France|French'),
     ('Germany', 'Europe', r'German(?:y)?|\bBRD\b|Weimar'),
+    ('Austria', 'Europe', r'Austria'),
     ('Netherlands', 'Europe', r'Netherlands|Dutch'),
     ('Norway', 'Europe', r'Norw(?:ay|egian)'),
     ('Sweden', 'Europe', r'Swed(?:en|ish)'),
@@ -66,6 +67,7 @@ NATIONS = [
     ('Afghanistan', 'Asia-Pacific', r'Afghan'),
     ('Mongolia', 'Asia-Pacific', r'Mongolia'),
     ('Thailand', 'Asia-Pacific', r'Thai(?:land)?\b'),
+    ('Vietnam', 'Asia-Pacific', r'Viet ?Nam(?:ese)?'),
     ('Cambodia', 'Asia-Pacific', r'Cambodia'),
     ('Laos', 'Asia-Pacific', r'\bLaos\b'),
     ('Indonesia', 'Asia-Pacific', r'Indonesia'),
@@ -83,6 +85,7 @@ DATASET_ALIAS = {
     'Rome': 'Rome (historical)', 'Latium Vetus': 'Rome (historical)',
     'Maori of Aotearoa New Zealand': 'New Zealand',
     'Aboriginal and Torres Strait Islander peoples of Australia': 'Australia',
+    'GDR': 'Germany',
 }
 DATASET_IGNORE = {'SpaceX', 'WorldCom'}
 

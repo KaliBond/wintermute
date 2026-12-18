@@ -59,6 +59,7 @@ GROUPS = [
         'camnations-family/camnationsm5n_claude_2026-12/egypt_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/afghanistan_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/iran_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/vietnam_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/maori_1800_2020/',
         'camnations-family/camnationsm5n_claude_2026-12/aboriginal_tsi_1800_2020/',
         'camnations-family/camnationsm5n_claude_2026-12/ukraine_1990Q1_2026Q4/',
