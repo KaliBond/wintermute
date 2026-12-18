@@ -1,0 +1,119 @@
+"""Append a run's README to its envelope (ENV / Block 2) CSV as notes below the data.
+
+Usage (from repo root):  python scripts/add_envelope_notes.py
+Re-running is safe: any notes already at the end of a file are replaced, the data rows are
+never changed.
+
+Format of the notes block, after the last data row:
+  - every notes row is one CSV row whose first field starts with "#";
+  - the rest of the row is empty fields, so every row has as many fields as the header
+    (spreadsheets, pandas and GitHub's table view keep their column layout);
+  - the README text sits in the first field, quoted only where it contains a comma or quote.
+
+To load just the data, drop rows whose first field starts with "#". In pandas:
+  df = pd.read_csv(path); df = df[~df.iloc[:, 0].astype(str).str.startswith('#')]
+scripts/check_envelopes.py and build_datasets_json.py already do this.
+"""
+import csv
+import io
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RUNS = 'camnations-family/camnationsm5n_claude_2026-12'
+
+# (run folder, envelope files that carry that run's README). The cleaned_datasets copy is the
+# download listed on the Data page; the run-folder copy is the same file kept beside the run.
+TARGETS = [
+    ('sweden_1880_2026', ['cleaned_datasets/Sweden_ENV_1880_2026_claude_m5n.csv',
+                          'aggregated_v2/sweden_1880_2026_v2_block2_envelope.csv',
+                          'aggregated/sweden_1880_2026_block2_envelope.csv']),
+    ('denmark_1880_2026', ['cleaned_datasets/Denmark_ENV_1880_2026_claude_m5n.csv',
+                           'aggregated/denmark_1880_2026_block2_envelope.csv']),
+    ('iceland_1880_2026', ['cleaned_datasets/Iceland_ENV_1880_2026_claude_m5n.csv',
+                           'aggregated/iceland_1880_2026_block2_envelope.csv']),
+    ('iceland_1990_2026', ['cleaned_datasets/Iceland_ENV_1990_2026_claude_m5n.csv',
+                           'aggregated/iceland_1990_2026_block2_envelope.csv']),
+    ('estonia_1950_2025', ['cleaned_datasets/Estonia_ENV_1950_2025_claude_m5n.csv',
+                           'aggregated/estonia_1950_2025_block2_envelope.csv']),
+    ('iran_1880_2026', ['cleaned_datasets/Iran_ENV_1880_2026_claude_m5n.csv',
+                        'aggregated/iran_1880_2026_block2_envelope.csv']),
+    ('iraq_1880_2026', ['cleaned_datasets/Iraq_ENV_1880_2026_claude_m5n.csv',
+                        'aggregated/iraq_1880_2026_block2_envelope.csv']),
+    ('thailand_1890_2026', ['cleaned_datasets/Thailand_ENV_1890_2026_claude_m5n.csv',
+                            'aggregated/thailand_1890_2026_block2_envelope.csv']),
+    ('usa_1800_2026', ['cleaned_datasets/USA_ENV_1800_2026_claude_m5n.csv',
+                       'aggregated/usa_1800_2026_block2_envelope.csv']),
+    ('china_1800_2026', ['cleaned_datasets/China_ENV_1800_2026_claude_m5n.csv',
+                         'aggregated/china_1800_2026_block2_envelope.csv']),
+    ('russia_1800_2026', ['cleaned_datasets/Russia_ENV_1800_2026_claude_m5n.csv',
+                          'aggregated/russia_1800_2026_block2_envelope.csv']),
+    ('italy_1861_2026', ['cleaned_datasets/Italy_ENV_1861_2026_claude_m5n.csv',
+                         'aggregated/italy_1861_2026_block2_envelope.csv']),
+    ('maori_1800_2020', ['cleaned_datasets/Maori_ENV_1800_2020_5yr_claude_m5n.csv',
+                         'aggregated/maori_1800_2020_block2_envelope.csv']),
+    ('aboriginal_tsi_1800_2020', ['cleaned_datasets/AboriginalTSI_ENV_1800_2020_5yr_claude_m5n.csv',
+                                  'aggregated/aboriginal_tsi_1800_2020_block2_envelope.csv']),
+    ('egypt_1800_2026', ['cleaned_datasets/Egypt_ENV_1800_2026_claude_m5n.csv',
+                         'aggregated/egypt_1800_2026_block2_envelope.csv']),
+    ('afghanistan_1800_2026', ['cleaned_datasets/Afghanistan_ENV_1800_2026_claude_m5n.csv',
+                               'aggregated/afghanistan_1800_2026_block2_envelope.csv']),
+    ('iran_1800_2026', ['cleaned_datasets/Iran_ENV_1800_2026_claude_m5n.csv',
+                        'aggregated/iran_1800_2026_block2_envelope.csv']),
+    ('austria_1800_2026', ['cleaned_datasets/Austria_ENV_1800_2026_claude_m5n.csv',
+                           'aggregated/austria_1800_2026_block2_envelope.csv']),
+]
+
+
+def is_note(row):
+    return bool(row) and row[0].lstrip().startswith('#')
+
+
+def data_rows(path):
+    """Header plus data rows of a CSV, with any notes rows dropped.
+
+    Lines starting with '#' (or '"#') are removed before the CSV is parsed, so notes written in another
+    style (unpadded, with stray commas or quotes) cannot run into the data."""
+    with open(path, newline='', encoding='utf-8-sig') as f:
+        lines = [ln for ln in f.read().splitlines(keepends=True) if not ln.lstrip().lstrip('"').startswith('#')]
+    return [r for r in csv.reader(lines) if r and not is_note(r)]
+
+
+def notes_block(readme_rel, readme_text):
+    lines = [
+        f'# NOTES, NOT DATA. The rows from here down are the README for this run, copied from {readme_rel}.',
+        '# Every notes row starts with #. To load only the data, skip rows whose first field starts with #.',
+        '#',
+    ]
+    lines += [('# ' + ln) if ln.strip() else '#' for ln in readme_text.rstrip('\n').split('\n')]
+    return lines
+
+
+def write(path, rows, notes, eol):
+    width = len(rows[0])
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator=eol)
+    w.writerows(rows)
+    w.writerow(['#'] + [''] * (width - 1))  # visual break between data and notes
+    for ln in notes:
+        w.writerow([ln] + [''] * (width - 1))
+    with open(path, 'w', newline='', encoding='utf-8') as f:
+        f.write(buf.getvalue())
+
+
+def main():
+    os.chdir(ROOT)
+    for run, files in TARGETS:
+        readme_rel = f'{RUNS}/{run}/README.md'
+        text = open(readme_rel, encoding='utf-8').read()
+        notes = notes_block(readme_rel, text)
+        for rel in files:
+            path = rel if rel.startswith('cleaned_datasets/') else f'{RUNS}/{run}/{rel}'
+            raw = open(path, newline='', encoding='utf-8-sig').read()
+            eol = '\r\n' if '\r\n' in raw else '\n'
+            rows = data_rows(path)
+            write(path, rows, notes, eol)
+            print(f'{path}: {len(rows) - 1} data rows, {len(notes) + 1} notes rows')
+
+
+if __name__ == '__main__':
+    main()
