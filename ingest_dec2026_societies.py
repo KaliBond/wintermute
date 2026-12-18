@@ -88,6 +88,10 @@ SOURCES = [
     # camnations-family/camnationsm5n_claude_2026-12/germany_1800_2026/
     ("Germany (Claude m5n 1800-2026)", "cleaned_datasets/Germany_ENS_1800_2026_claude_m5n.csv"),
     ("GDR (Claude m5n 1949-1990)", "cleaned_datasets/GDR_ENS_1949_1990_claude_m5n.csv"),
+    # Batch 7 (18 Dec 2026): Austria 1800-2026, Claude-only continuous design as Germany. 1800-1917 is the
+    # whole Habsburg monarchy; 1938-1944 is Austria as annexed territory. See the run README:
+    # camnations-family/camnationsm5n_claude_2026-12/austria_1800_2026/
+    ("Austria (Claude m5n 1800-2026)", "cleaned_datasets/Austria_ENS_1800_2026_claude_m5n.csv"),
 ]
 
 
