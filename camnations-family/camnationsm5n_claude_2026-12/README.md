@@ -1,6 +1,6 @@
 # camnationsm5n Claude-only runs, December 2026
 
-Ten CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
+Eleven CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
 (CAMS RAW SCORER: COUNTRIES v1.2-OPT), five independent passes each. No human
 scorer took part. Every run folder has its own README with method notes and cautions.
 
@@ -16,6 +16,7 @@ scorer took part. Every run folder has its own README with method notes and caut
 | thailand_1890_2026/ | Thailand 1890–2026 | six overlapping batches per pass | Thailand (Claude m5n 1890-2026) |
 | usa_1800_2026/ | USA 1800–2026 | continuous passes; 1861–65 scored on the Union | USA (Claude m5n 1800-2026) |
 | ukraine_1990Q1_2026Q4/ | Ukraine 1990Q1–2026Q4, **quarterly** | five overlapping batches per pass (one-quarter overlap); likely seam at the 1997Q4 join | Ukraine (Claude m5n 1990-2026, Q4) — Q4 rows only |
+| germany_1800_2026/ | Germany 1800–2026, plus GDR 1949–1990 | continuous passes; 1949–89 scored on the FRG, GDR as a separate five-pass series; possible seam at the 1925 part join | Germany (Claude m5n 1800-2026); GDR (Claude m5n 1949-1990) |
 
 The tool-ready copies are in `cleaned_datasets/*_claude_m5n.csv`, listed in
 `datasets.json` (family "Claude") and in `cleaned_datasets/cams_index.json`.
