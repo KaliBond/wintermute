@@ -18,6 +18,7 @@ rows=[]
 for fam,f,e in pairs:
     if not os.path.exists(e): continue
     a=pd.read_csv(f,encoding='utf-8-sig'); b=pd.read_csv(e,encoding='utf-8-sig')
+    b=b[~b.iloc[:,0].astype(str).str.startswith('#')]  # notes rows below the data (scripts/add_envelope_notes.py)
     ren={'Entity':'Society','SD_Coherence':'C_sd','SD_Capacity':'K_sd','SD_Stress':'S_sd','SD_Abstraction':'A_sd'}
     a=a.rename(columns=ren); b=b.rename(columns=ren)
     if 'Year' not in a or 'Year' not in b:

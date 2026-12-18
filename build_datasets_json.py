@@ -81,6 +81,11 @@ def read_csv_meta(filepath):
             society_val = None
             count = 0
             for row in reader:
+                # Notes rows below the data (first field starts with '#', e.g. a run's README in
+                # an envelope file; see scripts/add_envelope_notes.py) are not records.
+                first = row.get(reader.fieldnames[0]) if reader.fieldnames else None
+                if (first or "").lstrip().startswith("#"):
+                    continue
                 count += 1
                 # year column
                 yr_key = next((k for k in row if k.strip().lower() == "year"), None)

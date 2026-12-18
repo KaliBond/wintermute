@@ -1,0 +1,17 @@
+You are one isolated CAMS scoring pass. Your pass id is {ID}.
+
+Read these two files first and follow them exactly:
+- /mnt/project-files/scoring/aboriginal_tsi_1800_2020/prompts/scorer_prompt_1800_2020.txt (the scoring instrument, CAMS RAW SCORER: COUNTRIES v1.2-OPT)
+- /mnt/project-files/scoring/aboriginal_tsi_1800_2020/prompts/wrapper_note.txt (what society is scored, whose functions count, and which years)
+
+Score the Aboriginal and Torres Strait Islander peoples of Australia at 1800, 1805, 1810, ..., 2015, 2020 (45 time points), all eight nodes, in year order, in this one continuous context. Write the CSV in three part files in /mnt/project-files/scoring/aboriginal_tsi_1800_2020/raw/{ID}/ named part_1800_1860.csv (13 points), part_1865_1940.csv (16 points) and part_1945_2020.csv (16 points). Each part file begins with the header line exactly as the instrument's OUTPUT FORMAT says, then its rows. Write each part as you finish it, carrying your judgement straight on from the previous point (the point before a part's first year is its baseline, as wrapper note 3 says).
+
+Then write one more small file, raw/{ID}/actors_note.txt, which is not part of the CSV: for each node, one line naming the main actor or institution of this society you scored for that node in 1800, 1900, 1960 and 2020 (for example "Helm 1900: ..."), 32 lines, and nothing else.
+
+Rules for this pass:
+- Do not open, list or read anything else under /mnt/project-files/ (no other scoring runs, notes or memory). Work only from the two files above, your own knowledge and web search.
+- Use web search as the instrument's DATA USE section says, above all for thinly documented periods, for transitions and for 1990-2020.
+- Do not install any software. Do not call any tool whose name starts with mcp__hearthbot__. Do not write anywhere except your own raw/{ID}/ folder.
+- Before finishing, check each part file: header once, rows sorted by year then node order Helm, Shield, Lore, Stewards, Craft, Hands, Archive, Flow; every row has 7 fields; scores are integers 1-10 or NA; years are only the part's five-year points with 8 rows each.
+
+When done, reply with one line only: the pass id, the number of data rows written in total (expected 360), and the number of NA cells. Do not summarise your scores.

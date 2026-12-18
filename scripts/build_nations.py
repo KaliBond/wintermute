@@ -81,6 +81,8 @@ DATASET_ALIAS = {
     'USA': 'United States', 'England': 'United Kingdom', 'Indigenous Australia': 'Australia',
     'Democratic Republic of the Congo': 'DR Congo', 'Roman Empire': 'Rome (historical)',
     'Rome': 'Rome (historical)', 'Latium Vetus': 'Rome (historical)',
+    'Maori of Aotearoa New Zealand': 'New Zealand',
+    'Aboriginal and Torres Strait Islander peoples of Australia': 'Australia',
 }
 DATASET_IGNORE = {'SpaceX', 'WorldCom'}
 
