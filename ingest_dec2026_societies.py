@@ -79,6 +79,24 @@ SOURCES = [
     # Batch 4 (16-17 Dec 2026): USA, same Claude-only continuous design as Denmark and Estonia.
     # 1861-1865 are scored on the Union (the rubric's contested-polity rule); see the README.
     ("USA (Claude m5n 1800-2026)", "cleaned_datasets/USA_ENS_1800_2026_claude_m5n.csv"),
+    # Italy, China, Russia (17 Dec 2026): Claude-only m5n runs, five passes each. Run folders and
+    # READMEs: camnations-family/camnationsm5n_claude_2026-12/{italy_1861_2026,china_1800_2026,russia_1800_2026}/
+    ("Italy (Claude m5n 1861-2026)", "cleaned_datasets/Italy_ENS_1861_2026_claude_m5n.csv"),
+    ("China (Claude m5n 1800-2026)", "cleaned_datasets/China_ENS_1800_2026_claude_m5n.csv"),
+    ("Russia (Claude m5n 1800-2026)", "cleaned_datasets/Russia_ENS_1800_2026_claude_m5n.csv"),
+    # Egypt, Afghanistan, Iran 1800-2026 and two five-yearly runs (17-18 Dec 2026), same design.
+    # Iran 1800-2026 is a second Iran run; it sits beside Iran (Claude m5n 1880-2026), not in place of it.
+    # Afghanistan has NA cells in 1819-1825 and Maori in Archive 1800-1810 (fewer than three passes
+    # scored them), so those years are left out of the index only; the CSVs keep them as NA.
+    ("Egypt (Claude m5n 1800-2026)", "cleaned_datasets/Egypt_ENS_1800_2026_claude_m5n.csv"),
+    ("Afghanistan (Claude m5n 1800-2026)", "cleaned_datasets/Afghanistan_ENS_1800_2026_claude_m5n.csv",
+     {"skip_na_years": True}),
+    ("Iran (Claude m5n 1800-2026)", "cleaned_datasets/Iran_ENS_1800_2026_claude_m5n.csv"),
+    # Five-yearly points (1800, 1805, ... 2020). The scored society is the people, not the settler state.
+    ("Maori (Claude m5n 1800-2020, 5-yearly)", "cleaned_datasets/Maori_ENS_1800_2020_5yr_claude_m5n.csv",
+     {"skip_na_years": True}),
+    ("Aboriginal and Torres Strait Islander (Claude m5n 1800-2020, 5-yearly)",
+     "cleaned_datasets/AboriginalTSI_ENS_1800_2020_5yr_claude_m5n.csv"),
 ]
 
 
