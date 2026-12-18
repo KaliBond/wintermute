@@ -49,6 +49,16 @@ TARGETS = [
                           'aggregated/russia_1800_2026_block2_envelope.csv']),
     ('italy_1861_2026', ['cleaned_datasets/Italy_ENV_1861_2026_claude_m5n.csv',
                          'aggregated/italy_1861_2026_block2_envelope.csv']),
+    ('maori_1800_2020', ['cleaned_datasets/Maori_ENV_1800_2020_5yr_claude_m5n.csv',
+                         'aggregated/maori_1800_2020_block2_envelope.csv']),
+    ('aboriginal_tsi_1800_2020', ['cleaned_datasets/AboriginalTSI_ENV_1800_2020_5yr_claude_m5n.csv',
+                                  'aggregated/aboriginal_tsi_1800_2020_block2_envelope.csv']),
+    ('egypt_1800_2026', ['cleaned_datasets/Egypt_ENV_1800_2026_claude_m5n.csv',
+                         'aggregated/egypt_1800_2026_block2_envelope.csv']),
+    ('afghanistan_1800_2026', ['cleaned_datasets/Afghanistan_ENV_1800_2026_claude_m5n.csv',
+                               'aggregated/afghanistan_1800_2026_block2_envelope.csv']),
+    ('iran_1800_2026', ['cleaned_datasets/Iran_ENV_1800_2026_claude_m5n.csv',
+                        'aggregated/iran_1800_2026_block2_envelope.csv']),
 ]
 
 
@@ -57,9 +67,13 @@ def is_note(row):
 
 
 def data_rows(path):
-    """Header plus data rows of a CSV, with any notes rows (first field starting '#') dropped."""
+    """Header plus data rows of a CSV, with any notes rows dropped.
+
+    Lines starting with '#' (or '"#') are removed before the CSV is parsed, so notes written in another
+    style (unpadded, with stray commas or quotes) cannot run into the data."""
     with open(path, newline='', encoding='utf-8-sig') as f:
-        return [r for r in csv.reader(f) if r and not is_note(r)]
+        lines = [ln for ln in f.read().splitlines(keepends=True) if not ln.lstrip().lstrip('"').startswith('#')]
+    return [r for r in csv.reader(lines) if r and not is_note(r)]
 
 
 def notes_block(readme_rel, readme_text):

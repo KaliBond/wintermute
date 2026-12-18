@@ -1,6 +1,6 @@
 # camnationsm5n Claude-only runs, December 2026
 
-Twelve CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
+Seventeen CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
 (CAMS RAW SCORER: COUNTRIES v1.2-OPT), five independent passes each. No human
 scorer took part. Every run folder has its own README with method notes and cautions.
 
@@ -18,6 +18,11 @@ scorer took part. Every run folder has its own README with method notes and caut
 | russia_1800_2026/ | Russia 1800–2026 | continuous passes; Empire, Soviet Russia 1917–21, USSR 1922–90, Federation from 1991 | Russia (Claude m5n 1800-2026) |
 | china_1800_2026/ | China 1800–2026 | continuous passes; Qing, Republic 1912–48, PRC from 1949 | China (Claude m5n 1800-2026) |
 | italy_1861_2026/ | Italy 1861–2026 | continuous passes; 1943–44 scored node by node across the split | Italy (Claude m5n 1861-2026) |
+| egypt_1800_2026/ | Egypt 1800–2026 | continuous passes | Egypt (Claude m5n 1800-2026) |
+| afghanistan_1800_2026/ | Afghanistan 1800–2026 | continuous passes; NA cells in 1819–1825 | Afghanistan (Claude m5n 1800-2026) |
+| iran_1800_2026/ | Iran 1800–2026 | continuous passes; a second Iran run, beside iran_1880_2026 | Iran (Claude m5n 1800-2026) |
+| maori_1800_2020/ | Māori of Aotearoa New Zealand 1800–2020, **five-yearly** | continuous passes, 45 points; the people, not the settler state | Maori (Claude m5n 1800-2020, 5-yearly) |
+| aboriginal_tsi_1800_2020/ | Aboriginal and Torres Strait Islander peoples of Australia 1800–2020, **five-yearly** | continuous passes, 45 points; the people, not the settler state | Aboriginal and Torres Strait Islander (Claude m5n 1800-2020, 5-yearly) |
 
 The tool-ready copies are in `cleaned_datasets/*_claude_m5n.csv`, listed in
 `datasets.json` (family "Claude") and in `cleaned_datasets/cams_index.json`.
