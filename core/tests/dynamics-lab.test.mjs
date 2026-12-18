@@ -167,13 +167,14 @@ test("the page loads the shared kernel and panel, and draws no maths of its own"
   const html = read("dynamics-lab/index.html");
   assert.match(html, /<script src="\.\.\/core\/juno-v12\.js"><\/script>/);
   assert.equal(LAB.PANEL_URL, "../core/data/cams-panel-48.json");
+  assert.equal(LAB.COMPANION_URL, "../core/data/cams-panel-claude-m5n.json");
   assert.ok(!fs.existsSync(path.join(REPO, "dynamics-lab/data")), "no private copy of the data");
   for (const rel of ["dynamics-lab/lab.js", "dynamics-lab/lab-data.js"]) {
     const src = read(rel);
     assert.doesNotMatch(src, /Math\.pow\(\s*2/, `${rel} restates the bond formula`);
     assert.doesNotMatch(src, /0\.5\s*\*\s*A\b|C\s*\+\s*K\s*-\s*S/, `${rel} restates the node value`);
     assert.doesNotMatch(src, /0\.6\s*\*\s*C/, `${rel} restates the bond quality`);
-    assert.doesNotMatch(src, /fetch\((?!L\.PANEL_URL)/, `${rel} fetches something other than the shared panel`);
+    assert.doesNotMatch(src, /fetch\((?!L\.(PANEL_URL|COMPANION_URL)\b)/, `${rel} fetches something other than the shared panels`);
   }
   assert.match(html, /id="sourceFoot"/, "footer prints the panel version");
   assert.match(html, /Exploratory, not a forecast/);

@@ -242,6 +242,36 @@
       evaluate(panel.nodes, soc.C[k], soc.K[k], soc.S[k], soc.A[k])));
   }
 
+  /* Combine the main panel with a companion panel in the same format (for example
+     core/data/cams-panel-claude-m5n.json). Pure: neither input is changed. The result's id
+     names every panel ("cams-panel-48 + cams-panel-claude-m5n"), keeps the main panel's
+     version, lists each companion in meta.companions, and recounts
+     societies, observations and the year range. A name in both panels is an error, so a
+     companion can never replace a reference series. Pass null for a missing companion. */
+  function mergePanels(main, ...companions) {
+    const extra = companions.filter(Boolean);
+    if (!extra.length) return main;
+    const societies = Object.assign({}, main.societies);
+    for (const c of extra) {
+      if (JSON.stringify(c.nodes) !== JSON.stringify(main.nodes)) throw new Error(`Node order differs in ${c.meta.id}`);
+      for (const [name, s] of Object.entries(c.societies)) {
+        if (name in societies) throw new Error(`Society in both panels: ${name}`);
+        societies[name] = s;
+      }
+    }
+    const all = Object.values(societies);
+    const meta = Object.assign({}, main.meta, {
+      id: [main.meta.id, ...extra.map((c) => c.meta.id)].join(" + "),
+      societies: all.length,
+      observations: all.reduce((n, s) => n + s.years.length, 0),
+      yearMin: Math.min(...all.map((s) => s.years[0])),
+      yearMax: Math.max(...all.map((s) => s.years[s.years.length - 1])),
+      companions: extra.map((c) => ({ id: c.meta.id, version: c.meta.version, built: c.meta.built,
+        group: c.meta.group || c.meta.id, societies: Object.keys(c.societies) })),
+    });
+    return { meta, nodes: main.nodes, societies };
+  }
+
   return Object.freeze({
     FORMALISM,
     KERNEL_VERSION,
@@ -262,5 +292,6 @@
     classifyBasin,
     evaluate,
     evaluateSociety,
+    mergePanels,
   });
 });
