@@ -63,12 +63,16 @@ seamline=f"SEAM: n_overlap_cells={len(diffs)}, mean_abs_diff={statistics.mean(di
 o=f'{base}/aggregated'
 open(f'{o}/ukraine_1990Q1_2026Q4_block1_ensemble.csv','w').write('\n'.join(out1)+'\n')
 open(f'{o}/ukraine_1990Q1_2026Q4_block2_envelope.csv','w').write('\n'.join(out2)+'\n')
-# README as notes below the envelope data; every note line starts with '#'
+# README as notes below the envelope data, in the form scripts/add_envelope_notes.py writes:
+# a '#' break row, then one row per notes line, first field starting with '#', other fields empty
 import io
-def readme_notes(path):
-    buf=io.StringIO(); w=csv.writer(buf,lineterminator='\n',quoting=csv.QUOTE_ALL)
-    w.writerow(['# NOTES: README.md for this run, below the data. Data rows above are unchanged.'])
-    for line in open(path,encoding='utf-8').read().splitlines(): w.writerow(['# '+line if line else '#'])
+def readme_notes(path, width=13):
+    rel='camnations-family/camnationsm5n_claude_2026-12/ukraine_1990Q1_2026Q4/README.md'
+    lines=[f'# NOTES, NOT DATA. The rows from here down are the README for this run, copied from {rel}.',
+           '# Every notes row starts with #. To load only the data, skip rows whose first field starts with #.', '#']
+    lines+=[('# '+ln) if ln.strip() else '#' for ln in open(path,encoding='utf-8').read().rstrip('\n').split('\n')]
+    buf=io.StringIO(); w=csv.writer(buf,lineterminator='\n')
+    for ln in ['#']+lines: w.writerow([ln]+['']*(width-1))
     return buf.getvalue()
 open(f'{o}/ukraine_1990Q1_2026Q4_block2_envelope.csv','a').write(readme_notes(f'{base}/README.md'))
 with open(f'{o}/ukraine_1990Q1_2026Q4_seam.txt','w') as fh:

@@ -10,6 +10,8 @@
 .card figcaption{font-size:0.85em;color:#5a6672;margin-top:0.5em;text-align:center}
 .stamp{font-family:monospace;font-size:0.82em;background:#f5f6f8;padding:2px 5px;border-radius:4px;word-break:break-all}
 .small{font-size:0.88em;color:#5a6672}
+.card a{overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
 </style></head>
 <body>
 <nav class="navbar"><div class="nav-container"><a href="/" class="nav-logo">Neural Nations</a>
@@ -70,6 +72,53 @@
 <p><a href="YP_CAMS_Block1_ensemble.csv">Download: ensemble grid, 128 cells with means, spreads, run counts and V</a><br>
 <a href="YP_CAMS_system_metrics.csv">Download: system metrics by window (Appendix B)</a></p></div>
 
+<div class="card"><h2>9. T4 post-referendum addendum (17 December 2026)</h2>
+<p class="small">Appended 17 December 2026. Evidence window 3 to 17 December 2026, sixteen new sources (YP-17 to YP-32). This card is an added window. It does not revise the T0 to T3 prose, figures or tables above. Sections 6, 7 and 8 were published before the result and still say that T4 had not been observed. This addendum is that later window.</p>
+<h3>Observed referendum facts</h3>
+<p>The vote closed at 23:59 UK on 14 December and was announced on 15 December: Yes 77.44%, No 22.56% (P1, YP-18). Turnout was 32% of eligible members (P1, YP-17). No raw vote counts and no eligible-member totals were published. Morning Star's &ldquo;about 16,000&rdquo; is its own estimate on a claimed 50,000 members (S, YP-25). The February 2026 CEC election's 61.8% (25,347 votes; P1, YP-20) used a different denominator (&ldquo;verified members&rdquo;), so the two turnout rates are not directly comparable.</p>
+<p>The rename to &ldquo;The Alternative&rdquo; was paused mid-vote by an undertaking from Corbyn and Chair Jenn Forbes, in place by 3 December (P1/C, YP-21, YP-32). The public ballot page still carried the rename line, with a caveat. Zarah Sultana posted her resignation statement on X on 11 December at 17:33 UTC (P2, YP-22), corroborated by the BBC and the Independent (YP-28, YP-29). Morning Star reports that this left Corbyn as the sole MP (S, YP-25). No P1 confirmation of that sole-MP reading was found.</p>
+<p>The Your Party Cymru interim steering group lodged a rule 8.2 challenge on 1 December (P2/C, YP-30 to YP-32). The original text and the outcome were not found. On 12 December the group stated that Wales will decide its own structure in separate votes (P1 Cymru, YP-23). CEC member Candi Williams stood down on 13 December (P2, YP-30). Morning Star's &ldquo;11 of 24 remain&rdquo; is unverified.</p>
+<p>The scheduled timetable on the official post-result page (P1, YP-17) is: CEC by-elections in January 2027, an online policy motions portal leading to a policy conference in May 2027, and an elected leader with the next full CEC elections in Autumn 2027.</p>
+<h3>Blind T4 scoring and canonical compilation</h3>
+<p>Three independent blind runs, on 17 December 2026, returned raw coherence, capacity, stress and abstraction only. The runs are <span class="stamp">T4-R1</span> Kimi-K2.8-preview, <span class="stamp">T4-R2</span> claude-opus-5-5 and <span class="stamp">T4-R3</span> GPT-6.2, each stamped <span class="stamp">KSCORESv1</span>. Those primitives were compiled centrally with the canonical CAMS v1.0-Final operators in <span class="stamp">yp_t4_compile.py</span>. The mean per-cell cross-run standard deviation is 0.385 across the 31 cells with n &ge; 2. The figures below are descriptive. No predictive claim is made from them.</p>
+<h3>Results</h3>
+<p>System mean V moves from 4.5417 at T3 to 2.8021 at T4, so dV = &minus;1.7396. That T4 mean sits slightly below the T2 trough of 2.9583 (the unrounded system mean in the compiled metrics file; Appendix B prints 2.96). Descriptive crisis flags triggered: dV &lt; &minus;1 and V_min &lt; 4. max_S is 7.3333 on Helm, below 8, so the severe-stress flag does not trigger. Hands, the strongest node at T3, is the weakest at T4.</p>
+<div class="scroll"><table><tr><th>Node</th><th>V at T3</th><th>V at T4</th><th>&Delta;V</th></tr>
+<tr><td>Hands</td><td>6.67</td><td>0.50</td><td>&minus;6.17</td></tr>
+<tr><td>Archive</td><td>3.67</td><td>1.17</td><td>&minus;2.50</td></tr>
+<tr><td>Helm</td><td>4.50</td><td>2.67</td><td>&minus;1.83</td></tr>
+<tr><td>Shield</td><td>6.00</td><td>4.67</td><td>&minus;1.33</td></tr>
+<tr><td>Flow</td><td>5.17</td><td>4.17</td><td>&minus;1.00</td></tr>
+<tr><td>Lore</td><td>5.00</td><td>4.33</td><td>&minus;0.67</td></tr>
+<tr><td>Stewards</td><td>3.17</td><td>2.92</td><td>&minus;0.25</td></tr>
+<tr><td>Craft</td><td>2.17</td><td>2.00</td><td>&minus;0.17</td></tr>
+</table></div>
+<p class="small">Node values rounded to two decimal places from <span class="stamp">YP_CAMS_T3_to_T4_node_deltas.csv</span>. Order is by the size of the fall.</p>
+<p>System metrics, T2 to T3 to T4. B_eff moves 0.147, 0.176, 0.146. Algebraic connectivity &lambda;&#8322; moves 1.006, 1.311, 1.070. &eta;_floor &times;100 moves 4.1, 5.0, 3.5, a new low on this series. The Helm-Archive bond moves 0.138, 0.163, 0.131, also a new low.</p>
+<div class="scroll"><table><tr><th>Metric</th><th>T2</th><th>T3</th><th>T4</th></tr>
+<tr><td>V&#772; system mean</td><td>2.9583</td><td>4.5417</td><td>2.8021</td></tr>
+<tr><td>&Delta;V&#772;</td><td>&minus;4.1042</td><td>+1.5833</td><td>&minus;1.7396</td></tr>
+<tr><td>B_eff mean bond strength</td><td>0.147</td><td>0.176</td><td>0.146</td></tr>
+<tr><td>&lambda;&#8322; algebraic connectivity</td><td>1.006</td><td>1.311</td><td>1.070</td></tr>
+<tr><td>&eta;_floor &times;100</td><td>4.1</td><td>5.0</td><td>3.5</td></tr>
+<tr><td>Helm-Archive bond</td><td>0.138</td><td>0.163</td><td>0.131</td></tr>
+</table></div>
+<p class="small">Bond strength, connectivity and the Helm-Archive bond are shown to three decimal places, and &eta;_floor &times;100 to one decimal place, matching Appendix B. Unrounded T4 values in the compiled file are B_eff 0.1461, &lambda;&#8322; 1.0696, &eta;_floor 0.03486 and Helm-Archive bond 0.1305.</p>
+<h3>Caveats and limitations</h3>
+<ul>
+<li><strong>Hands (&minus;6.17).</strong> The fall reflects sparse observed branch activity in the 3 to 17 December window, and it scores observed mobilisation rather than designed branch capacity. All three scorers flagged Hands as contested.</li>
+<li><strong>Archive, fourth straight decline.</strong> Archive moves 13.0, 10.0, 4.8, 3.7, 1.2 across T0 to T4 (the T4 figure is 1.1667, shown here to one decimal place in line with Appendix A). The T4 reading sits on unpublished counts and an unpublished denominator, a mid-vote rules update with no published diff, and a naming conflict on the ballot page.</li>
+<li><strong>Sparse cells.</strong> Craft coherence has n = 1 (Kimi 4; Claude and GPT returned NA). Four cells have n = 2: Stewards capacity, Stewards abstraction, Craft stress and Hands abstraction.</li>
+<li><strong>Comparability.</strong> The T4 packet is a rebuilt KSCORESv1 packet. The original T0 to T3 prompt was not archived. The model builds also differ from the earlier runs (Kimi-K2.8-preview, GPT-6.2). T4 sits three days after the result, so scheduled reset measures were scored as intentions rather than as outputs.</li>
+</ul>
+<h3>Downloads</h3>
+<p><a href="YP_CAMS_T4_Block1_ensemble.csv">YP_CAMS_T4_Block1_ensemble.csv</a> <span class="stamp">04f066cc&hellip;</span><br>
+<a href="YP_CAMS_T4_system_metrics.csv">YP_CAMS_T4_system_metrics.csv</a> <span class="stamp">0d1d8a2f&hellip;</span><br>
+<a href="YP_CAMS_T3_to_T4_node_deltas.csv">YP_CAMS_T3_to_T4_node_deltas.csv</a> <span class="stamp">7838da27&hellip;</span><br>
+<a href="YP_CAMS_T4_Block0_runs.csv">YP_CAMS_T4_Block0_runs.csv</a> <span class="stamp">bc3bfa90&hellip;</span></p>
+<p class="small">Freeze register: <a href="../../YP_CAMS_corpus/T4_addendum/MANIFEST_T4_SHA256.txt">YP_CAMS_corpus/T4_addendum/MANIFEST_T4_SHA256.txt</a> <span class="stamp">52efdf1d&hellip;</span>. Sealed returns and the compiler sit in the same addendum folder. A fresh run of <span class="stamp">yp_t4_compile.py</span> on the three sealed returns reproduces the four compiled files.</p>
+</div>
+
 <div class="card"><h2>Appendix A. Node values V by window (ensemble means)</h2>
 <p class="small">V = coherence + capacity &minus; stress + 0.5 &times; abstraction. Critical zone V &lt; 4. Layers: executive (Helm, Shield); cognitive/memory (Lore, Archive, Stewards); material (Craft, Flow, Hands).</p>
 <figure><img src="yp_cams_node_heatmap.svg" alt="Heatmap of node values across the four windows">
@@ -110,6 +159,10 @@ Scorers blind to each other's outputs. R3 file labels registry-corrected from R2
 <li>Aggregation: ensemble means per cell, pairwise availability. Nine cells on two runs: T1 Shield S, T1 Archive S, T1/T2/T3 Craft K and S, T3 Hands S. Mean per-cell cross-run standard deviation 0.89 on the 1&ndash;10 scale.</li>
 <li>Computation: canonical CAMS v1.0-Final operators, verified against the framework reference implementation; maximum deviation 1.1e-15. Compiled files on this page: <span class="stamp">YP_CAMS_Block1_ensemble.csv</span> (SHA-256 c3bd61f78f3730f6&hellip;), <span class="stamp">YP_CAMS_system_metrics.csv</span> (97d7494791049259&hellip;).</li>
 <li>Interpretation follows the framework's evidence discipline: component levels and V are the strong evidence tier; the crisis flags are descriptive conventions; no predictive claim is made for T4.</li>
-</ul></div>
+</ul>
+<h3>Dated audit notes (17 December 2026)</h3>
+<p><strong>1. Source-count discrepancy (17 December 2026).</strong> Appendix C originally stated &ldquo;19 numbered source items&rdquo;, whereas the frozen T0 to T3 manifest (<span class="stamp">YP_CAMS_corpus/MANIFEST.csv</span>) contains 16 numbered items (YP-01 to YP-16). The two context files named alongside those items are unchanged by this note. The T4 corpus addendum therefore begins at YP-17 and runs through YP-32.</p>
+<p><strong>2. Terminology audit note (17 December 2026).</strong> The original T0 to T3 report page contains an excluded medical-metaphor term in the Figure 3 caption and in the T0 scorer honesty note (section 1). Under house policy, corrections are appended as dated notes rather than silently rewritten. The original text is retained as published and flagged here. The T4 addendum uses the thermodynamic CAS lexicon only.</p>
+</div>
 </div>
 <footer class="footer"><p>&copy; 2026 Kari McKern - Neural Nations CAMS Research</p></footer></body></html>
