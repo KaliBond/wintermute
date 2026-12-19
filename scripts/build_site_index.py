@@ -14,7 +14,8 @@ os.chdir(ROOT)
 BASE = 'https://neuralnations.org/'
 
 # Pages deliberately left out of both the sitemap and the index.
-EXCLUDE_PREFIXES = ('test/', 'templates/', 'app/')
+EXCLUDE_PREFIXES = ('test/', 'templates/', 'app/',
+                    'YP_CAMS_corpus/T4_addendum/raw_captures/')  # frozen third-party page captures, not site pages
 EXCLUDE = {
     'auth-callback',                            # OAuth plumbing
     'migration-plan', 'cams-network',           # noindex
