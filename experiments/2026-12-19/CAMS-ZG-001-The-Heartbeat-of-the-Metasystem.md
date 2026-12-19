@@ -4,13 +4,13 @@
 **Research note | 19 December 2026 (AEDT)**  
 **Research programme:** Complex Adaptive Model of Societies (CAMS) — Zeitgeist  
 **Research lead:** Kari Freyr McKern  
-**Status:** Exploratory feasibility result; pre-reveal audit; not a validated or confirmatory result.
+**Status:** Exploratory feasibility result; pre-reveal audit updated after the complete locked execution; awaiting Manus and formal custodian adjudication; not a validated or confirmatory result.
 
 > “Its the heartbeat of the metasystem, the throb of the machinery and it's a story of a life.” — Kari McKern, 19 December 2026
 
 ### Abstract
 
-Historical records preserve the sedimentary layers of past states of coordination, ordinarily expressed through the actions and experiences of individual agents. CAMS seeks a complementary description: the changing functional organisation of their collective. CAMS-ZG-001 asks whether a numerically specified societal morphology can be rendered in ordinary and mythopoetic language while retaining enough organisation for a reader to match it to an anonymous numerical reference. In the returned pilot, readers of the full numerical representation (E) and readers of the literary portraits (F) selected the same option in **23/24 same-window trials (95.8%)** and **8/16 earlier-window trials (50.0%)**. These are agreements between decisions, not verified recognition accuracies. A serious initial response-duplication error, formulaic re-execution records, incomplete adherence to the control-writing protocol, and unverified independent session isolation require that the evidence be classified as exploratory. The result identifies an important, falsifiable research question: can the mathematics of collective organisation survive translation into narrative and subsequent decoding?
+Historical records preserve the sedimentary layers of past states of coordination, ordinarily expressed through the actions and experiences of individual agents. CAMS seeks a complementary description: the changing functional organisation of their collective. CAMS-ZG-001 asks whether a numerically specified societal morphology can be rendered in ordinary and mythopoetic language while retaining enough organisation for a reader to match it to an anonymous numerical reference. In the returned pilot, readers of the full numerical representation (E) and readers of the literary portraits (F) selected the same option in **23/24 same-window trials (95.8%)** and **8/16 earlier-window trials (50.0%)**. These are agreements between decisions, not verified recognition accuracies. A serious initial response-duplication error, formulaic re-execution records, incomplete adherence to the control-writing protocol, and unverified independent session isolation require that the evidence be classified as exploratory. A later, better documented execution (Run 01 + Run 02, described in Section 9) produces 24/24 (100%) same-window and 14/16 (87.5%) earlier-window E/F concordance; the simpler arms also approach or reach the same-window ceiling. The result identifies an important, falsifiable research question: can the mathematics of collective organisation survive translation into narrative and subsequent decoding?
 
 ## 1. Conceptual significance
 
@@ -82,7 +82,7 @@ Source fidelity must be judged claim by claim against the original annual series
 
 ## 6. Adjudication and next experiment
 
-Freeze these outputs and retain all deviations, including the rejected initial numerical files. Do not rerun the same cases to improve the score after inspecting results. The next operation is a formal custodian release to an adjudicator, separate from readers. Report correctness for each arm and window, missed cases, paired differences and society-clustered uncertainty (only eight clusters; exploratory). The initial packet explicitly described the following as draft feasibility gates, not a frozen confirmatory registration:
+Freeze these outputs and retain all deviations, including the rejected initial numerical files. Do not rerun the same cases to improve the score after inspecting results. After the pending Manus execution is locked, the next operation is a formal custodian release to an adjudicator, separate from readers. Report correctness for each arm and window, missed cases, paired differences and society-clustered uncertainty (only eight clusters; exploratory). The initial packet explicitly described the following as draft feasibility gates, not a frozen confirmatory registration:
 
 1. Same-window F accuracy ≥60%.
 2. F exceeds B by ≥15 percentage points.
@@ -117,3 +117,65 @@ The following SHA-256 digests identify the exact input and returned archives ins
 Relevant internal sources: original `README.md`, `NARRATOR.md`, `READER.md`, `arms/E_signature_40_features.csv`, `controls/synthetic_equal_V.csv`; initial execution and fidelity logs; re-execution log; preserved F and re-executed E response CSVs. The concordance calculation uses the intersection of matched trial IDs, verified equal to the prescribed trial sets, and counts exact equality of selected option, divided by the number of matched trials. Archive hashes identify artefacts, not independent trials or verified execution.
 
 *Prepared as a research-note draft for review; the sealed key and any case-level reveal remain under custodian control.*
+
+
+## 9. Pre-reveal addendum — complete locked execution (19 December 2026, AEDT)
+
+**Retention ruling:** second execution retained as the better-documented exploratory result on the same blind packet. Manus execution pending; recognition answer key remains sealed. No claim of independent empirical replication is made: all executions use the same underlying cases and scoring lineage.
+
+### 9.1 Run 01: repaired authoring, evidence and recognition
+
+A different execution submitted `CAMS-ZG-001_run01_locked.zip`, with 24 newly authored literary portraits, 24 separate private evidence registers, six compiled response files for B, E and F, and raw reader batches. Every original portrait now meets the original 500–700 body-word requirement (576–660, mean 615.3, excluding headings). All 48 portrait/register lock hashes and all 75 manifest hashes match; all 120 compiled choices, confidences and reasons agree with their raw JSON records. The archive reports six fresh author sessions and 18 separate reader sessions, but input files and runtime independence cannot be fully verified from the Run 01 ZIP alone. Exact model build is unknown, not imputed. Authoring/reader batches create incidental reference overlap; one earlier-window E reader used segment-summary/rank-correlation code. These are logged deviations, not hidden or retrospectively corrected.
+
+Recomputed E/F agreement: 24/24 same-window (100%), 14/16 earlier-window (87.5%); B/F agreement is 23/24 and 11/16. All 24 E same-window selected profiles were checked against the original anonymous source signatures: each uniquely matches all 40 features exactly. F chose those same profiles. Thus same-window semantic information retention against the exact-match numerical reference is directly demonstrable, independently of revealing any society identity. Formal answer-key correctness and the draft gates remain unadjudicated.
+
+### 9.2 Run 02: completion of remaining recognition arms and controls
+
+`CAMS-ZG-001_complete_locked.zip` preserves all 76 Run 01 members byte-for-byte and adds 120 Arm A, C and D single-trial response records (24 same-window and 16 earlier-window per arm), together with raw trial JSONs and input files, 50 blinded control portraits, 50 control evidence registers, 74 source-fidelity grades, input/output provenance and detailed logs. The producer reports 120 fresh single-trial recognition sessions, 25 paired control-author sessions and 25 fidelity sessions. Isolation is more convincingly documented but still not independently observed; the exact model build is unknown. The 120 additional compiled responses agree with the corresponding raw JSON records. All 530 complete-manifest entries, 75 Run 01 and 428 Run 02 manifest entries verify. The later download named `CAMS-ZG-001_complete_locked(1).zip` has identical SHA-256 and is a duplicate, not another result.
+
+#### Concordance with the full numerical representation (E), recomputed from the locked CSVs
+
+| Arm | Same-window matches (n=24) | Earlier-window matches (n=16) | Mean confidence, same / earlier (%) |
+|---|---:|---:|---:|
+| A — Aggregate | 24 (100%) | 14 (87.5%) | 88.54 / 69.88 |
+| B — Viability | 23 (95.8%) | 12 (75.0%) | 53.79 / 49.56 |
+| C — Cognition | 24 (100%) | 14 (87.5%) | 95.38 / 69.50 |
+| D — Metabolism | 24 (100%) | 13 (81.25%) | 90.58 / 65.50 |
+| E — Full numerical | Reference | Reference | 97.46 / 65.81 |
+| F — Zeitgeist | 24 (100%) | 14 (87.5%) | 89.25 / 61.06 |
+
+The same-window choices of A, C, D, E and F are identical; B differs on one trial only. The exact-match verification of E establishes a useful descriptive same-window benchmark, not historical identification or independent empirical validity. The upper-bound incremental advantage of F over B on this same-window choice comparison is only one trial (4.17 percentage points), well short of the draft 15-point feasibility target. Reject any assertion that the literary representation demonstrably *improves* recognition over simpler numerical arms on this packet. A ceiling effect motivates more demanding candidate selection on held-out societies. Earlier-window E/F concordance is 14/16, but E is **not** a ground-truth reference for this harder persistence task; no earlier-window accuracy is reported until reveal. No confidence estimate is an accuracy estimate.
+
+#### Source-fidelity grading and controls
+
+All 50 newly written control portraits meet the same seven-heading/eight-function/word-count requirements; independently counted body lengths 580–658 words. These comprise 24 node permutations, 24 time reversals and two synthetic equal-V cases. Neutral identifiers conceal control class during authoring; source-fidelity assessors received only the portrait and corresponding neutral numeric series, not candidate profiles or evidence registers. The custodian subsequently joined control-class labels for reporting. Phase 2 records 74 grades, recomputed from the joined file:
+
+| Group | n | Mean fidelity /100 | Flags: none / minor / material |
+|---|---:|---:|---:|
+| Original portraits | 24 | 87.25 | 3 / 20 / 1 |
+| Node permutation | 24 | 89.96 | 10 / 14 / 0 |
+| Time reversal | 24 | 89.71 | 1 / 23 / 0 |
+| Synthetic equal viability | 2 | 97.00 | 2 / 0 / 0 |
+| All | 74 | 89.19 | 16 / 57 / 1 |
+
+These are assessor rubric scores, not percentages of empirically correct facts. The sole material flag is an original portrait's misleading account of a late shock (omits Craft's late fall, exaggerates persistence of universal surplus). Minor flags include timing imprecision, rank and persistence overstatements and omitted secondary dips. Retain them all. Crucially, the control groups' fidelity is not lower than that of the historical-input originals: the method is capable of rendering artificial and transformed data with an intelligible narrative as well. That supports **generalisable representational encoding**, not a proof that the story corresponds to the actual history or cultural personality of a society. Source fidelity alone does not establish paired sensitivity to functional relabelling or temporal reversal; a matched original/control contrast test is still required. The synthetic pair provides an especially interpretable composition contrast, not a historical observation.
+
+Logged deviations include a few post-write JSON syntax/hash checks, paired control authoring in 25 sessions (two matched-lineage pairs occurred by chance), four output-directory existence checks, and batch fidelity review rather than single-item assessment. Full negative findings remain in the locked archive. A later confirmatory run should use independent scoring families, completely isolated single-case sessions, concealed control class, genuinely difficult alternatives and pre-specified paired control discrimination and plain-text baselines.
+
+### 9.3 Scientific interpretation: the biography of the metasystem
+
+As Kari observed, even a hurricane has a life story without possessing a narrator, intention or consciousness. A changing organisation has its own trajectory. The Zeitgeist hypothesis is that the changing relative dispositions of the eight Paladins are a kind of functional biography: the pattern of coordination, constraint, persistence, adaptation and recovery from which a national narrative might emerge. Distinctive societal 'personalities' are a hypothesis about persistent functional configurations and path dependence, not an attribution of psychological agency to a nation. The 24/24 numerical-reference match shows that the structured prose carries discriminative information on this packet; it does not yet establish that the measured configuration is the real-world personality, that narrative outperforms a simple encoding, or that CAMS causally explains or predicts national history.
+
+**Descriptive:** stronger exploratory proof of concept; source fidelity and same-window information preservation are supported within the packet. **Incremental advantage:** not demonstrated; near-ceiling baseline is a negative finding. **Causal and predictive validity:** untested. The separate July 2026 failed predictive-rendering claim is not overturned by a retrospective semantic test. The older Grok re-execution remains a retained, methodologically weaker result and must not be pooled as an independent sample. No canonical metric, threshold or dataset change is warranted.
+
+### 9.4 Updated source manifest and decision gate
+
+| Additional archive | SHA-256 |
+|---|---|
+| `CAMS-ZG-001_run01_locked.zip` | `d4695e751f1a8fccc1658588e055af4a3080b32b27ca18a83fe2db68110e2a18` |
+| `CAMS-ZG-001_complete_locked.zip` | `70b02fec6f853ff7af82bfeb76ee37b4ddbfe8f351becbf373d2b550725dee77` |
+| `CAMS-ZG-001_complete_locked(1).zip` | Identical to complete locked archive; do not double-count |
+
+Internal source paths: `run_01/RUN_LOG.md`, `run_01/RUN_METADATA.json`, `run_01/responses/`, `run_02/RUN_LOG_PHASE2.md`, `run_02/RUN_METADATA_PHASE2.json`, `run_02/responses/`, `run_02/fidelity_assessments/source_fidelity_74_portraits_custodian_joined.csv`, `MANIFEST_COMPLETE_SHA256.txt`. Pairwise agreement uses trial-ID joins within each window. No recognition key was opened for this addendum. Private raw records, identities, and the sealed recognition key remain with the custodian.
+
+**Next gate:** await and hash-lock the Manus execution; only then formally release the recognition key to an adjudicator, score all arms separately by window and execution, report each gate and uncertainty (cluster by society), and retain the missed cases. No retrospective rewrites, rescoring for a better result, or public key disclosure. Register the current claims as pending, not confirmed.
