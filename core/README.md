@@ -7,6 +7,8 @@ One panel file, one compute kernel and one regime classifier, for every rebuilt 
 | `juno-v12.js` | The JUNO v1.2-Final kernel, regime classifier and basin reading. Plain browser script (`window.JUNO`) or CommonJS module. No dependencies. |
 | `data/cams-panel-48.json` | The public panel: the Social Dynamics Reference Library's 48 societies, 1750 to 2026, 5,548 society-years. Raw scores only. |
 | `build-panel.mjs` | Rebuilds the panel file from its sources. |
+| `data/cams-panel-claude-m5n.json` | Companion panel: the December 2026 Claude-only camnationsm5n runs (22 series, 3,351 society-years), same format. Raw scores only. |
+| `build-panel-claude.mjs` | Rebuilds the companion panel from the runs' ENS files in `cleaned_datasets/`. |
 | `reconcile/` | Compares the data each current tool reads with the panel (`RECONCILIATION.md`). |
 | `tests/` | Reference checks. Run `node --test "core/tests/*.test.mjs"` (Node 20 or later). |
 
@@ -119,3 +121,11 @@ Every page that reads the panel prints its id, version and build date in its foo
 - **Basin labels match exactly.** The core reproduces the library's basin for every society-year.
 
 See `reconcile/RECONCILIATION.md` for how the other tools' data compares.
+
+## The companion panel
+
+`data/cams-panel-claude-m5n.json` holds alternative scorings, not replacements: each Claude-only run is its own labelled entry, such as `Russia (Claude m5n 1800-2026)`, beside the reference series for the same country. It has exactly the main panel's format (raw C, K, S, A; complete society-years only; NA years left out, never filled), and its scores match `cleaned_datasets/cams_index.json` value for value.
+
+The Society Instrument, Dynamics Lab, Compare and Panel, and Narratives load it beside the main panel and combine the two with `JUNO.mergePanels(main, companion)`. The merge never changes the main panel, refuses a name that is in both, and falls back to the main panel alone if the companion file cannot be loaded. Every derived value for these runs comes from the same kernel as the reference series.
+
+Rebuild after adding a run: add it to `RUNS` in `build-panel-claude.mjs`, then `node core/build-panel-claude.mjs`.

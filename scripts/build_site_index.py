@@ -14,7 +14,8 @@ os.chdir(ROOT)
 BASE = 'https://neuralnations.org/'
 
 # Pages deliberately left out of both the sitemap and the index.
-EXCLUDE_PREFIXES = ('test/', 'templates/', 'app/')
+EXCLUDE_PREFIXES = ('test/', 'templates/', 'app/',
+                    'YP_CAMS_corpus/T4_addendum/raw_captures/')  # frozen third-party page captures, not site pages
 EXCLUDE = {
     'auth-callback',                            # OAuth plumbing
     'migration-plan', 'cams-network',           # noindex
@@ -59,8 +60,12 @@ GROUPS = [
         'camnations-family/camnationsm5n_claude_2026-12/egypt_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/afghanistan_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/iran_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/vietnam_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/maori_1800_2020/',
         'camnations-family/camnationsm5n_claude_2026-12/aboriginal_tsi_1800_2020/',
+        'camnations-family/camnationsm5n_claude_2026-12/ukraine_1990Q1_2026Q4/',
+        'camnations-family/camnationsm5n_claude_2026-12/germany_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/austria_1800_2026/',
         'cams/', 'epiphenomenon/data', 'repository-access', 'request-access',
     ]),
     ('Tools & Explorers', 'Tool', 'monthly', '0.7', [

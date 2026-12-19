@@ -59,6 +59,18 @@ TARGETS = [
                                'aggregated/afghanistan_1800_2026_block2_envelope.csv']),
     ('iran_1800_2026', ['cleaned_datasets/Iran_ENV_1800_2026_claude_m5n.csv',
                         'aggregated/iran_1800_2026_block2_envelope.csv']),
+    ('ukraine_1990Q1_2026Q4', ['cleaned_datasets/Ukraine_ENV_1990_2026_Q4annual_claude_m5n.csv',
+                               'aggregated/ukraine_1990Q1_2026Q4_block2_envelope.csv']),
+    # Germany and the GDR side series share one run folder and one README.
+    ('germany_1800_2026', ['cleaned_datasets/Germany_ENV_1800_2026_claude_m5n.csv',
+                           'cleaned_datasets/GDR_ENV_1949_1990_claude_m5n.csv',
+                           'aggregated/germany_1800_2026_block2_envelope.csv',
+                           'aggregated/gdr_1949_1990_block2_envelope.csv']),
+    ('austria_1800_2026', ['cleaned_datasets/Austria_ENV_1800_2026_claude_m5n.csv',
+                           'aggregated/austria_1800_2026_block2_envelope.csv']),
+    # Vietnam 1800-2026 (18 Dec 2026), same design.
+    ('vietnam_1800_2026', ['cleaned_datasets/Vietnam_ENV_1800_2026_claude_m5n.csv',
+                           'aggregated/vietnam_1800_2026_block2_envelope.csv']),
 ]
 
 

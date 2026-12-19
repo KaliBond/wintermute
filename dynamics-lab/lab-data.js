@@ -14,6 +14,8 @@
   "use strict";
 
   const PANEL_URL = "../core/data/cams-panel-48.json";
+  /* Companion panel: the December 2026 Claude m5n runs, same format, merged with JUNO.mergePanels. */
+  const COMPANION_URL = "../core/data/cams-panel-claude-m5n.json";
   const SCORE_KEYS = ["C", "K", "S", "A"];
 
   /* Year-level quantities the lab can plot. Each reads a kernel result. */
@@ -181,7 +183,7 @@
   }
 
   return Object.freeze({
-    PANEL_URL, MEASURES, THRESHOLDS, RULES,
+    PANEL_URL, COMPANION_URL, MEASURES, THRESHOLDS, RULES,
     buildLabData, classifierTrace, regimeChanges, transitionMatrix, nodeChange, whatIf,
   });
 });
