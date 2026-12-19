@@ -829,8 +829,9 @@
    "weight": "Low",
    "result": "Same-window F accuracy: Grok 23/24 (95.8%), Reportmister 24/24 (100%), Manus 18/24 (75%). All pass ≥60%; F/E above-chance retention 94.44%, 100%, 66.67% respectively (Manus fails ≥80%). Earlier F accuracy 4/16, 12/16, 6/16. Reportmister fidelity 87.25 original / 89.19 overall (74 portraits; 57 minor, 1 material flag); Manus 192/204 sampled claims supported, 5 unsupported, 5 contradicted, 2 mixed. Narrative information survives within this packet, but retention and temporal persistence are not robust across runs.",
    "gap": "Descriptive only; causal and predictive validity untested. Grok comparison compromised, isolation not independently observed; repeated societal windows and same scoring lineage. Controls also yield faithful narratives, not proof of actual cultural correspondence. Test independently scored held-out societies, harder alternatives, one-trial isolation, plain-language baseline, matched control contrasts. Private scored responses and society-clustered uncertainty retained.",
-   "evidence": "CAMS-ZG-001 — final adjudication (draft PR #164)",
-   "url": "https://github.com/KaliBond/wintermute/pull/164"
+   "evidence": "CAMS-ZG-001 — final adjudication (merged PR #164)",
+   "url": "https://github.com/KaliBond/wintermute/pull/164",
+   "plain_language": "Imagine eight characters living inside every country, each with a different job: leading, protecting, teaching, looking after resources, making things, working, remembering and trading. We gave three AI execution systems anonymous numbers describing how the eight Paladins changed over time, and asked them to write stories. AI readers then matched those stories to the numbers. They got 23/24, 24/24 and 18/24 right. Much of the information survived being turned into a story. But stories were not better than the simpler numbers at the matching game, and recognising the same society in an earlier period was harder. There is a story hiding in the mathematical representation; we still have to establish how faithfully it describes the real world."
   },
   {
    "id": "P3",
@@ -844,7 +845,7 @@
    "weight": "Low",
    "result": "Formal same-window F−B: Grok +70.83 pp (methodologically compromised), Reportmister +4.17 pp, Manus −8.33 pp. Neither better documented execution meets the draft +15 pp superiority gate. A,C,D,E each reach 100% in both; narrative compression does not add demonstrated recognition power. Earlier-window F−B is −18.75, 0, +12.5 pp respectively and not robust.",
    "gap": "Failed exploratory incremental advantage criterion; do not claim superiority or a predictive benefit. All same-window F scores exceeded 60%, but Manus retains only 66.67% of E above-chance accuracy (target 80%). Ceiling effect, model variation, shared scoring lineage and repeated society clusters require harder held-out tests; retain prior P1 predictive null. Private misses and paired society-clustered intervals retained.",
-   "evidence": "CAMS-ZG-001 — final comparative adjudication (draft PR #164)",
+   "evidence": "CAMS-ZG-001 — final comparative adjudication (merged PR #164)",
    "url": "https://github.com/KaliBond/wintermute/pull/164"
   },
   {
@@ -1810,7 +1811,7 @@
     var rows = claims.filter(function (c) {
       return (!fComp.value || c.component === fComp.value) && (!fStatus.value || c.status === fStatus.value) &&
         (!fWeight.value || c.weight === fWeight.value) &&
-        (!q || [c.id, c.claim, c.test, c.result, c.gap, c.evidence].join(' ').toLowerCase().indexOf(q) >= 0);
+        (!q || [c.id, c.claim, c.test, c.result, c.gap, c.evidence, c.plain_language].join(' ').toLowerCase().indexOf(q) >= 0);
     });
     var box = document.getElementById('claims');
     box.innerHTML = rows.length ? rows.map(function (c) {
@@ -1820,6 +1821,7 @@
         ['Test', esc(c.test) + (c.method ? ' <span style="color:var(--ink3)">(' + esc(c.method) + ')</span>' : '')],
         ['By', esc(c.by) + (c.date ? ' · ' + esc(fmtDate(c.date)) : '')],
         ['Result', esc(c.result)],
+        ['In plain language', esc(c.plain_language)],
         ['Open gap', esc(c.gap), 'gap'],
         ['Evidence', ev]
       ].filter(function (r) { return r[1]; })
