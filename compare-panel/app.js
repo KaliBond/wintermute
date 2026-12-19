@@ -132,6 +132,7 @@
     if (src.kind === "unified") return "JUNO unified panel";
     if (src.kind === "annual-ens") return "annual ENS file";
     if (src.kind === "annual-ensemble") return "five-pass annual ensemble";
+    if (src.kind === "claude-m5n") return "Claude-only five-pass run (companion panel)";
     return src.kind;
   }
 
@@ -571,9 +572,12 @@
     setView(start.view);
   }
 
-  fetch(CP.PANEL_URL, { cache: "default" })
-    .then((r) => { if (!r.ok) throw new Error(`${r.status} ${r.statusText}`); return r.json(); })
-    .then(init)
+  Promise.all([
+    fetch(CP.PANEL_URL, { cache: "default" })
+      .then((r) => { if (!r.ok) throw new Error(`${r.status} ${r.statusText}`); return r.json(); }),
+    fetch(CP.COMPANION_URL, { cache: "default" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  ])
+    .then(([main, companion]) => init(JUNO.mergePanels(main, companion)))
     .catch((err) => {
       console.error("Compare and Panel startup failed", err);
       const s = $("bootStatus");

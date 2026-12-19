@@ -76,7 +76,7 @@ function parseCsvLine(line) {
 }
 
 /* Rows of { society, year, node, values: [C, K, S, A] }; NA or blank become null. */
-function csvRows(text) {
+export function csvRows(text) {
   const lines = text.replace(/^﻿/, "").split(/\r?\n/).filter((l) => l.trim());
   if (!lines.length) return [];
   const head = parseCsvLine(lines[0]).map((s) => s.trim());
@@ -101,7 +101,7 @@ function csvRows(text) {
 }
 
 /* Group rows into complete society-years; as seriesFromRows() in sdrl/bootstrap.js. */
-function seriesFromRows(rows, minScorers, roundMean) {
+export function seriesFromRows(rows, minScorers, roundMean) {
   const grouped = new Map();
   for (const row of rows) {
     if (!grouped.has(row.year)) grouped.set(row.year, new Map());
@@ -133,7 +133,7 @@ function seriesFromRows(rows, minScorers, roundMean) {
 
 const isAnnual = (s) => median(s.years.slice(1).map((y, i) => y - s.years[i])) === 1;
 
-function sha256(file) {
+export function sha256(file) {
   return crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 }
 

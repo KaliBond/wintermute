@@ -13,6 +13,8 @@
   "use strict";
 
   const PANEL_URL = "../core/data/cams-panel-48.json";
+  /* Companion panel: the December 2026 Claude m5n runs, same format, merged with JUNO.mergePanels. */
+  const COMPANION_URL = "../core/data/cams-panel-claude-m5n.json";
 
   /* Same order and colours as the Society Instrument, so a regime looks the same in both tools. */
   const REGIME_ORDER = Object.freeze([
@@ -172,7 +174,7 @@
   }
 
   const api = {
-    PANEL_URL, REGIME_ORDER, REGIME_COLOR, METRICS, METRIC_KEYS, ANALOGUE_KEYS,
+    PANEL_URL, COMPANION_URL, REGIME_ORDER, REGIME_COLOR, METRICS, METRIC_KEYS, ANALOGUE_KEYS,
     buildCompareData, indexOf, nearestYear, regimeChanges, divergence,
     panelAtYear, regimeHistory, analogueScale, analogues,
   };

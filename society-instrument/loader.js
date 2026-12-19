@@ -7,6 +7,8 @@
   "use strict";
 
   const PANEL_URL = "../core/data/cams-panel-48.json";
+  /* Companion panel: the December 2026 Claude m5n runs, same format, merged with JUNO.mergePanels. */
+  const COMPANION_URL = "../core/data/cams-panel-claude-m5n.json";
 
   // Index order keeps the Reference Library's colours (app.js REGIME colours are by index).
   const REGIME_ORDER = [
@@ -21,7 +23,8 @@
   const SOURCE_LABEL = {
     "unified": "JUNO unified panel",
     "annual-ens": "Annual ENS source rows",
-    "annual-ensemble": "Five-pass annual ensemble"
+    "annual-ensemble": "Five-pass annual ensemble",
+    "claude-m5n": "Claude-only five-pass ensemble (camnationsm5n)"
   };
 
   const avg = a => a.reduce((x, y) => x + y, 0) / (a.length || 1);
@@ -118,7 +121,7 @@
   }
 
   if (typeof module === "object" && module.exports) {
-    module.exports = { buildInstrumentData, REGIME_ORDER, PANEL_URL };
+    module.exports = { buildInstrumentData, REGIME_ORDER, PANEL_URL, COMPANION_URL };
     return;
   }
 
@@ -137,7 +140,10 @@
     }
     const response = await fetch(PANEL_URL, { cache: "default" });
     if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
-    const panel = await response.json();
+    const main = await response.json();
+    const companion = await fetch(COMPANION_URL, { cache: "default" })
+      .then(r => (r.ok ? r.json() : null)).catch(() => null);
+    const panel = root.JUNO.mergePanels(main, companion);
     root.CAMS_DATA = buildInstrumentData(panel, root.JUNO);
     await loadScript("app.js");
     await loadScript("repair.js");

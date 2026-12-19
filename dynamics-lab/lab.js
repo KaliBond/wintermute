@@ -370,7 +370,9 @@
   async function start() {
     const response = await fetch(L.PANEL_URL, { cache: "default" });
     if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
-    panel = await response.json();
+    const companion = await fetch(L.COMPANION_URL, { cache: "default" })
+      .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    panel = J.mergePanels(await response.json(), companion);
     data = L.buildLabData(panel, J);
     $("lab").hidden = false;
     init();

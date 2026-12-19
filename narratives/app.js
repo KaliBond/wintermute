@@ -4,6 +4,8 @@
   "use strict";
   const N = window.NARRATIVES, JUNO = window.JUNO;
   const PANEL_URL = "../core/data/cams-panel-48.json";
+  /* Companion panel: the December 2026 Claude m5n runs, same format, merged with JUNO.mergePanels. */
+  const COMPANION_URL = "../core/data/cams-panel-claude-m5n.json";
   const $ = (id) => document.getElementById(id);
   const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const { NODES, SLOW, ROLE, EDGES, LOOPS, PLOTNAME, REGIME_COLOUR, ARMNOTE, f, ratio, sn, label, tallyText } = N;
@@ -224,6 +226,7 @@
   if (!N || !JUNO) { boot("The shared core did not load, so Narratives cannot start.", true); return; }
   fetch(PANEL_URL)
     .then((r) => { if (!r.ok) throw new Error(r.status + " " + r.statusText); return r.json(); })
-    .then((p) => { panel = p; start(); })
+    .then((p) => fetch(COMPANION_URL).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+      .then((c) => { panel = JUNO.mergePanels(p, c); start(); }))
     .catch((e) => boot(`Could not load the shared panel (${e.message}). Narratives needs ${PANEL_URL}.`, true));
 })();

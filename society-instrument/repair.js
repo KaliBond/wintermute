@@ -69,6 +69,7 @@
     const src = s.source || {};
     if (src.kind === "annual-ensemble") return `${s.years.length} annual rows · five-pass ensemble`;
     if (src.kind === "annual-ens") return `${s.years.length} annual source rows · repeated states retained`;
+    if (src.kind === "claude-m5n") return `${s.years.length} rows · Claude-only five-pass run`;
     return `${s.years.length} sampled observations · unified panel`;
   }
 
@@ -79,6 +80,9 @@
     }
     if (src.kind === "annual-ens") {
       return `${src.label}, ${s.years[0]}–${s.years[s.years.length - 1]}. ${repeated} adjacent rows repeat the previous scored state. They are explicit repository rows, not dashboard interpolation, and should not be read as independent annual rescoring.`;
+    }
+    if (src.kind === "claude-m5n") {
+      return `${src.label}, ${s.years[0]}–${s.years[s.years.length - 1]}, from the companion panel (${src.files}). Five independent Claude passes, rubric v1.2-OPT, no human scorer. An alternative scoring beside the reference series, not a replacement for it. NA years are left out, never filled.`;
     }
     return `${src.label || "JUNO unified panel"}, ${s.years.length} scored observations. ${src.reason || "Source sampling retained"}. Missing years remain absent.`;
   }
@@ -274,7 +278,7 @@
     const detail = document.getElementById("sourceDetail");
     if (detail) {
       const usa = D.societies.USA && D.societies.USA.source;
-      detail.textContent = `Rows come from the shared panel: ${counts["unified"] || 0} societies from the JUNO unified panel, ${counts["annual-ens"] || 0} from annual ENS files and ${counts["annual-ensemble"] || 0} from a five-pass annual ensemble (USA: ${usa ? usa.rule : "unified panel"}). Annual ENS rows are explicit repository states; repeated adjacent states are retained and disclosed, not treated as proof of independent annual rescoring. The JUNO regime is the verdict; the basin is a secondary dashboard heuristic. The eta floor is a library diagnostic outside JUNO v1.2-Final. The Observed Adaptive Corridor is the panel's within-bin p16, p50 and p84 values, not a fitted law.`;
+      detail.textContent = `Rows come from the shared panel: ${counts["unified"] || 0} societies from the JUNO unified panel, ${counts["annual-ens"] || 0} from annual ENS files and ${counts["annual-ensemble"] || 0} from a five-pass annual ensemble (USA: ${usa ? usa.rule : "unified panel"})${counts["claude-m5n"] ? `, plus ${counts["claude-m5n"]} Claude-only m5n runs from the companion panel` : ""}. Annual ENS rows are explicit repository states; repeated adjacent states are retained and disclosed, not treated as proof of independent annual rescoring. The JUNO regime is the verdict; the basin is a secondary dashboard heuristic. The eta floor is a library diagnostic outside JUNO v1.2-Final. The Observed Adaptive Corridor is the panel's within-bin p16, p50 and p84 values, not a fitted law.`;
     }
     const note = document.getElementById("dataNote");
     if (note) note.textContent = "The year control steps through scored observations. Direct year entry snaps to the nearest available row and reports that row everywhere. Laboratory presets retain their source year until reset.";
