@@ -79,15 +79,6 @@ SOURCES = [
     # Batch 4 (16-17 Dec 2026): USA, same Claude-only continuous design as Denmark and Estonia.
     # 1861-1865 are scored on the Union (the rubric's contested-polity rule); see the README.
     ("USA (Claude m5n 1800-2026)", "cleaned_datasets/USA_ENS_1800_2026_claude_m5n.csv"),
-    # Batch 5 (17 Dec 2026): Ukraine, scored quarterly 1990Q1-2026Q4 (Claude-only m5n). The index is
-    # keyed by year, so this entry holds the Q4 rows only (31 December, as in the annual runs).
-    # The full quarterly blocks: camnations-family/camnationsm5n_claude_2026-12/ukraine_1990Q1_2026Q4/
-    ("Ukraine (Claude m5n 1990-2026, Q4)", "cleaned_datasets/Ukraine_ENS_1990_2026_Q4annual_claude_m5n.csv"),
-    # Batch 6 (17 Dec 2026): Germany 1800-2026, Claude-only continuous design as USA. 1949-1989 is the
-    # Federal Republic; the GDR 1949-1990 was scored as its own five-pass series. See the run README:
-    # camnations-family/camnationsm5n_claude_2026-12/germany_1800_2026/
-    ("Germany (Claude m5n 1800-2026)", "cleaned_datasets/Germany_ENS_1800_2026_claude_m5n.csv"),
-    ("GDR (Claude m5n 1949-1990)", "cleaned_datasets/GDR_ENS_1949_1990_claude_m5n.csv"),
     # Italy, China, Russia (17 Dec 2026): Claude-only m5n runs, five passes each. Run folders and
     # READMEs: camnations-family/camnationsm5n_claude_2026-12/{italy_1861_2026,china_1800_2026,russia_1800_2026}/
     ("Italy (Claude m5n 1861-2026)", "cleaned_datasets/Italy_ENS_1861_2026_claude_m5n.csv"),
@@ -106,6 +97,21 @@ SOURCES = [
      {"skip_na_years": True}),
     ("Aboriginal and Torres Strait Islander (Claude m5n 1800-2020, 5-yearly)",
      "cleaned_datasets/AboriginalTSI_ENS_1800_2020_5yr_claude_m5n.csv"),
+    # Batch 5 (17 Dec 2026): Ukraine, scored quarterly 1990Q1-2026Q4 (Claude-only m5n). The index is
+    # keyed by year, so this entry holds the Q4 rows only (31 December, as in the annual runs).
+    # The full quarterly blocks: camnations-family/camnationsm5n_claude_2026-12/ukraine_1990Q1_2026Q4/
+    ("Ukraine (Claude m5n 1990-2026, Q4)", "cleaned_datasets/Ukraine_ENS_1990_2026_Q4annual_claude_m5n.csv"),
+    # Batch 6 (17 Dec 2026): Germany 1800-2026, Claude-only continuous design as USA. 1949-1989 is the
+    # Federal Republic; the GDR 1949-1990 was scored as its own five-pass series. See the run README:
+    # camnations-family/camnationsm5n_claude_2026-12/germany_1800_2026/
+    ("Germany (Claude m5n 1800-2026)", "cleaned_datasets/Germany_ENS_1800_2026_claude_m5n.csv"),
+    ("GDR (Claude m5n 1949-1990)", "cleaned_datasets/GDR_ENS_1949_1990_claude_m5n.csv"),
+    # Batch 7 (18 Dec 2026): Austria 1800-2026, Claude-only continuous design as Germany. 1800-1917 is the
+    # whole Habsburg monarchy; 1938-1944 is Austria as annexed territory. See the run README:
+    # camnations-family/camnationsm5n_claude_2026-12/austria_1800_2026/
+    ("Austria (Claude m5n 1800-2026)", "cleaned_datasets/Austria_ENS_1800_2026_claude_m5n.csv"),
+    # Vietnam 1800-2026 (18 Dec 2026), same design.
+    ("Vietnam (Claude m5n 1800-2026)", "cleaned_datasets/Vietnam_ENS_1800_2026_claude_m5n.csv"),
 ]
 
 

@@ -1,0 +1,17 @@
+You are one isolated CAMS scoring pass. Your pass id is {ID}.
+
+Read these two files first and follow them exactly:
+- /mnt/project-files/scoring/vietnam_1800_2026/prompts/scorer_prompt_1800_2026.txt (the scoring instrument, CAMS RAW SCORER: COUNTRIES v1.2-OPT)
+- /mnt/project-files/scoring/vietnam_1800_2026/prompts/wrapper_note.txt (how the society is defined over time)
+
+Score Vietnam for every year 1800 to 2026, all eight nodes, in year order, in this one continuous context. Write the CSV in nine part files in /mnt/project-files/scoring/vietnam_1800_2026/raw/{ID}/ named part_1800_1824.csv, part_1825_1849.csv, part_1850_1874.csv, part_1875_1899.csv, part_1900_1924.csv, part_1925_1949.csv, part_1950_1974.csv, part_1975_1999.csv, part_2000_2026.csv. Each part file begins with the header line exactly as the instrument's OUTPUT FORMAT says, then its rows. Write each part as you finish it, carrying your judgement straight on from the previous year (the year before a part's first year is its baseline, as the TIME CONVENTION says).
+
+Then write one more small file, raw/{ID}/actors_split_years.txt, which is not part of the CSV: for each of the years 1800, 1885, 1942, 1945, 1950, 1965, 1972 and 1975, one line per node saying which actor you scored (for example "1950 Shield: Viet Minh / People's Army" or "1965 Helm: Republic of Vietnam government in Saigon" or "1942 Shield: Japanese forces with French colonial troops"), and nothing else.
+
+Rules for this pass:
+- Do not open, list or read anything else under /mnt/project-files/ (no other scoring runs, notes or memory). Work only from the two files above, your own knowledge and web search.
+- Use web search as the instrument's DATA USE section says, above all for 2015-2026 and for transitions and wars (1800-1802, 1858-1867, 1883-1887, 1930-1931, 1940-1956, 1963-1968, 1972-1979, 1986-1989). For 2026 use evidence up to 18 December 2026 only.
+- Do not install any software. Do not call any tool whose name starts with mcp__hearthbot__. Do not write anywhere except your own raw/{ID}/ folder.
+- Before finishing, check each part file: header once, rows sorted by year then node order Helm, Shield, Lore, Stewards, Craft, Hands, Archive, Flow; every row has 7 fields; scores are integers 1-10 or NA; years cover the part's range with 8 rows each.
+
+When done, reply with one line only: the pass id, the number of data rows written in total (expected 1816), and the number of NA cells. Do not summarise your scores.

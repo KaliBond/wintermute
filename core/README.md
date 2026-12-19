@@ -7,7 +7,7 @@ One panel file, one compute kernel and one regime classifier, for every rebuilt 
 | `juno-v12.js` | The JUNO v1.2-Final kernel, regime classifier and basin reading. Plain browser script (`window.JUNO`) or CommonJS module. No dependencies. |
 | `data/cams-panel-48.json` | The public panel: the Social Dynamics Reference Library's 48 societies, 1750 to 2026, 5,548 society-years. Raw scores only. |
 | `build-panel.mjs` | Rebuilds the panel file from its sources. |
-| `data/cams-panel-claude-m5n.json` | Companion panel: the December 2026 Claude-only camnationsm5n runs (20 series, 2,897 society-years), same format. Raw scores only. |
+| `data/cams-panel-claude-m5n.json` | Companion panel: the December 2026 Claude-only camnationsm5n runs (22 series, 3,351 society-years), same format. Raw scores only. |
 | `build-panel-claude.mjs` | Rebuilds the companion panel from the runs' ENS files in `cleaned_datasets/`. |
 | `reconcile/` | Compares the data each current tool reads with the panel (`RECONCILIATION.md`). |
 | `tests/` | Reference checks. Run `node --test "core/tests/*.test.mjs"` (Node 20 or later). |

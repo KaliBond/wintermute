@@ -63,6 +63,7 @@ methodology decision — not made by this import.
 | Egypt | 1800–2026 |
 | Afghanistan | 1800–2026 |
 | Iran | 1800–2026 (second run, beside 1880–2026) |
+| Vietnam | 1800–2026 |
 | Māori of Aotearoa New Zealand | 1800–2020, five-yearly |
 | Aboriginal and Torres Strait Islander peoples of Australia | 1800–2020, five-yearly |
 
