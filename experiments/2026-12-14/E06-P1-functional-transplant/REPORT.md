@@ -37,7 +37,7 @@ Two readings fit, and this pilot cannot separate them:
 2. Some CAMS role assignments in the BIO-005 key are contestable at item level, and the models' shared reading is a fair alternative.
 
 ## Caveats
-- Models behind each reply are not fully confirmed (Kari's note: "gemini 2 and grok"; the late reply is marked Gemini). If two sessions in an arm were the same model, the majority is less independent than designed. The robustness check above suggests this does not change the score.
+- Models behind each reply are not fully confirmed. Kari named "gemini 2 and grok" for set 1 and "grok and gpt" for set 2; the late set 2 reply is marked Gemini. If two sessions in an arm were the same model, the majority is less independent than designed. The robustness check above suggests this does not change the score.
 - Packet B texts were rewritten by the compiler (Claude) before the run. A rewriter's choices can tilt matches either way.
 - 18 trials is a small pilot: a true rate of 70% would be missed about half the time at this size.
 - Only items available in the BIO-005 key could be used; four function–direction cells were dropped (see FEASIBILITY.md).
