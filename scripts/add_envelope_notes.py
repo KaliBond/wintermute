@@ -61,6 +61,8 @@ TARGETS = [
                         'aggregated/iran_1800_2026_block2_envelope.csv']),
     ('ukraine_1990Q1_2026Q4', ['cleaned_datasets/Ukraine_ENV_1990_2026_Q4annual_claude_m5n.csv',
                                'aggregated/ukraine_1990Q1_2026Q4_block2_envelope.csv']),
+    ('israel_2010Q1_2026Q4', ['cleaned_datasets/Israel_ENV_2010_2026_Q4annual_claude_m5n.csv',
+                              'aggregated/israel_2010Q1_2026Q4_block2_envelope.csv']),
     # Germany and the GDR side series share one run folder and one README.
     ('germany_1800_2026', ['cleaned_datasets/Germany_ENV_1800_2026_claude_m5n.csv',
                            'cleaned_datasets/GDR_ENV_1949_1990_claude_m5n.csv',
