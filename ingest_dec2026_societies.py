@@ -112,6 +112,9 @@ SOURCES = [
     ("Austria (Claude m5n 1800-2026)", "cleaned_datasets/Austria_ENS_1800_2026_claude_m5n.csv"),
     # Vietnam 1800-2026 (18 Dec 2026), same design.
     ("Vietnam (Claude m5n 1800-2026)", "cleaned_datasets/Vietnam_ENS_1800_2026_claude_m5n.csv"),
+    # Iran quarterly 2010Q1-2026Q4 (20 Dec 2026), the Ukraine quarterly design; Q4 rows only.
+    # The full quarterly blocks: camnations-family/camnationsm5n_claude_2026-12/iran_2010Q1_2026Q4/
+    ("Iran (Claude m5n 2010-2026, Q4)", "cleaned_datasets/Iran_ENS_2010_2026_Q4annual_claude_m5n.csv"),
 ]
 
 

@@ -71,6 +71,9 @@ TARGETS = [
     # Vietnam 1800-2026 (18 Dec 2026), same design.
     ('vietnam_1800_2026', ['cleaned_datasets/Vietnam_ENV_1800_2026_claude_m5n.csv',
                            'aggregated/vietnam_1800_2026_block2_envelope.csv']),
+    # Iran quarterly 2010Q1-2026Q4 (20 Dec 2026), the Ukraine quarterly design.
+    ('iran_2010Q1_2026Q4', ['cleaned_datasets/Iran_ENV_2010_2026_Q4annual_claude_m5n.csv',
+                            'aggregated/iran_2010Q1_2026Q4_block2_envelope.csv']),
 ]
 
 
