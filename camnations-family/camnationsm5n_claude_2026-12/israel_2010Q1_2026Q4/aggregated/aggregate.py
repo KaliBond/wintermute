@@ -1,10 +1,10 @@
 # camnationsm5n aggregation steps A-F (adapted from the Iceland/Denmark aggregate.py) for a quarterly run.
-# Five scorers, each covering 2010Q1-2026Q4 in three batches that overlap by one quarter.
+# Five scorers, each covering 2010Q1-2026Q4 in one single pass (no batches, so no overlap quarters).
 import csv, math, statistics, os, sys
 from decimal import Decimal, ROUND_HALF_UP
 base=sys.argv[1] if len(sys.argv)>1 else '.'
-SC=['y_b3','y_e6','y_k9','y_q2','y_t5']
-BATCHES=['2010Q1_2015Q4','2015Q4_2021Q4','2021Q4_2026Q4']
+SC=['y_c1','y_f4','y_m7','y_r8','y_w2']
+BATCHES=['2010Q1_2026Q4']
 NODES=['Helm','Shield','Lore','Stewards','Craft','Hands','Archive','Flow']
 DIMS=['Coherence','Capacity','Stress','Abstraction']
 def r(x,n): return float(Decimal(repr(x)).quantize(Decimal(1).scaleb(-n),rounding=ROUND_HALF_UP))
@@ -58,8 +58,8 @@ for a,b in zip(b1,b2):
     q,n=a[0],a[1]; bs,bn=bond[(q,n)]
     out1.append(','.join(['Israel',q,n]+[f(x) for x in a[2:]]+[f(bs)]))
     out2.append(','.join(['Israel',q,n]+[f(x) for x in b[2:]]+[str(bn)]))
-diffs=[x[4] for x in seam]
-seamline=f"SEAM: n_overlap_cells={len(diffs)}, mean_abs_diff={statistics.mean(diffs):.2f}, max_abs_diff={max(diffs)}"
+assert not seam
+seamline="SEAM: n/a (single pass per scorer, no batch overlaps)"
 o=f'{base}/aggregated'
 open(f'{o}/israel_2010Q1_2026Q4_block1_ensemble.csv','w').write('\n'.join(out1)+'\n')
 open(f'{o}/israel_2010Q1_2026Q4_block2_envelope.csv','w').write('\n'.join(out2)+'\n')
@@ -75,13 +75,7 @@ def readme_notes(path, width=13):
     for ln in ['#']+lines: w.writerow([ln]+['']*(width-1))
     return buf.getvalue()
 open(f'{o}/israel_2010Q1_2026Q4_block2_envelope.csv','a').write(readme_notes(f'{base}/README.md'))
-with open(f'{o}/israel_2010Q1_2026Q4_seam.txt','w') as fh:
-    fh.write(seamline+'\n\nOverlap quarters (scored at the end of one batch and again at the start of the next, same scorer): 2015Q4, 2021Q4\n')
-    for oq in ['2015Q4','2021Q4']:
-        dd=[x for x in seam if x[1]==oq]
-        fh.write(f'  {oq}: cells={len(dd)} mean_abs_diff={statistics.mean(x[4] for x in dd):.2f} max={max(x[4] for x in dd)} cells_differing={sum(1 for x in dd if x[4]>0)}\n')
-        for s in SC:
-            ds=[x[4] for x in dd if x[0]==s]; fh.write(f'      {s}: mean_abs_diff={statistics.mean(ds):.2f}\n')
+open(f'{o}/israel_2010Q1_2026Q4_seam.txt','w').write(seamline+'\nEach scorer scored all 68 quarters in one pass. The batched run this replaced had joins at 2015Q4 and 2021Q4; see seam_check.py output for the steps there.\n')
 v=[x for x in csv.DictReader(open(f'{o}/israel_2010Q1_2026Q4_block2_envelope.csv')) if not x['Society'].startswith('#')]
 assert len(v)==68*8
 assert len(set(x['V_range'] for x in v))>1
