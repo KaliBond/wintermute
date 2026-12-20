@@ -95,6 +95,8 @@ GROUPS = [
         'p4-retrospective-validation',
         'cams-informational-perspective',
         'cams-general-theory',
+        'cams-zg-001', 'cams7', 'cams6', 'bio-005-h1-report', 'cams-ipe-001',
+        'cams-fc-001', 'tao-of-terra',
     ]),
     ('Country & Case Studies', 'Study', 'monthly', '0.6', [
         ('nations', 'Guide'), 'the-empty-pulpit', ('the-empty-pulpit-map', 'Map'), 'usa-empty-pulpit-perspectives',

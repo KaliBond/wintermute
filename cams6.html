@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAMS6: Does Flow give a year’s warning? | Neural Nations</title>
+<meta name="description" content="Across 516 one-year forecasts for six societies, adding Flow did not improve the forecast. Flow tracked change in the same year, not the next.">
+<meta name="author" content="Kari McKern">
+<link rel="canonical" href="https://neuralnations.org/cams6">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#ffffff; --ink:#1a242b; --muted:#5a6870; --line:#dfe5e8; --accent:#2a6875; --accent2:#b8701f; --soft:#eef4f5; --warm:#fbf6ee; --pass:#2f7a4b; --passbg:#e3f2e8; --fail:#b3392e; --failbg:#f8e1de; --weak:#8b5a00; --weakbg:#f6e7c8; --na:#5a6870; --nabg:#eceff1;}
+body{background:var(--bg)}
+.essay-wrap{padding:0 16px}
+.essay{max-width:720px;margin:0 auto;padding-block:52px 80px;font-family:'Newsreader',Georgia,'Times New Roman',serif;font-size:19px;line-height:1.7;color:var(--ink)}
+.sans,.essay table,.chart-box,.contents,.tiles,.files{font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif}
+.essay .kicker{font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0}
+.essay h1{font-family:'Newsreader',Georgia,serif;font-size:clamp(34px,6vw,52px);line-height:1.08;font-weight:700;margin:12px 0 14px;text-wrap:balance;color:var(--ink);text-align:left}
+.essay .standfirst{font-size:21px;line-height:1.5;margin:0 0 16px}
+.essay .byline{font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:14px;color:var(--muted);margin:0 0 6px}
+.essay .status{display:inline-block;font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:12px;font-weight:600;color:var(--accent2);border:1px solid currentColor;border-radius:999px;padding:2px 10px;margin:4px 0 26px}
+.contents{background:var(--soft);border-radius:10px;padding:18px 20px;margin:0 0 20px}
+.contents ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.contents a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15.5px}
+.contents a:hover{text-decoration:underline}
+.files{background:var(--soft);border-radius:10px;padding:14px 16px 12px;margin:0 0 22px}
+.files .fl{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.files .file-links{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.files .file-links a{display:inline-block;padding:6px 12px;border:1px solid #9cc3cb;border-radius:6px;background:#fff;color:var(--accent);text-decoration:none;font-weight:600;font-size:14px}
+.files .file-links a:hover{background:#d6e8ec}
+.files .file-note{font-size:14px;line-height:1.5;color:var(--muted);margin:10px 0 0}
+.essay h2{font-family:'Newsreader',Georgia,serif;font-size:clamp(26px,4vw,34px);line-height:1.2;font-weight:700;margin:48px 0 14px;text-wrap:balance;text-align:left;color:var(--ink)}
+.essay h3{font-family:'Newsreader',Georgia,serif;font-size:25px;line-height:1.25;font-weight:600;margin:48px 0 14px;text-wrap:balance}
+.essay p{margin:0 0 18px}
+.essay ul{margin:0 0 18px;padding-left:24px}
+.essay li{margin:0 0 8px}
+.essay a{color:var(--accent)}
+.essay code{font-family:ui-monospace,Consolas,monospace;font-size:.78em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.essay .formula{text-align:center;font-size:20px;font-style:italic;margin:20px 0;padding:12px;background:var(--soft);border-radius:8px;overflow-x:auto}
+.essay hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.tbl-wrap{overflow-x:auto;margin:20px 0 26px;-webkit-overflow-scrolling:touch}
+.essay table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
+.essay th{text-align:left;padding:9px 10px;background:var(--soft);border-bottom:2px solid var(--line);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.essay td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.essay .note{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:13.5px;line-height:1.55;color:var(--muted)}
+@media (max-width:560px){.essay{font-size:17.5px;padding-block:32px 60px}.essay h2{font-size:24px}.essay .standfirst{font-size:19px}}
+</style>
+</head>
+<body>
+<nav class="navbar" id="site-nav"></nav>
+<div class="essay-wrap"><main class="essay">
+<p class="kicker">Neural Nations · retrospective study</p>
+<h1>CAMS6: Does Flow give a year’s warning?</h1>
+<p class="standfirst">Flow tracked same-year change but gave no reliable one-year warning</p>
+<p class="byline">Neural Nations Research Programme · 17 December 2026</p>
+<span class="status">Retrospective study · Protocol 1.0</span>
+
+<div class="files" id="files">
+<p class="fl">Files</p>
+<p class="file-links"><a href="research/CAMS6/README.md">Canonical Markdown</a><a href="research/CAMS6/METHODS.md">Methods and evidence</a><a href="https://github.com/KaliBond/wintermute/tree/main/research/CAMS6">All files</a></p>
+<p class="file-note">This page presents the document as written. The Markdown file is the canonical source.</p>
+</div>
+
+<nav class="contents" aria-label="Contents">
+<ol>
+<li><a href="#sec-two-experiments-in-plain-language"><span class="ct">Two experiments in plain language</span></a></li>
+<li><a href="#sec-the-primary-test"><span class="ct">The primary test</span></a></li>
+<li><a href="#sec-what-moved-together"><span class="ct">What moved together?</span></a></li>
+<li><a href="#sec-checks-on-the-result"><span class="ct">Checks on the result</span></a></li>
+<li><a href="#sec-sweden-warrants-a-separate-test"><span class="ct">Sweden warrants a separate test</span></a></li>
+<li><a href="#sec-reproduce-the-analysis"><span class="ct">Reproduce the analysis</span></a></li>
+</ol>
+</nav>
+
+<p><strong>Adding Flow increased average forecast error by 0.52%.</strong> Across 516 one-year forecasts, only Sweden improved. Changes in Flow tracked changes elsewhere in society most closely within the same calendar year in all six countries. The study found no reliable general warning a year ahead.</p>
+<h2 id="sec-two-experiments-in-plain-language">Two experiments in plain language</h2>
+<p>Imagine a town where the roads flood. Deliveries stop, some children miss school and the library stays open. Years later, another flood hits. Does the town keep the same things running? And could watching the delivery trucks have told us a year earlier that trouble was coming?</p>
+<p>These are different questions. <a href="https://github.com/KaliBond/wintermute/pull/155">CAMS7</a> asked the first across seven societies. With the names hidden, the matching procedure correctly paired only Sweden and China with their later histories. Yet every society’s own later record was its second or third closest match. Taken together, the historical pairings scored as well as or better than nearly all alternatives. Only 41 of 5,040 assignments equalled or exceeded their score. That suggests some continuity in how these societies distributed losses. It is a poor basis for guessing a country’s name.</p>
+<p>CAMS6 asked the second question. We call the movement and exchange of goods and resources <strong>Flow</strong>. A thermometer can tell you that you have a fever today. It takes a different kind of evidence to show that yesterday’s reading could have warned you. In these annual records, Flow behaved more like that thermometer.</p>
+<h2 id="sec-the-primary-test">The primary test</h2>
+<p>CAMS7 found that Flow lost more than the system average in 58 of 70 selected declines. We therefore asked whether a change in Flow improved the forecast of the following year’s change in six other functions. We included good years, bad years and years with little change.</p>
+<p>Our outcome, <strong>G</strong>, is the mean value of Helm, Shield, Stewards, Craft, Hands and Archive. We excluded both Flow and Lore (interpretation) so neither could enter the outcome mechanically. The comparison model used G’s recent history and the latest change in Lore. The full model added the latest change in Flow. We measured the percentage reduction in root mean squared error (RMSE) separately for each society, then averaged the six percentages equally.</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Fixed requirement</th>
+<th style="text-align: right;">Observed result</th>
+<th style="text-align: center;">Met?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>At least 5% mean reduction in RMSE</td>
+<td style="text-align: right;">−0.52%</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td>Improvement in at least four societies</td>
+<td style="text-align: right;">1 of 6</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td>Lower endpoint of the 95% interval above zero</td>
+<td style="text-align: right;">−2.42% to +1.34%</td>
+<td style="text-align: center;">No</td>
+</tr>
+</tbody>
+</table></div>
+<p>All three conditions were required. The interval includes zero. These results do not establish that adding Flow generally makes forecasts worse, either.</p>
+<h2 id="sec-what-moved-together">What moved together?</h2>
+<p>The first three numerical columns are correlations of annual changes. “Flow first” compares Flow this year with G next year. “G first” reverses that order. The final column is the gain from adding Flow after accounting for Lore and G’s history. A negative gain means a larger forecast error.</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Society</th>
+<th style="text-align: right;">Same year</th>
+<th style="text-align: right;">Flow first</th>
+<th style="text-align: right;">G first</th>
+<th style="text-align: right;">Forecast gain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>USA</td>
+<td style="text-align: right;">0.706</td>
+<td style="text-align: right;">−0.116</td>
+<td style="text-align: right;">−0.065</td>
+<td style="text-align: right;">−0.26%</td>
+</tr>
+<tr>
+<td>Sweden</td>
+<td style="text-align: right;">0.559</td>
+<td style="text-align: right;">0.339</td>
+<td style="text-align: right;">−0.171</td>
+<td style="text-align: right;">+5.78%</td>
+</tr>
+<tr>
+<td>China</td>
+<td style="text-align: right;">0.845</td>
+<td style="text-align: right;">0.152</td>
+<td style="text-align: right;">0.185</td>
+<td style="text-align: right;">−1.16%</td>
+</tr>
+<tr>
+<td>Thailand</td>
+<td style="text-align: right;">0.725</td>
+<td style="text-align: right;">0.086</td>
+<td style="text-align: right;">0.127</td>
+<td style="text-align: right;">−2.18%</td>
+</tr>
+<tr>
+<td>Russia</td>
+<td style="text-align: right;">0.770</td>
+<td style="text-align: right;">0.009</td>
+<td style="text-align: right;">−0.005</td>
+<td style="text-align: right;">−2.47%</td>
+</tr>
+<tr>
+<td>Iraq</td>
+<td style="text-align: right;">0.742</td>
+<td style="text-align: right;">−0.043</td>
+<td style="text-align: right;">−0.073</td>
+<td style="text-align: right;">−2.85%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Russia illustrates the distinction particularly clearly. Its same-year correlation was 0.770. The correlation between Flow this year and G the following year was 0.009. In China and Thailand the reverse ordering gave a slightly higher correlation than putting Flow first. Annual observations cannot resolve which function moved first over weeks or months.</p>
+<p>A simple forecast of <strong>no change</strong> beat the full model in five societies. Thailand was the exception, and there the model using only G’s history did better still. Across the six societies, the full model’s average RMSE was 4.71% higher than the no-change benchmark, using the same country-by-country percentage calculation.</p>
+<h2 id="sec-checks-on-the-result">Checks on the result</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Comparison</th>
+<th style="text-align: right;">Mean Flow gain</th>
+<th style="text-align: right;">95% interval</th>
+<th style="text-align: right;">Societies improving</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1940–1982</td>
+<td style="text-align: right;">−1.97%</td>
+<td style="text-align: right;">−4.30% to +0.73%</td>
+<td style="text-align: right;">1/6</td>
+</tr>
+<tr>
+<td>1983–2025</td>
+<td style="text-align: right;">+1.24%</td>
+<td style="text-align: right;">−0.95% to +2.55%</td>
+<td style="text-align: right;">2/6</td>
+</tr>
+<tr>
+<td>Earlier Swedish scoring substituted</td>
+<td style="text-align: right;">−0.86%</td>
+<td style="text-align: right;">−2.59% to +0.77%</td>
+<td style="text-align: right;">1/6</td>
+</tr>
+<tr>
+<td>Retain only clearly separated candidate scores</td>
+<td style="text-align: right;">−0.09%</td>
+<td style="text-align: right;">−2.04% to +1.78%</td>
+<td style="text-align: right;">3/6</td>
+</tr>
+<tr>
+<td>Remove stress from all three series</td>
+<td style="text-align: right;">−1.63%</td>
+<td style="text-align: right;">−3.58% to −0.08%</td>
+<td style="text-align: right;">1/6</td>
+</tr>
+<tr>
+<td>1840–1889, China, Russia and USA</td>
+<td style="text-align: right;">−2.17%</td>
+<td style="text-align: right;">−5.32% to +1.94%</td>
+<td style="text-align: right;">1/3</td>
+</tr>
+</tbody>
+</table></div>
+<p>The mean gain remained negative in all six leave-one-society-out checks. Intervals using four- and twelve-year calendar blocks still included zero. Adding Lore after Flow gave a mean gain of −1.59%. These checks share data and cannot change the primary decision. See <a href="research/CAMS6/results/tests.csv">all 30 comparisons</a>.</p>
+<h2 id="sec-sweden-warrants-a-separate-test">Sweden warrants a separate test</h2>
+<p>Sweden’s full-period gain of 5.78% was relative to a weak comparison model. Adding Flow brought RMSE down from 0.751 to 0.708. Predicting no change achieved 0.700. Lower is better.</p>
+<p>After the reveal we examined Sweden separately. These intervals are exploratory and unadjusted for choosing a country after seeing the results.</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Years</th>
+<th>Scoring</th>
+<th style="text-align: right;">Flow gain</th>
+<th style="text-align: right;">95% interval</th>
+<th style="text-align: right;">Full model gain over no change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1940–2025</td>
+<td>v2, primary</td>
+<td style="text-align: right;">+5.78%</td>
+<td style="text-align: right;">−4.24% to +15.60%</td>
+<td style="text-align: right;">−1.09%</td>
+</tr>
+<tr>
+<td>1940–1982</td>
+<td>v2</td>
+<td style="text-align: right;">+1.58%</td>
+<td style="text-align: right;">−13.58% to +17.89%</td>
+<td style="text-align: right;">−15.03%</td>
+</tr>
+<tr>
+<td>1983–2025</td>
+<td>v2</td>
+<td style="text-align: right;">+12.14%</td>
+<td style="text-align: right;">+5.36% to +17.48%</td>
+<td style="text-align: right;">+14.81%</td>
+</tr>
+<tr>
+<td>1940–2025</td>
+<td>v1</td>
+<td style="text-align: right;">+3.75%</td>
+<td style="text-align: right;">−5.02% to +12.32%</td>
+<td style="text-align: right;">−2.49%</td>
+</tr>
+<tr>
+<td>1940–1982</td>
+<td>v1</td>
+<td style="text-align: right;">+1.58%</td>
+<td style="text-align: right;">−13.58% to +17.89%</td>
+<td style="text-align: right;">−15.03%</td>
+</tr>
+<tr>
+<td>1983–2025</td>
+<td>v1</td>
+<td style="text-align: right;">+5.97%</td>
+<td style="text-align: right;">−0.45% to +13.15%</td>
+<td style="text-align: right;">+7.46%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The later Swedish gain roughly halved under the earlier scoring and its interval included zero. The two runs cover the same history. Individual years also mattered. Holding forecasts fixed and omitting 1946 from evaluation reduced the full-period v2 gain to 1.69%. Omitting 1948 instead raised it to 11.90%.</p>
+<p>A useful follow-up would specify Sweden and the forecast horizon in advance, then use independently dated trade, freight and institutional records. The historical scores were assembled retrospectively. Shared source material and scoring habits could contribute to the same-year association. This study establishes neither a causal order nor real-time predictive ability.</p>
+<h2 id="sec-reproduce-the-analysis">Reproduce the analysis</h2>
+<p>Run <code>python -B verify.py</code> from this directory with Python 3.10+ and NumPy 1.24+. The verifier runs the original scripts in a temporary directory and checks the saved forecasts, comparisons, timing correlations and Swedish analyses. See <a href="research/CAMS6/METHODS.md">Methods and evidence</a> for inputs, calculations, provenance and limitations.</p>
+</main></div>
+<footer class="footer"><nav style="margin-bottom:10px;display:flex;gap:20px;justify-content:center;flex-wrap:wrap;"><a href="index.html" style="color:#1f77b4;text-decoration:none;font-size:0.9em;font-weight:600;">Home</a><a href="explore.html" style="color:#1f77b4;text-decoration:none;font-size:0.9em;font-weight:600;">Explore</a><a href="results.html" style="color:#1f77b4;text-decoration:none;font-size:0.9em;font-weight:600;">Results</a></nav><p>&copy; 2026 Kari McKern — Neural Nations CAMS Research. Built as open science — contributions &amp; forks welcome at <a href="https://github.com/KaliBond/wintermute" target="_blank">KaliBond/wintermute</a>.</p></footer><script src="site-chrome.js"></script><script src="nav.js"></script>
+</body>
+</html>
