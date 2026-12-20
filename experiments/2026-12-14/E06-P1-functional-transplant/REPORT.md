@@ -19,7 +19,7 @@ Paired arm B vs arm A: 1 trial right only in B, 3 right only in A (McNemar exact
 By direction (arm B): cell→colony 3/6, colony→institution 3/6, institution→cell 4/6.
 By function (arm B): Flow 3/3, Helm 2/3, Stewards 2/3, Craft 1/2, Lore 1/3, Shield 1/3, Archive 0/1, Hands 0/1. Counts per function are too small to read anything into.
 
-Late fourth set 2 reply (Gemini, arrived after unblinding): 10/18 alone; every choice of three from the four set 2 replies gives 10/18.
+Two late set 2 replies marked Gemini arrived after unblinding (check only): 10/18 and 8/18 alone. Every choice of three from the four replies that include the first late one gives 10/18; across all five set 2 replies the majority ranges from 9 to 10 of 18.
 
 ## What the misses show
 
