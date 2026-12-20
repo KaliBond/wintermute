@@ -71,6 +71,9 @@ TARGETS = [
     # Vietnam 1800-2026 (18 Dec 2026), same design.
     ('vietnam_1800_2026', ['cleaned_datasets/Vietnam_ENV_1800_2026_claude_m5n.csv',
                            'aggregated/vietnam_1800_2026_block2_envelope.csv']),
+    # Iran 1800-2026, run 2 (20 Dec 2026); a third Iran run beside iran_1880_2026 and iran_1800_2026.
+    ('iran_1800_2026_r2', ['cleaned_datasets/Iran_ENV_1800_2026_claude_m5n_r2.csv',
+                           'aggregated/iran_1800_2026_r2_block2_envelope.csv']),
 ]
 
 

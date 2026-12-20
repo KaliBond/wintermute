@@ -8,7 +8,7 @@ Some older single-scorer series keep the ENS filename because the JUNO tools and
 
 Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the same society/year/node rows, and no ENV exists without its ENS. Scope: `cleaned_datasets/` and `data/nations/` (the published data).
 
-## Paired (87)
+## Paired (88)
 
 | Ensemble | Envelope | Rows |
 |---|---|---|
@@ -45,6 +45,7 @@ Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the sam
 | `cleaned_datasets/Iceland_ENS_1990_2026_claude_m5n.csv` | `cleaned_datasets/Iceland_ENV_1990_2026_claude_m5n.csv` | 296 |
 | `cleaned_datasets/India_ENS_1850_2026_cam5.csv` | `cleaned_datasets/India_ENV_1850_2026_cam5.csv` | 1,416 |
 | `cleaned_datasets/Iran_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/Iran_ENV_1800_2026_claude_m5n.csv` | 1,816 |
+| `cleaned_datasets/Iran_ENS_1800_2026_claude_m5n_r2.csv` | `cleaned_datasets/Iran_ENV_1800_2026_claude_m5n_r2.csv` | 1,816 |
 | `cleaned_datasets/Iran_ENS_1875_2026_cleaned.csv` | `cleaned_datasets/Iran_ENV_1875_2026_cleaned.csv` | 1,216 |
 | `cleaned_datasets/Iran_ENS_1880_2026_claude_m5n.csv` | `cleaned_datasets/Iran_ENV_1880_2026_claude_m5n.csv` | 1,176 |
 | `cleaned_datasets/Iraq_ENS_1880_2026_claude_m5n.csv` | `cleaned_datasets/Iraq_ENV_1880_2026_claude_m5n.csv` | 1,176 |
