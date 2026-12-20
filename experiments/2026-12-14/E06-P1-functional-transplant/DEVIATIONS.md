@@ -9,3 +9,6 @@
 
 ## D-E06-x Provider labels unconfirmed at scoring (2026-12-20)
 Kari ran the six sessions herself and pasted the replies. At scoring time the model behind each reply was not confirmed (her only note was "gemini 2 and grok", which may mean two providers rather than three, and no ChatGPT). Scoring proceeds with placeholder labels s1–s3 per arm. The 2-of-3 majority rule does not depend on which label is which, but if two sessions in an arm came from the same model, the majority is less independent than the design assumed. This is reported as a caveat, not corrected for.
+
+## D-E06-y Extra set 2 reply after unblinding (2026-12-20)
+Four distinct set 2 replies were pasted; the fourth (labelled Gemini) arrived about a minute after the key was opened. The primary score uses the first three received, as the "no reruns" rule implies, though which three count was not written down in advance. The late reply is kept and reported as a check only. Any three of the four give the same arm B score (10/18), so this choice does not change the result.
