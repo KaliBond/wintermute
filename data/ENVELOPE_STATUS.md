@@ -8,7 +8,7 @@ Some older single-scorer series keep the ENS filename because the JUNO tools and
 
 Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the same society/year/node rows, and no ENV exists without its ENS. Scope: `cleaned_datasets/` and `data/nations/` (the published data).
 
-## Paired (87)
+## Paired (88)
 
 | Ensemble | Envelope | Rows |
 |---|---|---|
@@ -17,6 +17,7 @@ Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the sam
 | `cleaned_datasets/Argentina_CAMS5_ensemble_1950_2026_cleaned.csv` | `cleaned_datasets/Argentina_ENV_1950_2026_cleaned.csv` | 616 |
 | `cleaned_datasets/Argentina_ENS_1950_2026_cleaned.csv` | `cleaned_datasets/Argentina_ENV_1950_2026_cleaned.csv` | 616 |
 | `cleaned_datasets/Australia_ENS_1800_1899_camnations5.csv` | `cleaned_datasets/Australia_ENV_1800_1899_camnations5.csv` | 800 |
+| `cleaned_datasets/Australia_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/Australia_ENV_1800_2026_claude_m5n.csv` | 1,816 |
 | `cleaned_datasets/Australia_ENS_1875_2026_cleaned.csv` | `cleaned_datasets/Australia_ENV_1875_2026_cleaned.csv` | 1,216 |
 | `cleaned_datasets/Australia_ENS_1900_1930_camnations5.csv` | `cleaned_datasets/Australia_ENV_1900_1930_camnations5.csv` | 248 |
 | `cleaned_datasets/Australia_ENS_1900_2026_ensemble.csv` | `cleaned_datasets/Australia_ENV_1900_2026_ensemble.csv` | 1,016 |

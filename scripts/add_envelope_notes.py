@@ -71,6 +71,9 @@ TARGETS = [
     # Vietnam 1800-2026 (18 Dec 2026), same design.
     ('vietnam_1800_2026', ['cleaned_datasets/Vietnam_ENV_1800_2026_claude_m5n.csv',
                            'aggregated/vietnam_1800_2026_block2_envelope.csv']),
+    # Australia 1800-2026 (21 Dec 2026), same design; colonies taken together to 1900, Commonwealth from 1901.
+    ('australia_1800_2026', ['cleaned_datasets/Australia_ENV_1800_2026_claude_m5n.csv',
+                             'aggregated/australia_1800_2026_block2_envelope.csv']),
 ]
 
 

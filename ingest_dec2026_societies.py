@@ -112,6 +112,10 @@ SOURCES = [
     ("Austria (Claude m5n 1800-2026)", "cleaned_datasets/Austria_ENS_1800_2026_claude_m5n.csv"),
     # Vietnam 1800-2026 (18 Dec 2026), same design.
     ("Vietnam (Claude m5n 1800-2026)", "cleaned_datasets/Vietnam_ENS_1800_2026_claude_m5n.csv"),
+    # Australia 1800-2026 (21 Dec 2026), same design, with a society-definition section: the settler
+    # colonies taken together to 1900, the Commonwealth from 1901. Beside the older Australia entries.
+    # See camnations-family/camnationsm5n_claude_2026-12/australia_1800_2026/
+    ("Australia (Claude m5n 1800-2026)", "cleaned_datasets/Australia_ENS_1800_2026_claude_m5n.csv"),
 ]
 
 
