@@ -112,6 +112,10 @@ SOURCES = [
     ("Austria (Claude m5n 1800-2026)", "cleaned_datasets/Austria_ENS_1800_2026_claude_m5n.csv"),
     # Vietnam 1800-2026 (18 Dec 2026), same design.
     ("Vietnam (Claude m5n 1800-2026)", "cleaned_datasets/Vietnam_ENS_1800_2026_claude_m5n.csv"),
+    # New Zealand 1800-2026 (21 Dec 2026), same continuous design as Austria. The islands as one field:
+    # 1800-1839 (no state) is largely Maori society at the scale of the islands; Crown colony from 1840.
+    # Separate from the Maori 5-yearly series. See camnations-family/camnationsm5n_claude_2026-12/new_zealand_1800_2026/
+    ("New Zealand (Claude m5n 1800-2026)", "cleaned_datasets/NewZealand_ENS_1800_2026_claude_m5n.csv"),
 ]
 
 
