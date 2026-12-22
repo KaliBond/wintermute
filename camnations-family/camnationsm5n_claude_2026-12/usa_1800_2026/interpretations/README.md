@@ -27,5 +27,6 @@ The parable is a comparative stance, not itself evidence that CAMS correctly cap
 | Interpreter | Artifact | Modes | Status |
 |---|---|---|---|
 | Kimi, Moonshot AI | [The Republic at the Workbench and What the Light Leaves Below](kimi_zeitgeist_triptych/) | Zeitgeist narrative, panoramic triptych, canonical evidence plots | Added for review; no other model interpretation implied |
+| Grok, xAI | [USA triptych](grok_triptych/) | Panoramic three-panel image | Added 22 December 2026; prompt and inputs not recorded |
 
 Future model directories should use the form `<model>_<artifact>/` and include their own provenance, source hashes, and limitations.
