@@ -1,6 +1,6 @@
 # CAMS-GCE-002 — Public custody and execution record
 
-**24 December 2026 (AEDT).** Reader intake validated; independent evidence audit reported underway. These are recorded hash commitments and mechanical custody checks, not a substitute for an externally timestamped registration or an independent audit of provider infrastructure.
+**24 December 2026 (AEDT).** Reader intake validated; partial blinded audit locked, exploratory reveal authorised, and frozen analysis completed. These are recorded hash commitments and mechanical custody checks, not a substitute for an externally timestamped registration or an independent audit of provider infrastructure.
 
 ## Recorded SHA-256 commitments
 
@@ -14,6 +14,14 @@
 | Kimi received archive | `29789b56199ed7829712f096860fee2e99f2392412241547f19708bb4e132187` |
 | Blind evidence audit packet A | `3b00daa2972c75f18506b818a4a62c818d9cce16de1da52125402b21e21db7d1` |
 | Blind evidence audit packet B | `44efcc589f869d769017e6148ee3a3d1c075435e660f87e70ccef9be7a25e350` |
+| Audit return A | `305679a3f19965e470465c15c357390ec26360eff9320f7351bef2965a3f5b5a` |
+| Audit return B | `160cbd56e31f17e89e0fe1904d03b9f3fe62dcae1d63e3e5072d581da1ee56fb` |
+| Private partial-audit intake lock | `4ac76e03bab9ab7eec20437d37e7e0e1f88f51800870e1c295c92a888e3cefd1` |
+| Private unblinding lock | `12f4d5987d10504c570899b671dc3424deffaaccc67e335cfe09847f68554401` |
+| Private frozen analysis output | `b65340c4f423ba056433c35b26a2c57a1b6313be6703b73f06d3a91824bb2ab5` |
+| Private supplemental analysis | `b810fb24baf24db54b7635a2096be7e59b926ac0649e4470a3b461328d085a28` |
+| Aggregate results JSON | `d6598b1274616a8405f8ba0911bbc99421758bbf9776b5be08b7e5e69e345109` |
+| Anonymised episode scores CSV | `0c81ad8ff22b0d84e34db2d0fc785daddba913cc327c2e89a065d75825d4216b` |
 
 ## Execution and deviations
 
@@ -23,16 +31,18 @@
 
 **Kimi.** 96 valid of 96 returns. The operator disclosed a shared sequential session, code-assisted arithmetic and active memory/profile context. A rank stability rule was reported as fixed before outcomes; the original claimed pre-exposure rule record was not included in the received archive. These returns must not be called blind-audited. Retain as a non-blind comparator, not a substitute for the pre-specified independent panel.
 
-All three original archives and intake receipts are kept separately in private custody. The evidence-audit packets contain the anonymous displayed table and cited evidence text/counterpoint, with newly generated audit identifiers, independent orders and no panel or condition label. Operators must preserve raw responses, retries, runtime configuration and deviations. The private linkage is separate. Two sets of 288 audit assignments are required; no completed ratings are claimed in this record.
+All three original archives and intake receipts are kept separately in private custody. The evidence-audit packets contain the anonymous displayed table and cited evidence text/counterpoint, with newly generated audit identifiers, independent orders and no panel or condition label. Operators must preserve raw responses, retries, runtime configuration and deviations. The private linkage is separate. Two sets of 288 audit assignments were planned; A returned 286 valid ratings and B returned 287. All 582 attempts and the nine invalid attempts were retained. The three missing ratings were all Kimi and had exhausted the fixed retry rule. Both audit requests used the same provider/model alias in independently isolated stateless calls; neither constitutes an independent model-family replication. The custodian verified all logged input/raw-output hashes, exact provider text, selected JSON equality, frozen order, metadata consistency, pre-exposure hash/timestamp ordering and the authorised spending continuation record. See [evidence audit](EVIDENCE_AUDIT.md).
 
 ## Release gate
 
 - [x] Lock pre-generation materials and packet.
 - [x] Receive and mechanically validate all 288 selected reader returns.
 - [x] Prepare and lock independent anonymous audit packets.
-- [ ] Receive both blinded fidelity-rating sets and verify manifests/logs.
-- [ ] Lock the reader files and audit records together, retaining disagreements.
-- [ ] Record condition-key release, verify the lock, execute frozen analysis and record all deviations.
-- [ ] Add aggregate results, uncertainty, limits and labelled sensitivities to this research record.
+- [x] Receive both audit sets as attempted (573/576 valid); verify manifests/logs.
+- [ ] Original complete-audit requirement (three exhausted retries; not satisfied).
+- [x] Lock all available reader and audit records including invalid attempts, retaining disagreements.
+- [x] Record explicit investigator authorisation for exploratory unblinding with deviation; release record timestamp 2026-12-23T23:24:10.480317Z (24 December AEDT).
+- [x] Verify 303 locked input files, pre-generation manifest and frozen scoring code; execute unchanged frozen analysis.
+- [x] Add aggregate results, uncertainty, limits and labelled descriptive sensitivities.
 
-Do not publish the condition key, selected episode identities, raw case texts, raw model responses, private linkage or audit statements while blinding is required. No condition-level outcomes have been calculated for publication.
+Keep the condition key, selected episode identities, raw case texts, raw model responses, private linkage and audit statements private. Aggregate condition-level outcomes and anonymised episode ordinal scores are now reported, with no original assignment identifiers. The unblinding lock truthfully marks the available audit records locked but incomplete; it is not a certification of protocol compliance.
