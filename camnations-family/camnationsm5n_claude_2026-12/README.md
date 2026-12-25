@@ -36,6 +36,7 @@ scorer took part. Every run folder has its own README with method notes and caut
 | australia_1800_2026/ | Australia 1800–2026 | continuous passes; 1800–1900 scores the settler colonies taken together, the Commonwealth from 1901; Aboriginal and Torres Strait Islander societies are the separate aboriginal_tsi_1800_2020 series; no seam at 2000 | Australia (Claude m5n 1800-2026) |
 | south_vietnam_1954_1975/ | South Vietnam 1954–1975, the southern zone during the division | one file per pass, 22 years, no joins; NLF/PRG institutions counted as part of the southern society; 1975 is the post-April administration; separate from the whole-country Vietnam run | South Vietnam (Claude m5n 1954-1975) |
 | north_vietnam_1945_1975/ | North Vietnam (DRV) 1945-1975 | continuous passes; the DRV and the territory it administered, beside a South Vietnam series for the same years; separate from vietnam_1800_2026 | North Vietnam (Claude m5n 1945-1975) |
+| south_korea_1945_2026/ | South Korea 1945-2026 | continuous passes; 1945-1947 the US zone under military government, the Republic of Korea from 1948; scored beside a North Korea run of the same design; no seam at 2000 | South Korea (Claude m5n 1945-2026) |
 
 The tool-ready copies are in `cleaned_datasets/*_claude_m5n.csv`, listed in
 `datasets.json` (family "Claude") and in `cleaned_datasets/cams_index.json`.

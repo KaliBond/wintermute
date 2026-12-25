@@ -96,6 +96,9 @@ TARGETS = [
     # North Vietnam 1945-1975 (25 Dec 2026), same design; the DRV only, beside a South Vietnam series.
     ('north_vietnam_1945_1975', ['cleaned_datasets/NorthVietnam_ENV_1945_1975_claude_m5n.csv',
                                  'aggregated/north_vietnam_1945_1975_block2_envelope.csv']),
+    # South Korea 1945-2026 (25 Dec 2026), same design; US zone 1945-1947, Republic of Korea from 1948.
+    ('south_korea_1945_2026', ['cleaned_datasets/SouthKorea_ENV_1945_2026_claude_m5n.csv',
+                               'aggregated/south_korea_1945_2026_block2_envelope.csv']),
 ]
 
 

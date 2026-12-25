@@ -71,6 +71,7 @@ Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the sam
 | `cleaned_datasets/Russia_ENS_1800_2026_cleaned.csv` | `cleaned_datasets/Russia_ENV_1800_2026_cleaned.csv` | 1,816 |
 | `cleaned_datasets/Saudi_Arabia_ENS_2010_2026_Q4annual_claude_m5n.csv` | `cleaned_datasets/Saudi_Arabia_ENV_2010_2026_Q4annual_claude_m5n.csv` | 136 |
 | `cleaned_datasets/SouthVietnam_ENS_1954_1975_claude_m5n.csv` | `cleaned_datasets/SouthVietnam_ENV_1954_1975_claude_m5n.csv` | 176 |
+| `cleaned_datasets/SouthKorea_ENS_1945_2026_claude_m5n.csv` | `cleaned_datasets/SouthKorea_ENV_1945_2026_claude_m5n.csv` | 656 |
 | `cleaned_datasets/Sweden_ENS_1850_2026_cleaned.csv` | `cleaned_datasets/Sweden_ENV_1850_2026_cleaned.csv` | 152 |
 | `cleaned_datasets/Sweden_ENS_1880_2026_claude_m5n.csv` | `cleaned_datasets/Sweden_ENV_1880_2026_claude_m5n.csv` | 1,176 |
 | `cleaned_datasets/Thailand_ENS_1850_2025_cleaned.csv` | `cleaned_datasets/Thailand_ENV_1850_2025_cleaned.csv` | 288 |
