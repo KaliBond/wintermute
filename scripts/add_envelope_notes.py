@@ -71,6 +71,9 @@ TARGETS = [
     # Vietnam 1800-2026 (18 Dec 2026), same design.
     ('vietnam_1800_2026', ['cleaned_datasets/Vietnam_ENV_1800_2026_claude_m5n.csv',
                            'aggregated/vietnam_1800_2026_block2_envelope.csv']),
+    # North Korea 1945-2026 (25 Dec 2026), same design; Soviet zone then DPRK, beside a South Korea series.
+    ('north_korea_1945_2026', ['cleaned_datasets/NorthKorea_ENV_1945_2026_claude_m5n.csv',
+                               'aggregated/north_korea_1945_2026_block2_envelope.csv']),
 ]
 
 
