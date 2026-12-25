@@ -74,6 +74,9 @@ TARGETS = [
     # Iran 1800-2026, run 2 (20 Dec 2026); a third Iran run beside iran_1880_2026 and iran_1800_2026.
     ('iran_1800_2026_r2', ['cleaned_datasets/Iran_ENV_1800_2026_claude_m5n_r2.csv',
                            'aggregated/iran_1800_2026_r2_block2_envelope.csv']),
+    # UAE 2010Q1-2026Q4 (20 Dec 2026), quarterly, same design as Ukraine; the cleaned copy holds Q4 rows.
+    ('uae_2010Q1_2026Q4', ['cleaned_datasets/UAE_ENV_2010_2026_Q4annual_claude_m5n.csv',
+                           'aggregated/uae_2010Q1_2026Q4_block2_envelope.csv']),
 ]
 
 

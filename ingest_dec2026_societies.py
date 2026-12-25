@@ -115,6 +115,9 @@ SOURCES = [
     # Iran 1800-2026, run 2 (20 Dec 2026): the Austria design, with a society-definition section in the prompt.
     # A third Iran run, beside the two above. See camnations-family/camnationsm5n_claude_2026-12/iran_1800_2026_r2/
     ("Iran (Claude m5n 1800-2026, run 2)", "cleaned_datasets/Iran_ENS_1800_2026_claude_m5n_r2.csv"),
+    # UAE 2010Q1-2026Q4 (20 Dec 2026), scored quarterly like Ukraine; the index holds the Q4 rows only.
+    # The full quarterly blocks: camnations-family/camnationsm5n_claude_2026-12/uae_2010Q1_2026Q4/
+    ("UAE (Claude m5n 2010-2026, Q4)", "cleaned_datasets/UAE_ENS_2010_2026_Q4annual_claude_m5n.csv"),
 ]
 
 

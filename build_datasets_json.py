@@ -28,7 +28,7 @@ REGION_MAP = {
     "Pakistan": "Asia-Pacific",
     "Iran": "Middle East", "Iraq": "Middle East", "Israel": "Middle East",
     "Lebanon": "Middle East", "Saudi_Arabia": "Middle East", "Syria": "Middle East",
-    "Afghanistan": "Middle East",
+    "Afghanistan": "Middle East", "UAE": "Middle East",
     "Argentina": "South America",
     "LatimVetus": "Historical", "Rome": "Historical",
     "New_Rome": "Historical", "Latium": "Historical",
