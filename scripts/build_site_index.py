@@ -74,6 +74,7 @@ GROUPS = [
         'camnations-family/camnationsm5n_claude_2026-12/new_zealand_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/australia_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/south_vietnam_1954_1975/',
+        'camnations-family/camnationsm5n_claude_2026-12/north_vietnam_1945_1975/',
         'cams/', 'epiphenomenon/data', 'repository-access', 'request-access',
     ]),
     ('Tools & Explorers', 'Tool', 'monthly', '0.7', [

@@ -138,6 +138,9 @@ SOURCES = [
     # South Vietnam 1954-1975 (25 Dec 2026), one file per pass. The southern zone during the division, NLF/PRG inside
     # the society; 1975 is the post-April administration. See camnations-family/camnationsm5n_claude_2026-12/south_vietnam_1954_1975/
     ("South Vietnam (Claude m5n 1954-1975)", "cleaned_datasets/SouthVietnam_ENS_1954_1975_claude_m5n.csv"),
+    # North Vietnam 1945-1975 (25 Dec 2026), same design, with a society-definition section: the DRV and the
+    # territory it administered, beside a South Vietnam series. See camnations-family/camnationsm5n_claude_2026-12/north_vietnam_1945_1975/
+    ("North Vietnam (Claude m5n 1945-1975)", "cleaned_datasets/NorthVietnam_ENS_1945_1975_claude_m5n.csv"),
 ]
 
 
