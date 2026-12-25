@@ -87,6 +87,9 @@ TARGETS = [
     # Saudi Arabia, quarterly 2010Q1-2026Q4 (20 Dec 2026); the cleaned_datasets copy holds the Q4 rows.
     ('saudi_arabia_2010Q1_2026Q4', ['cleaned_datasets/Saudi_Arabia_ENV_2010_2026_Q4annual_claude_m5n.csv',
                                     'aggregated/saudi_arabia_2010Q1_2026Q4_block2_envelope.csv']),
+    # Australia 1800-2026 (21 Dec 2026), same design; colonies taken together to 1900, Commonwealth from 1901.
+    ('australia_1800_2026', ['cleaned_datasets/Australia_ENV_1800_2026_claude_m5n.csv',
+                             'aggregated/australia_1800_2026_block2_envelope.csv']),
 ]
 
 

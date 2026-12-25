@@ -131,6 +131,10 @@ SOURCES = [
     # 1800-1839 (no state) is largely Maori society at the scale of the islands; Crown colony from 1840.
     # Separate from the Maori 5-yearly series. See camnations-family/camnationsm5n_claude_2026-12/new_zealand_1800_2026/
     ("New Zealand (Claude m5n 1800-2026)", "cleaned_datasets/NewZealand_ENS_1800_2026_claude_m5n.csv"),
+    # Australia 1800-2026 (21 Dec 2026), same design, with a society-definition section: the settler
+    # colonies taken together to 1900, the Commonwealth from 1901. Beside the older Australia entries.
+    # See camnations-family/camnationsm5n_claude_2026-12/australia_1800_2026/
+    ("Australia (Claude m5n 1800-2026)", "cleaned_datasets/Australia_ENS_1800_2026_claude_m5n.csv"),
 ]
 
 
