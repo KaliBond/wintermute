@@ -101,6 +101,9 @@ SOURCES = [
     # keyed by year, so this entry holds the Q4 rows only (31 December, as in the annual runs).
     # The full quarterly blocks: camnations-family/camnationsm5n_claude_2026-12/ukraine_1990Q1_2026Q4/
     ("Ukraine (Claude m5n 1990-2026, Q4)", "cleaned_datasets/Ukraine_ENS_1990_2026_Q4annual_claude_m5n.csv"),
+    # Israel, scored quarterly 2010Q1-2026Q4 (20 Dec 2026, Claude-only m5n), Q4 rows only as for Ukraine.
+    # Full quarterly blocks: camnations-family/camnationsm5n_claude_2026-12/israel_2010Q1_2026Q4/
+    ("Israel (Claude m5n 2010-2026, Q4)", "cleaned_datasets/Israel_ENS_2010_2026_Q4annual_claude_m5n.csv"),
     # Batch 6 (17 Dec 2026): Germany 1800-2026, Claude-only continuous design as USA. 1949-1989 is the
     # Federal Republic; the GDR 1949-1990 was scored as its own five-pass series. See the run README:
     # camnations-family/camnationsm5n_claude_2026-12/germany_1800_2026/
