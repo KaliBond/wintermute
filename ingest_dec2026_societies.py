@@ -144,6 +144,9 @@ SOURCES = [
     # South Korea 1945-2026 (25 Dec 2026), same design, with a society-definition section: the US zone
     # 1945-1947, the Republic of Korea from 1948. See camnations-family/camnationsm5n_claude_2026-12/south_korea_1945_2026/
     ("South Korea (Claude m5n 1945-2026)", "cleaned_datasets/SouthKorea_ENS_1945_2026_claude_m5n.csv"),
+    # North Korea 1945-2026 (25 Dec 2026), same design, with a society-definition section: Soviet zone 1945-47, then the
+    # DPRK, beside a South Korea series. See camnations-family/camnationsm5n_claude_2026-12/north_korea_1945_2026/
+    ("North Korea (Claude m5n 1945-2026)", "cleaned_datasets/NorthKorea_ENS_1945_2026_claude_m5n.csv"),
 ]
 
 
