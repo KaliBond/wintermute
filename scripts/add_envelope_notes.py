@@ -77,6 +77,9 @@ TARGETS = [
     # UAE 2010Q1-2026Q4 (20 Dec 2026), quarterly, same design as Ukraine; the cleaned copy holds Q4 rows.
     ('uae_2010Q1_2026Q4', ['cleaned_datasets/UAE_ENV_2010_2026_Q4annual_claude_m5n.csv',
                            'aggregated/uae_2010Q1_2026Q4_block2_envelope.csv']),
+    # Iran quarterly 2010Q1-2026Q4 (20 Dec 2026), single-pass quarterly re-score.
+    ('iran_2010Q1_2026Q4', ['cleaned_datasets/Iran_ENV_2010_2026_Q4annual_claude_m5n.csv',
+                            'aggregated/iran_2010Q1_2026Q4_block2_envelope.csv']),
 ]
 
 
