@@ -26,6 +26,7 @@ REGION_MAP = {
     "India": "Asia-Pacific", "Indonesia": "Asia-Pacific",
     "Singapore": "Asia-Pacific", "Thailand": "Asia-Pacific",
     "Pakistan": "Asia-Pacific",
+    "SouthKorea": "Asia-Pacific", "South Korea": "Asia-Pacific",
     "Iran": "Middle East", "Iraq": "Middle East", "Israel": "Middle East",
     "Lebanon": "Middle East", "Saudi_Arabia": "Middle East", "Syria": "Middle East",
     "Afghanistan": "Middle East",
