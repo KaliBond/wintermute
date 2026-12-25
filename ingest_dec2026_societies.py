@@ -112,6 +112,9 @@ SOURCES = [
     ("Austria (Claude m5n 1800-2026)", "cleaned_datasets/Austria_ENS_1800_2026_claude_m5n.csv"),
     # Vietnam 1800-2026 (18 Dec 2026), same design.
     ("Vietnam (Claude m5n 1800-2026)", "cleaned_datasets/Vietnam_ENS_1800_2026_claude_m5n.csv"),
+    # North Vietnam 1945-1975 (25 Dec 2026), same design, with a society-definition section: the DRV and the
+    # territory it administered, beside a South Vietnam series. See camnations-family/camnationsm5n_claude_2026-12/north_vietnam_1945_1975/
+    ("North Vietnam (Claude m5n 1945-1975)", "cleaned_datasets/NorthVietnam_ENS_1945_1975_claude_m5n.csv"),
 ]
 
 

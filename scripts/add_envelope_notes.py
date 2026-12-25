@@ -71,6 +71,9 @@ TARGETS = [
     # Vietnam 1800-2026 (18 Dec 2026), same design.
     ('vietnam_1800_2026', ['cleaned_datasets/Vietnam_ENV_1800_2026_claude_m5n.csv',
                            'aggregated/vietnam_1800_2026_block2_envelope.csv']),
+    # North Vietnam 1945-1975 (25 Dec 2026), same design; the DRV only, beside a South Vietnam series.
+    ('north_vietnam_1945_1975', ['cleaned_datasets/NorthVietnam_ENV_1945_1975_claude_m5n.csv',
+                                 'aggregated/north_vietnam_1945_1975_block2_envelope.csv']),
 ]
 
 
