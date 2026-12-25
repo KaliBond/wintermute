@@ -32,6 +32,7 @@ scorer took part. Every run folder has its own README with method notes and caut
 | uae_2010Q1_2026Q4/ | United Arab Emirates 2010Q1–2026Q4, **quarterly** | single pass per scorer over all 68 quarters (re-score; replaced a batched run), no joins | UAE (Claude m5n 2010-2026, Q4) — Q4 rows only |
 | iran_2010Q1_2026Q4/ | Iran 2010Q1–2026Q4, **quarterly** | single-pass re-score: each pass scored all 68 quarters in one go (replaced a batched run with a join artefact at 2021Q4) | Iran (Claude m5n 2010-2026, Q4) — Q4 rows only |
 | saudi_arabia_2010Q1_2026Q4/ | Saudi Arabia 2010Q1–2026Q4, **quarterly** | single-pass re-score: each pass covers all 68 quarters in one go, no batch joins (replaced a batched run whose 2021Q2 join was partly an artefact) | Saudi Arabia (Claude m5n 2010-2026, Q4) — Q4 rows only |
+| new_zealand_1800_2026/ | New Zealand 1800–2026 | continuous passes; the islands as one field, so 1800–1839 (no state) is largely Māori society at that scale, Crown colony from 1840; separate from the Māori five-yearly run; no seam at 2000, 2013 part join flagged | New Zealand (Claude m5n 1800-2026) |
 
 The tool-ready copies are in `cleaned_datasets/*_claude_m5n.csv`, listed in
 `datasets.json` (family "Claude") and in `cleaned_datasets/cams_index.json`.

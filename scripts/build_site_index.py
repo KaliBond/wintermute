@@ -71,6 +71,7 @@ GROUPS = [
         'camnations-family/camnationsm5n_claude_2026-12/uae_2010Q1_2026Q4/',
         'camnations-family/camnationsm5n_claude_2026-12/iran_2010Q1_2026Q4/',
         'camnations-family/camnationsm5n_claude_2026-12/saudi_arabia_2010Q1_2026Q4/',
+        'camnations-family/camnationsm5n_claude_2026-12/new_zealand_1800_2026/',
         'cams/', 'epiphenomenon/data', 'repository-access', 'request-access',
     ]),
     ('Tools & Explorers', 'Tool', 'monthly', '0.7', [

@@ -60,6 +60,7 @@ Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the sam
 | `cleaned_datasets/Mauritania_ENS_1960_2026_cleaned.csv` | `cleaned_datasets/Mauritania_ENV_1960_2026_cleaned.csv` | 536 |
 | `cleaned_datasets/Mongolia_ENS_1850_2026_cleaned.csv` | `cleaned_datasets/Mongolia_ENV_1850_2026_cleaned.csv` | 1,416 |
 | `cleaned_datasets/Netherlands_ENS_1850_2026_cleaned.csv` | `cleaned_datasets/Netherlands_ENV_1850_2026_cleaned.csv` | 1,416 |
+| `cleaned_datasets/NewZealand_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/NewZealand_ENV_1800_2026_claude_m5n.csv` | 1,816 |
 | `cleaned_datasets/NewZealand_ENS_1875_2026_cleaned.csv` | `cleaned_datasets/NewZealand_ENV_1875_2026_cleaned.csv` | 1,216 |
 | `cleaned_datasets/Nigeria_ENS_1960_2026_cleaned.csv` | `cleaned_datasets/Nigeria_ENV_1960_2026_cleaned.csv` | 536 |
 | `cleaned_datasets/Norway_ENS_1880_2026_cleaned.csv` | `cleaned_datasets/Norway_ENV_1880_2026_cleaned.csv` | 1,176 |
