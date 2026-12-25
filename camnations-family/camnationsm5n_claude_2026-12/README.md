@@ -31,6 +31,7 @@ scorer took part. Every run folder has its own README with method notes and caut
 | iran_1800_2026_r2/ | Iran 1800–2026, run 2 | continuous passes, with a society-definition section (Qajar, Pahlavi, Islamic Republic); a third Iran run, beside iran_1800_2026 and iran_1880_2026; no seam at 2000 | Iran (Claude m5n 1800-2026, run 2) |
 | uae_2010Q1_2026Q4/ | United Arab Emirates 2010Q1–2026Q4, **quarterly** | single pass per scorer over all 68 quarters (re-score; replaced a batched run), no joins | UAE (Claude m5n 2010-2026, Q4) — Q4 rows only |
 | iran_2010Q1_2026Q4/ | Iran 2010Q1–2026Q4, **quarterly** | single-pass re-score: each pass scored all 68 quarters in one go (replaced a batched run with a join artefact at 2021Q4) | Iran (Claude m5n 2010-2026, Q4) — Q4 rows only |
+| saudi_arabia_2010Q1_2026Q4/ | Saudi Arabia 2010Q1–2026Q4, **quarterly** | single-pass re-score: each pass covers all 68 quarters in one go, no batch joins (replaced a batched run whose 2021Q2 join was partly an artefact) | Saudi Arabia (Claude m5n 2010-2026, Q4) — Q4 rows only |
 
 The tool-ready copies are in `cleaned_datasets/*_claude_m5n.csv`, listed in
 `datasets.json` (family "Claude") and in `cleaned_datasets/cams_index.json`.
