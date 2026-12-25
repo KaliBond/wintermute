@@ -112,6 +112,9 @@ SOURCES = [
     ("Austria (Claude m5n 1800-2026)", "cleaned_datasets/Austria_ENS_1800_2026_claude_m5n.csv"),
     # Vietnam 1800-2026 (18 Dec 2026), same design.
     ("Vietnam (Claude m5n 1800-2026)", "cleaned_datasets/Vietnam_ENS_1800_2026_claude_m5n.csv"),
+    # South Vietnam 1954-1975 (25 Dec 2026), one file per pass. The southern zone during the division, NLF/PRG inside
+    # the society; 1975 is the post-April administration. See camnations-family/camnationsm5n_claude_2026-12/south_vietnam_1954_1975/
+    ("South Vietnam (Claude m5n 1954-1975)", "cleaned_datasets/SouthVietnam_ENS_1954_1975_claude_m5n.csv"),
 ]
 
 
