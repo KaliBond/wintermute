@@ -112,6 +112,9 @@ SOURCES = [
     ("Austria (Claude m5n 1800-2026)", "cleaned_datasets/Austria_ENS_1800_2026_claude_m5n.csv"),
     # Vietnam 1800-2026 (18 Dec 2026), same design.
     ("Vietnam (Claude m5n 1800-2026)", "cleaned_datasets/Vietnam_ENS_1800_2026_claude_m5n.csv"),
+    # Iran 1800-2026, run 2 (20 Dec 2026): the Austria design, with a society-definition section in the prompt.
+    # A third Iran run, beside the two above. See camnations-family/camnationsm5n_claude_2026-12/iran_1800_2026_r2/
+    ("Iran (Claude m5n 1800-2026, run 2)", "cleaned_datasets/Iran_ENS_1800_2026_claude_m5n_r2.csv"),
 ]
 
 
