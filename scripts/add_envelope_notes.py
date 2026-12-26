@@ -61,6 +61,8 @@ TARGETS = [
                         'aggregated/iran_1800_2026_block2_envelope.csv']),
     ('ukraine_1990Q1_2026Q4', ['cleaned_datasets/Ukraine_ENV_1990_2026_Q4annual_claude_m5n.csv',
                                'aggregated/ukraine_1990Q1_2026Q4_block2_envelope.csv']),
+    ('israel_2010Q1_2026Q4', ['cleaned_datasets/Israel_ENV_2010_2026_Q4annual_claude_m5n.csv',
+                              'aggregated/israel_2010Q1_2026Q4_block2_envelope.csv']),
     # Germany and the GDR side series share one run folder and one README.
     ('germany_1800_2026', ['cleaned_datasets/Germany_ENV_1800_2026_claude_m5n.csv',
                            'cleaned_datasets/GDR_ENV_1949_1990_claude_m5n.csv',
@@ -68,9 +70,38 @@ TARGETS = [
                            'aggregated/gdr_1949_1990_block2_envelope.csv']),
     ('austria_1800_2026', ['cleaned_datasets/Austria_ENV_1800_2026_claude_m5n.csv',
                            'aggregated/austria_1800_2026_block2_envelope.csv']),
+    ('new_zealand_1800_2026', ['cleaned_datasets/NewZealand_ENV_1800_2026_claude_m5n.csv',
+                               'aggregated/new_zealand_1800_2026_block2_envelope.csv']),
     # Vietnam 1800-2026 (18 Dec 2026), same design.
     ('vietnam_1800_2026', ['cleaned_datasets/Vietnam_ENV_1800_2026_claude_m5n.csv',
                            'aggregated/vietnam_1800_2026_block2_envelope.csv']),
+    # Iran 1800-2026, run 2 (20 Dec 2026); a third Iran run beside iran_1880_2026 and iran_1800_2026.
+    ('iran_1800_2026_r2', ['cleaned_datasets/Iran_ENV_1800_2026_claude_m5n_r2.csv',
+                           'aggregated/iran_1800_2026_r2_block2_envelope.csv']),
+    # UAE 2010Q1-2026Q4 (20 Dec 2026), quarterly, same design as Ukraine; the cleaned copy holds Q4 rows.
+    ('uae_2010Q1_2026Q4', ['cleaned_datasets/UAE_ENV_2010_2026_Q4annual_claude_m5n.csv',
+                           'aggregated/uae_2010Q1_2026Q4_block2_envelope.csv']),
+    # Iran quarterly 2010Q1-2026Q4 (20 Dec 2026), single-pass quarterly re-score.
+    ('iran_2010Q1_2026Q4', ['cleaned_datasets/Iran_ENV_2010_2026_Q4annual_claude_m5n.csv',
+                            'aggregated/iran_2010Q1_2026Q4_block2_envelope.csv']),
+    # Saudi Arabia, quarterly 2010Q1-2026Q4 (20 Dec 2026); the cleaned_datasets copy holds the Q4 rows.
+    ('saudi_arabia_2010Q1_2026Q4', ['cleaned_datasets/Saudi_Arabia_ENV_2010_2026_Q4annual_claude_m5n.csv',
+                                    'aggregated/saudi_arabia_2010Q1_2026Q4_block2_envelope.csv']),
+    # Australia 1800-2026 (21 Dec 2026), same design; colonies taken together to 1900, Commonwealth from 1901.
+    ('australia_1800_2026', ['cleaned_datasets/Australia_ENV_1800_2026_claude_m5n.csv',
+                             'aggregated/australia_1800_2026_block2_envelope.csv']),
+    # South Vietnam 1954-1975 (25 Dec 2026).
+    ('south_vietnam_1954_1975', ['cleaned_datasets/SouthVietnam_ENV_1954_1975_claude_m5n.csv',
+                                 'aggregated/south_vietnam_1954_1975_block2_envelope.csv']),
+    # North Vietnam 1945-1975 (25 Dec 2026), same design; the DRV only, beside a South Vietnam series.
+    ('north_vietnam_1945_1975', ['cleaned_datasets/NorthVietnam_ENV_1945_1975_claude_m5n.csv',
+                                 'aggregated/north_vietnam_1945_1975_block2_envelope.csv']),
+    # South Korea 1945-2026 (25 Dec 2026), same design; US zone 1945-1947, Republic of Korea from 1948.
+    ('south_korea_1945_2026', ['cleaned_datasets/SouthKorea_ENV_1945_2026_claude_m5n.csv',
+                               'aggregated/south_korea_1945_2026_block2_envelope.csv']),
+    # North Korea 1945-2026 (25 Dec 2026), same design; Soviet zone then DPRK, beside a South Korea series.
+    ('north_korea_1945_2026', ['cleaned_datasets/NorthKorea_ENV_1945_2026_claude_m5n.csv',
+                               'aggregated/north_korea_1945_2026_block2_envelope.csv']),
 ]
 
 

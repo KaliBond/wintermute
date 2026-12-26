@@ -26,13 +26,24 @@ REGION_MAP = {
     "India": "Asia-Pacific", "Indonesia": "Asia-Pacific",
     "Singapore": "Asia-Pacific", "Thailand": "Asia-Pacific",
     "Pakistan": "Asia-Pacific",
+    "SouthKorea": "Asia-Pacific", "South Korea": "Asia-Pacific",
     "Iran": "Middle East", "Iraq": "Middle East", "Israel": "Middle East",
     "Lebanon": "Middle East", "Saudi_Arabia": "Middle East", "Syria": "Middle East",
-    "Afghanistan": "Middle East",
+    "Afghanistan": "Middle East", "UAE": "Middle East",
     "Argentina": "South America",
     "LatimVetus": "Historical", "Rome": "Historical",
     "New_Rome": "Historical", "Latium": "Historical",
     "SpaceX": "Non-State",
+    # Display names as they appear in the CSVs' Society column (region_for matches substrings).
+    "United States": "North America", "United Kingdom": "Europe", "Austria": "Europe",
+    "GDR": "Europe", "Greece": "Europe", "Latvia": "Europe", "Poland": "Europe",
+    "Chile": "South America",
+    "New Zealand": "Asia-Pacific", "Maori": "Asia-Pacific", "Hong Kong": "Asia-Pacific",
+    "Korea": "Asia-Pacific", "Vietnam": "Asia-Pacific", "Cambodia": "Asia-Pacific",
+    "Laos": "Asia-Pacific", "Mongolia": "Asia-Pacific", "Philippines": "Asia-Pacific",
+    "Saudi Arabia": "Middle East", "Egypt": "Middle East",
+    "Ethiopia": "Africa", "Nigeria": "Africa", "Mauritania": "Africa", "Congo": "Africa",
+    "Roman Empire": "Historical",
 }
 
 def detect_family(fname):
@@ -178,7 +189,7 @@ for d in datasets:
             d["envelope"] = partner
 
 # Sort: region → society → year_start
-REGION_ORDER = ["North America","South America","Europe","Asia-Pacific","Middle East","Historical","Non-State","Global","Other"]
+REGION_ORDER = ["North America","South America","Europe","Asia-Pacific","Middle East","Africa","Historical","Non-State","Global","Other"]
 datasets.sort(key=lambda d: (
     REGION_ORDER.index(d["region"]) if d["region"] in REGION_ORDER else 99,
     d["society"].lower(),

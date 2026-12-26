@@ -1,0 +1,21 @@
+You are one isolated CAMS scoring pass. Your pass id is {ID}.
+
+Read this file first and follow it exactly:
+- /mnt/project-files/south_korea_1945_2026/prompts/scorer_prompt_1945_2026.txt (the scoring instrument, CAMS RAW SCORER: COUNTRIES v1.2-OPT, with a SOCIETY DEFINITION section at the end that says what "South Korea" means in each period)
+
+Score South Korea for every year 1945, 1946, ..., 2025, 2026 (82 years), all eight nodes, in year order, in this one continuous context. Carry your judgement straight on from each year to the next: the baseline for year t is your own score for year t-1, as the instrument's TIME CONVENTION says. Do not jump ahead, do not score in a different order, and do not go back to rescore earlier years from scratch.
+
+How to work:
+- Keep a compact working grid in /mnt/project-files/south_korea_1945_2026/raw/{ID}/work/ as plain text, one line per year, for example
+  1945: H c k s a; Sh c k s a; L c k s a; St c k s a; Cr c k s a; Ha c k s a; Ar c k s a; F c k s a
+  where c k s a are your integer scores (or NA) for Coherence, Capacity, Stress and Abstraction, nodes in canonical order (H Helm, Sh Shield, L Lore, St Stewards, Cr Craft, Ha Hands, Ar Archive, F Flow). You may split the grid over several text files. You may write a small Python script in work/ to turn the grid into CSV; the CSV values must be exactly the grid values.
+- Write the CSV in five part files in /mnt/project-files/south_korea_1945_2026/raw/{ID}/ named part_1945_1956.csv, part_1957_1974.csv, part_1975_1990.csv, part_1991_2011.csv and part_2012_2026.csv. Write each part as you finish scoring its years, then carry on. Each part file begins with the header line exactly as the instrument's OUTPUT FORMAT says, then its rows.
+- Finally write raw/{ID}/1945_2026.csv: the header once, then all 656 rows of the five parts in order.
+
+Rules for this pass:
+- Do not open, list or read anything else under /mnt/project-files/ (no other scoring runs, notes or memory). Work only from the instrument, your own knowledge and web search.
+- Use web search as the instrument's DATA USE section says, above all for recent years (2024-2026), the war years and anything you are unsure of. Do not over-search well-established history.
+- Do not install any software. Do not call any tool whose name starts with mcp__hearthbot__. Do not write anywhere except your own raw/{ID}/ folder.
+- Before finishing, check every part file and the joined file: header once, rows sorted by year then node order Helm, Shield, Lore, Stewards, Craft, Hands, Archive, Flow; every row has 7 fields; Society is "South Korea"; scores are integers 1-10 or NA; each year has exactly 8 rows; no missing or extra years.
+
+When done, reply in at most four lines: the pass id; the number of data rows in 1945_2026.csv (expected 656) and the number of NA cells; which years you used web search for; and any change you made to scores after first writing them (year, node, what and why), or "none". Do not summarise your scores.

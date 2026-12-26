@@ -101,6 +101,9 @@ SOURCES = [
     # keyed by year, so this entry holds the Q4 rows only (31 December, as in the annual runs).
     # The full quarterly blocks: camnations-family/camnationsm5n_claude_2026-12/ukraine_1990Q1_2026Q4/
     ("Ukraine (Claude m5n 1990-2026, Q4)", "cleaned_datasets/Ukraine_ENS_1990_2026_Q4annual_claude_m5n.csv"),
+    # Israel, scored quarterly 2010Q1-2026Q4 (20 Dec 2026, Claude-only m5n), Q4 rows only as for Ukraine.
+    # Full quarterly blocks: camnations-family/camnationsm5n_claude_2026-12/israel_2010Q1_2026Q4/
+    ("Israel (Claude m5n 2010-2026, Q4)", "cleaned_datasets/Israel_ENS_2010_2026_Q4annual_claude_m5n.csv"),
     # Batch 6 (17 Dec 2026): Germany 1800-2026, Claude-only continuous design as USA. 1949-1989 is the
     # Federal Republic; the GDR 1949-1990 was scored as its own five-pass series. See the run README:
     # camnations-family/camnationsm5n_claude_2026-12/germany_1800_2026/
@@ -112,6 +115,38 @@ SOURCES = [
     ("Austria (Claude m5n 1800-2026)", "cleaned_datasets/Austria_ENS_1800_2026_claude_m5n.csv"),
     # Vietnam 1800-2026 (18 Dec 2026), same design.
     ("Vietnam (Claude m5n 1800-2026)", "cleaned_datasets/Vietnam_ENS_1800_2026_claude_m5n.csv"),
+    # Iran 1800-2026, run 2 (20 Dec 2026): the Austria design, with a society-definition section in the prompt.
+    # A third Iran run, beside the two above. See camnations-family/camnationsm5n_claude_2026-12/iran_1800_2026_r2/
+    ("Iran (Claude m5n 1800-2026, run 2)", "cleaned_datasets/Iran_ENS_1800_2026_claude_m5n_r2.csv"),
+    # UAE 2010Q1-2026Q4 (20 Dec 2026), scored quarterly like Ukraine; the index holds the Q4 rows only.
+    # The full quarterly blocks: camnations-family/camnationsm5n_claude_2026-12/uae_2010Q1_2026Q4/
+    ("UAE (Claude m5n 2010-2026, Q4)", "cleaned_datasets/UAE_ENS_2010_2026_Q4annual_claude_m5n.csv"),
+    # Iran quarterly 2010Q1-2026Q4 (20 Dec 2026), single-pass re-score (each pass all 68 quarters); Q4 rows only.
+    # The full quarterly blocks: camnations-family/camnationsm5n_claude_2026-12/iran_2010Q1_2026Q4/
+    ("Iran (Claude m5n 2010-2026, Q4)", "cleaned_datasets/Iran_ENS_2010_2026_Q4annual_claude_m5n.csv"),
+    # Saudi Arabia (20 Dec 2026), scored quarterly 2010Q1-2026Q4 like Ukraine; Q4 rows only here.
+    # The full quarterly blocks: camnations-family/camnationsm5n_claude_2026-12/saudi_arabia_2010Q1_2026Q4/
+    ("Saudi Arabia (Claude m5n 2010-2026, Q4)", "cleaned_datasets/Saudi_Arabia_ENS_2010_2026_Q4annual_claude_m5n.csv"),
+    # New Zealand 1800-2026 (21 Dec 2026), same continuous design as Austria. The islands as one field:
+    # 1800-1839 (no state) is largely Maori society at the scale of the islands; Crown colony from 1840.
+    # Separate from the Maori 5-yearly series. See camnations-family/camnationsm5n_claude_2026-12/new_zealand_1800_2026/
+    ("New Zealand (Claude m5n 1800-2026)", "cleaned_datasets/NewZealand_ENS_1800_2026_claude_m5n.csv"),
+    # Australia 1800-2026 (21 Dec 2026), same design, with a society-definition section: the settler
+    # colonies taken together to 1900, the Commonwealth from 1901. Beside the older Australia entries.
+    # See camnations-family/camnationsm5n_claude_2026-12/australia_1800_2026/
+    ("Australia (Claude m5n 1800-2026)", "cleaned_datasets/Australia_ENS_1800_2026_claude_m5n.csv"),
+    # South Vietnam 1954-1975 (25 Dec 2026), one file per pass. The southern zone during the division, NLF/PRG inside
+    # the society; 1975 is the post-April administration. See camnations-family/camnationsm5n_claude_2026-12/south_vietnam_1954_1975/
+    ("South Vietnam (Claude m5n 1954-1975)", "cleaned_datasets/SouthVietnam_ENS_1954_1975_claude_m5n.csv"),
+    # North Vietnam 1945-1975 (25 Dec 2026), same design, with a society-definition section: the DRV and the
+    # territory it administered, beside a South Vietnam series. See camnations-family/camnationsm5n_claude_2026-12/north_vietnam_1945_1975/
+    ("North Vietnam (Claude m5n 1945-1975)", "cleaned_datasets/NorthVietnam_ENS_1945_1975_claude_m5n.csv"),
+    # South Korea 1945-2026 (25 Dec 2026), same design, with a society-definition section: the US zone
+    # 1945-1947, the Republic of Korea from 1948. See camnations-family/camnationsm5n_claude_2026-12/south_korea_1945_2026/
+    ("South Korea (Claude m5n 1945-2026)", "cleaned_datasets/SouthKorea_ENS_1945_2026_claude_m5n.csv"),
+    # North Korea 1945-2026 (25 Dec 2026), same design, with a society-definition section: Soviet zone 1945-47, then the
+    # DPRK, beside a South Korea series. See camnations-family/camnationsm5n_claude_2026-12/north_korea_1945_2026/
+    ("North Korea (Claude m5n 1945-2026)", "cleaned_datasets/NorthKorea_ENS_1945_2026_claude_m5n.csv"),
 ]
 
 

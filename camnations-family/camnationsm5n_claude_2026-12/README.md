@@ -1,6 +1,6 @@
 # camnationsm5n Claude-only runs, December 2026
 
-Twenty-one CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
+Thirty-two CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
 (CAMS RAW SCORER: COUNTRIES v1.2-OPT), five independent passes each. No human
 scorer took part. Every run folder has its own README with method notes and cautions.
 
@@ -25,8 +25,19 @@ scorer took part. Every run folder has its own README with method notes and caut
 | maori_1800_2020/ | Māori of Aotearoa New Zealand 1800–2020, **five-yearly** | continuous passes, 45 points; the people, not the settler state | Maori (Claude m5n 1800-2020, 5-yearly) |
 | aboriginal_tsi_1800_2020/ | Aboriginal and Torres Strait Islander peoples of Australia 1800–2020, **five-yearly** | continuous passes, 45 points; the people, not the settler state | Aboriginal and Torres Strait Islander (Claude m5n 1800-2020, 5-yearly) |
 | ukraine_1990Q1_2026Q4/ | Ukraine 1990Q1–2026Q4, **quarterly** | five overlapping batches per pass (one-quarter overlap); likely seam at the 1997Q4 join | Ukraine (Claude m5n 1990-2026, Q4) — Q4 rows only |
+| israel_2010Q1_2026Q4/ | Israel 2010Q1–2026Q4, **quarterly** | one pass per scorer over all 68 quarters (single-pass re-score replaced a batched run with upward join seams); no seam | Israel (Claude m5n 2010-2026, Q4) — Q4 rows only |
 | germany_1800_2026/ | Germany 1800–2026, plus GDR 1949–1990 | continuous passes; 1949–89 scored on the FRG, GDR as a separate five-pass series; possible seam at the 1925 part join | Germany (Claude m5n 1800-2026); GDR (Claude m5n 1949-1990) |
 | austria_1800_2026/ | Austria 1800–2026 | continuous passes; 1800–1917 scored on the whole Habsburg monarchy, 1938–44 on Austria as annexed territory; no seam at 2000 | Austria (Claude m5n 1800-2026) |
+| iran_1800_2026_r2/ | Iran 1800–2026, run 2 | continuous passes, with a society-definition section (Qajar, Pahlavi, Islamic Republic); a third Iran run, beside iran_1800_2026 and iran_1880_2026; no seam at 2000 | Iran (Claude m5n 1800-2026, run 2) |
+| uae_2010Q1_2026Q4/ | United Arab Emirates 2010Q1–2026Q4, **quarterly** | single pass per scorer over all 68 quarters (re-score; replaced a batched run), no joins | UAE (Claude m5n 2010-2026, Q4) — Q4 rows only |
+| iran_2010Q1_2026Q4/ | Iran 2010Q1–2026Q4, **quarterly** | single-pass re-score: each pass scored all 68 quarters in one go (replaced a batched run with a join artefact at 2021Q4) | Iran (Claude m5n 2010-2026, Q4) — Q4 rows only |
+| saudi_arabia_2010Q1_2026Q4/ | Saudi Arabia 2010Q1–2026Q4, **quarterly** | single-pass re-score: each pass covers all 68 quarters in one go, no batch joins (replaced a batched run whose 2021Q2 join was partly an artefact) | Saudi Arabia (Claude m5n 2010-2026, Q4) — Q4 rows only |
+| new_zealand_1800_2026/ | New Zealand 1800–2026 | continuous passes; the islands as one field, so 1800–1839 (no state) is largely Māori society at that scale, Crown colony from 1840; separate from the Māori five-yearly run; no seam at 2000, 2013 part join flagged | New Zealand (Claude m5n 1800-2026) |
+| australia_1800_2026/ | Australia 1800–2026 | continuous passes; 1800–1900 scores the settler colonies taken together, the Commonwealth from 1901; Aboriginal and Torres Strait Islander societies are the separate aboriginal_tsi_1800_2020 series; no seam at 2000 | Australia (Claude m5n 1800-2026) |
+| south_vietnam_1954_1975/ | South Vietnam 1954–1975, the southern zone during the division | one file per pass, 22 years, no joins; NLF/PRG institutions counted as part of the southern society; 1975 is the post-April administration; separate from the whole-country Vietnam run | South Vietnam (Claude m5n 1954-1975) |
+| north_vietnam_1945_1975/ | North Vietnam (DRV) 1945-1975 | continuous passes; the DRV and the territory it administered, beside a South Vietnam series for the same years; separate from vietnam_1800_2026 | North Vietnam (Claude m5n 1945-1975) |
+| south_korea_1945_2026/ | South Korea 1945-2026 | continuous passes; 1945-1947 the US zone under military government, the Republic of Korea from 1948; scored beside a North Korea run of the same design; no seam at 2000 | South Korea (Claude m5n 1945-2026) |
+| north_korea_1945_2026/ | North Korea 1945-2026 | continuous passes; Soviet zone 1945-47, then the DPRK; scored beside a South Korea series for the same years; no seam at 2000 | North Korea (Claude m5n 1945-2026) |
 
 The tool-ready copies are in `cleaned_datasets/*_claude_m5n.csv`, listed in
 `datasets.json` (family "Claude") and in `cleaned_datasets/cams_index.json`.
