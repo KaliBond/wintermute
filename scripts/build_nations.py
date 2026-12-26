@@ -62,6 +62,8 @@ NATIONS = [
     ('Hong Kong', 'Asia-Pacific', r'Hong ?Kong'),
     ('Taiwan', 'Asia-Pacific', r'Taiwan'),
     ('Japan', 'Asia-Pacific', r'Japan'),
+    ('South Korea', 'Asia-Pacific', r"South Korea|(?<!People's )Republic of Korea|\bROK\b"),
+    ('North Korea', 'Asia-Pacific', r'North Korea|\bDPRK\b'),
     ('India', 'Asia-Pacific', r'\bIndia(?:n)?\b'),
     ('Pakistan', 'Asia-Pacific', r'Pakistan'),
     ('Afghanistan', 'Asia-Pacific', r'Afghan'),
@@ -86,6 +88,7 @@ DATASET_ALIAS = {
     'Maori of Aotearoa New Zealand': 'New Zealand',
     'Aboriginal and Torres Strait Islander peoples of Australia': 'Australia',
     'GDR': 'Germany',
+    'South Vietnam': 'Vietnam', 'North Vietnam': 'Vietnam',
 }
 DATASET_IGNORE = {'SpaceX', 'WorldCom'}
 
