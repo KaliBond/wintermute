@@ -1,6 +1,6 @@
 # camnationsm5n Claude-only runs, December 2026
 
-Twenty-two CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
+Thirty-two CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
 (CAMS RAW SCORER: COUNTRIES v1.2-OPT), five independent passes each. No human
 scorer took part. Every run folder has its own README with method notes and cautions.
 
