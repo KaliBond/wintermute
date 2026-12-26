@@ -1,0 +1,14 @@
+# E06-P1 deviations (append-only)
+
+- 2026-12-14 AEDT. Wording review and key adjudication use fresh Claude sessions, the same provider as the compiler, because no independent human reviewer is available in the run. Scorers come from three other providers.
+- 2026-12-14 AEDT. The BIO-005 corpus and key are not in the repository; trial construction waits on Kari supplying them.
+- 2026-12-14 AEDT. Corpus received and hash-checked against the BIO-005 ledger. The frozen trial rule can build only 14 of 24 trials from it (FEASIBILITY.md). Nothing built; amendment or feasibility-only result waits on Kari.
+- 2026-12-18 AEDT. v1.1 amendment (Kari's choice): 18 trials, flexible decoy function, rescaled thresholds; score.py changed only in N_TRIALS and cut-offs. Written before any trial was built.
+- 2026-12-18 AEDT. The first run of build_trials.py stopped on its own check (17 trials) because a decoy took the only institution item keyed to Hands, which a later trial needed as its source. No output was written or read. The draw was changed to two passes (sources and correct items first, then decoys) and the amendment text updated before the build that produced the trials.
+- 2026-12-18 AEDT. No independent wording reviewer or functional adjudicator session was used. Packet B rewrites were written by the compiler, one item at a time from a shuffled list without trial grouping, then checked by script: no CAMS terms; mean length 23.1 words correct vs 22.6 decoy, correct longer in 7 of 18; shared content words with the source 0.11 correct vs 0.17 decoy. One decoy text (15 words) was lengthened to 24 words before the packets were built. Packet B still carries some domain-level words (for example fighters, members, compartment); both candidates in a trial share the same domain, so these do not point to the correct one, but material embodiment is only partly hidden.
+
+## D-E06-x Provider labels unconfirmed at scoring (2026-12-20)
+Kari ran the six sessions herself and pasted the replies. At scoring time the model behind each reply was not confirmed (her only note was "gemini 2 and grok", which may mean two providers rather than three, and no ChatGPT). Scoring proceeds with placeholder labels s1–s3 per arm. The 2-of-3 majority rule does not depend on which label is which, but if two sessions in an arm came from the same model, the majority is less independent than the design assumed. This is reported as a caveat, not corrected for.
+
+## D-E06-y Extra set 2 reply after unblinding (2026-12-20)
+Four distinct set 2 replies were pasted; the fourth (labelled Gemini) arrived about a minute after the key was opened. The primary score uses the first three received, as the "no reruns" rule implies, though which three count was not written down in advance. The late reply is kept and reported as a check only. Any three of the four give the same arm B score (10/18), so this choice does not change the result.
