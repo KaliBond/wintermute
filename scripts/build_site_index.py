@@ -40,6 +40,7 @@ GROUPS = [
         ('reports/your-party-cams-2026/', 'Report'),
         ('reports/japan-shocks-2026/REPORT', 'Report'),
         ('reports/cams-cymru-2026/', 'Report'),
+        ('reports/ten-countries-2026-12/', 'Report'),
     ]),
     ('Datasets', 'Dataset', 'weekly', '0.8', [
         'datasets',         'camnations-family/', 'camnations-family/camnations5/', 'camnations-family/camnations5n/',

@@ -1,0 +1,14 @@
+# Ten-country JUNO report, December 2026
+
+`index.html` is a single file with all plots embedded. Text lives in `report.md`.
+
+Rebuild from the repo root:
+
+    python reports/ten-countries-2026-12/metrics.py
+    python reports/ten-countries-2026-12/plots.py
+    python reports/ten-countries-2026-12/build_report.py
+
+Needs pandas, numpy, matplotlib, markdown and pillow. Scores are read from
+`camnations-family/camnationsm5n_claude_2026-12/`. Plots use JUNO v1.0.1 labels;
+`data/country_metrics.csv` also has v1.0-Final and v1.2-Final. Numbers in `report.md`
+are written by hand, so check them if the scores change.
