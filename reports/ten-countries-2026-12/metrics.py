@@ -1,6 +1,6 @@
 """JUNO metrics for the ten-country report. Run from the repo root:
     python reports/ten-countries-2026-12/metrics.py
-Report labels use JUNO v1.0.1; v1.0-Final and the production v1.2-Final labels are written beside them."""
+`Regime` is the JUNO v1.2-Final label used in the report. `Regime_v1.0.1` and `Regime_v1.0` are for comparison."""
 import pandas as pd,numpy as np,os,sys
 P=''; O='reports/ten-countries-2026-12/data/'
 NODES=['Helm','Shield','Lore','Stewards','Craft','Hands','Archive','Flow']
@@ -22,7 +22,8 @@ def m(g):
     B=np.sqrt(np.outer(q,q))*2**(-(S[:,None]+S)/10); np.fill_diagonal(B,0); n=len(V)
     return pd.Series(dict(Vbar=round(V.mean(),6),sdV=V.std(),Vmin=round(V.min(),6),Vmin_node=g.index[V.argmin()],Bbar=round(B.sum()/(n*(n-1)),6),
       lam2=np.linalg.eigvalsh(np.diag(B.sum(1))-B)[1],smin=round(s.min(),6),smin_node=g.index[s.argmin()],smin_v10=(A*C/100*np.maximum(d,.1)).min(),Smean=S.mean(),n_nodes=n))
-def reg(r):
+def reg101(r):
+    """JUNO v1.0.1, for comparison."""
     if r.Vbar<=0 and r.Vmin<=-3 and r.Bbar<=.15: return 'Freeze/Collapse'
     if 3<=r.Vbar<=6 and r.Vmin<=0 and r.smin<=-.7: return 'Phantom Type II'
     if r.Vbar<=6 and r.Vmin<=0 and r.Bbar<=.2: return 'Systemic Crisis'
@@ -55,7 +56,7 @@ def load():
         e=pd.read_csv(P+b,dtype={'Year':str},comment='#'); e=e[~e.Society.astype(str).str.startswith('#')].dropna(subset=['Node'])
         e['t']=e.Year.map(t); e=e.groupby('t').agg(V_lo=('V_min','mean'),V_hi=('V_max','mean'),V_range=('V_range','mean'))
         x=pd.DataFrame([{'Series':s,'Period':p,'t':g.t.iloc[0],**m(g)} for p,g in d.groupby('Period')]).sort_values('t')
-        x['Regime']=x.apply(reg,axis=1); x['Regime_v1.0']=x.apply(reg10,axis=1); x['Regime_v1.2']=x.apply(reg12,axis=1); M.append(x.merge(e,on='t',how='left')); N.append(d[['Series','Period','t','Node','C','K','S','A','V']])
+        x['Regime']=x.apply(reg12,axis=1); x['Regime_v1.0.1']=x.apply(reg101,axis=1); x['Regime_v1.0']=x.apply(reg10,axis=1); M.append(x.merge(e,on='t',how='left')); N.append(d[['Series','Period','t','Node','C','K','S','A','V']])
     return pd.concat(N,ignore_index=True),pd.concat(M,ignore_index=True)
 if __name__=='__main__':
     N,M=load(); M.to_csv(O+'country_metrics.csv',index=False); N.to_csv(O+'country_nodes.csv',index=False)

@@ -44,7 +44,7 @@ th,td{padding:9px 10px;text-align:left;vertical-align:top;border-bottom:1px soli
 figure{margin:20px 0}figure img{display:block;width:100%;height:auto}figcaption{font-size:14px;color:#5A6872;margin-top:8px;max-width:80ch}
 .hint{display:none}code{font-size:.88em;background:#F4F0E5;padding:1px 4px;overflow-wrap:anywhere}
 footer{margin-top:56px;padding-top:16px;border-top:1px solid #DDD5C0;font-size:14px;color:#5A6872}
-@media(max-width:760px){main{padding-top:24px}figure img{width:860px;max-width:none}section:nth-of-type(1) table{min-width:920px}.hint{display:inline;font-weight:600}h2{font-size:23px}}
+@media(max-width:760px){main{padding-top:24px}figure img{width:860px;max-width:none}section:nth-of-type(1) table{min-width:820px}.hint{display:inline;font-weight:600}h2{font-size:23px}}
 @media print{nav.top,.toc{display:none}figure{break-inside:avoid}}'''
 P=f'''<!DOCTYPE html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -54,7 +54,7 @@ P=f'''<!DOCTYPE html>
 <nav class="top" aria-label="Site"><a href="https://neuralnations.org/">Neural Nations</a><a href="https://neuralnations.org/research">Research</a><a href="https://neuralnations.org/nations">Nations</a></nav>
 <main><header><h1>Ten Societies Under JUNO: Country Reports</h1>
 <p class="sub">How ten societies are holding up, which part of each is weakest, and how they got here</p>
-<p class="by">Neural Nations Research · 27 December 2026 · 2026 scores are provisional</p></header>
+<p class="by">Neural Nations Research · 27 December 2026 · JUNO v1.2-Final · 2026 scores are provisional</p></header>
 <nav class="toc" aria-label="Contents"><ul>{toc}</ul></nav>
 {h}
 <footer>Scores: camnationsm5n Claude-only runs, December 2026. AI-generated scores and analysis; treat as a structured reading of history, not measurement.</footer>
