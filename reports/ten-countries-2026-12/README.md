@@ -1,6 +1,7 @@
 # Ten-country JUNO report, December 2026
 
 `index.html` is a single file with all plots embedded. Text lives in `report.md`.
+`figures/` is not committed (the repo ignores PNG files); `plots.py` recreates it.
 
 Rebuild from the repo root:
 
