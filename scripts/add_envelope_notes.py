@@ -104,6 +104,19 @@ TARGETS = [
                                'aggregated/north_korea_1945_2026_block2_envelope.csv']),
 ]
 
+# Opus 5.6 runs, 27 Dec 2026. Only the cleaned_datasets copies carry the notes, so the run folders'
+# scripts can read their own envelopes directly.
+RUNS_OPUS56 = 'camnations-family/camnationsm5n_opus56_2026-12-27'
+TARGETS_OPUS56 = [
+    ('seven_countries_1800_2026_revised_setup', [
+        f'cleaned_datasets/{c}_ENV_1800_2026_claude_m5n_opus56_revised_setup.csv'
+        for c in ('Denmark', 'Ireland', 'Latvia', 'Lithuania', 'Netherlands', 'Portugal', 'Spain')]),
+    ('china_egypt_1800_2026_december_setup', [
+        f'cleaned_datasets/{c}_ENV_1800_2026_claude_m5n_opus56_december_setup.csv' for c in ('China', 'Egypt')]),
+    ('denmark_1880_2026_december_setup', ['cleaned_datasets/Denmark_ENV_1880_2026_claude_m5n_opus56_december_setup.csv']),
+    ('denmark_1800_2026_december_setup', ['cleaned_datasets/Denmark_ENV_1800_2026_claude_m5n_opus56_december_setup.csv']),
+]
+
 
 def is_note(row):
     return bool(row) and row[0].lstrip().startswith('#')
@@ -143,12 +156,12 @@ def write(path, rows, notes, eol):
 
 def main():
     os.chdir(ROOT)
-    for run, files in TARGETS:
-        readme_rel = f'{RUNS}/{run}/README.md'
+    for base, run, files in [(RUNS, *t) for t in TARGETS] + [(RUNS_OPUS56, *t) for t in TARGETS_OPUS56]:
+        readme_rel = f'{base}/{run}/README.md'
         text = open(readme_rel, encoding='utf-8').read()
         notes = notes_block(readme_rel, text)
         for rel in files:
-            path = rel if rel.startswith('cleaned_datasets/') else f'{RUNS}/{run}/{rel}'
+            path = rel if rel.startswith('cleaned_datasets/') else f'{base}/{run}/{rel}'
             raw = open(path, newline='', encoding='utf-8-sig').read()
             eol = '\r\n' if '\r\n' in raw else '\n'
             rows = data_rows(path)
