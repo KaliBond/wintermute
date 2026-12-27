@@ -41,6 +41,7 @@ GROUPS = [
         ('reports/japan-shocks-2026/REPORT', 'Report'),
         ('reports/cams-cymru-2026/', 'Report'),
         ('reports/ten-countries-2026-12/', 'Report'),
+        ('reports/seven-countries-scoring-differences-2026-12/', 'Report'),
     ]),
     ('Datasets', 'Dataset', 'weekly', '0.8', [
         'datasets',         'camnations-family/', 'camnations-family/camnations5/', 'camnations-family/camnations5n/',
@@ -78,6 +79,7 @@ GROUPS = [
         'camnations-family/camnationsm5n_claude_2026-12/north_vietnam_1945_1975/',
         'camnations-family/camnationsm5n_claude_2026-12/south_korea_1945_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/north_korea_1945_2026/',
+        'camnations-family/camnationsm5n_opus56_2026-12-27/',
         'cams/', 'epiphenomenon/data', 'repository-access', 'request-access',
     ]),
     ('Tools & Explorers', 'Tool', 'monthly', '0.7', [

@@ -36,7 +36,8 @@ REGION_MAP = {
     "SpaceX": "Non-State",
     # Display names as they appear in the CSVs' Society column (region_for matches substrings).
     "United States": "North America", "United Kingdom": "Europe", "Austria": "Europe",
-    "GDR": "Europe", "Greece": "Europe", "Latvia": "Europe", "Poland": "Europe",
+    "GDR": "Europe", "Greece": "Europe", "Latvia": "Europe", "Lithuania": "Europe", "Ireland": "Europe",
+    "Portugal": "Europe", "Poland": "Europe",
     "Chile": "South America",
     "New Zealand": "Asia-Pacific", "Maori": "Asia-Pacific", "Hong Kong": "Asia-Pacific",
     "Korea": "Asia-Pacific", "Vietnam": "Asia-Pacific", "Cambodia": "Asia-Pacific",

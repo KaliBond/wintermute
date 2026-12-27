@@ -89,3 +89,7 @@ for the full writeup.
 ---
 *Imported from wintermute. Source of truth for anything beyond raw files
 remains the wintermute repo's `juno/CANONICAL_STATUS.md`.*
+
+## camnationsm5n_opus56_2026-12-27/ — Claude Opus 5.6 five-pass runs, 27 December 2026
+
+Seven new countries, 1800–2026 (Denmark, Netherlands, Ireland, Spain, Latvia, Portugal, Lithuania), scored with a revised setup, plus test runs of China, Egypt and Denmark with the December setup. Levels are not comparable across setups. See its README and `reports/seven-countries-scoring-differences-2026-12/`.
