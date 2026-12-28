@@ -1,6 +1,6 @@
 # camnationsm5n Claude-only runs, December 2026
 
-Thirty-two CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
+Thirty-three CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
 (CAMS RAW SCORER: COUNTRIES v1.2-OPT), five independent passes each. No human
 scorer took part. Every run folder has its own README with method notes and cautions.
 
@@ -38,6 +38,7 @@ scorer took part. Every run folder has its own README with method notes and caut
 | north_vietnam_1945_1975/ | North Vietnam (DRV) 1945-1975 | continuous passes; the DRV and the territory it administered, beside a South Vietnam series for the same years; separate from vietnam_1800_2026 | North Vietnam (Claude m5n 1945-1975) |
 | south_korea_1945_2026/ | South Korea 1945-2026 | continuous passes; 1945-1947 the US zone under military government, the Republic of Korea from 1948; scored beside a North Korea run of the same design; no seam at 2000 | South Korea (Claude m5n 1945-2026) |
 | north_korea_1945_2026/ | North Korea 1945-2026 | continuous passes; Soviet zone 1945-47, then the DPRK; scored beside a South Korea series for the same years; no seam at 2000 | North Korea (Claude m5n 1945-2026) |
+| greece_1800_2026/ | Greece 1800-2026 | continuous passes; 1800-1820 the Greek society of the later kingdom's lands under Ottoman rule, 1821-1831 revolutionary Greece, the Greek state in each year's borders from 1832; no seam at 2000 or at part boundaries | Greece (Claude m5n 1800-2026) |
 | south_africa_1800_2026/ | South Africa 1800–2026 | continuous passes; the present territory and its whole population as one field, so 1800–1909 (no single state) covers the Cape, the African kingdoms and the Boer republics together, the Union from 1910; no seam at 2000, all part joins ordinary | South Africa (Claude m5n 1800-2026) |
 
 The tool-ready copies are in `cleaned_datasets/*_claude_m5n.csv`, listed in
