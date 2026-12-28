@@ -42,7 +42,7 @@ REGION_MAP = {
     "New Zealand": "Asia-Pacific", "Maori": "Asia-Pacific", "Hong Kong": "Asia-Pacific",
     "Korea": "Asia-Pacific", "Vietnam": "Asia-Pacific", "Cambodia": "Asia-Pacific",
     "Laos": "Asia-Pacific", "Mongolia": "Asia-Pacific", "Philippines": "Asia-Pacific",
-    "Saudi Arabia": "Middle East", "Egypt": "Middle East",
+    "Saudi Arabia": "Middle East", "Egypt": "Middle East", "Türkiye": "Middle East", "Turkiye": "Middle East",
     "Ethiopia": "Africa", "Nigeria": "Africa", "Mauritania": "Africa", "Congo": "Africa",
     "South Africa": "Africa", "SouthAfrica": "Africa",
     "Roman Empire": "Historical",

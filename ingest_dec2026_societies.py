@@ -151,6 +151,9 @@ SOURCES = [
     # rule to 1820, revolutionary Greece 1821-1831, the Greek state from 1832. Beside the older "Greece" entry.
     # See camnations-family/camnationsm5n_claude_2026-12/greece_1800_2026/
     ("Greece (Claude m5n 1800-2026)", "cleaned_datasets/Greece_ENS_1800_2026_claude_m5n.csv"),
+    # Türkiye 1800-2026 (28 Dec 2026), same design, with a society-definition section: the Ottoman state to 1918,
+    # Anatolia and eastern Thrace 1919-1922, the Republic from 1923. See camnations-family/camnationsm5n_claude_2026-12/turkiye_1800_2026/
+    ("Türkiye (Claude m5n 1800-2026)", "cleaned_datasets/Turkiye_ENS_1800_2026_claude_m5n.csv"),
     # South Africa 1800-2026 (28 Dec 2026), same continuous design, with a society-definition section: the present
     # territory and its whole population as one field; 1800-1909 (no single state) takes the Cape, the African kingdoms
     # and the Boer republics together, the Union from 1910. See camnations-family/camnationsm5n_claude_2026-12/south_africa_1800_2026/
