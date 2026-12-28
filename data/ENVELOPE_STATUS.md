@@ -8,7 +8,7 @@ Some older single-scorer series keep the ENS filename because the JUNO tools and
 
 Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the same society/year/node rows, and no ENV exists without its ENS. Scope: `cleaned_datasets/` and `data/nations/` (the published data).
 
-## Paired (109)
+## Paired (110)
 
 | Ensemble | Envelope | Rows |
 |---|---|---|
@@ -86,6 +86,7 @@ Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the sam
 | `cleaned_datasets/Spain_ENS_1800_2026_claude_m5n_opus56_revised_setup.csv` | `cleaned_datasets/Spain_ENV_1800_2026_claude_m5n_opus56_revised_setup.csv` | 1,816 |
 | `cleaned_datasets/Sweden_ENS_1850_2026_cleaned.csv` | `cleaned_datasets/Sweden_ENV_1850_2026_cleaned.csv` | 152 |
 | `cleaned_datasets/Sweden_ENS_1880_2026_claude_m5n.csv` | `cleaned_datasets/Sweden_ENV_1880_2026_claude_m5n.csv` | 1,176 |
+| `cleaned_datasets/Syria_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/Syria_ENV_1800_2026_claude_m5n.csv` | 1,816 |
 | `cleaned_datasets/Thailand_ENS_1850_2025_cleaned.csv` | `cleaned_datasets/Thailand_ENV_1850_2025_cleaned.csv` | 288 |
 | `cleaned_datasets/Thailand_ENS_1890_2026_claude_m5n.csv` | `cleaned_datasets/Thailand_ENV_1890_2026_claude_m5n.csv` | 1,096 |
 | `cleaned_datasets/UAE_ENS_2010_2026_Q4annual_claude_m5n.csv` | `cleaned_datasets/UAE_ENV_2010_2026_Q4annual_claude_m5n.csv` | 136 |
