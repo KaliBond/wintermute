@@ -8,7 +8,7 @@ Some older single-scorer series keep the ENS filename because the JUNO tools and
 
 Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the same society/year/node rows, and no ENV exists without its ENS. Scope: `cleaned_datasets/` and `data/nations/` (the published data).
 
-## Paired (109)
+## Paired (110)
 
 | Ensemble | Envelope | Rows |
 |---|---|---|
@@ -46,6 +46,7 @@ Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the sam
 | `cleaned_datasets/GDR_ENS_1949_1990_claude_m5n.csv` | `cleaned_datasets/GDR_ENV_1949_1990_claude_m5n.csv` | 336 |
 | `cleaned_datasets/Germany_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/Germany_ENV_1800_2026_claude_m5n.csv` | 1,816 |
 | `cleaned_datasets/Germany_ENS_1880_2026_cleaned.csv` | `cleaned_datasets/Germany_ENV_1880_2026_cleaned.csv` | 1,176 |
+| `cleaned_datasets/Greece_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/Greece_ENV_1800_2026_claude_m5n.csv` | 1,816 |
 | `cleaned_datasets/Greece_ENS_1875_2026_cleaned.csv` | `cleaned_datasets/Greece_ENV_1875_2026_cleaned.csv` | 1,216 |
 | `cleaned_datasets/Iceland_ENS_1880_2026_claude_m5n.csv` | `cleaned_datasets/Iceland_ENV_1880_2026_claude_m5n.csv` | 1,176 |
 | `cleaned_datasets/Iceland_ENS_1990_2026_claude_m5n.csv` | `cleaned_datasets/Iceland_ENV_1990_2026_claude_m5n.csv` | 296 |
