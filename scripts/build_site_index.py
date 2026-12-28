@@ -42,6 +42,7 @@ GROUPS = [
         ('reports/cams-cymru-2026/', 'Report'),
         ('reports/ten-countries-2026-12/', 'Report'),
         ('reports/seven-countries-scoring-differences-2026-12/', 'Report'),
+        ('reports/cams-emergent-mood-readings-2026-12/', 'Report'),
     ]),
     ('Datasets', 'Dataset', 'weekly', '0.8', [
         'datasets',         'camnations-family/', 'camnations-family/camnations5/', 'camnations-family/camnations5n/',
