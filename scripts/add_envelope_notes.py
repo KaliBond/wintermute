@@ -106,6 +106,9 @@ TARGETS = [
     # Greece 1821-1831, the Greek state in each year's borders from 1832.
     ('greece_1800_2026', ['cleaned_datasets/Greece_ENV_1800_2026_claude_m5n.csv',
                           'aggregated/greece_1800_2026_block2_envelope.csv']),
+    # Türkiye 1800-2026 (28 Dec 2026), same design; Ottoman state to 1918, contested 1919-22, Republic from 1923.
+    ('turkiye_1800_2026', ['cleaned_datasets/Turkiye_ENV_1800_2026_claude_m5n.csv',
+                           'aggregated/turkiye_1800_2026_block2_envelope.csv']),
     # Syria 1800-2026 (28 Dec 2026), same design; Ottoman provinces taken together to 1917, Mandate, Republic.
     ('syria_1800_2026', ['cleaned_datasets/Syria_ENV_1800_2026_claude_m5n.csv',
                          'aggregated/syria_1800_2026_block2_envelope.csv']),
