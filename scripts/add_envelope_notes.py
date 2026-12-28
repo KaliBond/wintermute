@@ -102,6 +102,9 @@ TARGETS = [
     # North Korea 1945-2026 (25 Dec 2026), same design; Soviet zone then DPRK, beside a South Korea series.
     ('north_korea_1945_2026', ['cleaned_datasets/NorthKorea_ENV_1945_2026_claude_m5n.csv',
                                'aggregated/north_korea_1945_2026_block2_envelope.csv']),
+    # Türkiye 1800-2026 (28 Dec 2026), same design; Ottoman state to 1918, contested 1919-22, Republic from 1923.
+    ('turkiye_1800_2026', ['cleaned_datasets/Turkiye_ENV_1800_2026_claude_m5n.csv',
+                           'aggregated/turkiye_1800_2026_block2_envelope.csv']),
 ]
 
 # Opus 5.6 runs, 27 Dec 2026. Only the cleaned_datasets copies carry the notes, so the run folders'
