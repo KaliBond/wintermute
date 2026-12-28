@@ -79,6 +79,7 @@ GROUPS = [
         'camnations-family/camnationsm5n_claude_2026-12/north_vietnam_1945_1975/',
         'camnations-family/camnationsm5n_claude_2026-12/south_korea_1945_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/north_korea_1945_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/lebanon_1800_2026/',
         'camnations-family/camnationsm5n_opus56_2026-12-27/',
         'cams/', 'epiphenomenon/data', 'repository-access', 'request-access',
     ]),
