@@ -53,6 +53,7 @@ export const RUNS = [
   ["South Vietnam (Claude m5n 1954-1975)", `${D}/SouthVietnam_ENS_1954_1975_claude_m5n.csv`],
   ["North Korea (Claude m5n 1945-2026)", `${D}/NorthKorea_ENS_1945_2026_claude_m5n.csv`],
   ["South Korea (Claude m5n 1945-2026)", `${D}/SouthKorea_ENS_1945_2026_claude_m5n.csv`],
+  ["Syria (Claude m5n 1800-2026)", `${D}/Syria_ENS_1800_2026_claude_m5n.csv`],
   ["Italy (Claude m5n 1861-2026)", `${D}/Italy_ENS_1861_2026_claude_m5n.csv`],
   ["China (Claude m5n 1800-2026)", `${D}/China_ENS_1800_2026_claude_m5n.csv`],
   ["Russia (Claude m5n 1800-2026)", `${D}/Russia_ENS_1800_2026_claude_m5n.csv`],
