@@ -8,7 +8,7 @@ Some older single-scorer series keep the ENS filename because the JUNO tools and
 
 Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the same society/year/node rows, and no ENV exists without its ENS. Scope: `cleaned_datasets/` and `data/nations/` (the published data).
 
-## Paired (110)
+## Paired (111)
 
 | Ensemble | Envelope | Rows |
 |---|---|---|
