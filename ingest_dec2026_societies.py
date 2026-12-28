@@ -147,6 +147,10 @@ SOURCES = [
     # North Korea 1945-2026 (25 Dec 2026), same design, with a society-definition section: Soviet zone 1945-47, then the
     # DPRK, beside a South Korea series. See camnations-family/camnationsm5n_claude_2026-12/north_korea_1945_2026/
     ("North Korea (Claude m5n 1945-2026)", "cleaned_datasets/NorthKorea_ENS_1945_2026_claude_m5n.csv"),
+    # Greece 1800-2026 (28 Dec 2026), same design, with a society-definition section: Greek society under Ottoman
+    # rule to 1820, revolutionary Greece 1821-1831, the Greek state from 1832. Beside the older "Greece" entry.
+    # See camnations-family/camnationsm5n_claude_2026-12/greece_1800_2026/
+    ("Greece (Claude m5n 1800-2026)", "cleaned_datasets/Greece_ENS_1800_2026_claude_m5n.csv"),
     # Syria 1800-2026 (28 Dec 2026), same design, with a society-definition section: the Ottoman provinces of the
     # later Syrian state to 1917, then the Mandate and the Republic. See camnations-family/camnationsm5n_claude_2026-12/syria_1800_2026/
     ("Syria (Claude m5n 1800-2026)", "cleaned_datasets/Syria_ENS_1800_2026_claude_m5n.csv"),
