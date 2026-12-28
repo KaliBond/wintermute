@@ -151,6 +151,12 @@ SOURCES = [
     # rule to 1820, revolutionary Greece 1821-1831, the Greek state from 1832. Beside the older "Greece" entry.
     # See camnations-family/camnationsm5n_claude_2026-12/greece_1800_2026/
     ("Greece (Claude m5n 1800-2026)", "cleaned_datasets/Greece_ENS_1800_2026_claude_m5n.csv"),
+    # Türkiye 1800-2026 (28 Dec 2026), same design, with a society-definition section: the Ottoman state to 1918,
+    # Anatolia and eastern Thrace 1919-1922, the Republic from 1923. See camnations-family/camnationsm5n_claude_2026-12/turkiye_1800_2026/
+    ("Türkiye (Claude m5n 1800-2026)", "cleaned_datasets/Turkiye_ENS_1800_2026_claude_m5n.csv"),
+    # Syria 1800-2026 (28 Dec 2026), same design, with a society-definition section: the Ottoman provinces of the
+    # later Syrian state to 1917, then the Mandate and the Republic. See camnations-family/camnationsm5n_claude_2026-12/syria_1800_2026/
+    ("Syria (Claude m5n 1800-2026)", "cleaned_datasets/Syria_ENS_1800_2026_claude_m5n.csv"),
     # Lebanon 1800-2026 (28 Dec 2026), same design, with a society-definition section: the Ottoman lands of today's
     # Lebanon taken together to 1919, Greater Lebanon under the French Mandate from 1920, independent from 1943.
     # See camnations-family/camnationsm5n_claude_2026-12/lebanon_1800_2026/
