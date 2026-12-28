@@ -39,6 +39,7 @@ scorer took part. Every run folder has its own README with method notes and caut
 | south_korea_1945_2026/ | South Korea 1945-2026 | continuous passes; 1945-1947 the US zone under military government, the Republic of Korea from 1948; scored beside a North Korea run of the same design; no seam at 2000 | South Korea (Claude m5n 1945-2026) |
 | north_korea_1945_2026/ | North Korea 1945-2026 | continuous passes; Soviet zone 1945-47, then the DPRK; scored beside a South Korea series for the same years; no seam at 2000 | North Korea (Claude m5n 1945-2026) |
 | greece_1800_2026/ | Greece 1800-2026 | continuous passes; 1800-1820 the Greek society of the later kingdom's lands under Ottoman rule, 1821-1831 revolutionary Greece, the Greek state in each year's borders from 1832; no seam at 2000 or at part boundaries | Greece (Claude m5n 1800-2026) |
+| turkiye_1800_2026/ | Türkiye 1800–2026 | continuous passes; 1800–1918 scores the whole Ottoman state ruled from Istanbul, 1919–1922 Anatolia and eastern Thrace node by node across the rival governments and occupations, the Republic from 1923; no seam at 2000 | Türkiye (Claude m5n 1800-2026) |
 
 The tool-ready copies are in `cleaned_datasets/*_claude_m5n.csv`, listed in
 `datasets.json` (family "Claude") and in `cleaned_datasets/cams_index.json`.
