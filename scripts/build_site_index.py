@@ -82,6 +82,7 @@ GROUPS = [
         'camnations-family/camnationsm5n_claude_2026-12/greece_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/turkiye_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/syria_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/lebanon_1800_2026/',
         'camnations-family/camnationsm5n_opus56_2026-12-27/',
         'cams/', 'epiphenomenon/data', 'repository-access', 'request-access',
     ]),

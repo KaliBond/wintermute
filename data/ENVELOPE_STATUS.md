@@ -8,7 +8,7 @@ Some older single-scorer series keep the ENS filename because the JUNO tools and
 
 Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the same society/year/node rows, and no ENV exists without its ENS. Scope: `cleaned_datasets/` and `data/nations/` (the published data).
 
-## Paired (112)
+## Paired (113)
 
 | Ensemble | Envelope | Rows |
 |---|---|---|
@@ -65,6 +65,7 @@ Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the sam
 | `cleaned_datasets/Japan_ENS_1875_2026_cam5.csv` | `cleaned_datasets/Japan_ENV_1875_2026_cam5.csv` | 1,216 |
 | `cleaned_datasets/Laos_ENS_1875_2026_cleaned.csv` | `cleaned_datasets/Laos_ENV_1875_2026_cleaned.csv` | 1,216 |
 | `cleaned_datasets/Latvia_ENS_1800_2026_claude_m5n_opus56_revised_setup.csv` | `cleaned_datasets/Latvia_ENV_1800_2026_claude_m5n_opus56_revised_setup.csv` | 1,816 |
+| `cleaned_datasets/Lebanon_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/Lebanon_ENV_1800_2026_claude_m5n.csv` | 1,816 |
 | `cleaned_datasets/Lithuania_ENS_1800_2026_claude_m5n_opus56_revised_setup.csv` | `cleaned_datasets/Lithuania_ENV_1800_2026_claude_m5n_opus56_revised_setup.csv` | 1,816 |
 | `cleaned_datasets/Maori_ENS_1800_2020_5yr_claude_m5n.csv` | `cleaned_datasets/Maori_ENV_1800_2020_5yr_claude_m5n.csv` | 360 |
 | `cleaned_datasets/Mauritania_ENS_1960_2026_cleaned.csv` | `cleaned_datasets/Mauritania_ENV_1960_2026_cleaned.csv` | 536 |

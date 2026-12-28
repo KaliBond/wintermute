@@ -157,6 +157,10 @@ SOURCES = [
     # Syria 1800-2026 (28 Dec 2026), same design, with a society-definition section: the Ottoman provinces of the
     # later Syrian state to 1917, then the Mandate and the Republic. See camnations-family/camnationsm5n_claude_2026-12/syria_1800_2026/
     ("Syria (Claude m5n 1800-2026)", "cleaned_datasets/Syria_ENS_1800_2026_claude_m5n.csv"),
+    # Lebanon 1800-2026 (28 Dec 2026), same design, with a society-definition section: the Ottoman lands of today's
+    # Lebanon taken together to 1919, Greater Lebanon under the French Mandate from 1920, independent from 1943.
+    # See camnations-family/camnationsm5n_claude_2026-12/lebanon_1800_2026/
+    ("Lebanon (Claude m5n 1800-2026)", "cleaned_datasets/Lebanon_ENS_1800_2026_claude_m5n.csv"),
 ]
 
 
