@@ -102,6 +102,10 @@ TARGETS = [
     # North Korea 1945-2026 (25 Dec 2026), same design; Soviet zone then DPRK, beside a South Korea series.
     ('north_korea_1945_2026', ['cleaned_datasets/NorthKorea_ENV_1945_2026_claude_m5n.csv',
                                'aggregated/north_korea_1945_2026_block2_envelope.csv']),
+    # Greece 1800-2026 (28 Dec 2026), same design; Greek society under Ottoman rule to 1820, revolutionary
+    # Greece 1821-1831, the Greek state in each year's borders from 1832.
+    ('greece_1800_2026', ['cleaned_datasets/Greece_ENV_1800_2026_claude_m5n.csv',
+                          'aggregated/greece_1800_2026_block2_envelope.csv']),
     # Lebanon 1800-2026 (28 Dec 2026), same design; Ottoman lands taken together to 1919, Greater Lebanon under the Mandate from 1920, independent from 1943.
     ('lebanon_1800_2026', ['cleaned_datasets/Lebanon_ENV_1800_2026_claude_m5n.csv',
                            'aggregated/lebanon_1800_2026_block2_envelope.csv']),
