@@ -41,6 +41,7 @@ Full provenance for each run (README, the five raw passes, prompts, aggregation 
 | North Vietnam (Claude m5n 1945-1975) | NorthVietnam_ENS_1945_1975_claude_m5n.csv | NorthVietnam_ENV_1945_1975_claude_m5n.csv | 25 Dec 2026 | One continuous run per pass; the DRV only, for comparison with South Vietnam |
 | South Korea (Claude m5n 1945-2026) | SouthKorea_ENS_1945_2026_claude_m5n.csv | SouthKorea_ENV_1945_2026_claude_m5n.csv | 25 Dec 2026 | One continuous run per pass; 1945-1947 is the US zone, the Republic of Korea from 1948 |
 | North Korea (Claude m5n 1945-2026) | NorthKorea_ENS_1945_2026_claude_m5n.csv | NorthKorea_ENV_1945_2026_claude_m5n.csv | 25 Dec 2026 | One continuous run per pass; Soviet zone 1945-1947, then the DPRK, for comparison with South Korea |
+| South Africa (Claude m5n 1800-2026) | SouthAfrica_ENS_1800_2026_claude_m5n.csv | SouthAfrica_ENV_1800_2026_claude_m5n.csv | 28 Dec 2026 | One continuous run per pass; the present territory as one field, 1800–1909 before Union taken together |
 
 ## Read before citing
 

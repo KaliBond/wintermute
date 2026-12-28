@@ -44,6 +44,7 @@ REGION_MAP = {
     "Laos": "Asia-Pacific", "Mongolia": "Asia-Pacific", "Philippines": "Asia-Pacific",
     "Saudi Arabia": "Middle East", "Egypt": "Middle East",
     "Ethiopia": "Africa", "Nigeria": "Africa", "Mauritania": "Africa", "Congo": "Africa",
+    "South Africa": "Africa", "SouthAfrica": "Africa",
     "Roman Empire": "Historical",
 }
 
