@@ -184,6 +184,12 @@ SOURCES = [
     # as one field; 1800-1814 the British Maritime Provinces and the Kandyan kingdom together, British Ceylon from 1815,
     # Dominion 1948, Republic 1972. See camnations-family/camnationsm5n_claude_2026-12/sri_lanka_1800_2026/
     ("Sri Lanka (Claude m5n 1800-2026)", "cleaned_datasets/SriLanka_ENS_1800_2026_claude_m5n.csv"),
+    # Burma (Myanmar) 1800-2026 (29 Dec 2026), same continuous design, with a society-definition section: the present
+    # territory of Myanmar and all its peoples as one field; 1800-1885 takes the Konbaung kingdom and British Lower Burma
+    # together, a province of British India 1886-1937, a separate colony from 1937, independent from 1948. Beside the older
+    # cams/Burma_Block1.csv series, not replacing it. See camnations-family/camnationsm5n_claude_2026-12/burma_1800_2026/
+    # Craft 1805-1807 is NA (fewer than three passes), so those three years are left out of the index.
+    ("Burma (Claude m5n 1800-2026)", "cleaned_datasets/Burma_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
 ]
 
 
