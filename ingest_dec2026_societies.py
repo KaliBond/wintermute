@@ -195,6 +195,40 @@ SOURCES = [
     # the French and Spanish zones and Tangier taken together 1912-1955, independent from 1956. Beside the older
     # juno/Morocco_CAMS_m5n_1900-2026 series, not replacing it. See camnations-family/camnationsm5n_claude_2026-12/morocco_1800_2026/
     ("Morocco (Claude m5n 1800-2026)", "cleaned_datasets/Morocco_ENS_1800_2026_claude_m5n.csv"),
+    # Ghana 1800-2026 (29 Dec 2026), same continuous design, with a society-definition section: the present territory
+    # (former British Togoland included) as one field. Asante, the coastal states and forts and the northern kingdoms
+    # together to 1873, the Gold Coast Colony from 1874 with Asante and the Northern Territories from 1902, Ghana from 1957.
+    # The first Ghana series in the repo. See camnations-family/camnationsm5n_claude_2026-12/ghana_1800_2026/
+    ("Ghana (Claude m5n 1800-2026)", "cleaned_datasets/Ghana_ENS_1800_2026_claude_m5n.csv"),
+    # Senegal 1800-2026 (29 Dec 2026), same continuous design, with a society-definition section: the present territory
+    # as one field; the kingdoms and French Senegal together to 1894, AOF 1895-1958, the Mali Federation 1959-1960, the
+    # Republic from 1960. First Senegal series. See camnations-family/camnationsm5n_claude_2026-12/senegal_1800_2026/
+    ("Senegal (Claude m5n 1800-2026)", "cleaned_datasets/Senegal_ENS_1800_2026_claude_m5n.csv"),
+    # Kenya 1800-2026 (29 Dec 2026), same continuous design, with a society-definition section: the territory of present
+    # Kenya and its whole population as one field, Eastern Province inside throughout and Jubaland outside; 1800-1894 has
+    # no single state (Mazrui and Busaidi coast, interior peoples, IBEA from 1888), East Africa Protectorate 1895-1920,
+    # Colony and Protectorate 1920-1963, independent from 1963. No earlier Kenya series in the repo.
+    # See camnations-family/camnationsm5n_claude_2026-12/kenya_1800_2026/
+    # Stewards, Craft and Archive 1800-1823 are NA (fewer than three passes), so those 24 years are left out of the index.
+    ("Kenya (Claude m5n 1800-2026)", "cleaned_datasets/Kenya_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
+    # Democratic Republic of the Congo 1800-2026 (29 Dec 2026), same continuous design, with a society-definition section:
+    # the territory of the present DRC as one field; 1800-1884 the pre-colonial polities taken together, the Congo Free State
+    # 1885-1907, the Belgian Congo 1908-1959, independent from 1960. Beside the older DRC_ENS_1960_2026_cleaned.csv, not
+    # replacing it. See camnations-family/camnationsm5n_claude_2026-12/drc_1800_2026/
+    # Archive 1800-1871 is NA (fewer than three passes), so those years are left out of the index.
+    ("Democratic Republic of the Congo (Claude m5n 1800-2026)", "cleaned_datasets/DRC_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
+    # Chad 1800-2026 (29 Dec 2026), same continuous design, with a society-definition section: the territory of present
+    # Chad as one field; 1800-1891 takes Wadai, Baguirmi, Kanem and the other polities together, Rabih's state 1892-1900,
+    # French rule 1901-1959, the Republic from 1960. Archive is NA in ten years between 1820 and 1834 (fewer than three
+    # passes), so those years are left out of the index. See camnations-family/camnationsm5n_claude_2026-12/chad_1800_2026/
+    ("Chad (Claude m5n 1800-2026)", "cleaned_datasets/Chad_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
+    # Nigeria 1800-2026 (29 Dec 2026), same continuous design, with a society-definition section: the present territory
+    # of Nigeria and all its peoples as one field; 1800-1913 takes the many polities together (Sokoto, Bornu, Oyo and the
+    # Yoruba states, Benin, the Delta city-states, the Igbo, Lagos colony and the protectorates), colonial Nigeria
+    # 1914-1960, independent from 1960, Biafra inside 1967-1970. Beside the older Nigeria_ENS_1960_2026_cleaned.csv
+    # series, not replacing it. See camnations-family/camnationsm5n_claude_2026-12/nigeria_1800_2026/
+    # Archive 1800-1803 is NA (fewer than three passes), so those four years are left out of the index.
+    ("Nigeria (Claude m5n 1800-2026)", "cleaned_datasets/Nigeria_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
     # Guinea 1800-2026 (30 Dec 2026), same continuous design, with a society-definition section: the present Republic
     # of Guinea (Conakry) as one field; Futa Jallon, the coast, the Malinke lands and Samory's state and the forest
     # region together to 1890, French Guinea 1891-1957, the Republic from 1958. First Guinea series in wintermute.
