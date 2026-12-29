@@ -14,7 +14,7 @@ Expected values (run 2026-12-30):
      system mean dV +0.461; unison: Claude +0.251 Kimi +0.976.
   2. modularity rank: Kimi Germany 25/35, USA 26/35; Claude controls 1/35.
   3. Germany C residual: Claude +0.087, Kimi -0.091 (same window).
-  4. name effect (M3 vs M2, change space): Germany Kimi +43.2% (control
+  4. MSE reduction (M3 vs M2, change space): Germany Kimi +43.2% (control
      +18.0%); USA Kimi +30.5% (control +28.7%).
 numpy + pandas only. Run from a folder containing the CSVs, or let it fetch.
 """
@@ -132,7 +132,7 @@ def transfer_to(Vtarget, anchors, label):
             pred = ab.ridge_path(Xtr, ytr, Xte, [al])[0]
             mse[m].extend((pred - yte)**2)
     r2, r3 = np.sqrt(np.mean(mse['M2'])), np.sqrt(np.mean(mse['M3']))
-    print(f'   {label}: M2 {r2:.2f} M3 {r3:.2f} name effect {100*(1-np.mean(mse["M3"])/np.mean(mse["M2"])):+.1f}%')
+    print(f'   {label}: M2 {r2:.2f} M3 {r3:.2f} MSE reduction {100*(1-np.mean(mse["M3"])/np.mean(mse["M2"])):+.1f}%')
 transfer_to(gV_k, [6, 16, 26, 36], 'Germany Kimi 1980-2026')
 transfer_to(gV_c, [6, 16, 26, 36], 'Germany Claude (control)')
 transfer_to(uV_k, [0], 'USA Kimi 2000-2010 (thin)')

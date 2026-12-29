@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """
 CAMS residual-layer analysis, 2026-12-30 (Sydney).
-Consolidated script reproducing every headline figure in
-CAMS_Lab_Note_2026-12-30_Residual_Layer.md.
+Core panel statistics and epoch sensitivity. See README for corrections and addenda.
 
 Data: cleaned_datasets/ in KaliBond/wintermute at commit 3cde02029b5b
 (retrieved 2026-12-30). Files downloaded to ./data/ on first run.
@@ -25,6 +24,8 @@ NEW = ['Ethiopia','Libya','Tunisia','Sudan','Guinea','Nigeria','Chad','DRC',
        'SriLanka','Burma']
 P10 = ['USA','China','Vietnam','Australia','Russia','Germany','Egypt',
        'SouthAfrica','Iran','Turkiye']
+SOCIETIES = list(dict.fromkeys(P10 + NEW))  # Turkiye belongs to both panels
+assert len(SOCIETIES) == 27 and set(P10).intersection(NEW) == {'Turkiye'}
 FILES = ([f'{s}_ENS_1800_2026_claude_m5n.csv' for s in NEW] +
          [f'{s}_ENV_1800_2026_claude_m5n.csv' for s in NEW] +
          [f'{s}_ENS_1800_2026_claude_m5n.csv' for s in P10 if s != 'Iran'] +
@@ -32,7 +33,7 @@ FILES = ([f'{s}_ENS_1800_2026_claude_m5n.csv' for s in NEW] +
           'analysis/bound_panel_10_1976_2026/CAMS_panel10_1976_2026_ENS.csv'])
 
 os.makedirs('data', exist_ok=True)
-for f in FILES:
+for f in dict.fromkeys(FILES):
     dest = os.path.join('data', os.path.basename(f))
     if not os.path.exists(dest):
         url = f if '/' in f else f'cleaned_datasets/{f}'
@@ -94,7 +95,7 @@ for s in df10['Society'].unique():
 print('0. panel10 validation:', {s: round(v, 3) for s, v in vals},
       'pooled', round(np.mean([v for _, v in vals]), 3))
 
-# ---------- 1. Co-movement + circular-shift surrogates, 18 new societies -------
+# ---------- 1. Co-movement + circular-shift surrogates, 18 December records -------
 # EXP: all 18 pct = 1.000 (500 surrogates), z 21-49; Senegal 0.293 .. Libya 0.735
 rng = np.random.default_rng(20261230)
 NSUR = 500
@@ -144,7 +145,7 @@ sub = d2.dropna(subset=['pre'])
 d = sub['post'] - sub['pre']
 print(f'2. independence: mean post-pre={d.mean():+.3f}, {(d>0).sum()}/{len(d)} higher post')
 
-# ---------- 3. Residual layer, 1976-2026, 28 societies -------------------------
+# ---------- 3. Residual layer, 1976-2026, 27 societies -------------------------
 # EXP: V-residual mpc range -0.105..-0.143; noise floor +0.001 +- 0.038;
 #      S_only ~-0.14 all; Germany C_only +0.236; stress cons Iran/Libya ~0.001,
 #      Australia 0.59; Germany C cons 2.68
@@ -153,7 +154,7 @@ def win(years, X, y0=1976, y1=2026):
     return X[:, m]
 print('3. society        V      R      S      C      K   | cons_S')
 res3 = {}
-for s in P10 + NEW:
+for s in SOCIETIES:
     years, X = get_X(load(src(s)))
     X = win(years, X)
     V = V_of(X)
@@ -175,16 +176,22 @@ for _ in range(200):
 print(f'3. noise floor: {np.mean(fl):+.3f} +- {np.std(fl):.3f}')
 
 # ---------- 4. National path dependence, epochs --------------------------------
-# EXP: (a) E1->E2 0.717/0.405, E2->E3 0.603/0.425, E3->E4 0.637/0.385, E1->E4 0.279/0.257
+# EXP: (a) E1->E2 0.708/0.399, E2->E3 0.603/0.426, E3->E4 0.651/0.385, E1->E4 0.297/0.261
 #      (b) Vbar E1->E4 rho 0.516 p 0.007
-#      (c) weakest-node modal share 0.783 vs null 0.415 (0/2000); Hands dominant
-#      (d) conservation E1->E2 0.615, E2->E3 0.352, E3->E4 0.415, E1->E4 0.049
-#      (e) convergence E1 0.424 -> E2 0.442 -> E3 0.471 -> E4 0.328
+#      (c) weakest-node modal share 0.775 vs null 0.413 (0/2000)
+#      (d) variance ratios 0.664, 0.362, 0.417, 0.015
+#      (e) E1 0.419 -> E2 0.439 -> E3 0.463 -> E4 0.325
 EPOCHS = [('E1',1825,1874),('E2',1875,1924),('E3',1925,1974),('E4',1975,2026)]
 ep = {}
-for s in P10 + NEW:
+profiles_2025 = {}
+complete_years = 0
+for s in SOCIETIES:
     years, X = get_X(load(src(s)))
     V = V_of(X); ep[s] = {}
+    complete_years += len(years)
+    mask = (years >= 1975) & (years <= 2025)
+    if mask.sum() >= 40:
+        profiles_2025[s] = V[:, mask].mean(axis=1)
     for name, y0, y1 in EPOCHS:
         m = (years >= y0) & (years <= y1)
         if m.sum() >= 40:
@@ -192,7 +199,9 @@ for s in P10 + NEW:
             ep[s][name] = dict(prof=prof, vbar=float(V[:, m].mean()),
                 weakest=NODES[int(np.argmin(prof))],
                 cons=resid_layer(X[:, m, 2])[1])
-have = [s for s in P10 + NEW if len(ep[s]) >= 3]
+have = [s for s in SOCIETIES if len(ep[s]) >= 3]
+assert len(have) == len(set(have)) == 27
+print('4. complete society-years:', complete_years)
 pr = lambda s1, e1, s2, e2: spearmanr(ep[s1][e1]['prof'], ep[s2][e2]['prof']).statistic
 for ea, eb in [('E1','E2'),('E2','E3'),('E3','E4'),('E1','E4')]:
     w = [pr(s, ea, s, eb) for s in have if ea in ep[s] and eb in ep[s]]
@@ -204,9 +213,17 @@ for ea, eb in [('E1','E2'),('E2','E3'),('E3','E4'),('E1','E4')]:
     r = spearmanr([ep[s][ea]['vbar'] for s in ss], [ep[s][eb]['vbar'] for s in ss])
     print(f'4b. Vbar {ea}->{eb}: rho={r.statistic:+.3f} p={r.pvalue:.4f}')
 obs = []
+hands_unique = hands_tied = 0
 for s in have:
     ws = [ep[s][e]['weakest'] for e, _, _ in EPOCHS if e in ep[s]]
+    peak = max(ws.count(node) for node in NODES)
+    if ws.count('Hands') == peak:
+        if sum(ws.count(node) == peak for node in NODES) == 1:
+            hands_unique += 1
+        else:
+            hands_tied += 1
     obs.append(ws.count(max(set(ws), key=ws.count)) / len(ws))
+print('4c. Hands unique and tied modes:', hands_unique, hands_tied)
 rng42 = np.random.default_rng(42)
 null = []
 for _ in range(2000):
@@ -228,3 +245,9 @@ for e, _, _ in EPOCHS:
     ss = [s for s in have if e in ep[s]]
     rhos = [pr(ss[i], e, ss[j], e) for i in range(len(ss)) for j in range(i+1, len(ss))]
     print(f'4e. convergence {e}: {np.mean(rhos):+.3f} ({len(rhos)} pairs)')
+
+# Drop the provisional year only, keeping the original start and panel fixed.
+assert set(profiles_2025) == set(ss)
+without_2026 = [spearmanr(profiles_2025[s], profiles_2025[t]).statistic
+                for i, s in enumerate(ss) for t in ss[i + 1:]]
+print(f'4e. 1975-2025 sensitivity: {np.mean(without_2026):+.6f} ({len(without_2026)} pairs)')

@@ -3,9 +3,10 @@
 # 27 unique societies, frozen AB-002 models M1/M3/M5 (LOSO, 50 M5 seeds).
 # H1: architecture skill (M3 vs M5) higher in crisis years (dVmean <= -1.0).
 # Nulls: sign-flip over societies + within-society label permutation (1000).
+from panel_paths import AB002, ens_path
 import numpy as np, pandas as pd, importlib.util, sys, json
 
-spec = importlib.util.spec_from_file_location('ab', '/tmp/cams_new/run_ab002.py')
+spec = importlib.util.spec_from_file_location('ab', AB002)
 ab = importlib.util.module_from_spec(spec); sys.modules['ab'] = ab; spec.loader.exec_module(ab)
 
 P10 = ['USA','China','Vietnam','Australia','Russia','Germany','Egypt','SouthAfrica','Iran','Turkiye']
@@ -15,9 +16,6 @@ SOCS = P10 + NEW
 NSEEDS = 50
 
 # ---- build 27-society panel tensor in frozen-script layout ----
-def ens_path(s):
-    if s == 'Iran': return '/tmp/cams_new/Iran_ENS.csv'
-    return f'/tmp/cams_new/{s}_ENS.csv'
 frames = []
 for s in SOCS:
     d = pd.read_csv(ens_path(s), comment='#', low_memory=False).dropna(subset=['Year'])
@@ -25,8 +23,8 @@ for s in SOCS:
     d = d[(d['Year'] >= 1976) & (d['Year'] <= 2026)]
     frames.append(d)
 panel = pd.concat(frames)
-panel.to_csv('/tmp/cams_new/panel27_1976_2026_ENS.csv', index=False)
-socs, V = ab.load_panel('/tmp/cams_new/panel27_1976_2026_ENS.csv')
+panel.to_csv('panel27_1976_2026_ENS.csv', index=False)
+socs, V = ab.load_panel('panel27_1976_2026_ENS.csv')
 nsoc = len(socs)
 assert nsoc == 27
 
@@ -70,7 +68,7 @@ for p in range(8):
     sq['M1'][p] = (preds['M1'][p] - yfull) ** 2
     sq['M3'][p] = (preds['M3'][p] - yfull) ** 2
     sq['M5'][p] = se5[p]
-np.savez('/tmp/cams_new/cc1_sqerr.npz', M1=sq['M1'], M3=sq['M3'], M5=sq['M5'], C=C)
+np.savez('cc1_sqerr.npz', M1=sq['M1'], M3=sq['M3'], M5=sq['M5'], C=C)
 
 # ---- skills per society per year-class ----
 soc_idx, yr = C[:, 0], C[:, 2]
@@ -148,5 +146,5 @@ print('\ntertiary per-paladin H1 (Holm):')
 print(pdf.round(4).to_string(index=False))
 json.dump(dict(results=res, tertiary=pc, eligible=[socs[s] for s in range(nsoc) if elig[s]],
                crisis_counts={socs[s]: int(counts[s]) for s in range(nsoc)}),
-          open('/tmp/cams_new/cc1_results.json', 'w'), indent=2)
+          open('cc1_results.json', 'w'), indent=2)
 print('\nsaved cc1_results.json')

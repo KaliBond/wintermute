@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # Transfer replication: train M2/M3 on one panel, apply to the other, no refit.
 # Ten (incl Turkiye) <-> seventeen (new eighteen minus Turkiye).
+from panel_paths import AB002, ens_path
 import numpy as np, pandas as pd, importlib.util, sys
 
-spec = importlib.util.spec_from_file_location('ab', '/tmp/cams_new/run_ab002.py')
+spec = importlib.util.spec_from_file_location('ab', AB002)
 ab = importlib.util.module_from_spec(spec); sys.modules['ab'] = ab; spec.loader.exec_module(ab)
 
 P10 = ['USA','China','Vietnam','Australia','Russia','Germany','Egypt','SouthAfrica','Iran','Turkiye']
@@ -13,7 +14,7 @@ NEW17 = ['Ethiopia','Libya','Tunisia','Sudan','Guinea','Nigeria','Chad','DRC','K
 def panel_tensor(socs):
     V = np.full((len(socs), 51, 8), np.nan)
     for i, s in enumerate(socs):
-        d = pd.read_csv(f'/tmp/cams_new/{s}_ENS.csv', comment='#', low_memory=False).dropna(subset=['Year'])
+        d = pd.read_csv(ens_path(s), comment='#', low_memory=False).dropna(subset=['Year'])
         d['Year'] = d['Year'].astype(int)
         d = d[(d['Year'] >= 1976) & (d['Year'] <= 2026)]
         for j, n in enumerate(ab.NODES):

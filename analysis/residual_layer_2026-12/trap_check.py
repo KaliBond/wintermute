@@ -3,6 +3,7 @@
 # does PC1 removal on one-factor-plus-noise panels mechanically produce
 # residual mean pairwise corr ~ -1/7? And the modularity ranking under
 # the same one-factor null.
+from panel_paths import ens_path
 import numpy as np, pandas as pd
 from itertools import combinations
 from scipy.stats import spearmanr
@@ -75,7 +76,7 @@ def get_V(df, y0=1976, y1=2026):
 
 ranks, scores_real = [], []
 for s in P10 + NEW:
-    V = get_V(load(f'/tmp/cams_new/{s}_ENS.csv'))
+    V = get_V(load(ens_path(s)))
     C = np.corrcoef(np.diff(V, axis=1))
     sc = [split_score(C, sp) for sp in splits]
     r = int((np.array(sc) > sc[user_idx]).sum()) + 1

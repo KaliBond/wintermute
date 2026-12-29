@@ -4,12 +4,13 @@
 # the society's dV panel, computed from visible years only).
 # M6b = M1 + plain mean + loading-weighted mean.
 # Panel: bound ten, 1976-2026. LOSO. M5 averaged over 50 seeds.
+from panel_paths import AB002, TEN
 import numpy as np, pandas as pd, importlib.util, sys
 
-spec = importlib.util.spec_from_file_location('ab', '/tmp/cams_new/run_ab002.py')
+spec = importlib.util.spec_from_file_location('ab', AB002)
 ab = importlib.util.module_from_spec(spec); sys.modules['ab'] = ab; spec.loader.exec_module(ab)
 
-socs, V = ab.load_panel('/tmp/cams_new/CAMS_panel10_1976_2026_ENS.csv')
+socs, V = ab.load_panel(TEN)
 nsoc = len(socs)
 C = ab.cells(nsoc)
 rng = np.random.default_rng(ab.MASTER_SEED)
@@ -103,7 +104,7 @@ for n in ab.NODES:
     print(f"  {n:>9}: M3 {1-P.loc[n,'M3']/P.loc[n,'M1']:+.3f}/{1-P.loc[n,'M3']/P.loc[n,'M5']:+.3f}"
           f"   M6 {1-P.loc[n,'M6']/P.loc[n,'M1']:+.3f}/{1-P.loc[n,'M6']/P.loc[n,'M5']:+.3f}"
           f"   M6b {1-P.loc[n,'M6b']/P.loc[n,'M1']:+.3f}/{1-P.loc[n,'M6b']/P.loc[n,'M5']:+.3f}")
-M.to_csv('/tmp/cams_new/m6_society_mse.csv')
-P.to_csv('/tmp/cams_new/m6_paladin_mse.csv')
-np.save('/tmp/cams_new/m6_loadings.npy', LAM)
+M.to_csv('m6_society_mse.csv')
+P.to_csv('m6_paladin_mse.csv')
+np.save('m6_loadings.npy', LAM)
 print('\nsaved m6_society_mse.csv, m6_paladin_mse.csv, m6_loadings.npy')
