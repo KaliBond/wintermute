@@ -117,6 +117,9 @@ TARGETS = [
     # Senegal 1800-2026 (29 Dec 2026), same design; the present territory as one field, AOF 1895-1958, Republic from 1960.
     ('senegal_1800_2026', ['cleaned_datasets/Senegal_ENV_1800_2026_claude_m5n.csv',
                            'aggregated/senegal_1800_2026_block2_envelope.csv']),
+    # Kenya 1800-2026 (29 Dec 2026), same design; the present territory as one field, no single state to 1894, Protectorate 1895, Colony 1920, independent 1963.
+    ('kenya_1800_2026', ['cleaned_datasets/Kenya_ENV_1800_2026_claude_m5n.csv',
+                         'aggregated/kenya_1800_2026_block2_envelope.csv']),
     # South Vietnam 1954-1975 (25 Dec 2026).
     ('south_vietnam_1954_1975', ['cleaned_datasets/SouthVietnam_ENV_1954_1975_claude_m5n.csv',
                                  'aggregated/south_vietnam_1954_1975_block2_envelope.csv']),
