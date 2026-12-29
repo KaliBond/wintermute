@@ -8,7 +8,7 @@ Some older single-scorer series keep the ENS filename because the JUNO tools and
 
 Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the same society/year/node rows, and no ENV exists without its ENS. Scope: `cleaned_datasets/` and `data/nations/` (the published data).
 
-## Paired (115)
+## Paired (118)
 
 | Ensemble | Envelope | Rows |
 |---|---|---|
@@ -22,6 +22,7 @@ Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the sam
 | `cleaned_datasets/Australia_ENS_1900_1930_camnations5.csv` | `cleaned_datasets/Australia_ENV_1900_1930_camnations5.csv` | 248 |
 | `cleaned_datasets/Australia_ENS_1900_2026_ensemble.csv` | `cleaned_datasets/Australia_ENV_1900_2026_ensemble.csv` | 1,016 |
 | `cleaned_datasets/Austria_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/Austria_ENV_1800_2026_claude_m5n.csv` | 1,816 |
+| `cleaned_datasets/Cambodia_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/Cambodia_ENV_1800_2026_claude_m5n.csv` | 1,816 |
 | `cleaned_datasets/Cambodia_ENS_1850_2026_cleaned.csv` | `cleaned_datasets/Cambodia_ENV_1850_2026_cleaned.csv` | 1,416 |
 | `cleaned_datasets/Canada_ENS_1850_2026_cleaned.csv` | `cleaned_datasets/Canada_ENV_1850_2026_cleaned.csv` | 264 |
 | `cleaned_datasets/Canada_ENS_1900_1950_cam5.csv` | `cleaned_datasets/Canada_ENV_1900_1950_cam5.csv` | 408 |
@@ -44,6 +45,7 @@ Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the sam
 | `cleaned_datasets/France_ENS_1770_1830.csv` | `cleaned_datasets/France_ENV_1770_1830.csv` | 488 |
 | `cleaned_datasets/France_ENS_1850_2026_cleaned.csv` | `cleaned_datasets/France_ENV_1850_2026_cleaned.csv` | 1,416 |
 | `cleaned_datasets/GDR_ENS_1949_1990_claude_m5n.csv` | `cleaned_datasets/GDR_ENV_1949_1990_claude_m5n.csv` | 336 |
+| `cleaned_datasets/Gambia_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/Gambia_ENV_1800_2026_claude_m5n.csv` | 1,816 |
 | `cleaned_datasets/Germany_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/Germany_ENV_1800_2026_claude_m5n.csv` | 1,816 |
 | `cleaned_datasets/Germany_ENS_1880_2026_cleaned.csv` | `cleaned_datasets/Germany_ENV_1880_2026_cleaned.csv` | 1,176 |
 | `cleaned_datasets/Greece_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/Greece_ENV_1800_2026_claude_m5n.csv` | 1,816 |
@@ -63,6 +65,7 @@ Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the sam
 | `cleaned_datasets/Italy_ENS_1861_2026_claude_m5n.csv` | `cleaned_datasets/Italy_ENV_1861_2026_claude_m5n.csv` | 1,328 |
 | `cleaned_datasets/Japan_ENS_1850_2026_cleaned.csv` | `cleaned_datasets/Japan_ENV_1850_2026_cleaned.csv` | 1,416 |
 | `cleaned_datasets/Japan_ENS_1875_2026_cam5.csv` | `cleaned_datasets/Japan_ENV_1875_2026_cam5.csv` | 1,216 |
+| `cleaned_datasets/Laos_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/Laos_ENV_1800_2026_claude_m5n.csv` | 1,816 |
 | `cleaned_datasets/Laos_ENS_1875_2026_cleaned.csv` | `cleaned_datasets/Laos_ENV_1875_2026_cleaned.csv` | 1,216 |
 | `cleaned_datasets/Latvia_ENS_1800_2026_claude_m5n_opus56_revised_setup.csv` | `cleaned_datasets/Latvia_ENV_1800_2026_claude_m5n_opus56_revised_setup.csv` | 1,816 |
 | `cleaned_datasets/Lebanon_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/Lebanon_ENV_1800_2026_claude_m5n.csv` | 1,816 |
