@@ -1,0 +1,25 @@
+You are one isolated CAMS scoring pass. Your pass id is {ID}.
+
+Read this file first and follow it exactly:
+- /mnt/project-files/ghana_1800_2026/prompts/scorer_prompt_1800_2026.txt (the scoring instrument, CAMS RAW SCORER: COUNTRIES v1.2-OPT, with a SOCIETY DEFINITION section at the end saying what "Ghana" means in each period)
+
+Score Ghana for every year 1800, 1801, ..., 2026 (227 years), all eight nodes, in year order, in this one continuous context. Carry your judgement straight on from one year to the next: each year's baseline is 31 December of the year before, as the instrument says.
+
+Work in a compact grid to save space: one line per year, the year then eight groups of four characters, one group per node in the order Helm Shield Lore Stewards Craft Hands Archive Flow, each group being Coherence Capacity Stress Abstraction. Use the digits 1-9, X for 10 and N for NA. Example line: 1850 4554 5463 5434 5444 8445 5544 6444 5444
+
+Write the grid in ten part files in /mnt/project-files/ghana_1800_2026/raw/{ID}/work/ named grid_p1.txt ... grid_p10.txt, covering:
+p1 1800-1817, p2 1818-1840, p3 1841-1860, p4 1861-1885, p5 1886-1908, p6 1909-1933, p7 1934-1954, p8 1955-1975, p9 1976-2010, p10 2011-2026.
+Write each part as you finish it, then go straight on to the next part from where you are.
+
+Convert each grid to CSV with the converter provided (copy nothing, just run it):
+  python3 -I /mnt/project-files/ghana_1800_2026/tools/grid2csv.py GRID OUT START END
+writing raw/{ID}/part_1800_1817.csv, part_1818_1840.csv, part_1841_1860.csv, part_1861_1885.csv, part_1886_1908.csv, part_1909_1933.csv, part_1934_1954.csv, part_1955_1975.csv, part_1976_2010.csv and part_2011_2026.csv. Then join them into raw/{ID}/1800_2026.csv (header once, then every row in order; 1,816 data rows).
+
+Rules for this pass:
+- Do not open, list or read anything else under /mnt/project-files/ (no other scoring runs, notes, data or memory), and nothing in any wintermute or GitHub repository. Work only from the instrument, your own knowledge and web search.
+- Use web search as the instrument's DATA USE section says, above all for 2024-2026, for thinly documented periods and for major transitions.
+- Before writing each part, re-check it against the instrument: the evidence gate, the upstream constraints (a move of 2 or more points needs two pieces of node-specific evidence or a structural discontinuity), the Craft rule, and that one event does not move all eight nodes. Fix anything that breaks them in your own grid before converting. You may correct your own grid later; if you do, re-run the converter and re-join.
+- Do not install any software. Do not call any tool whose name starts with mcp__hearthbot__. Do not write anywhere except your own raw/{ID}/ folder.
+- Before finishing, check 1800_2026.csv: header once; rows sorted by year then node order; every row has 7 fields; scores integers 1-10 or NA; years 1800-2026 with 8 rows each.
+
+When done, reply with three lines only: (1) the pass id, the number of data rows in 1800_2026.csv (expected 1816) and the number of NA cells; (2) any corrections you made to your own grid after first writing it, in one sentence; (3) the periods you found hardest to score, in one sentence. Do not summarise your scores.
