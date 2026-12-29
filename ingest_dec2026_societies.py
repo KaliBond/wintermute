@@ -175,6 +175,15 @@ SOURCES = [
     # under Siamese suzerainty together, French Laos from 1893, both zones 1954-1975, the Lao PDR from 1975.
     # Beside the older five-scorer Laos 1875-2026 entry above, not replacing it. See camnations-family/camnationsm5n_claude_2026-12/laos_1800_2026/
     ("Laos (Claude m5n 1800-2026)", "cleaned_datasets/Laos_ENS_1800_2026_claude_m5n.csv"),
+    # Cambodia 1800-2026 (29 Dec 2026), same continuous design, with a society-definition section: the present
+    # territory as one field; rival Siamese and Vietnamese overlordship to 1862, French protectorate 1863-1952, then
+    # independence, Khmer Republic, DK, PRK and the Kingdom from 1993. Beside the older "Cambodia" 1850-2026 entry.
+    # 21 NA node-years (1800-1806, 1836-1840) leave those years out. See camnations-family/camnationsm5n_claude_2026-12/cambodia_1800_2026/
+    ("Cambodia (Claude m5n 1800-2026)", "cleaned_datasets/Cambodia_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
+    # Sri Lanka 1800-2026 (29 Dec 2026), same continuous design, with a society-definition section: the whole island
+    # as one field; 1800-1814 the British Maritime Provinces and the Kandyan kingdom together, British Ceylon from 1815,
+    # Dominion 1948, Republic 1972. See camnations-family/camnationsm5n_claude_2026-12/sri_lanka_1800_2026/
+    ("Sri Lanka (Claude m5n 1800-2026)", "cleaned_datasets/SriLanka_ENS_1800_2026_claude_m5n.csv"),
     # Burma (Myanmar) 1800-2026 (29 Dec 2026), same continuous design, with a society-definition section: the present
     # territory of Myanmar and all its peoples as one field; 1800-1885 takes the Konbaung kingdom and British Lower Burma
     # together, a province of British India 1886-1937, a separate colony from 1937, independent from 1948. Beside the older

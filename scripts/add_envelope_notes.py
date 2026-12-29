@@ -99,6 +99,12 @@ TARGETS = [
     # Laos 1800-2026 (29 Dec 2026), same design; the present Lao PDR territory as one field, French Laos from 1893.
     ('laos_1800_2026', ['cleaned_datasets/Laos_ENV_1800_2026_claude_m5n.csv',
                         'aggregated/laos_1800_2026_block2_envelope.csv']),
+    # Cambodia 1800-2026 (29 Dec 2026), same design; the present territory as one field, Kingdom from 1993.
+    ('cambodia_1800_2026', ['cleaned_datasets/Cambodia_ENV_1800_2026_claude_m5n.csv',
+                            'aggregated/cambodia_1800_2026_block2_envelope.csv']),
+    # Sri Lanka 1800-2026 (29 Dec 2026), same design; the whole island as one field, British Ceylon from 1815.
+    ('sri_lanka_1800_2026', ['cleaned_datasets/SriLanka_ENV_1800_2026_claude_m5n.csv',
+                             'aggregated/sri_lanka_1800_2026_block2_envelope.csv']),
     # Burma (Myanmar) 1800-2026 (29 Dec 2026), same design; the present territory as one field, kingdom and colony together to 1885.
     ('burma_1800_2026', ['cleaned_datasets/Burma_ENV_1800_2026_claude_m5n.csv',
                          'aggregated/burma_1800_2026_block2_envelope.csv']),
