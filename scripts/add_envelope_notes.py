@@ -93,6 +93,9 @@ TARGETS = [
     # South Africa 1800-2026 (28 Dec 2026), same design; the present territory as one field, Union from 1910.
     ('south_africa_1800_2026', ['cleaned_datasets/SouthAfrica_ENV_1800_2026_claude_m5n.csv',
                                 'aggregated/south_africa_1800_2026_block2_envelope.csv']),
+    # Sri Lanka 1800-2026 (29 Dec 2026), same design; the whole island as one field, British Ceylon from 1815.
+    ('sri_lanka_1800_2026', ['cleaned_datasets/SriLanka_ENV_1800_2026_claude_m5n.csv',
+                             'aggregated/sri_lanka_1800_2026_block2_envelope.csv']),
     # South Vietnam 1954-1975 (25 Dec 2026).
     ('south_vietnam_1954_1975', ['cleaned_datasets/SouthVietnam_ENV_1954_1975_claude_m5n.csv',
                                  'aggregated/south_vietnam_1954_1975_block2_envelope.csv']),

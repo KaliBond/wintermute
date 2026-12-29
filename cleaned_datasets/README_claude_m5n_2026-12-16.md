@@ -46,6 +46,7 @@ Full provenance for each run (README, the five raw passes, prompts, aggregation 
 | Syria (Claude m5n 1800-2026) | Syria_ENS_1800_2026_claude_m5n.csv | Syria_ENV_1800_2026_claude_m5n.csv | 28 Dec 2026 | One continuous run per pass; 1800–1917 is the Ottoman provinces of the later Syrian state taken together |
 | Lebanon (Claude m5n 1800-2026) | Lebanon_ENS_1800_2026_claude_m5n.csv | Lebanon_ENV_1800_2026_claude_m5n.csv | 28 Dec 2026 | One continuous run per pass; the lands of today's Lebanon taken together under the Ottomans to 1919, Greater Lebanon under the French Mandate from 1920, independent from 1943 |
 | South Africa (Claude m5n 1800-2026) | SouthAfrica_ENS_1800_2026_claude_m5n.csv | SouthAfrica_ENV_1800_2026_claude_m5n.csv | 28 Dec 2026 | One continuous run per pass; the present territory as one field, 1800–1909 before Union taken together |
+| Sri Lanka (Claude m5n 1800-2026) | SriLanka_ENS_1800_2026_claude_m5n.csv | SriLanka_ENV_1800_2026_claude_m5n.csv | 29 Dec 2026 | One continuous run per pass; the whole island as one field, the British Maritime Provinces and the Kandyan kingdom taken together to 1814 |
 
 ## Read before citing
 

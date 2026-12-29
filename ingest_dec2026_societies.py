@@ -165,6 +165,10 @@ SOURCES = [
     # territory and its whole population as one field; 1800-1909 (no single state) takes the Cape, the African kingdoms
     # and the Boer republics together, the Union from 1910. See camnations-family/camnationsm5n_claude_2026-12/south_africa_1800_2026/
     ("South Africa (Claude m5n 1800-2026)", "cleaned_datasets/SouthAfrica_ENS_1800_2026_claude_m5n.csv"),
+    # Sri Lanka 1800-2026 (29 Dec 2026), same continuous design, with a society-definition section: the whole island
+    # as one field; 1800-1814 the British Maritime Provinces and the Kandyan kingdom together, British Ceylon from 1815,
+    # Dominion 1948, Republic 1972. See camnations-family/camnationsm5n_claude_2026-12/sri_lanka_1800_2026/
+    ("Sri Lanka (Claude m5n 1800-2026)", "cleaned_datasets/SriLanka_ENS_1800_2026_claude_m5n.csv"),
 ]
 
 
