@@ -195,6 +195,13 @@ SOURCES = [
     # the French and Spanish zones and Tangier taken together 1912-1955, independent from 1956. Beside the older
     # juno/Morocco_CAMS_m5n_1900-2026 series, not replacing it. See camnations-family/camnationsm5n_claude_2026-12/morocco_1800_2026/
     ("Morocco (Claude m5n 1800-2026)", "cleaned_datasets/Morocco_ENS_1800_2026_claude_m5n.csv"),
+    # Ethiopia 1800-2026 (30 Dec 2026), same continuous design, with a society-definition section: the territory of present
+    # Ethiopia and its whole population as one field, Eritrea inside 1952-1990 only; Zemene Mesafint to 1854, then Tewodros,
+    # Yohannes, Menelik, Haile Selassie, the Italian occupation 1936-1940, the Derg, the EPRDF and Abiy. Beside the older
+    # camnations5 Ethiopia 1960-2026 series (index key "Ethiopia"), not replacing it.
+    # See camnations-family/camnationsm5n_claude_2026-12/ethiopia_1800_2026/
+    # Craft 1800-1809 is NA (fewer than three passes), so those 10 years are left out of the index.
+    ("Ethiopia (Claude m5n 1800-2026)", "cleaned_datasets/Ethiopia_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
 ]
 
 
