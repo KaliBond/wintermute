@@ -216,6 +216,7 @@
   <p>One place for every claim CAMS makes about itself: what was tested, how, by whom and when, what came of it, and what is still open. Failed and untested claims are listed alongside the ones that held up.</p>
   <p id="takeaway">Of 48 claims, 11 are supported, and only 3 of those rest on high-weight evidence. 7 have failed, and none of the 44 prospective predictions can be scored before January 2027.</p>
   <div class="hero-meta">Kari Freyr McKern · compiled <span id="compiled">19 Dec 2026</span> from the <a href="blind-testing.html">Blind Testing register</a>, the <a href="predictions-2027-2028.html">prediction registers</a> and an internal review of open gaps · <a href="peer-review.html">Open validation invite →</a></div>
+  <p>Later pages, not yet entered as register claims: <a href="ab-002-functional-reconstruction.html">AB-002</a>, <a href="residual-layer-27-societies.html">residual layer and CC-1</a>, <a href="cams-gce-002.html">CAMS-GCE-002</a>, <a href="sa-pep-001a.html">SA-PEP-001a</a>, <a href="helm-isolation-australia.html">Helm Isolation, Australia</a>, <a href="organismal-formulation-audit.html">organismal sigma audit</a>, <a href="p3-coups.html">P3 coups</a>.</p>
 </div>
 
 <div class="scorecard">
@@ -335,7 +336,7 @@
      detail, fix, claim. Set "compiled" to the date of the last edit. -->
 <script type="application/json" id="register-data">
 {
- "compiled": "2026-12-19",
+ "compiled": "2026-12-29",
  "claims": [
   {
    "id": "M1",
@@ -1057,6 +1058,81 @@
    "gap": "Only two of four runs independent; thin public record; exploratory, not predictions.",
    "evidence": "CAMS-CYMRU report",
    "url": "reports/cams-cymru-2026/"
+  },
+  {
+   "id": "AB2",
+   "component": "Architecture",
+   "claim": "A hidden function can be reconstructed from the other seven named functions of the same society",
+   "test": "AB-002: hide one Paladin for a decade on the ten-society panel, 1976 to 2026; frozen 29 Dec 2026 before fitting",
+   "method": "Leave-one-society-out ridge models; exact one-sided sign-flip tests, society as unit",
+   "by": "Design by Kari McKern; run recorded in the AB-002 folder",
+   "date": "2026-12-29",
+   "status": "Mixed",
+   "weight": "Medium",
+   "result": "Primary result met. M3 beats M1 (RMSE 2.43 to 1.58, 31.6%, 10/10, p = 0.001), M2 (5.4%, 8/10, p = 0.044), M4 (32.1%, 9/10, p = 0.002) and M5 (6.2%, 9/10, p = 0.031). The identity margin is about 5 to 6% and fragile: without Russia and USA, p = 0.078.",
+   "gap": "Scorers knew the whole history, so the test cannot separate history from shared scorer priors. Ten societies is a small number of units. The identity layer would not survive a stricter threshold.",
+   "evidence": "AB-002 README",
+   "url": "ab-002-functional-reconstruction.html"
+  },
+  {
+   "id": "CC1",
+   "component": "Architecture",
+   "claim": "Named functional identity contributes more to reconstruction in crisis years than in calm years",
+   "test": "CC-1 preregistration v1.0, 30 Dec 2026: 27 societies, 23 eligible; H1 and H2 each need sign-flip p and label-permutation p at most 0.05",
+   "method": "Frozen AB-002 models, leave-one-society-out, 50 M5 seeds",
+   "by": "Lab note 30 Dec 2026",
+   "date": "2026-12-30",
+   "status": "Failed",
+   "weight": "Medium",
+   "result": "CC-1 failed its registered joint rule for both hypotheses. H1: mean difference +0.057, 16/23 positive, sign-flip p = 0.078, label-permutation p = 0.018. H2: +0.070, 18/23, sign-flip p = 0.127, label-permutation p = 0.001.",
+   "gap": "Both pass the label-permutation test and neither passes the sign-flip test. The intersection rule determines the outcome. Exploratory checks leave that decision unchanged.",
+   "evidence": "Residual layer lab note",
+   "url": "residual-layer-27-societies.html"
+  },
+  {
+   "id": "GCE2",
+   "component": "Metaphor layer",
+   "claim": "An anonymous reader can distinguish disrupted constituent continuity, and does so better than numerical measures",
+   "test": "CAMS-GCE-002: 24 societies, 288 readings, seven frozen numerical comparators",
+   "method": "Held-out exploratory test after an authorised partial-audit deviation",
+   "by": "GPT, Grok and Kimi reader panels",
+   "date": "2026-12-24",
+   "status": "Mixed",
+   "weight": "Low",
+   "result": "P1 discrimination 92.36% (95% CI 88.19 to 96.18%); the frozen numeric gate is met. P2 is not supported: advantage over the strongest comparator is -7.64 percentage points. Six numerical comparators reached 100%.",
+   "gap": "Not a fully protocol-compliant confirmatory run. Kimi was a non-blind comparator. Three Kimi audit assignments exhausted retries. No claim of AI superiority or historical validation.",
+   "evidence": "CAMS-GCE-002 results",
+   "url": "cams-gce-002.html"
+  },
+  {
+   "id": "C6",
+   "component": "Forecast",
+   "claim": "A change in Flow improves the forecast of the following year's change in six other functions",
+   "test": "CAMS6: 516 one-year forecasts for six societies; three fixed requirements, all required",
+   "method": "Retrospective forecast comparison, Protocol 1.0",
+   "by": "Neural Nations Research Programme",
+   "date": "2026-12-17",
+   "status": "Failed",
+   "weight": "Medium",
+   "result": "Adding Flow increased average forecast error by 0.52%. Only Sweden improved, 1 of 6. The 95% interval was -2.42% to +1.34%. All three requirements were missed or unmet. Flow tracked same-year change.",
+   "gap": "The page says these results do not establish that adding Flow generally makes forecasts worse. Annual observations cannot resolve which function moved first within a year.",
+   "evidence": "CAMS6 page",
+   "url": "cams6.html"
+  },
+  {
+   "id": "C7",
+   "component": "Forecast",
+   "claim": "The pattern of functional losses in one era identifies the same society in a later era",
+   "test": "CAMS7: seven societies, two 60-year eras, names hidden; primary test is the rank of the seven historical pairings",
+   "method": "Retrospective pilot, Protocol 1.0; blind assignment by Manus",
+   "by": "Neural Nations Research Programme",
+   "date": "2026-12-17",
+   "status": "Mixed",
+   "weight": "Medium",
+   "result": "The seven historical pairings scored 0.305752 against a permutation mean of 0.211349. Only 41 of 5,040 assignments scored at least as highly. Exact one-sided p = 0.008135 meets the fixed 0.05 criterion. Blind matching named two of seven. None of the seven early societies resembled its own later record most closely.",
+   "gap": "Continuity in the distribution of losses is supported at the group level. Identification of an individual society is weak.",
+   "evidence": "CAMS7 page",
+   "url": "cams7.html"
   }
  ],
  "predictions": [

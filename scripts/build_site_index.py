@@ -104,6 +104,7 @@ GROUPS = [
         'camnations-family/camnationsm5n_claude_2026-12/tunisia_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/libya_1800_2026/',
         'camnations-family/camnationsm5n_opus56_2026-12-27/',
+        'bound-panel-10',
         'cams/', 'epiphenomenon/data', 'repository-access', 'request-access',
     ]),
     ('Tools & Explorers', 'Tool', 'monthly', '0.7', [
@@ -136,6 +137,8 @@ GROUPS = [
         'cams-zg-001', 'cams7', 'cams6', 'bio-005-h1-report', 'cams-ipe-001',
         'cams-fc-001', 'tao-of-terra', 'grammar-of-collective-existence',
         'gemini-review-omnibus',
+        'ab-002-functional-reconstruction', 'residual-layer-27-societies', 'cams-gce-002',
+        'sa-pep-001a', 'helm-isolation-australia', 'organismal-formulation-audit', 'p3-coups',
     ]),
     ('Country & Case Studies', 'Study', 'monthly', '0.6', [
         ('nations', 'Guide'), 'the-empty-pulpit', ('the-empty-pulpit-map', 'Map'), 'usa-empty-pulpit-perspectives',
@@ -147,6 +150,7 @@ GROUPS = [
         'canada-arc-story', ('canada-arc-map', 'Map'), 'argentina-cams-story', ('argentina-cams-map', 'Map'),
         'burning-house-story', ('burning-house-map', 'Map'), 'burning-house-detective-panel',
         'netherlands-cams-v1-2', 'slavery-path-dependency-2023', 'kimi-coordination-analysis',
+        'north-south-vietnam-korea',
     ]),
     ('Aha! Maps', 'Map', 'monthly', '0.6', [
         'aha-maps', 'bond-wreck-map', 'mirror-escalation-map', 'us-covid-cams-map',
@@ -161,6 +165,7 @@ GROUPS = [
         *[f'complex-adaptive-humans-{i}' for i in list(range(1, 26)) + list(range(28, 33))],
         'the-borrowed-nation', *[f'the-borrowed-nation-{i}' for i in range(1, 6)],
         'epiphenomenon/', 'epiphenomenon/australia-story', 'epiphenomenon/without-hindcasting', 'anxiety-machine',
+        'anatomy-of-the-meta-organism',
     ]),
     ('Diary & About', 'Site', 'monthly', '0.5', [
         'research-diary', 'project-origins', 'kari-mckern-scientific-biography', 'site-index', 'explore-index', 'grok', 'about', 'contact',
@@ -279,7 +284,19 @@ def git_dates():
             oldest[f] = d
             if len(files) < SWEEP_THRESHOLD and f not in last:
                 last[f] = d
-    return {f: last.get(f, oldest[f]) for f in oldest}
+    dates = {f: last.get(f, oldest[f]) for f in oldest}
+    # git log -- '*.html' can miss a nested page. Date any tracked page the
+    # bulk log skipped from that file's own last commit, never from a default.
+    tracked = subprocess.run(['git', 'ls-files', '*.html'], capture_output=True, text=True,
+                             encoding='utf-8').stdout.splitlines()
+    for f in tracked:
+        if f in dates:
+            continue
+        out = subprocess.run(['git', 'log', '-1', '--format=%ad', '--date=short', '--', f],
+                             capture_output=True, text=True, encoding='utf-8').stdout.strip()
+        if out:
+            dates[f] = out
+    return dates
 
 
 def clean(s):
@@ -327,7 +344,7 @@ def main():
             seen.add(slug)
             title, desc = page_info(slug)
             rows.append(dict(slug=slug, group=group, type=typ, title=title, desc=desc,
-                             date=dates.get(slug, '2026-09-25'),
+                             date=dates.get(slug) or dates.get(file_of(slug)) or '2026-09-25',
                              freq=FREQ_OVERRIDE.get(slug, freq), prio=PRIORITY_OVERRIDE.get(slug, prio)))
     missing = sorted(public - seen)
     if missing:
