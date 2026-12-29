@@ -1,6 +1,6 @@
 # camnationsm5n Claude-only runs, December 2026
 
-Thirty-eight CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
+Forty CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
 (CAMS RAW SCORER: COUNTRIES v1.2-OPT), five independent passes each. No human
 scorer took part. Every run folder has its own README with method notes and cautions.
 
@@ -43,6 +43,8 @@ scorer took part. Every run folder has its own README with method notes and caut
 | syria_1800_2026/ | Syria 1800–2026 | continuous passes; the territory of the later Syrian state throughout: 1800–1917 the Ottoman provinces taken together (Egyptian rule 1831–40), 1918–19 the Arab administration, the Mandate states 1920–45, the Republic from 1946, the UAR Northern Region 1958–61, all authorities weighted by population served in 2012–2024; no seam at 2000; 2026 provisional | Syria (Claude m5n 1800-2026) |
 | lebanon_1800_2026/ | Lebanon 1800-2026 | continuous passes; the Ottoman lands of today's Lebanon taken together to 1919, Greater Lebanon under the French Mandate from 1920, independent from 1943; no seam at 2000; the 1930 and 2012 part joins show falls that look genuine | Lebanon (Claude m5n 1800-2026) |
 | south_africa_1800_2026/ | South Africa 1800–2026 | continuous passes; the present territory and its whole population as one field, so 1800–1909 (no single state) covers the Cape, the African kingdoms and the Boer republics together, the Union from 1910; no seam at 2000, all part joins ordinary | South Africa (Claude m5n 1800-2026) |
+| gambia_1800_2026/ | The Gambia 1800–2026 | continuous passes; the present river territory (1889 borders) and its whole population as one field, so 1800–1893 covers the river kingdoms and the Bathurst colony together, the Colony and Protectorate from 1894, independent from 1965; no seam at 2000, all part joins ordinary; no earlier Gambia series to compare | The Gambia (Claude m5n 1800-2026) |
+| laos_1800_2026/ | Laos 1800–2026 | continuous passes; the present Lao PDR territory as one field, so 1800–1892 (no single state) covers the Luang Prabang, Vientiane and Champasak kingdoms under Siamese suzerainty, French Laos from 1893, both the Royal Lao Government and the Pathet Lao zones 1954–1975, the Lao PDR from 1975; no seam at 2000, part joins ordinary (1959 and 1980 steps read as genuine) | Laos (Claude m5n 1800-2026) |
 | burma_1800_2026/ | Burma (Myanmar) 1800-2026 | continuous passes; the present territory of Myanmar and all its peoples as one field, so 1800-1885 covers the Konbaung kingdom and British Lower Burma together, a province of British India 1886-1937, a separate colony from 1937, Japanese occupation 1942-45, independent from 1948; no seam at 2000, all part joins ordinary; Craft 1805-07 NA; compared with the older script-made Burma series | Burma (Claude m5n 1800-2026) |
 
 The tool-ready copies are in `cleaned_datasets/*_claude_m5n.csv`, listed in

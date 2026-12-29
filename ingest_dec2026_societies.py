@@ -165,6 +165,22 @@ SOURCES = [
     # territory and its whole population as one field; 1800-1909 (no single state) takes the Cape, the African kingdoms
     # and the Boer republics together, the Union from 1910. See camnations-family/camnationsm5n_claude_2026-12/south_africa_1800_2026/
     ("South Africa (Claude m5n 1800-2026)", "cleaned_datasets/SouthAfrica_ENS_1800_2026_claude_m5n.csv"),
+    # The Gambia 1800-2026 (29 Dec 2026), same continuous design, with a society-definition section: the present river
+    # territory (1889 borders) and its whole population as one field; 1800-1893 takes the river kingdoms and the Bathurst
+    # colony together, the Colony and Protectorate from 1894, independent from 1965.
+    # See camnations-family/camnationsm5n_claude_2026-12/gambia_1800_2026/
+    ("The Gambia (Claude m5n 1800-2026)", "cleaned_datasets/Gambia_ENS_1800_2026_claude_m5n.csv"),
+    # Laos 1800-2026 (29 Dec 2026), same continuous design, with a society-definition section: the present Lao PDR
+    # territory as one field; 1800-1892 (no single state) takes the Luang Prabang, Vientiane and Champasak kingdoms
+    # under Siamese suzerainty together, French Laos from 1893, both zones 1954-1975, the Lao PDR from 1975.
+    # Beside the older five-scorer Laos 1875-2026 entry above, not replacing it. See camnations-family/camnationsm5n_claude_2026-12/laos_1800_2026/
+    ("Laos (Claude m5n 1800-2026)", "cleaned_datasets/Laos_ENS_1800_2026_claude_m5n.csv"),
+    # Burma (Myanmar) 1800-2026 (29 Dec 2026), same continuous design, with a society-definition section: the present
+    # territory of Myanmar and all its peoples as one field; 1800-1885 takes the Konbaung kingdom and British Lower Burma
+    # together, a province of British India 1886-1937, a separate colony from 1937, independent from 1948. Beside the older
+    # cams/Burma_Block1.csv series, not replacing it. See camnations-family/camnationsm5n_claude_2026-12/burma_1800_2026/
+    # Craft 1805-1807 is NA (fewer than three passes), so those three years are left out of the index.
+    ("Burma (Claude m5n 1800-2026)", "cleaned_datasets/Burma_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
 ]
 
 
