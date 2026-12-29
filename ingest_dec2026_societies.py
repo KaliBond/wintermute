@@ -245,6 +245,11 @@ SOURCES = [
     # Tunisia series. Hands 1800-1802 is NA (fewer than three passes), so those three years are left out of the index.
     # See camnations-family/camnationsm5n_claude_2026-12/tunisia_1800_2026/
     ("Tunisia (Claude m5n 1800-2026)", "cleaned_datasets/Tunisia_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
+    # Libya 1800-2026 (30 Dec 2026), same continuous design, with a society-definition section: the present territory
+    # (Tripolitania, Cyrenaica, Fezzan) as one field, Aouzou strip outside; Karamanli regency, Ottoman rule from 1835,
+    # Italian colony 1911-1942, Kingdom 1951, Gaddafi 1969, rival governments from 2014 scored as one field per node.
+    # No earlier Libya series. See camnations-family/camnationsm5n_claude_2026-12/libya_1800_2026/
+    ("Libya (Claude m5n 1800-2026)", "cleaned_datasets/Libya_ENS_1800_2026_claude_m5n.csv"),
 ]
 
 

@@ -100,6 +100,7 @@ GROUPS = [
         'camnations-family/camnationsm5n_claude_2026-12/guinea_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/sudan_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/tunisia_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/libya_1800_2026/',
         'camnations-family/camnationsm5n_opus56_2026-12-27/',
         'cams/', 'epiphenomenon/data', 'repository-access', 'request-access',
     ]),
