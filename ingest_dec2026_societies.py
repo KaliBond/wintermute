@@ -200,6 +200,10 @@ SOURCES = [
     # together to 1873, the Gold Coast Colony from 1874 with Asante and the Northern Territories from 1902, Ghana from 1957.
     # The first Ghana series in the repo. See camnations-family/camnationsm5n_claude_2026-12/ghana_1800_2026/
     ("Ghana (Claude m5n 1800-2026)", "cleaned_datasets/Ghana_ENS_1800_2026_claude_m5n.csv"),
+    # Senegal 1800-2026 (29 Dec 2026), same continuous design, with a society-definition section: the present territory
+    # as one field; the kingdoms and French Senegal together to 1894, AOF 1895-1958, the Mali Federation 1959-1960, the
+    # Republic from 1960. First Senegal series. See camnations-family/camnationsm5n_claude_2026-12/senegal_1800_2026/
+    ("Senegal (Claude m5n 1800-2026)", "cleaned_datasets/Senegal_ENS_1800_2026_claude_m5n.csv"),
 ]
 
 
