@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "script_sha256": "4081a473cd0fcb694637080a1d1e428c8f3370cb86903bb4de18fc6d3eae22fb",
+    "panel": "/mnt/project-files/bound_panel_10_1976_2026/CAMS_panel10_1976_2026_ENS.csv",
+    "synthetic": false,
+    "seeds": 200,
+    "sens_seeds": 50,
+    "master_seed": 20261229,
+    "alphas": [
+      0.001,
+      0.0031622776601683794,
+      0.01,
+      0.03162277660168379,
+      0.1,
+      0.31622776601683794,
+      1.0,
+      3.1622776601683795,
+      10.0,
+      31.622776601683793,
+      100.0,
+      316.2277660168379,
+      1000.0
+    ],
+    "societies": [
+      "USA",
+      "China",
+      "Vietnam",
+      "Australia",
+      "Russia",
+      "Germany",
+      "T\u00fcrkiye",
+      "Iran",
+      "Egypt",
+      "South Africa"
+    ],
+    "blocks": [
+      "1977-1986",
+      "1987-1996",
+      "1997-2006",
+      "2007-2016",
+      "2017-2026"
+    ],
+    "panel_sha256": "52f1dba68e819e4abeaf2d289cdcdf7bf746751ff6d66e3c11f41d0833e2a696"
+  },
+  "primary_decision_M3_beats_all_four": true,
+  "primary": [
+    {
+      "Config": "main_LOSO",
+      "Test": "H2 M3 beats M2",
+      "Comparator": "M2",
+      "Model": "M3",
+      "RMSE_comparator": 1.663851019686281,
+      "RMSE_model": 1.5795164298930926,
+      "mean_log_MSE_ratio": 0.11126110371513069,
+      "RMSE_reduction_pct": 5.41114718950716,
+      "CI95_low_pct": -0.26314990410760686,
+      "CI95_high_pct": 10.053455953413515,
+      "societies_won": 8,
+      "n_societies": 10,
+      "p_signflip_one_sided": 0.0439453125
+    },
+    {
+      "Config": "main_LOSO",
+      "Test": "H3 M3 beats M4",
+      "Comparator": "M4",
+      "Model": "M3",
+      "RMSE_comparator": 2.4465025073498,
+      "RMSE_model": 1.5795164298930926,
+      "mean_log_MSE_ratio": 0.7747545874319776,
+      "RMSE_reduction_pct": 32.116507354764636,
+      "CI95_low_pct": 20.716351022074942,
+      "CI95_high_pct": 41.322689342317965,
+      "societies_won": 9,
+      "n_societies": 10,
+      "p_signflip_one_sided": 0.001953125
+    },
+    {
+      "Config": "main_LOSO",
+      "Test": "H4 M3 beats M5",
+      "Comparator": "M5",
+      "Model": "M3",
+      "RMSE_comparator": 1.681937261742466,
+      "RMSE_model": 1.5795164298930926,
+      "mean_log_MSE_ratio": 0.1270778367110994,
+      "RMSE_reduction_pct": 6.1562403858069885,
+      "CI95_low_pct": 0.165299858199508,
+      "CI95_high_pct": 10.974844851684251,
+      "societies_won": 9,
+      "n_societies": 10,
+      "p_signflip_one_sided": 0.03125
+    },
+    {
+      "Config": "main_LOSO",
+      "Test": "H5 M3 beats M1",
+      "Comparator": "M1",
+      "Model": "M3",
+      "RMSE_comparator": 2.4258169544683708,
+      "RMSE_model": 1.5795164298930926,
+      "mean_log_MSE_ratio": 0.759531030169682,
+      "RMSE_reduction_pct": 31.597821680121896,
+      "CI95_low_pct": 20.4750798147191,
+      "CI95_high_pct": 40.708124412264944,
+      "societies_won": 10,
+      "n_societies": 10,
+      "p_signflip_one_sided": 0.0009765625
+    }
+  ],
+  "spearman_integration_vs_TC": 0.8181818181818182,
+  "spearman_integration_vs_meanSMC": 0.8424242424242423,
+  "crisis": {
+    "societies_with_crisis_years": 10,
+    "p_skill_vs_M1_higher_in_crisis": 0.4677734375,
+    "p_skill_vs_M5_higher_in_crisis": 0.3115234375,
+    "n_higher_vs_M1": 6,
+    "n_higher_vs_M5": 6
+  }
+}
