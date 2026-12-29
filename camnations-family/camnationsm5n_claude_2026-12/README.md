@@ -1,6 +1,6 @@
 # camnationsm5n Claude-only runs, December 2026
 
-Forty-three CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
+Forty-four CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
 (CAMS RAW SCORER: COUNTRIES v1.2-OPT), five independent passes each. No human
 scorer took part. Every run folder has its own README with method notes and cautions.
 
@@ -48,6 +48,7 @@ scorer took part. Every run folder has its own README with method notes and caut
 | cambodia_1800_2026/ | Cambodia 1800–2026 | continuous passes; the present territory as one field throughout, so the north-west provinces under Siam (1795–1907) and Thailand (1941–46) count as inside; 1800–1862 the kingdom under rival Siamese and Vietnamese overlordship, French protectorate 1863–1952, Kingdom from independence in 1953, Khmer Republic 1970–74, Democratic Kampuchea 1975–78, PRK 1979–88, SOC and UNTAC 1989–92, Kingdom from 1993; no seam at 2000; the 2010 part join rises in all five passes and looks genuine | Cambodia (Claude m5n 1800-2026) |
 | sri_lanka_1800_2026/ | Sri Lanka 1800-2026 | continuous passes; the whole island and its people as one field, so 1800-1814 covers the British-held coast and the Kandyan kingdom together, British Ceylon from 1815, Dominion 1948, Republic 1972; no seam at 2000, one larger part join at 1991-1992 that looks genuine | Sri Lanka (Claude m5n 1800-2026) |
 | burma_1800_2026/ | Burma (Myanmar) 1800-2026 | continuous passes; the present territory of Myanmar and all its peoples as one field, so 1800-1885 covers the Konbaung kingdom and British Lower Burma together, a province of British India 1886-1937, a separate colony from 1937, Japanese occupation 1942-45, independent from 1948; no seam at 2000, all part joins ordinary; Craft 1805-07 NA; compared with the older script-made Burma series | Burma (Claude m5n 1800-2026) |
+| morocco_1800_2026/ | Morocco 1800-2026 | continuous passes; the present Kingdom within its recognised borders, Western Sahara outside, so 1800-1911 is the sultanate, 1912-1955 the French and Spanish zones and Tangier together, the Kingdom from 1956; no seam at 2000; the 1868 part join falls in all five passes, flagged as probably genuine (famine and cholera) | Morocco (Claude m5n 1800-2026) |
 | chad_1800_2026/ | Chad 1800–2026 | continuous passes; the territory of present Chad and its whole population as one field, so 1800–1891 (no single state) covers Wadai, Baguirmi, Kanem under Bornu and the other polities together, Rabih's state 1892–1900, French rule 1901–1959, the Republic from 1960; no seam at 2000, part joins ordinary (the 1985 rise reads as genuine); Archive NA in ten years 1820–1834; no earlier Chad series to compare | Chad (Claude m5n 1800-2026) |
 
 The tool-ready copies are in `cleaned_datasets/*_claude_m5n.csv`, listed in
