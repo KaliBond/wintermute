@@ -1,0 +1,78 @@
+Seam check, Guinea 1800-2026. Each scorer scored all years in one continuous context, writing ten part files.
+Part boundaries (first year of a new part file): 1830, 1856, 1879, 1907, 1933, 1952, 1973, 1994, 2016. No boundary was placed at 2000.
+System mean V = mean of the non-NA ensemble Node Values for the year (7 nodes in 1800-1817, where Archive is NA in the ensemble; 8 from 1818). "same-five-nodes" uses only the nodes with values in every year (Helm, Shield, Lore, Stewards, Craft, Hands, Flow), so it is free of that change in composition. Per-scorer means use that scorer's non-NA nodes.
+Ensemble system mean V: median |year step| 0.10, 90th pct 0.55, max 2.44
+Part-boundary steps, ensemble and per scorer (system mean V, t minus t-1):
+  1829->1830: ensemble -0.16 (same-five-nodes -0.16); scorers gn_a4 -0.44 gn_d9 +0.00 gn_h3 +0.00 gn_p7 -0.12 gn_w2 -0.25; rank of |step| among 226 = 83
+  1855->1856: ensemble -0.04 (same-five-nodes -0.04); scorers gn_a4 -0.12 gn_d9 +0.00 gn_h3 +0.00 gn_p7 -0.19 gn_w2 +0.12; rank of |step| among 226 = 166
+  1878->1879: ensemble +0.05 (same-five-nodes +0.06); scorers gn_a4 +0.00 gn_d9 +0.12 gn_h3 +0.00 gn_p7 +0.12 gn_w2 +0.00; rank of |step| among 226 = 151
+  1906->1907: ensemble -0.10 (same-five-nodes -0.11); scorers gn_a4 -0.12 gn_d9 -0.12 gn_h3 -0.12 gn_p7 +0.00 gn_w2 -0.12; rank of |step| among 226 = 117
+  1932->1933: ensemble +0.25 (same-five-nodes +0.26); scorers gn_a4 +0.00 gn_d9 +0.12 gn_h3 +0.00 gn_p7 +1.12 gn_w2 +0.00; rank of |step| among 226 = 52
+  1951->1952: ensemble +0.05 (same-five-nodes +0.06); scorers gn_a4 +0.00 gn_d9 +0.25 gn_h3 +0.00 gn_p7 +0.00 gn_w2 +0.00; rank of |step| among 226 = 148
+  1972->1973: ensemble +0.30 (same-five-nodes +0.34); scorers gn_a4 +0.25 gn_d9 +0.38 gn_h3 +0.38 gn_p7 +0.12 gn_w2 +0.38; rank of |step| among 226 = 44
+  1993->1994: ensemble +0.07 (same-five-nodes +0.09); scorers gn_a4 +0.00 gn_d9 +0.00 gn_h3 +0.12 gn_p7 +0.12 gn_w2 +0.12; rank of |step| among 226 = 139
+  2015->2016: ensemble +0.55 (same-five-nodes +0.60); scorers gn_a4 +0.62 gn_d9 +0.12 gn_h3 +0.75 gn_p7 +0.50 gn_w2 +0.75; rank of |step| among 226 = 22
+Other years tested (1818 is where the ensemble NA ends; 2000 and 2001 inside one part; 1891 and 1958 are changes in what is scored; the rest are other breaks):
+  1817->1818: ensemble -0.01 (same-five-nodes -0.03); scorers gn_a4 -0.17 gn_d9 +0.00 gn_h3 +0.00 gn_p7 -0.10 gn_w2 -0.02; rank of |step| among 226 = 202
+  1848->1849: ensemble -0.29 (same-five-nodes -0.34); scorers gn_a4 -0.69 gn_d9 -0.25 gn_h3 -0.38 gn_p7 +0.12 gn_w2 -0.25; rank of |step| among 226 = 48
+  1851->1852: ensemble +0.01 (same-five-nodes +0.01); scorers gn_a4 +0.19 gn_d9 -0.12 gn_h3 +0.19 gn_p7 -0.19 gn_w2 +0.00; rank of |step| among 226 = 195
+  1863->1864: ensemble -0.02 (same-five-nodes -0.03); scorers gn_a4 +0.00 gn_d9 -0.12 gn_h3 +0.00 gn_p7 +0.00 gn_w2 +0.00; rank of |step| among 226 = 187
+  1869->1870: ensemble -0.04 (same-five-nodes -0.04); scorers gn_a4 -0.06 gn_d9 +0.00 gn_h3 +0.00 gn_p7 -0.12 gn_w2 +0.00; rank of |step| among 226 = 161
+  1881->1882: ensemble +0.01 (same-five-nodes +0.00); scorers gn_a4 +0.00 gn_d9 +0.00 gn_h3 -0.12 gn_p7 +0.19 gn_w2 +0.00; rank of |step| among 226 = 195
+  1887->1888: ensemble -0.79 (same-five-nodes -0.84); scorers gn_a4 -0.62 gn_d9 -0.31 gn_h3 -0.88 gn_p7 -0.75 gn_w2 -1.38; rank of |step| among 226 = 12
+  1890->1891: ensemble -1.50 (same-five-nodes -1.47); scorers gn_a4 -1.31 gn_d9 -1.00 gn_h3 -1.31 gn_p7 -2.88 gn_w2 -1.00; rank of |step| among 226 = 3
+  1891->1892: ensemble -0.10 (same-five-nodes -0.11); scorers gn_a4 -0.06 gn_d9 -0.25 gn_h3 -0.38 gn_p7 +0.25 gn_w2 -0.06; rank of |step| among 226 = 117
+  1894->1895: ensemble +0.20 (same-five-nodes +0.23); scorers gn_a4 +0.50 gn_d9 +0.00 gn_h3 +0.50 gn_p7 +0.00 gn_w2 +0.00; rank of |step| among 226 = 61
+  1895->1896: ensemble -0.16 (same-five-nodes -0.21); scorers gn_a4 -0.44 gn_d9 -0.25 gn_h3 -0.38 gn_p7 +0.50 gn_w2 -0.25; rank of |step| among 226 = 83
+  1897->1898: ensemble +0.33 (same-five-nodes +0.37); scorers gn_a4 +0.38 gn_d9 +0.25 gn_h3 +0.38 gn_p7 +0.00 gn_w2 +0.62; rank of |step| among 226 = 41
+  1903->1904: ensemble +0.04 (same-five-nodes +0.04); scorers gn_a4 +0.00 gn_d9 +0.00 gn_h3 +0.00 gn_p7 +0.12 gn_w2 +0.06; rank of |step| among 226 = 161
+  1911->1912: ensemble +0.17 (same-five-nodes +0.20); scorers gn_a4 -0.38 gn_d9 +0.38 gn_h3 +0.25 gn_p7 +0.25 gn_w2 +0.38; rank of |step| among 226 = 76
+  1913->1914: ensemble -0.11 (same-five-nodes -0.07); scorers gn_a4 -0.19 gn_d9 -0.12 gn_h3 -0.25 gn_p7 +0.12 gn_w2 -0.12; rank of |step| among 226 = 108
+  1917->1918: ensemble -0.06 (same-five-nodes -0.07); scorers gn_a4 -0.06 gn_d9 -0.12 gn_h3 +0.00 gn_p7 +0.00 gn_w2 -0.12; rank of |step| among 226 = 145
+  1939->1940: ensemble -0.90 (same-five-nodes -0.97); scorers gn_a4 -1.00 gn_d9 -0.75 gn_h3 -0.38 gn_p7 -1.62 gn_w2 -0.75; rank of |step| among 226 = 7
+  1942->1943: ensemble +0.30 (same-five-nodes +0.34); scorers gn_a4 +0.25 gn_d9 +0.50 gn_h3 +0.25 gn_p7 +0.25 gn_w2 +0.25; rank of |step| among 226 = 44
+  1945->1946: ensemble +0.66 (same-five-nodes +0.66); scorers gn_a4 +0.62 gn_d9 +0.25 gn_h3 +0.44 gn_p7 +1.50 gn_w2 +0.50; rank of |step| among 226 = 16
+  1946->1947: ensemble -0.05 (same-five-nodes -0.06); scorers gn_a4 -0.12 gn_d9 +0.00 gn_h3 +0.00 gn_p7 +0.00 gn_w2 -0.12; rank of |step| among 226 = 151
+  1952->1953: ensemble -0.36 (same-five-nodes -0.41); scorers gn_a4 -0.44 gn_d9 -0.38 gn_h3 +0.12 gn_p7 -0.62 gn_w2 -0.50; rank of |step| among 226 = 37
+  1956->1957: ensemble +0.09 (same-five-nodes +0.16); scorers gn_a4 +0.12 gn_d9 -0.25 gn_h3 +0.44 gn_p7 +0.06 gn_w2 +0.06; rank of |step| among 226 = 121
+  1957->1958: ensemble -2.44 (same-five-nodes -2.06); scorers gn_a4 -3.06 gn_d9 -1.12 gn_h3 -2.94 gn_p7 -3.19 gn_w2 -1.88; rank of |step| among 226 = 1
+  1958->1959: ensemble +0.64 (same-five-nodes +0.46); scorers gn_a4 +1.06 gn_d9 -0.12 gn_h3 +0.50 gn_p7 +1.25 gn_w2 +0.50; rank of |step| among 226 = 17
+  1959->1960: ensemble -0.21 (same-five-nodes -0.24); scorers gn_a4 +0.00 gn_d9 +0.00 gn_h3 -0.25 gn_p7 -0.19 gn_w2 -0.62; rank of |step| among 226 = 58
+  1969->1970: ensemble -0.30 (same-five-nodes -0.31); scorers gn_a4 -0.12 gn_d9 -0.50 gn_h3 -0.38 gn_p7 +0.00 gn_w2 -0.50; rank of |step| among 226 = 44
+  1976->1977: ensemble -0.30 (same-five-nodes -0.37); scorers gn_a4 -0.25 gn_d9 -0.62 gn_h3 -0.50 gn_p7 +0.00 gn_w2 -0.12; rank of |step| among 226 = 44
+  1983->1984: ensemble -0.16 (same-five-nodes -0.27); scorers gn_a4 -0.50 gn_d9 -0.06 gn_h3 +0.56 gn_p7 -0.31 gn_w2 -0.50; rank of |step| among 226 = 86
+  1984->1985: ensemble -0.56 (same-five-nodes -0.59); scorers gn_a4 -0.44 gn_d9 -0.50 gn_h3 -0.50 gn_p7 -0.88 gn_w2 -0.50; rank of |step| among 226 = 21
+  1985->1986: ensemble +0.71 (same-five-nodes +0.76); scorers gn_a4 +0.88 gn_d9 +0.25 gn_h3 +0.25 gn_p7 +1.31 gn_w2 +0.88; rank of |step| among 226 = 15
+  1989->1990: ensemble +0.19 (same-five-nodes +0.01); scorers gn_a4 +0.00 gn_d9 +0.19 gn_h3 +0.56 gn_p7 +0.06 gn_w2 +0.12; rank of |step| among 226 = 68
+  1992->1993: ensemble -0.15 (same-five-nodes -0.17); scorers gn_a4 +0.00 gn_d9 -0.12 gn_h3 -0.25 gn_p7 -0.12 gn_w2 -0.25; rank of |step| among 226 = 92
+  1995->1996: ensemble -0.55 (same-five-nodes -0.63); scorers gn_a4 -0.62 gn_d9 -0.50 gn_h3 -0.38 gn_p7 -0.62 gn_w2 -0.62; rank of |step| among 226 = 23
+  1999->2000: ensemble -0.34 (same-five-nodes -0.39); scorers gn_a4 -0.19 gn_d9 -0.25 gn_h3 +0.00 gn_p7 -0.38 gn_w2 -0.88; rank of |step| among 226 = 40
+  2000->2001: ensemble +0.12 (same-five-nodes +0.14); scorers gn_a4 +0.25 gn_d9 +0.00 gn_h3 -0.38 gn_p7 +0.25 gn_w2 +0.50; rank of |step| among 226 = 98
+  2006->2007: ensemble -0.88 (same-five-nodes -0.86); scorers gn_a4 -1.12 gn_d9 -0.62 gn_h3 -1.00 gn_p7 -0.50 gn_w2 -1.12; rank of |step| among 226 = 8
+  2007->2008: ensemble -0.12 (same-five-nodes -0.06); scorers gn_a4 -0.12 gn_d9 -0.12 gn_h3 +0.00 gn_p7 -0.12 gn_w2 -0.25; rank of |step| among 226 = 98
+  2008->2009: ensemble -1.07 (same-five-nodes -1.09); scorers gn_a4 -1.19 gn_d9 -0.62 gn_h3 -1.69 gn_p7 -1.38 gn_w2 -0.50; rank of |step| among 226 = 5
+  2009->2010: ensemble +1.62 (same-five-nodes +1.49); scorers gn_a4 +1.94 gn_d9 +1.56 gn_h3 +2.25 gn_p7 +1.38 gn_w2 +1.00; rank of |step| among 226 = 2
+  2013->2014: ensemble -1.20 (same-five-nodes -1.29); scorers gn_a4 -1.38 gn_d9 -1.00 gn_h3 -1.00 gn_p7 -1.38 gn_w2 -1.25; rank of |step| among 226 = 4
+  2014->2015: ensemble +0.77 (same-five-nodes +0.80); scorers gn_a4 +0.62 gn_d9 +1.00 gn_h3 +0.62 gn_p7 +0.88 gn_w2 +0.75; rank of |step| among 226 = 13
+  2019->2020: ensemble -0.61 (same-five-nodes -0.50); scorers gn_a4 -0.88 gn_d9 -0.81 gn_h3 -0.62 gn_p7 -0.38 gn_w2 -0.38; rank of |step| among 226 = 18
+  2020->2021: ensemble +0.29 (same-five-nodes +0.39); scorers gn_a4 +0.50 gn_d9 +0.69 gn_h3 +0.12 gn_p7 +0.00 gn_w2 +0.12; rank of |step| among 226 = 48
+  2021->2022: ensemble +0.80 (same-five-nodes +0.60); scorers gn_a4 +0.75 gn_d9 +0.88 gn_h3 +0.88 gn_p7 +0.75 gn_w2 +0.75; rank of |step| among 226 = 11
+  2023->2024: ensemble +0.08 (same-five-nodes +0.06); scorers gn_a4 +0.38 gn_d9 -0.12 gn_h3 +0.25 gn_p7 -0.50 gn_w2 +0.38; rank of |step| among 226 = 125
+  2024->2025: ensemble +0.58 (same-five-nodes +0.73); scorers gn_a4 +0.81 gn_d9 +0.38 gn_h3 +0.44 gn_p7 +0.50 gn_w2 +0.75; rank of |step| among 226 = 20
+  2025->2026: ensemble +0.42 (same-five-nodes +0.40); scorers gn_a4 +0.38 gn_d9 +0.50 gn_h3 +0.25 gn_p7 +0.75 gn_w2 +0.25; rank of |step| among 226 = 33
+Largest ensemble steps:
+  1957->1958: -2.44
+  2009->2010: +1.62
+  1890->1891: -1.50
+  2013->2014: -1.20
+  2008->2009: -1.07
+  2010->2011: +1.00
+  1939->1940: -0.90
+  2006->2007: -0.88
+  1977->1978: +0.87
+  1892->1893: +0.84
+  2021->2022: +0.80
+  1887->1888: -0.79
+  2014->2015: +0.77
+  1918->1919: +0.75
+  1985->1986: +0.71
