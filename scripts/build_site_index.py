@@ -19,6 +19,7 @@ EXCLUDE_PREFIXES = ('test/', 'templates/', 'app/',
 EXCLUDE = {
     'auth-callback',                            # OAuth plumbing
     'migration-plan', 'cams-network',           # noindex
+    '404',                                      # not-found page
     'test', 'research',                         # 301 redirects (_redirects)
     'cams-reconstructor',                       # meta-refresh stub
     'mindscapes/Russia_2024-2026_CAMS_Report',  # duplicate of Russia_2026
