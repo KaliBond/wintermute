@@ -235,6 +235,11 @@ SOURCES = [
     # Archive 1800-1817 is NA (fewer than three passes), so those years are left out of the index.
     # See camnations-family/camnationsm5n_claude_2026-12/guinea_1800_2026/
     ("Guinea (Claude m5n 1800-2026)", "cleaned_datasets/Guinea_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
+    # Sudan 1800-2026 (30 Dec 2026), same continuous design, with a society-definition section: the territory as one
+    # field, South Sudan inside to 2010 and outside from 2011; Funj and Darfur to 1820, Turkiyya, Mahdist state, Condominium,
+    # independent from 1956; 2023-2026 one field under divided authority. Craft 1800-1812 NA, so those years are skipped in
+    # the index. See camnations-family/camnationsm5n_claude_2026-12/sudan_1800_2026/
+    ("Sudan (Claude m5n 1800-2026)", "cleaned_datasets/Sudan_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
 ]
 
 

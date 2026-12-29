@@ -129,6 +129,9 @@ TARGETS = [
     # Guinea 1800-2026 (30 Dec 2026), same design; the Republic of Guinea (Conakry), French Guinea 1891-1957.
     ('guinea_1800_2026', ['cleaned_datasets/Guinea_ENV_1800_2026_claude_m5n.csv',
                           'aggregated/guinea_1800_2026_block2_envelope.csv']),
+    # Sudan 1800-2026 (30 Dec 2026), same design; South Sudan inside to 2010, outside from 2011.
+    ('sudan_1800_2026', ['cleaned_datasets/Sudan_ENV_1800_2026_claude_m5n.csv',
+                         'aggregated/sudan_1800_2026_block2_envelope.csv']),
     # South Vietnam 1954-1975 (25 Dec 2026).
     ('south_vietnam_1954_1975', ['cleaned_datasets/SouthVietnam_ENV_1954_1975_claude_m5n.csv',
                                  'aggregated/south_vietnam_1954_1975_block2_envelope.csv']),
