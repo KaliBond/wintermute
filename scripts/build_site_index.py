@@ -19,6 +19,7 @@ EXCLUDE_PREFIXES = ('test/', 'templates/', 'app/',
 EXCLUDE = {
     'auth-callback',                            # OAuth plumbing
     'migration-plan', 'cams-network',           # noindex
+    '404',                                      # not-found page
     'test', 'research',                         # 301 redirects (_redirects)
     'cams-reconstructor',                       # meta-refresh stub
     'mindscapes/Russia_2024-2026_CAMS_Report',  # duplicate of Russia_2026
@@ -93,6 +94,11 @@ GROUPS = [
         'camnations-family/camnationsm5n_claude_2026-12/morocco_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/ghana_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/senegal_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/drc_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/chad_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/nigeria_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/guinea_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/sudan_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/tunisia_1800_2026/',
         'camnations-family/camnationsm5n_opus56_2026-12-27/',
         'cams/', 'epiphenomenon/data', 'repository-access', 'request-access',

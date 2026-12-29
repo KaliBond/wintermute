@@ -117,6 +117,21 @@ TARGETS = [
     # Senegal 1800-2026 (29 Dec 2026), same design; the present territory as one field, AOF 1895-1958, Republic from 1960.
     ('senegal_1800_2026', ['cleaned_datasets/Senegal_ENV_1800_2026_claude_m5n.csv',
                            'aggregated/senegal_1800_2026_block2_envelope.csv']),
+    # Democratic Republic of the Congo 1800-2026 (29 Dec 2026), same design; the present territory as one field, pre-colonial polities to 1884.
+    ('drc_1800_2026', ['cleaned_datasets/DRC_ENV_1800_2026_claude_m5n.csv',
+                       'aggregated/drc_1800_2026_block2_envelope.csv']),
+    # Chad 1800-2026 (29 Dec 2026), same design; the territory of present Chad as one field, French rule 1901-1959.
+    ('chad_1800_2026', ['cleaned_datasets/Chad_ENV_1800_2026_claude_m5n.csv',
+                        'aggregated/chad_1800_2026_block2_envelope.csv']),
+    # Nigeria 1800-2026 (29 Dec 2026), same design; the present territory as one field, many polities to 1913.
+    ('nigeria_1800_2026', ['cleaned_datasets/Nigeria_ENV_1800_2026_claude_m5n.csv',
+                           'aggregated/nigeria_1800_2026_block2_envelope.csv']),
+    # Guinea 1800-2026 (30 Dec 2026), same design; the Republic of Guinea (Conakry), French Guinea 1891-1957.
+    ('guinea_1800_2026', ['cleaned_datasets/Guinea_ENV_1800_2026_claude_m5n.csv',
+                          'aggregated/guinea_1800_2026_block2_envelope.csv']),
+    # Sudan 1800-2026 (30 Dec 2026), same design; South Sudan inside to 2010, outside from 2011.
+    ('sudan_1800_2026', ['cleaned_datasets/Sudan_ENV_1800_2026_claude_m5n.csv',
+                         'aggregated/sudan_1800_2026_block2_envelope.csv']),
     # Tunisia 1800-2026 (30 Dec 2026), same design; the present territory as one field, beylik, protectorate 1881-1956, republic.
     ('tunisia_1800_2026', ['cleaned_datasets/Tunisia_ENV_1800_2026_claude_m5n.csv',
                            'aggregated/tunisia_1800_2026_block2_envelope.csv']),
