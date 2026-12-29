@@ -99,6 +99,9 @@ TARGETS = [
     # Laos 1800-2026 (29 Dec 2026), same design; the present Lao PDR territory as one field, French Laos from 1893.
     ('laos_1800_2026', ['cleaned_datasets/Laos_ENV_1800_2026_claude_m5n.csv',
                         'aggregated/laos_1800_2026_block2_envelope.csv']),
+    # Cambodia 1800-2026 (29 Dec 2026), same design; the present territory as one field, Kingdom from 1993.
+    ('cambodia_1800_2026', ['cleaned_datasets/Cambodia_ENV_1800_2026_claude_m5n.csv',
+                            'aggregated/cambodia_1800_2026_block2_envelope.csv']),
     # South Vietnam 1954-1975 (25 Dec 2026).
     ('south_vietnam_1954_1975', ['cleaned_datasets/SouthVietnam_ENV_1954_1975_claude_m5n.csv',
                                  'aggregated/south_vietnam_1954_1975_block2_envelope.csv']),

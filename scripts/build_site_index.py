@@ -87,6 +87,7 @@ GROUPS = [
         'camnations-family/camnationsm5n_claude_2026-12/south_africa_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/gambia_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/laos_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/cambodia_1800_2026/',
         'camnations-family/camnationsm5n_opus56_2026-12-27/',
         'cams/', 'epiphenomenon/data', 'repository-access', 'request-access',
     ]),
