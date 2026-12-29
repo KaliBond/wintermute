@@ -1,0 +1,20 @@
+# Files and directories excluded from the Zenodo release archive.
+# Non-destructive: everything below stays in the GitHub repository and in git
+# history; it is simply omitted from the citable Zenodo deposit.
+# Patterns follow gitignore syntax.
+
+# Local backups and machine-generated snapshots
+backup_local_files/
+cowork-snapshot.ps1
+
+# Tooling and environment directories (not part of the scholarly record)
+.claude/
+.devcontainer/
+.streamlit/
+node/
+
+# Transient package/build artefacts if present
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
