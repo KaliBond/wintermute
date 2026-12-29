@@ -195,6 +195,11 @@ SOURCES = [
     # the French and Spanish zones and Tangier taken together 1912-1955, independent from 1956. Beside the older
     # juno/Morocco_CAMS_m5n_1900-2026 series, not replacing it. See camnations-family/camnationsm5n_claude_2026-12/morocco_1800_2026/
     ("Morocco (Claude m5n 1800-2026)", "cleaned_datasets/Morocco_ENS_1800_2026_claude_m5n.csv"),
+    # Sudan 1800-2026 (30 Dec 2026), same continuous design, with a society-definition section: the territory as one
+    # field, South Sudan inside to 2010 and outside from 2011; Funj and Darfur to 1820, Turkiyya, Mahdist state, Condominium,
+    # independent from 1956; 2023-2026 one field under divided authority. Craft 1800-1812 NA, so those years are skipped in
+    # the index. See camnations-family/camnationsm5n_claude_2026-12/sudan_1800_2026/
+    ("Sudan (Claude m5n 1800-2026)", "cleaned_datasets/Sudan_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
 ]
 
 
