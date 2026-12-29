@@ -108,6 +108,9 @@ TARGETS = [
     # Burma (Myanmar) 1800-2026 (29 Dec 2026), same design; the present territory as one field, kingdom and colony together to 1885.
     ('burma_1800_2026', ['cleaned_datasets/Burma_ENV_1800_2026_claude_m5n.csv',
                          'aggregated/burma_1800_2026_block2_envelope.csv']),
+    # Nigeria 1800-2026 (29 Dec 2026), same design; the present territory as one field, many polities to 1913.
+    ('nigeria_1800_2026', ['cleaned_datasets/Nigeria_ENV_1800_2026_claude_m5n.csv',
+                           'aggregated/nigeria_1800_2026_block2_envelope.csv']),
     # South Vietnam 1954-1975 (25 Dec 2026).
     ('south_vietnam_1954_1975', ['cleaned_datasets/SouthVietnam_ENV_1954_1975_claude_m5n.csv',
                                  'aggregated/south_vietnam_1954_1975_block2_envelope.csv']),

@@ -190,6 +190,13 @@ SOURCES = [
     # cams/Burma_Block1.csv series, not replacing it. See camnations-family/camnationsm5n_claude_2026-12/burma_1800_2026/
     # Craft 1805-1807 is NA (fewer than three passes), so those three years are left out of the index.
     ("Burma (Claude m5n 1800-2026)", "cleaned_datasets/Burma_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
+    # Nigeria 1800-2026 (29 Dec 2026), same continuous design, with a society-definition section: the present territory
+    # of Nigeria and all its peoples as one field; 1800-1913 takes the many polities together (Sokoto, Bornu, Oyo and the
+    # Yoruba states, Benin, the Delta city-states, the Igbo, Lagos colony and the protectorates), colonial Nigeria
+    # 1914-1960, independent from 1960, Biafra inside 1967-1970. Beside the older Nigeria_ENS_1960_2026_cleaned.csv
+    # series, not replacing it. See camnations-family/camnationsm5n_claude_2026-12/nigeria_1800_2026/
+    # Archive 1800-1803 is NA (fewer than three passes), so those four years are left out of the index.
+    ("Nigeria (Claude m5n 1800-2026)", "cleaned_datasets/Nigeria_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
 ]
 
 
