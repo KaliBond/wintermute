@@ -257,6 +257,20 @@ SOURCES = [
     # See camnations-family/camnationsm5n_claude_2026-12/ethiopia_1800_2026/
     # Craft 1800-1809 is NA (fewer than three passes), so those 10 years are left out of the index.
     ("Ethiopia (Claude m5n 1800-2026)", "cleaned_datasets/Ethiopia_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
+    # Claude Opus 5.6 runs (27 Dec 2026), five passes each. The setup (December or revised prompt) is part of the label
+    # because levels are only comparable between runs with the same setup. NA years (Egypt 6, Lithuania 6) are left out
+    # of the index only. See cleaned_datasets/README_claude_m5n_opus56_2026-12-27.md
+    ("China (Claude m5n Opus 5.6 1800-2026, december setup)", "cleaned_datasets/China_ENS_1800_2026_claude_m5n_opus56_december_setup.csv"),
+    ("Denmark (Claude m5n Opus 5.6 1800-2026, december setup)", "cleaned_datasets/Denmark_ENS_1800_2026_claude_m5n_opus56_december_setup.csv"),
+    ("Denmark (Claude m5n Opus 5.6 1800-2026, revised setup)", "cleaned_datasets/Denmark_ENS_1800_2026_claude_m5n_opus56_revised_setup.csv"),
+    ("Denmark (Claude m5n Opus 5.6 1880-2026, december setup)", "cleaned_datasets/Denmark_ENS_1880_2026_claude_m5n_opus56_december_setup.csv"),
+    ("Egypt (Claude m5n Opus 5.6 1800-2026, december setup)", "cleaned_datasets/Egypt_ENS_1800_2026_claude_m5n_opus56_december_setup.csv", {"skip_na_years": True}),
+    ("Ireland (Claude m5n Opus 5.6 1800-2026, revised setup)", "cleaned_datasets/Ireland_ENS_1800_2026_claude_m5n_opus56_revised_setup.csv"),
+    ("Latvia (Claude m5n Opus 5.6 1800-2026, revised setup)", "cleaned_datasets/Latvia_ENS_1800_2026_claude_m5n_opus56_revised_setup.csv"),
+    ("Lithuania (Claude m5n Opus 5.6 1800-2026, revised setup)", "cleaned_datasets/Lithuania_ENS_1800_2026_claude_m5n_opus56_revised_setup.csv", {"skip_na_years": True}),
+    ("Netherlands (Claude m5n Opus 5.6 1800-2026, revised setup)", "cleaned_datasets/Netherlands_ENS_1800_2026_claude_m5n_opus56_revised_setup.csv"),
+    ("Portugal (Claude m5n Opus 5.6 1800-2026, revised setup)", "cleaned_datasets/Portugal_ENS_1800_2026_claude_m5n_opus56_revised_setup.csv"),
+    ("Spain (Claude m5n Opus 5.6 1800-2026, revised setup)", "cleaned_datasets/Spain_ENS_1800_2026_claude_m5n_opus56_revised_setup.csv"),
 ]
 
 

@@ -84,6 +84,18 @@ export const RUNS = [
   ["Maori (Claude m5n 1800-2020, 5-yearly)", `${D}/Maori_ENS_1800_2020_5yr_claude_m5n.csv`],
   ["Aboriginal and Torres Strait Islander (Claude m5n 1800-2020, 5-yearly)",
     `${D}/AboriginalTSI_ENS_1800_2020_5yr_claude_m5n.csv`],
+  /* Claude Opus 5.6 runs, 27 Dec 2026. Compare levels only between runs with the same setup. */
+  ["China (Claude m5n Opus 5.6 1800-2026, december setup)", `${D}/China_ENS_1800_2026_claude_m5n_opus56_december_setup.csv`],
+  ["Denmark (Claude m5n Opus 5.6 1800-2026, december setup)", `${D}/Denmark_ENS_1800_2026_claude_m5n_opus56_december_setup.csv`],
+  ["Denmark (Claude m5n Opus 5.6 1800-2026, revised setup)", `${D}/Denmark_ENS_1800_2026_claude_m5n_opus56_revised_setup.csv`],
+  ["Denmark (Claude m5n Opus 5.6 1880-2026, december setup)", `${D}/Denmark_ENS_1880_2026_claude_m5n_opus56_december_setup.csv`],
+  ["Egypt (Claude m5n Opus 5.6 1800-2026, december setup)", `${D}/Egypt_ENS_1800_2026_claude_m5n_opus56_december_setup.csv`],
+  ["Ireland (Claude m5n Opus 5.6 1800-2026, revised setup)", `${D}/Ireland_ENS_1800_2026_claude_m5n_opus56_revised_setup.csv`],
+  ["Latvia (Claude m5n Opus 5.6 1800-2026, revised setup)", `${D}/Latvia_ENS_1800_2026_claude_m5n_opus56_revised_setup.csv`],
+  ["Lithuania (Claude m5n Opus 5.6 1800-2026, revised setup)", `${D}/Lithuania_ENS_1800_2026_claude_m5n_opus56_revised_setup.csv`],
+  ["Netherlands (Claude m5n Opus 5.6 1800-2026, revised setup)", `${D}/Netherlands_ENS_1800_2026_claude_m5n_opus56_revised_setup.csv`],
+  ["Portugal (Claude m5n Opus 5.6 1800-2026, revised setup)", `${D}/Portugal_ENS_1800_2026_claude_m5n_opus56_revised_setup.csv`],
+  ["Spain (Claude m5n Opus 5.6 1800-2026, revised setup)", `${D}/Spain_ENS_1800_2026_claude_m5n_opus56_revised_setup.csv`],
 ];
 
 export function buildClaudePanel(repo, { built }) {
