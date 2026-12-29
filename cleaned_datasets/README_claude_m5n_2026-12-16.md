@@ -1,6 +1,6 @@
 # Claude-only CAMNATIONSM5N runs added 16 Dec 2026
 
-These thirty-eight series were scored by Claude alone: five independent Claude (Opus 5.5) passes per country, each in a fresh context, using the camnationsm5n skill and the CAMS RAW SCORER: COUNTRIES v1.2-OPT prompt verbatim. They are one model's reading of the historical record, not a consensus of human raters or of several models. Treat them as a Claude baseline to compare against the other runs for the same country.
+These thirty-nine series were scored by Claude alone: five independent Claude (Opus 5.5) passes per country, each in a fresh context, using the camnationsm5n skill and the CAMS RAW SCORER: COUNTRIES v1.2-OPT prompt verbatim. They are one model's reading of the historical record, not a consensus of human raters or of several models. Treat them as a Claude baseline to compare against the other runs for the same country.
 
 The ENS file is the ensemble mean (Block 1) and the ENV file is the envelope across the five passes (Block 2). Both are copied unchanged from the scoring output; only the file names changed. Below its data, each ENV file also carries the run's README as notes rows: every notes row starts with `#` and is padded to the same number of columns as the data, so the file still opens as a table. To load only the data, skip rows whose first field starts with `#` (for example `df[~df.Society.astype(str).str.startswith("#")]` in pandas). `scripts/add_envelope_notes.py` writes these rows. `ingest_dec2026_societies.py` adds each ENS file to `cams_index.json` as its own labelled entry, beside any older series for the same country.
 
@@ -46,6 +46,7 @@ Full provenance for each run (README, the five raw passes, prompts, aggregation 
 | Syria (Claude m5n 1800-2026) | Syria_ENS_1800_2026_claude_m5n.csv | Syria_ENV_1800_2026_claude_m5n.csv | 28 Dec 2026 | One continuous run per pass; 1800–1917 is the Ottoman provinces of the later Syrian state taken together |
 | Lebanon (Claude m5n 1800-2026) | Lebanon_ENS_1800_2026_claude_m5n.csv | Lebanon_ENV_1800_2026_claude_m5n.csv | 28 Dec 2026 | One continuous run per pass; the lands of today's Lebanon taken together under the Ottomans to 1919, Greater Lebanon under the French Mandate from 1920, independent from 1943 |
 | South Africa (Claude m5n 1800-2026) | SouthAfrica_ENS_1800_2026_claude_m5n.csv | SouthAfrica_ENV_1800_2026_claude_m5n.csv | 28 Dec 2026 | One continuous run per pass; the present territory as one field, 1800–1909 before Union taken together |
+| The Gambia (Claude m5n 1800-2026) | Gambia_ENS_1800_2026_claude_m5n.csv | Gambia_ENV_1800_2026_claude_m5n.csv | 29 Dec 2026 | One continuous run per pass; the present river territory as one field, the river kingdoms and the Bathurst colony taken together to 1893 |
 
 ## Read before citing
 
