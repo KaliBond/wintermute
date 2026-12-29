@@ -190,6 +190,13 @@ SOURCES = [
     # cams/Burma_Block1.csv series, not replacing it. See camnations-family/camnationsm5n_claude_2026-12/burma_1800_2026/
     # Craft 1805-1807 is NA (fewer than three passes), so those three years are left out of the index.
     ("Burma (Claude m5n 1800-2026)", "cleaned_datasets/Burma_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
+    # Kenya 1800-2026 (29 Dec 2026), same continuous design, with a society-definition section: the territory of present
+    # Kenya and its whole population as one field, Eastern Province inside throughout and Jubaland outside; 1800-1894 has
+    # no single state (Mazrui and Busaidi coast, interior peoples, IBEA from 1888), East Africa Protectorate 1895-1920,
+    # Colony and Protectorate 1920-1963, independent from 1963. No earlier Kenya series in the repo.
+    # See camnations-family/camnationsm5n_claude_2026-12/kenya_1800_2026/
+    # Stewards, Craft and Archive 1800-1823 are NA (fewer than three passes), so those 24 years are left out of the index.
+    ("Kenya (Claude m5n 1800-2026)", "cleaned_datasets/Kenya_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
 ]
 
 
