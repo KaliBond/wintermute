@@ -170,6 +170,11 @@ SOURCES = [
     # colony together, the Colony and Protectorate from 1894, independent from 1965.
     # See camnations-family/camnationsm5n_claude_2026-12/gambia_1800_2026/
     ("The Gambia (Claude m5n 1800-2026)", "cleaned_datasets/Gambia_ENS_1800_2026_claude_m5n.csv"),
+    # Laos 1800-2026 (29 Dec 2026), same continuous design, with a society-definition section: the present Lao PDR
+    # territory as one field; 1800-1892 (no single state) takes the Luang Prabang, Vientiane and Champasak kingdoms
+    # under Siamese suzerainty together, French Laos from 1893, both zones 1954-1975, the Lao PDR from 1975.
+    # Beside the older five-scorer Laos 1875-2026 entry above, not replacing it. See camnations-family/camnationsm5n_claude_2026-12/laos_1800_2026/
+    ("Laos (Claude m5n 1800-2026)", "cleaned_datasets/Laos_ENS_1800_2026_claude_m5n.csv"),
 ]
 
 
