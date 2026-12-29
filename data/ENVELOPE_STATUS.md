@@ -8,7 +8,7 @@ Some older single-scorer series keep the ENS filename because the JUNO tools and
 
 Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the same society/year/node rows, and no ENV exists without its ENS. Scope: `cleaned_datasets/` and `data/nations/` (the published data).
 
-## Paired (121)
+## Paired (123)
 
 | Ensemble | Envelope | Rows |
 |---|---|---|
@@ -50,6 +50,7 @@ Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the sam
 | `cleaned_datasets/Gambia_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/Gambia_ENV_1800_2026_claude_m5n.csv` | 1,816 |
 | `cleaned_datasets/Germany_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/Germany_ENV_1800_2026_claude_m5n.csv` | 1,816 |
 | `cleaned_datasets/Germany_ENS_1880_2026_cleaned.csv` | `cleaned_datasets/Germany_ENV_1880_2026_cleaned.csv` | 1,176 |
+| `cleaned_datasets/Ghana_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/Ghana_ENV_1800_2026_claude_m5n.csv` | 1,816 |
 | `cleaned_datasets/Greece_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/Greece_ENV_1800_2026_claude_m5n.csv` | 1,816 |
 | `cleaned_datasets/Greece_ENS_1875_2026_cleaned.csv` | `cleaned_datasets/Greece_ENV_1875_2026_cleaned.csv` | 1,216 |
 | `cleaned_datasets/Iceland_ENS_1880_2026_claude_m5n.csv` | `cleaned_datasets/Iceland_ENV_1880_2026_claude_m5n.csv` | 1,176 |
@@ -89,6 +90,7 @@ Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the sam
 | `cleaned_datasets/Russia_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/Russia_ENV_1800_2026_claude_m5n.csv` | 1,816 |
 | `cleaned_datasets/Russia_ENS_1800_2026_cleaned.csv` | `cleaned_datasets/Russia_ENV_1800_2026_cleaned.csv` | 1,816 |
 | `cleaned_datasets/Saudi_Arabia_ENS_2010_2026_Q4annual_claude_m5n.csv` | `cleaned_datasets/Saudi_Arabia_ENV_2010_2026_Q4annual_claude_m5n.csv` | 136 |
+| `cleaned_datasets/Senegal_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/Senegal_ENV_1800_2026_claude_m5n.csv` | 1,816 |
 | `cleaned_datasets/SouthAfrica_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/SouthAfrica_ENV_1800_2026_claude_m5n.csv` | 1,816 |
 | `cleaned_datasets/SouthKorea_ENS_1945_2026_claude_m5n.csv` | `cleaned_datasets/SouthKorea_ENV_1945_2026_claude_m5n.csv` | 656 |
 | `cleaned_datasets/SouthVietnam_ENS_1954_1975_claude_m5n.csv` | `cleaned_datasets/SouthVietnam_ENV_1954_1975_claude_m5n.csv` | 176 |
