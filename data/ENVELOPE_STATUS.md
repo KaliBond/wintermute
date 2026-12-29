@@ -8,7 +8,7 @@ Some older single-scorer series keep the ENS filename because the JUNO tools and
 
 Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the same society/year/node rows, and no ENV exists without its ENS. Scope: `cleaned_datasets/` and `data/nations/` (the published data).
 
-## Paired (124)
+## Paired (125)
 
 | Ensemble | Envelope | Rows |
 |---|---|---|
@@ -27,6 +27,7 @@ Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the sam
 | `cleaned_datasets/Cambodia_ENS_1850_2026_cleaned.csv` | `cleaned_datasets/Cambodia_ENV_1850_2026_cleaned.csv` | 1,416 |
 | `cleaned_datasets/Canada_ENS_1850_2026_cleaned.csv` | `cleaned_datasets/Canada_ENV_1850_2026_cleaned.csv` | 264 |
 | `cleaned_datasets/Canada_ENS_1900_1950_cam5.csv` | `cleaned_datasets/Canada_ENV_1900_1950_cam5.csv` | 408 |
+| `cleaned_datasets/Chad_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/Chad_ENV_1800_2026_claude_m5n.csv` | 1,816 |
 | `cleaned_datasets/Chile_ENS_1875_2026_cleaned.csv` | `cleaned_datasets/Chile_ENV_1875_2026_cleaned.csv` | 1,216 |
 | `cleaned_datasets/China_ENS_1800_2025_cleaned.csv` | `cleaned_datasets/China_ENV_1800_2025_cleaned.csv` | 1,808 |
 | `cleaned_datasets/China_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/China_ENV_1800_2026_claude_m5n.csv` | 1,816 |

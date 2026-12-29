@@ -120,6 +120,9 @@ TARGETS = [
     # Democratic Republic of the Congo 1800-2026 (29 Dec 2026), same design; the present territory as one field, pre-colonial polities to 1884.
     ('drc_1800_2026', ['cleaned_datasets/DRC_ENV_1800_2026_claude_m5n.csv',
                        'aggregated/drc_1800_2026_block2_envelope.csv']),
+    # Chad 1800-2026 (29 Dec 2026), same design; the territory of present Chad as one field, French rule 1901-1959.
+    ('chad_1800_2026', ['cleaned_datasets/Chad_ENV_1800_2026_claude_m5n.csv',
+                        'aggregated/chad_1800_2026_block2_envelope.csv']),
     # South Vietnam 1954-1975 (25 Dec 2026).
     ('south_vietnam_1954_1975', ['cleaned_datasets/SouthVietnam_ENV_1954_1975_claude_m5n.csv',
                                  'aggregated/south_vietnam_1954_1975_block2_envelope.csv']),

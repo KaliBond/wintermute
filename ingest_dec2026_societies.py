@@ -217,6 +217,11 @@ SOURCES = [
     # replacing it. See camnations-family/camnationsm5n_claude_2026-12/drc_1800_2026/
     # Archive 1800-1871 is NA (fewer than three passes), so those years are left out of the index.
     ("Democratic Republic of the Congo (Claude m5n 1800-2026)", "cleaned_datasets/DRC_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
+    # Chad 1800-2026 (29 Dec 2026), same continuous design, with a society-definition section: the territory of present
+    # Chad as one field; 1800-1891 takes Wadai, Baguirmi, Kanem and the other polities together, Rabih's state 1892-1900,
+    # French rule 1901-1959, the Republic from 1960. Archive is NA in ten years between 1820 and 1834 (fewer than three
+    # passes), so those years are left out of the index. See camnations-family/camnationsm5n_claude_2026-12/chad_1800_2026/
+    ("Chad (Claude m5n 1800-2026)", "cleaned_datasets/Chad_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
 ]
 
 
