@@ -195,6 +195,11 @@ SOURCES = [
     # the French and Spanish zones and Tangier taken together 1912-1955, independent from 1956. Beside the older
     # juno/Morocco_CAMS_m5n_1900-2026 series, not replacing it. See camnations-family/camnationsm5n_claude_2026-12/morocco_1800_2026/
     ("Morocco (Claude m5n 1800-2026)", "cleaned_datasets/Morocco_ENS_1800_2026_claude_m5n.csv"),
+    # Ghana 1800-2026 (29 Dec 2026), same continuous design, with a society-definition section: the present territory
+    # (former British Togoland included) as one field. Asante, the coastal states and forts and the northern kingdoms
+    # together to 1873, the Gold Coast Colony from 1874 with Asante and the Northern Territories from 1902, Ghana from 1957.
+    # The first Ghana series in the repo. See camnations-family/camnationsm5n_claude_2026-12/ghana_1800_2026/
+    ("Ghana (Claude m5n 1800-2026)", "cleaned_datasets/Ghana_ENS_1800_2026_claude_m5n.csv"),
     # Ethiopia 1800-2026 (30 Dec 2026), same continuous design, with a society-definition section: the territory of present
     # Ethiopia and its whole population as one field, Eritrea inside 1952-1990 only; Zemene Mesafint to 1854, then Tewodros,
     # Yohannes, Menelik, Haile Selassie, the Italian occupation 1936-1940, the Derg, the EPRDF and Abiy. Beside the older
