@@ -204,6 +204,13 @@ SOURCES = [
     # as one field; the kingdoms and French Senegal together to 1894, AOF 1895-1958, the Mali Federation 1959-1960, the
     # Republic from 1960. First Senegal series. See camnations-family/camnationsm5n_claude_2026-12/senegal_1800_2026/
     ("Senegal (Claude m5n 1800-2026)", "cleaned_datasets/Senegal_ENS_1800_2026_claude_m5n.csv"),
+    # Kenya 1800-2026 (29 Dec 2026), same continuous design, with a society-definition section: the territory of present
+    # Kenya and its whole population as one field, Eastern Province inside throughout and Jubaland outside; 1800-1894 has
+    # no single state (Mazrui and Busaidi coast, interior peoples, IBEA from 1888), East Africa Protectorate 1895-1920,
+    # Colony and Protectorate 1920-1963, independent from 1963. No earlier Kenya series in the repo.
+    # See camnations-family/camnationsm5n_claude_2026-12/kenya_1800_2026/
+    # Stewards, Craft and Archive 1800-1823 are NA (fewer than three passes), so those 24 years are left out of the index.
+    ("Kenya (Claude m5n 1800-2026)", "cleaned_datasets/Kenya_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
 ]
 
 
