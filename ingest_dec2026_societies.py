@@ -240,6 +240,11 @@ SOURCES = [
     # independent from 1956; 2023-2026 one field under divided authority. Craft 1800-1812 NA, so those years are skipped in
     # the index. See camnations-family/camnationsm5n_claude_2026-12/sudan_1800_2026/
     ("Sudan (Claude m5n 1800-2026)", "cleaned_datasets/Sudan_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
+    # Tunisia 1800-2026 (30 Dec 2026), same continuous design, with a society-definition section: the present territory
+    # as one field; the Husainid beylik to 1880, the French protectorate 1881-1956, independent from 1956. No earlier
+    # Tunisia series. Hands 1800-1802 is NA (fewer than three passes), so those three years are left out of the index.
+    # See camnations-family/camnationsm5n_claude_2026-12/tunisia_1800_2026/
+    ("Tunisia (Claude m5n 1800-2026)", "cleaned_datasets/Tunisia_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
 ]
 
 
