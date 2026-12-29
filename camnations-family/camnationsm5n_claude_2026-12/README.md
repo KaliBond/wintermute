@@ -1,6 +1,6 @@
 # camnationsm5n Claude-only runs, December 2026
 
-Forty-three CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
+Forty-four CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
 (CAMS RAW SCORER: COUNTRIES v1.2-OPT), five independent passes each. No human
 scorer took part. Every run folder has its own README with method notes and cautions.
 
@@ -49,6 +49,7 @@ scorer took part. Every run folder has its own README with method notes and caut
 | sri_lanka_1800_2026/ | Sri Lanka 1800-2026 | continuous passes; the whole island and its people as one field, so 1800-1814 covers the British-held coast and the Kandyan kingdom together, British Ceylon from 1815, Dominion 1948, Republic 1972; no seam at 2000, one larger part join at 1991-1992 that looks genuine | Sri Lanka (Claude m5n 1800-2026) |
 | burma_1800_2026/ | Burma (Myanmar) 1800-2026 | continuous passes; the present territory of Myanmar and all its peoples as one field, so 1800-1885 covers the Konbaung kingdom and British Lower Burma together, a province of British India 1886-1937, a separate colony from 1937, Japanese occupation 1942-45, independent from 1948; no seam at 2000, all part joins ordinary; Craft 1805-07 NA; compared with the older script-made Burma series | Burma (Claude m5n 1800-2026) |
 | morocco_1800_2026/ | Morocco 1800-2026 | continuous passes; the present Kingdom within its recognised borders, Western Sahara outside, so 1800-1911 is the sultanate, 1912-1955 the French and Spanish zones and Tangier together, the Kingdom from 1956; no seam at 2000; the 1868 part join falls in all five passes, flagged as probably genuine (famine and cholera) | Morocco (Claude m5n 1800-2026) |
+| senegal_1800_2026/ | Senegal 1800-2026 | continuous passes; the present territory and its whole population as one field, so 1800-1816 covers the Wolof, Serer and Futa states and the trading towns together, 1817-1894 French Senegal with the kingdoms, AOF 1895-1958, the Mali Federation 1959-60, the Republic from 1960 (Senegambia 1982-89 scored as Senegal only); no seam at 2000, all part joins ordinary; NA 0%; no earlier Senegal series to compare | Senegal (Claude m5n 1800-2026) |
 
 The tool-ready copies are in `cleaned_datasets/*_claude_m5n.csv`, listed in
 `datasets.json` (family "Claude") and in `cleaned_datasets/cams_index.json`.

@@ -195,6 +195,10 @@ SOURCES = [
     # the French and Spanish zones and Tangier taken together 1912-1955, independent from 1956. Beside the older
     # juno/Morocco_CAMS_m5n_1900-2026 series, not replacing it. See camnations-family/camnationsm5n_claude_2026-12/morocco_1800_2026/
     ("Morocco (Claude m5n 1800-2026)", "cleaned_datasets/Morocco_ENS_1800_2026_claude_m5n.csv"),
+    # Senegal 1800-2026 (29 Dec 2026), same continuous design, with a society-definition section: the present territory
+    # as one field; the kingdoms and French Senegal together to 1894, AOF 1895-1958, the Mali Federation 1959-1960, the
+    # Republic from 1960. First Senegal series. See camnations-family/camnationsm5n_claude_2026-12/senegal_1800_2026/
+    ("Senegal (Claude m5n 1800-2026)", "cleaned_datasets/Senegal_ENS_1800_2026_claude_m5n.csv"),
 ]
 
 
