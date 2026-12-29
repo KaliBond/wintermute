@@ -229,6 +229,12 @@ SOURCES = [
     # series, not replacing it. See camnations-family/camnationsm5n_claude_2026-12/nigeria_1800_2026/
     # Archive 1800-1803 is NA (fewer than three passes), so those four years are left out of the index.
     ("Nigeria (Claude m5n 1800-2026)", "cleaned_datasets/Nigeria_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
+    # Guinea 1800-2026 (30 Dec 2026), same continuous design, with a society-definition section: the present Republic
+    # of Guinea (Conakry) as one field; Futa Jallon, the coast, the Malinke lands and Samory's state and the forest
+    # region together to 1890, French Guinea 1891-1957, the Republic from 1958. First Guinea series in wintermute.
+    # Archive 1800-1817 is NA (fewer than three passes), so those years are left out of the index.
+    # See camnations-family/camnationsm5n_claude_2026-12/guinea_1800_2026/
+    ("Guinea (Claude m5n 1800-2026)", "cleaned_datasets/Guinea_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
 ]
 
 
