@@ -49,6 +49,7 @@ Full provenance for each run (README, the five raw passes, prompts, aggregation 
 | The Gambia (Claude m5n 1800-2026) | Gambia_ENS_1800_2026_claude_m5n.csv | Gambia_ENV_1800_2026_claude_m5n.csv | 29 Dec 2026 | One continuous run per pass; the present river territory as one field, the river kingdoms and the Bathurst colony taken together to 1893 |
 | Laos (Claude m5n 1800-2026) | Laos_ENS_1800_2026_claude_m5n.csv | Laos_ENV_1800_2026_claude_m5n.csv | 29 Dec 2026 | One continuous run per pass; the present Lao PDR territory as one field, 1800–1892 before French rule taken together; beside the older Laos_ENS_1875_2026_cleaned.csv, not replacing it |
 | Cambodia (Claude m5n 1800-2026) | Cambodia_ENS_1800_2026_claude_m5n.csv | Cambodia_ENV_1800_2026_claude_m5n.csv | 29 Dec 2026 | One continuous run per pass; the present territory as one field, Siamese and Vietnamese overlordship to 1862, French protectorate 1863–1952, then independence, Khmer Republic, DK, PRK and the Kingdom from 1993 |
+| Sri Lanka (Claude m5n 1800-2026) | SriLanka_ENS_1800_2026_claude_m5n.csv | SriLanka_ENV_1800_2026_claude_m5n.csv | 29 Dec 2026 | One continuous run per pass; the whole island as one field, the British Maritime Provinces and the Kandyan kingdom taken together to 1814 |
 
 ## Read before citing
 

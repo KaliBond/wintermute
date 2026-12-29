@@ -180,6 +180,10 @@ SOURCES = [
     # independence, Khmer Republic, DK, PRK and the Kingdom from 1993. Beside the older "Cambodia" 1850-2026 entry.
     # 21 NA node-years (1800-1806, 1836-1840) leave those years out. See camnations-family/camnationsm5n_claude_2026-12/cambodia_1800_2026/
     ("Cambodia (Claude m5n 1800-2026)", "cleaned_datasets/Cambodia_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
+    # Sri Lanka 1800-2026 (29 Dec 2026), same continuous design, with a society-definition section: the whole island
+    # as one field; 1800-1814 the British Maritime Provinces and the Kandyan kingdom together, British Ceylon from 1815,
+    # Dominion 1948, Republic 1972. See camnations-family/camnationsm5n_claude_2026-12/sri_lanka_1800_2026/
+    ("Sri Lanka (Claude m5n 1800-2026)", "cleaned_datasets/SriLanka_ENS_1800_2026_claude_m5n.csv"),
 ]
 
 
