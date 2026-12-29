@@ -8,7 +8,7 @@ Some older single-scorer series keep the ENS filename because the JUNO tools and
 
 Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the same society/year/node rows, and no ENV exists without its ENS. Scope: `cleaned_datasets/` and `data/nations/` (the published data).
 
-## Paired (130)
+## Paired (131)
 
 | Ensemble | Envelope | Rows |
 |---|---|---|
@@ -43,6 +43,7 @@ Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the sam
 | `cleaned_datasets/Egypt_ENS_1800_2026_claude_m5n_opus56_december_setup.csv` | `cleaned_datasets/Egypt_ENV_1800_2026_claude_m5n_opus56_december_setup.csv` | 1,816 |
 | `cleaned_datasets/Egypt_ENS_1952_2026_cleaned.csv` | `cleaned_datasets/Egypt_ENV_1952_2026_cleaned.csv` | 600 |
 | `cleaned_datasets/Estonia_ENS_1950_2025_claude_m5n.csv` | `cleaned_datasets/Estonia_ENV_1950_2025_claude_m5n.csv` | 608 |
+| `cleaned_datasets/Ethiopia_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/Ethiopia_ENV_1800_2026_claude_m5n.csv` | 1,816 |
 | `cleaned_datasets/Ethiopia_ENS_1960_2026_cleaned.csv` | `cleaned_datasets/Ethiopia_ENV_1960_2026_cleaned.csv` | 536 |
 | `cleaned_datasets/France_ENS_1770_1820_final.csv` | `cleaned_datasets/France_ENV_1770_1820_final.csv` | 408 |
 | `cleaned_datasets/France_ENS_1770_1830.csv` | `cleaned_datasets/France_ENV_1770_1830.csv` | 488 |
