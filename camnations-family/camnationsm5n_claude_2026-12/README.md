@@ -1,6 +1,6 @@
 # camnationsm5n Claude-only runs, December 2026
 
-Forty-four CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
+Forty-five CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
 (CAMS RAW SCORER: COUNTRIES v1.2-OPT), five independent passes each. No human
 scorer took part. Every run folder has its own README with method notes and cautions.
 
@@ -49,6 +49,7 @@ scorer took part. Every run folder has its own README with method notes and caut
 | sri_lanka_1800_2026/ | Sri Lanka 1800-2026 | continuous passes; the whole island and its people as one field, so 1800-1814 covers the British-held coast and the Kandyan kingdom together, British Ceylon from 1815, Dominion 1948, Republic 1972; no seam at 2000, one larger part join at 1991-1992 that looks genuine | Sri Lanka (Claude m5n 1800-2026) |
 | burma_1800_2026/ | Burma (Myanmar) 1800-2026 | continuous passes; the present territory of Myanmar and all its peoples as one field, so 1800-1885 covers the Konbaung kingdom and British Lower Burma together, a province of British India 1886-1937, a separate colony from 1937, Japanese occupation 1942-45, independent from 1948; no seam at 2000, all part joins ordinary; Craft 1805-07 NA; compared with the older script-made Burma series | Burma (Claude m5n 1800-2026) |
 | morocco_1800_2026/ | Morocco 1800-2026 | continuous passes; the present Kingdom within its recognised borders, Western Sahara outside, so 1800-1911 is the sultanate, 1912-1955 the French and Spanish zones and Tangier together, the Kingdom from 1956; no seam at 2000; the 1868 part join falls in all five passes, flagged as probably genuine (famine and cholera) | Morocco (Claude m5n 1800-2026) |
+| ghana_1800_2026/ | Ghana 1800-2026 | continuous passes; the present territory (former British Togoland included) as one field, so 1800-1873 takes Asante, the Fante and other coastal states, the European forts and the northern kingdoms together, 1874-1956 the Gold Coast Colony with Asante and the Northern Territories from 1902, Ghana from 1957; no seam at 2000; the 1955 part join falls in four of five passes and continues the 1954 fall, flagged as probably genuine | Ghana (Claude m5n 1800-2026) |
 | tunisia_1800_2026/ | Tunisia 1800-2026 | continuous passes; the present territory as one field, so 1800-1880 is the Husainid beylik under nominal Ottoman suzerainty, the French protectorate 1881-1956, independent from 1956; no seam at 2000, all part joins ordinary; Hands 1800-1802 NA; the 1881-1883 fall and rise marks the invasion and the protectorate definition | Tunisia (Claude m5n 1800-2026) |
 
 The tool-ready copies are in `cleaned_datasets/*_claude_m5n.csv`, listed in

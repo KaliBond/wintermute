@@ -195,6 +195,11 @@ SOURCES = [
     # the French and Spanish zones and Tangier taken together 1912-1955, independent from 1956. Beside the older
     # juno/Morocco_CAMS_m5n_1900-2026 series, not replacing it. See camnations-family/camnationsm5n_claude_2026-12/morocco_1800_2026/
     ("Morocco (Claude m5n 1800-2026)", "cleaned_datasets/Morocco_ENS_1800_2026_claude_m5n.csv"),
+    # Ghana 1800-2026 (29 Dec 2026), same continuous design, with a society-definition section: the present territory
+    # (former British Togoland included) as one field. Asante, the coastal states and forts and the northern kingdoms
+    # together to 1873, the Gold Coast Colony from 1874 with Asante and the Northern Territories from 1902, Ghana from 1957.
+    # The first Ghana series in the repo. See camnations-family/camnationsm5n_claude_2026-12/ghana_1800_2026/
+    ("Ghana (Claude m5n 1800-2026)", "cleaned_datasets/Ghana_ENS_1800_2026_claude_m5n.csv"),
     # Tunisia 1800-2026 (30 Dec 2026), same continuous design, with a society-definition section: the present territory
     # as one field; the Husainid beylik to 1880, the French protectorate 1881-1956, independent from 1956. No earlier
     # Tunisia series. Hands 1800-1802 is NA (fewer than three passes), so those three years are left out of the index.
