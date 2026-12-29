@@ -211,6 +211,12 @@ SOURCES = [
     # See camnations-family/camnationsm5n_claude_2026-12/kenya_1800_2026/
     # Stewards, Craft and Archive 1800-1823 are NA (fewer than three passes), so those 24 years are left out of the index.
     ("Kenya (Claude m5n 1800-2026)", "cleaned_datasets/Kenya_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
+    # Democratic Republic of the Congo 1800-2026 (29 Dec 2026), same continuous design, with a society-definition section:
+    # the territory of the present DRC as one field; 1800-1884 the pre-colonial polities taken together, the Congo Free State
+    # 1885-1907, the Belgian Congo 1908-1959, independent from 1960. Beside the older DRC_ENS_1960_2026_cleaned.csv, not
+    # replacing it. See camnations-family/camnationsm5n_claude_2026-12/drc_1800_2026/
+    # Archive 1800-1871 is NA (fewer than three passes), so those years are left out of the index.
+    ("Democratic Republic of the Congo (Claude m5n 1800-2026)", "cleaned_datasets/DRC_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
 ]
 
 

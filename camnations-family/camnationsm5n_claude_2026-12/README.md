@@ -1,6 +1,6 @@
 # camnationsm5n Claude-only runs, December 2026
 
-Forty-five CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
+Forty-six CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
 (CAMS RAW SCORER: COUNTRIES v1.2-OPT), five independent passes each. No human
 scorer took part. Every run folder has its own README with method notes and cautions.
 
@@ -52,6 +52,7 @@ scorer took part. Every run folder has its own README with method notes and caut
 | ghana_1800_2026/ | Ghana 1800-2026 | continuous passes; the present territory (former British Togoland included) as one field, so 1800-1873 takes Asante, the Fante and other coastal states, the European forts and the northern kingdoms together, 1874-1956 the Gold Coast Colony with Asante and the Northern Territories from 1902, Ghana from 1957; no seam at 2000; the 1955 part join falls in four of five passes and continues the 1954 fall, flagged as probably genuine | Ghana (Claude m5n 1800-2026) |
 | senegal_1800_2026/ | Senegal 1800-2026 | continuous passes; the present territory and its whole population as one field, so 1800-1816 covers the Wolof, Serer and Futa states and the trading towns together, 1817-1894 French Senegal with the kingdoms, AOF 1895-1958, the Mali Federation 1959-60, the Republic from 1960 (Senegambia 1982-89 scored as Senegal only); no seam at 2000, all part joins ordinary; NA 0%; no earlier Senegal series to compare | Senegal (Claude m5n 1800-2026) |
 | kenya_1800_2026/ | Kenya 1800–2026 | continuous passes; the present territory and its whole population as one field, so 1800–1894 (no single state) covers the Mazrui and Busaidi coast, the interior peoples and the IBEA years, then the East Africa Protectorate 1895–1920, the Colony and Protectorate 1920–1963 and independent Kenya; Stewards, Craft and Archive are NA 1800–1823, where fewer than three passes would score them |
+| drc_1800_2026/ | Democratic Republic of the Congo 1800-2026 | continuous passes; the territory of the present DRC and its whole population as one field, so 1800-1884 (no single state) covers the Kongo provinces, the Lunda, Luba, Kuba, Yaka, Tio, Zande and Mangbetu polities, Msiri's Yeke state, the Swahili-Arab states and the estuary trading houses together, the Congo Free State 1885-1907, the Belgian Congo 1908-1959, independent from 1960 with secessionist and rebel administrations inside; no seam at 2000, all part joins ordinary; Archive 1800-1871 NA (thin record); compared with the older 1960-2026 DRC series (r 0.85) | Democratic Republic of the Congo (Claude m5n 1800-2026) |
 
 The tool-ready copies are in `cleaned_datasets/*_claude_m5n.csv`, listed in
 `datasets.json` (family "Claude") and in `cleaned_datasets/cams_index.json`.
