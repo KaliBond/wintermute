@@ -92,6 +92,7 @@ GROUPS = [
         'camnations-family/camnationsm5n_claude_2026-12/burma_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/morocco_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/ghana_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/senegal_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/libya_1800_2026/',
         'camnations-family/camnationsm5n_opus56_2026-12-27/',
         'cams/', 'epiphenomenon/data', 'repository-access', 'request-access',

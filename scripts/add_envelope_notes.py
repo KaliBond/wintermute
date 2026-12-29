@@ -114,6 +114,9 @@ TARGETS = [
     # Ghana 1800-2026 (29 Dec 2026), same design; the present territory as one field, Asante and the coast to 1873, colony 1874-1956, Ghana from 1957.
     ('ghana_1800_2026', ['cleaned_datasets/Ghana_ENV_1800_2026_claude_m5n.csv',
                          'aggregated/ghana_1800_2026_block2_envelope.csv']),
+    # Senegal 1800-2026 (29 Dec 2026), same design; the present territory as one field, AOF 1895-1958, Republic from 1960.
+    ('senegal_1800_2026', ['cleaned_datasets/Senegal_ENV_1800_2026_claude_m5n.csv',
+                           'aggregated/senegal_1800_2026_block2_envelope.csv']),
     # Libya 1800-2026 (30 Dec 2026), same design; the present territory as one field, rival governments from 2014 as one field per node.
     ('libya_1800_2026', ['cleaned_datasets/Libya_ENV_1800_2026_claude_m5n.csv',
                          'aggregated/libya_1800_2026_block2_envelope.csv']),
