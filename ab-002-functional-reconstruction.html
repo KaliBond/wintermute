@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AB-002 functional reconstruction | Neural Nations</title>
+<meta name="description" content="AB-002: can a hidden function be reconstructed from its own history and from the other seven? On the ten-society panel the primary result was met. The identity margin is small and fragile.">
+<meta name="author" content="Kari McKern">
+<link rel="canonical" href="https://neuralnations.org/ab-002-functional-reconstruction">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#ffffff; --ink:#1a242b; --muted:#5a6870; --line:#dfe5e8; --accent:#2a6875; --accent2:#b8701f; --soft:#eef4f5; --warm:#fbf6ee; --pass:#2f7a4b; --passbg:#e3f2e8; --fail:#b3392e; --failbg:#f8e1de; --weak:#8b5a00; --weakbg:#f6e7c8; --na:#5a6870; --nabg:#eceff1;}
+body{background:var(--bg)}
+.essay-wrap{padding:0 16px}
+.essay{max-width:720px;margin:0 auto;padding-block:52px 80px;font-family:'Newsreader',Georgia,'Times New Roman',serif;font-size:19px;line-height:1.7;color:var(--ink)}
+.sans,.essay table,.chart-box,.contents,.tiles,.files{font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif}
+.essay .kicker{font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0}
+.essay h1{font-family:'Newsreader',Georgia,serif;font-size:clamp(34px,6vw,52px);line-height:1.08;font-weight:700;margin:12px 0 14px;text-wrap:balance;color:var(--ink);text-align:left}
+.essay .standfirst{font-size:21px;line-height:1.5;margin:0 0 16px}
+.essay .byline{font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:14px;color:var(--muted);margin:0 0 6px}
+.essay .status{display:inline-block;font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:12px;font-weight:600;color:var(--accent2);border:1px solid currentColor;border-radius:999px;padding:2px 10px;margin:4px 0 26px}
+.contents{background:var(--soft);border-radius:10px;padding:18px 20px;margin:0 0 20px}
+.contents ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.contents a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15.5px}
+.contents a:hover{text-decoration:underline}
+.files{background:var(--soft);border-radius:10px;padding:14px 16px 12px;margin:0 0 22px}
+.files .fl{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.files .file-links{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.files .file-links a{display:inline-block;padding:6px 12px;border:1px solid #9cc3cb;border-radius:6px;background:#fff;color:var(--accent);text-decoration:none;font-weight:600;font-size:14px}
+.files .file-links a:hover{background:#d6e8ec}
+.files .file-note{font-size:14px;line-height:1.5;color:var(--muted);margin:10px 0 0}
+.essay h2{font-family:'Newsreader',Georgia,serif;font-size:clamp(26px,4vw,34px);line-height:1.2;font-weight:700;margin:48px 0 14px;text-wrap:balance;text-align:left;color:var(--ink)}
+.essay h3{font-family:'Newsreader',Georgia,serif;font-size:25px;line-height:1.25;font-weight:600;margin:48px 0 14px;text-wrap:balance}
+.essay p{margin:0 0 18px}
+.essay ul{margin:0 0 18px;padding-left:24px}
+.essay li{margin:0 0 8px}
+.essay a{color:var(--accent)}
+.essay code{font-family:ui-monospace,Consolas,monospace;font-size:.78em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.essay hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.tbl-wrap{overflow-x:auto;margin:20px 0 26px;-webkit-overflow-scrolling:touch}
+.essay table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
+.essay th{text-align:left;padding:9px 10px;background:var(--soft);border-bottom:2px solid var(--line);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.essay td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.essay img.fig{display:block;width:100%;height:auto;margin:8px 0 6px;border:1px solid var(--line)}
+.essay .caption{font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.45;color:var(--muted);margin:0 0 22px}
+.essay .note{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:13.5px;line-height:1.55;color:var(--muted)}
+@media (max-width:560px){.essay{font-size:17.5px;padding-block:32px 60px}.essay h2{font-size:24px}.essay .standfirst{font-size:19px}}
+</style>
+</head>
+<body>
+<nav class="navbar" id="site-nav"></nav>
+<div class="essay-wrap"><main class="essay">
+<p class="kicker">Neural Nations · result · AB-002</p>
+<h1>AB-002: functional reconstruction</h1>
+<p class="standfirst">Hide one function for a decade. Can it be recovered from its own earlier record and from the other seven?</p>
+<p class="byline">Design by Kari Freyr McKern · run 29 December 2026 · ten-society panel, 1976 to 2026</p>
+<span class="status">Frozen protocol, then one run. Primary result met. Not a withheld-evidence test.</span>
+
+<div class="files" id="files">
+<p class="fl">Files</p>
+<p class="file-links"><a href="https://github.com/KaliBond/wintermute/tree/main/analysis/ab002_functional_reconstruction_2026-12">Source folder</a><a href="https://github.com/KaliBond/wintermute/blob/main/analysis/ab002_functional_reconstruction_2026-12/README.md">README</a><a href="https://github.com/KaliBond/wintermute/blob/main/analysis/ab002_functional_reconstruction_2026-12/protocol/AB-002_FROZEN_PROTOCOL.md">Frozen protocol</a><a href="https://github.com/KaliBond/wintermute/blob/main/analysis/ab002_functional_reconstruction_2026-12/results/ab002_results.json">Results JSON</a><a href="bound-panel-10.html">Bound panel</a></p>
+<p class="file-note">This page presents the source record. The linked files are the canonical source. Numbers below are taken from those files.</p>
+</div>
+
+<nav class="contents" aria-label="Contents">
+<ol>
+<li><a href="#question"><span class="ct">Question</span></a></li><li><a href="#result"><span class="ct">Primary result</span></a></li><li><a href="#reading"><span class="ct">How to read it</span></a></li><li><a href="#errors"><span class="ct">Reconstruction errors</span></a></li><li><a href="#limits"><span class="ct">Limits</span></a></li><li><a href="#figures"><span class="ct">Figures</span></a></li>
+</ol>
+</nav>
+
+<h2 id="question">Question</h2>
+<p>The README states the question: hide one Paladin for a decade (400 Paladin-decades, 4,000 Paladin-years). Can it be reconstructed from its own earlier biography and from the other seven, and does it matter that the seven are known as named functions of the same society?</p>
+<p>The protocol was frozen at 2026-12-29T08:25:21Z, before any model was fitted to the real panel. <a href="https://github.com/KaliBond/wintermute/blob/main/analysis/ab002_functional_reconstruction_2026-12/protocol/DEVIATIONS.md">DEVIATIONS.md</a> records no deviations to the protocol, the analysis script or the input panel.</p>
+<h2 id="result">Primary result</h2>
+<p>The README says the primary result was met. M3 Architecture beats all four other models, with the society as the unit, using exact one-sided sign-flip tests over 1,024 patterns.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Comparison</th><th>RMSE</th><th>RMSE cut by M3</th><th>95% CI</th><th>Societies</th><th>p</th></tr></thead><tbody><tr><td>M3 vs M1 Biography</td><td>2.43 to 1.58</td><td>31.6%</td><td>20.5 to 40.7</td><td>10/10</td><td>0.001</td></tr><tr><td>M3 vs M2 Collective</td><td>1.66 to 1.58</td><td>5.4%</td><td>-0.3 to 10.1</td><td>8/10</td><td>0.044</td></tr><tr><td>M3 vs M4 Foreign</td><td>2.45 to 1.58</td><td>32.1%</td><td>20.7 to 41.3</td><td>9/10</td><td>0.002</td></tr><tr><td>M3 vs M5 Anonymous</td><td>1.68 to 1.58</td><td>6.2%</td><td>0.2 to 11.0</td><td>9/10</td><td>0.031</td></tr><tr><td>M2 vs M1 (H1)</td><td>2.43 to 1.66</td><td>27.7%</td><td>17.0 to 36.8</td><td>10/10</td><td>0.001</td></tr></tbody></table></div>
+<h2 id="reading">How to read it</h2>
+<ul>
+<li>Most of the recoverable information is collective and society-specific. Knowing the other seven cuts reconstruction error by about 28%, in every society. The same seven functions from another society, in the same years, add nothing: M4 is no better than M1. The README says this is not a shared response to world events.</li>
+<li>Function identity adds a further, smaller layer: about 5 to 6% over the collective mean or the anonymous seven. The README calls this margin fragile. It holds without 2026 and under leave-one-block-out, but drops to p = 0.078 (6 of 8 societies) without Russia and USA, and M3 vs M2 is p = 0.068 under unpenalised least squares. Australia goes the other way: the architecture learned from the other nine fits it badly (M3 worse than M2 and M5), and China is a near tie.</li>
+<li>M5 behaves like M2 (0.8% apart): seven trajectories without stable identities carry about the same information as their average.</li>
+</ul>
+<h2 id="errors">Reconstruction errors</h2>
+<ul>
+<li>Most recoverable from the society (M3 vs M1): Archive 72%, Stewards 70%, Flow 69%, Helm 68%. Most autonomous: Shield 23%, then Hands 48%.</li>
+<li>Identity matters most for Flow (35% of error removed by knowing which function is which, 8 of 10 societies, p = 0.009), Stewards (27%, p = 0.013) and Archive (17%, p = 0.021). For Craft and Shield identity adds nothing.</li>
+<li>Crises, defined as years when the mean Node Value falls by 1.0 or more (3 to 8 per society): no consistent change in reconstructability (higher in 6 of 10 societies, p = 0.47). Shield and Lore become more recoverable in crisis years (Shield 49% against 17% in calm years).</li>
+</ul>
+<p>Integration is marked exploratory. Per-society integration skill (1 - MSE M3 / MSE M1) runs from 0.01 in Australia to 0.76 in Iran and tracks the Gaussian multi-information of the eight Paladins' yearly changes (Spearman 0.82; 0.84 with mean squared multiple correlation). The README says both are built from the same co-movement, so this confirms that reconstructability behaves like multi-information. It is not independent evidence.</p>
+<h2 id="limits">Limits</h2>
+<p>AB-002 shows relational information is in the scored record. Every Paladin-year was scored by scorers who knew the whole history, so it cannot separate history from shared scorer priors. The README names that as the withheld-evidence test. The halo figure (96% survives crossing passes) is a point estimate under the halo model, not a bound. Ten societies is a small number of units: the identity layer passes at 0.05 but would not survive a stricter threshold.</p>
+<p>The input panel is <a href="bound-panel-10.html">the ten-society bound panel</a>. The AB-001 narrator test that came before it is not in this repository.</p>
+<h2 id="figures">Figures</h2>
+<img class="fig" src="analysis/ab002_functional_reconstruction_2026-12/figures/fig1_rmse_by_model.png" alt="RMSE by model, AB-002">
+<p class="caption">Figure 1. RMSE by model. From the tracked figure in the source folder.</p>
+<img class="fig" src="analysis/ab002_functional_reconstruction_2026-12/figures/fig2_per_paladin.png" alt="Reconstruction error by Paladin, AB-002">
+<p class="caption">Figure 2. Reconstruction error by Paladin.</p>
+<img class="fig" src="analysis/ab002_functional_reconstruction_2026-12/figures/fig3_integration_vs_multiinformation.png" alt="Integration skill against multi-information, AB-002">
+<p class="caption">Figure 3. Integration skill against multi-information. The README marks this comparison as exploratory.</p>
+
+<p class="note">Source: analysis/ab002_functional_reconstruction_2026-12/README.md and the tracked figures. Merged in pull request 219.</p>
+</main></div>
+<footer class="footer"><nav style="margin-bottom:10px;display:flex;gap:20px;justify-content:center;flex-wrap:wrap;"><a href="index.html" style="color:#1f77b4;text-decoration:none;font-size:0.9em;font-weight:600;">Home</a><a href="explore.html" style="color:#1f77b4;text-decoration:none;font-size:0.9em;font-weight:600;">Explore</a><a href="results.html" style="color:#1f77b4;text-decoration:none;font-size:0.9em;font-weight:600;">Results</a></nav><p>&copy; 2026 Kari McKern. Neural Nations CAMS Research. Built as open science. Contributions and forks welcome at <a href="https://github.com/KaliBond/wintermute" target="_blank">KaliBond/wintermute</a>.</p></footer><script src="site-chrome.js"></script><script src="nav.js"></script>
+</body>
+</html>
