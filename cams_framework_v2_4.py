@@ -127,6 +127,31 @@ def node_bond_strength(C, A, S, T=None):
 # Operator 3: ESCH cognitive activation (singularity-only handling)
 # ---------------------------------------------------------------------------
 
+class ScoreScaleError(ValueError):
+    """Scores are on a scale for which sigma has no valid meaning."""
+
+
+def _check_sigma_scale(C, S, A):
+    """Raise ScoreScaleError unless S >= 0 and C, A > 0 for every node.
+
+    sigma takes its sign from K - S, scaled by A*C.  Legacy files with
+    negative Stress make K - S positive for almost every node; a negative C
+    or A flips the sign, so a failing node scores as active; a zero C or A
+    hides the deficit altogether.  NaN is not rejected here: it propagates.
+    """
+    for name, x, bad, rule in (
+        ("Coherence", C, C <= 0, "> 0"),
+        ("Stress", S, S < 0, ">= 0"),
+        ("Abstraction", A, A <= 0, "> 0"),
+    ):
+        if np.any(bad):
+            raise ScoreScaleError(
+                f"sigma needs {name} {rule}; got {int(np.sum(bad))} score(s) "
+                f"outside that range (lowest {float(np.nanmin(x)):g}). "
+                "Check which score convention this data uses."
+            )
+
+
 def esch_activation(C, K, S, A, singularity_floor=0.1):
     """sigma_i = (A_i * C_i / 100) * (K_i - S_i)
 
@@ -140,8 +165,11 @@ def esch_activation(C, K, S, A, singularity_floor=0.1):
     Set singularity_floor=0.0 to read K==S as sigma=0 ('indeterminate').
     The choice never affects sigma_min: a node at K==S is never the minimum
     when another node carries a genuine K<S deficit.
+
+    Raises ScoreScaleError if any S < 0, C <= 0 or A <= 0.
     """
     C, K, S, A = (np.asarray(x, dtype=float) for x in (C, K, S, A))
+    _check_sigma_scale(C, S, A)
     delta = K - S
     delta = np.where(delta == 0.0, singularity_floor, delta)
     return (A * C / 100.0) * delta
@@ -172,6 +200,7 @@ def phase_state(C, K, S, A, T=None, singularity_floor=0.1):
 
     V_std uses population std (ddof=0) to match the calibrated corpus.
     's_V' in the spec = V_std here; 's_min' in the spec = sigma_min here.
+    Raises ScoreScaleError on scores outside sigma's range (see esch_activation).
     """
     V = node_value(C, K, S, A)
     B = node_bond_strength(C, A, S, T)
