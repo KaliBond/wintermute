@@ -2,6 +2,8 @@
 
 **Model and implementation audit.** 12 December 2026.
 
+> **Rerun, 30 December 2026.** The figures below are the originals of 12 December and are unchanged. The corpus has since grown to 70 societies, and half of the original society-years have been rescored. The findings about σ hold. None of the negative-alignment episodes in §5 that have been rescored survives; Ukraine and Poland have not been rescored. See [the rerun note](#rerun-note-30-december-2026).
+
 **What was examined.** Two uploaded packages:
 
 - `CAMS_organismal_formulation.zip`: the formulation note, `synthetic_generator.py`, the results JSON, and the two trajectory arrays.
@@ -243,18 +245,60 @@ It is a candidate for a registered test, not a result.
 
 ---
 
+## Rerun note, 30 December 2026
+
+`audit_realdata.py` was rerun, unchanged, on main at `98a34e5d`. On the corpus as it stood on 12 December, the script still gives the original JSON and CSV byte for byte, so every difference below comes from the data. `audit_synthetic.py` was not rerun: it needs the uploaded package's `parent_sigma.npy`, which is not in the repository.
+
+| Check | 12 December | 30 December |
+|---|---|---|
+| Societies / society-years / node-years | 32 / 4,290 / 34,320 | 70 / 12,004 / 96,032 |
+| sign(σ) = sign(K − S) | 100% | 100% |
+| Spearman σ vs K − S / vs V | 0.975 / 0.937 | 0.978 / 0.910 |
+| R² of σ on K − S alone / V alone / K − S, V and their product | 0.68 / 0.68 / 0.94 | 0.77 / 0.74 / 0.97 |
+| Same weakest node: σ_min vs argmin(K − S) / vs V_min | 69% / 56% | 68% / 53% |
+| Node-rank stability (Kendall τ): V / K − S / σ | 0.77 / 0.73 / 0.69 | 0.81 / 0.78 / 0.74 |
+| Sign persistence: σ / year-shuffle null / V-based sign | 0.881 / 0.610 / 0.894 | 0.894 / 0.614 / 0.910 |
+| Node-years whose sign is unresolved at 95% | 19.3% | 22.7% |
+| Society-years with every node's sign resolved | 42.7% | 30.5% |
+| Regimes: vital / decoupled / nascent / brilliant-but-fragile | 42 / 38 / 11 / 8% | 36 / 43 / 7 / 14% |
+| Hands named weakest by σ / by V | 29% / 41% | 26% / 49% |
+| Helm named weakest by σ / by V | 21% / 6% | 22% / 11% |
+| Mean A·C in deficit: Lore / Helm / Hands | 24.1 / 21.5 / 13.8 | 21.5 / 21.4 / 14.5 |
+| Alignment: median / share negative | +0.74 / 3.4% | +0.80 / 1.5% |
+| Alignment vs V_mean / vs V_min (Spearman) | 0.02 / −0.24 | 0.07 / −0.14 |
+
+**What holds.** σ still takes its sign from K − S, still ranks nodes less stably than V, and still moves the weakest-node alarm from Hands towards Helm and Lore.
+
+**What changes: alignment is not stable under rescoring.** The loader keeps the larger file for each society-year, so newer runs have replaced the original source for 2,204 of the 4,290 society-years, in 17 societies. That gives a direct old-against-new comparison (`compare_reruns.py`):
+
+| Rescored society-years | Alignment | V_mean |
+|---|---|---|
+| Spearman old vs new, pooled | 0.24 | 0.83 |
+| Median within-society Spearman | 0.04 | 0.74 |
+
+- Alignment was negative in 78 of these society-years before and is negative in 32 now. **None is negative in both.**
+- The Laos 1958–70, Iran, Egypt 1971 and Germany 1933 episodes in §5 are all positive in the newer runs.
+- Ukraine (41 years) and Poland 1968 are unchanged only because their source files are the same. They have not been retested here.
+
+The old and new runs may differ in scorer model and protocol as well as in chance, and this comparison cannot separate those. Either way, the individual episodes in §5 should not be read as historical signals. Alignment remains a candidate for a registered test, not a finding, and that test should first require agreement between independent scoring runs.
+
+---
+
 ## Files and reproduction
 
 | File | Contents |
 |---|---|
 | `audit_synthetic.py` | T1–T7. Mirrors the generator and asserts byte-equality with the shipped `parent_sigma.npy`. |
 | `audit_realdata.py` | R1–R10 on the ENS corpus. Writes per-society-year alignment and residual terms. |
-| `make_figures.py` | Figures A and B. |
-| `audit_synthetic_results.json`, `audit_realdata_results.json`, `alignment_by_society_year.csv` | Outputs. |
+| `make_figures.py` | Figures A and B. The tracked PNGs show the 12 December data. |
+| `compare_reruns.py` | Old-against-new alignment for rescored society-years. |
+| `audit_synthetic_results.json`, `audit_realdata_results.json`, `alignment_by_society_year.csv` | Outputs, 12 December. |
+| `audit_realdata_results_2026-12-30.json`, `alignment_by_society_year_2026-12-30.csv` | Outputs, 30 December rerun. |
 
 ```
 python3 -I audit_synthetic.py <dir containing the shipped parent_sigma.npy> audit_synthetic_results.json
 python3 -I audit_realdata.py <repo root> audit_realdata_results.json alignment_by_society_year.csv
+python3 -I compare_reruns.py alignment_by_society_year.csv alignment_by_society_year_2026-12-30.csv
 python3 -I make_figures.py <this folder> <repo root> <this folder>
 ```
 

@@ -82,7 +82,8 @@ body{background:var(--bg)}
 <li>On real data, sigma behaves mostly like the margin K - S with an extra weight. Its sign equals the sign of K - S in 100% of node-years.</li>
 <li>One candidate is marked as worth keeping: cognition-margin alignment. The review calls it a candidate for pre-registration, not yet a finding.</li>
 </ol>
-<p>The review refers to two figures. Those image files are not tracked in the repository, so they are left out of this page.</p>
+<p>Rerun, 30 December 2026: the corpus is now 70 societies and 12,004 society-years. The findings about sigma hold. Of the 78 rescored society-years with negative alignment, none is negative in the newer runs. Ukraine and Poland have not been rescored. Numbers on this page are the originals of 12 December; the <a href="https://github.com/KaliBond/wintermute/blob/main/analysis/organismal_formulation_audit/REVIEW.md#rerun-note-30-december-2026">rerun note</a> has the new ones.</p>
+<p>The review's two figures are in the source folder and are left out of this page.</p>
 <h2 id="errors">Coding errors</h2>
 <p>The soft-min versus mean comparison uses two different systems. The verify script reseeds to 7 before the soft-min run, then correlates that run against the seed-42 mean-map run. Two unrelated mean-map runs correlate at 0.299. The paper's 0.261 is in that range. Run on the same system, soft-min and mean correlate at 0.987.</p>
 <p>The gating demo stresses every sub-node of one child system from t = 0, then reads the delta at a parent node that was never stressed. Rerunning the demo with no stress at all gives the same -11.777. A corrected test, stressing one sub-node from t = 40 against an unstressed twin, finds modest gating: soft-min amplifies the parent's response by roughly 30 to 60% at the tested stress rates. The review says this is not "a single stressed child gates its parent".</p>
@@ -96,7 +97,7 @@ body{background:var(--bg)}
 <h2 id="keep">What the audit says is worth keeping</h2>
 <p>Cognition-margin alignment: the median absolute residual is 11% of mean absolute sigma. In 96% of society-years, sigma from averaged primitives understates the mean node sigma. The correlation across nodes of A·C with K - S has a median of +0.74. Negative alignment occurs in 3.4% of society-years. The statistic is nearly orthogonal to V_mean (rho = 0.02). The review lists caveats, including that each value is a correlation over 8 points, and says this is a candidate for a registered test, not a result.</p>
 
-<p class="note">Source: analysis/organismal_formulation_audit/REVIEW.md. Merged in pull request 125. The two figures named in the review are not tracked, so they are omitted.</p>
+<p class="note">Source: analysis/organismal_formulation_audit/REVIEW.md. Merged in pull request 125. Rerun note added 30 December 2026.</p>
 </main></div>
 <footer class="footer"><nav style="margin-bottom:10px;display:flex;gap:20px;justify-content:center;flex-wrap:wrap;"><a href="index.html" style="color:#1f77b4;text-decoration:none;font-size:0.9em;font-weight:600;">Home</a><a href="explore.html" style="color:#1f77b4;text-decoration:none;font-size:0.9em;font-weight:600;">Explore</a><a href="results.html" style="color:#1f77b4;text-decoration:none;font-size:0.9em;font-weight:600;">Results</a></nav><p>&copy; 2026 Kari McKern. Neural Nations CAMS Research. Built as open science. Contributions and forks welcome at <a href="https://github.com/KaliBond/wintermute" target="_blank">KaliBond/wintermute</a>.</p></footer><script src="site-chrome.js"></script><script src="nav.js"></script>
 </body>
