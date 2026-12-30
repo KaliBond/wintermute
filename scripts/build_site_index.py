@@ -213,8 +213,8 @@ def dataset_rows():
     import json
 
     def last_date(path):
-        out = subprocess.run(['git', 'log', '-1', '--format=%ad', '--date=short', '--', path],
-                             capture_output=True, text=True, encoding='utf-8').stdout.strip()
+        out = subprocess.run(['git', 'log', '-1', '--format=%ad', f'--date={GIT_DATE}', '--', path],
+                             capture_output=True, text=True, encoding='utf-8', env=GIT_ENV).stdout.strip()
         return out or '2026-09-25'
 
     out, seen = [], set()
@@ -264,14 +264,20 @@ def href_of(slug):
 
 SWEEP_THRESHOLD = 40  # commits touching this many pages are sitewide nav/style sweeps, not content edits
 
+# The site is dated in Australia. git --date=short uses the committer's recorded
+# timezone, so a UTC commit after 13:00 or 14:00 falls on the previous Sydney day.
+GIT_ENV = {**os.environ, 'TZ': 'Australia/Sydney'}
+GIT_DATE = 'format-local:%Y-%m-%d'
+
 
 def git_dates():
     """Last content-change date per file, ignoring sitewide sweep commits.
 
-    A file whose only commits are sweeps falls back to its oldest commit date.
+    Dates are Australia/Sydney calendar dates. A file whose only commits are
+    sweeps falls back to its oldest commit date.
     """
-    log = subprocess.run(['git', 'log', '--format=@%ad', '--date=short', '--name-only', '--', '*.html'],
-                         capture_output=True, text=True, encoding='utf-8').stdout
+    log = subprocess.run(['git', 'log', '--format=@%ad', f'--date={GIT_DATE}', '--name-only', '--', '*.html'],
+                         capture_output=True, text=True, encoding='utf-8', env=GIT_ENV).stdout
     commits = []  # newest first: (date, [files])
     for line in log.splitlines():
         if line.startswith('@'):
@@ -292,8 +298,8 @@ def git_dates():
     for f in tracked:
         if f in dates:
             continue
-        out = subprocess.run(['git', 'log', '-1', '--format=%ad', '--date=short', '--', f],
-                             capture_output=True, text=True, encoding='utf-8').stdout.strip()
+        out = subprocess.run(['git', 'log', '-1', '--format=%ad', f'--date={GIT_DATE}', '--', f],
+                             capture_output=True, text=True, encoding='utf-8', env=GIT_ENV).stdout.strip()
         if out:
             dates[f] = out
     return dates
