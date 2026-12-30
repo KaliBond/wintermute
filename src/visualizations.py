@@ -1,6 +1,6 @@
 """
 CAMS Framework Visualizations
-Data visualization functions for Complex Adaptive Model State framework
+Data visualization functions for Complex Adaptive Model of Societies framework
 """
 
 import pandas as pd

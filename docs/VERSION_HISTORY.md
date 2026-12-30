@@ -44,6 +44,12 @@ than treated as a real naming timeline.
 Adaptive Model State) / JUNO: A Framework for Societal Coordination
 Analysis"* accordingly.
 
+**Changed 2026-12-30.** The author has now chosen **Complex Adaptive Model of
+Societies** as the canonical name, replacing the 2026-08-20 ruling above, which
+is kept as the record of that decision. `CITATION.cff`, `.zenodo.json` and the
+README follow the new name. The published v1.0.0 Zenodo record keeps its
+original title.
+
 ### Why "JUNO"
 
 Per the author: named for Juno, Jupiter's wife in Roman mythology, associated
@@ -150,7 +156,8 @@ prediction on data that did not exist when the model was specified.
 Rather than guess, these are listed here for confirmation:
 
 1. ~~Which CAMS acronym expansion (if any) is now canonical~~ — **resolved
-   2026-08-20: "Complex Adaptive Model State."** See table above.
+   2026-08-20: "Complex Adaptive Model State"; changed by the author
+   2026-12-30 to "Complex Adaptive Model of Societies."** See above.
 2. ~~Whether "CAMS v3.2-R" and "v1.0-RC1" refer to the same milestone~~ —
    **substantially clarified 2026-08-20**: the author confirms v3.2/v3.2-R
    was specifically "the social cognition model" (the ESCH cognitive-

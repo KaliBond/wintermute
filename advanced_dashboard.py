@@ -1353,7 +1353,7 @@ def main():
     st.markdown("""
     <div style="text-align: center; padding: 2rem 0;">
         <h1>🌍 Advanced CAMS Framework Interface</h1>
-        <h3>Complex Adaptive Model State Analysis with 13 Universal Laws</h3>
+        <h3>Complex Adaptive Model of Societies Analysis with 13 Universal Laws</h3>
         <p><em>Comprehensive Civilization Analysis • Real Data Integration • Theoretical Modeling</em></p>
     </div>
     """, unsafe_allow_html=True)
