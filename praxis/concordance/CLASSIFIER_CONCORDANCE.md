@@ -200,4 +200,4 @@ Labels below are computed from the primary ensemble series where one exists. "St
 - All inputs are model-scored. Concordance measures rule-set agreement, not accuracy.
 - The 6,778 rows include repeated society-years from different scoring runs. Rates on all rows weight heavily re-scored societies more.
 - Ukraine's series is out of the 1–10 range and is therefore outside the 6,778. Its row above is computed for information only.
-- v1.2-Final thresholds were chosen by inspection of a 3,002 society-year blind corpus (`juno/JUNO_v1.2-Final_Formalism.md` section 6). The provenance of the v1.0.1 thresholds is not documented in this repository.
+- v1.2-Final thresholds were chosen by inspection of a 3,002 society-year blind corpus (`juno/JUNO_v1.2-Final_Formalism.md` section 6). The provenance of the v1.0.1 thresholds is only partly documented (`praxis/CLASSIFIER_SPECIFICATIONS.md` section 3).

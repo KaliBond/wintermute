@@ -236,8 +236,8 @@ def main():
     w("- Ukraine's series is out of the 1–10 range and is therefore outside the 6,778. Its row above is "
       "computed for information only.")
     w("- v1.2-Final thresholds were chosen by inspection of a 3,002 society-year blind corpus "
-      "(`juno/JUNO_v1.2-Final_Formalism.md` section 6). The provenance of the v1.0.1 thresholds is not "
-      "documented in this repository.")
+      "(`juno/JUNO_v1.2-Final_Formalism.md` section 6). The provenance of the v1.0.1 thresholds is only "
+      "partly documented (`praxis/CLASSIFIER_SPECIFICATIONS.md` section 3).")
     open(os.path.join(HERE, "CLASSIFIER_CONCORDANCE.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     po, k = kappa(df)
     print(f"rows {len(df)} agree {po:.4f} kappa {k:.3f} | primary {len(prim)} agree {kappa(prim)[0]:.4f} | "

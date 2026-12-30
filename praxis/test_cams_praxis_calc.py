@@ -1,4 +1,5 @@
 """Tests for the Praxis reference calculator. Run: pytest praxis/"""
+import csv
 import json
 import os
 
@@ -111,3 +112,15 @@ def test_unknown_names_are_refused():
         except ValueError:
             continue
         raise AssertionError("an unknown name was accepted")
+
+
+def test_v1_2_final_reproduces_all_blind_corpus_labels():
+    """juno_v12_final_panel.csv holds the original v1.2-Final labels (r12)."""
+    path = os.path.join(HERE, "..", "juno", "juno_v12_final_panel.csv")
+    with open(path, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 3002
+    misses = [r for r in rows if c.classify(
+        {"V_mean": float(r["Vbar"]), "V_min": float(r["Vmin"]),
+         "B_mean": float(r["Bbar"]), "s_min": float(r["smin"])}) != r["r12"]]
+    assert misses == []

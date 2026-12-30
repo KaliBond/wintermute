@@ -1,6 +1,6 @@
 # Regime classifier specifications and provenance
 
-Status: reference document for CAMS Praxis, 14 November 2026. Draft pending custodian review.
+Status: reference document for CAMS Praxis, 14 November 2026; provenance entries corrected 30 December 2026. Draft pending custodian review.
 
 Two regime classifiers are implemented in `praxis/cams_praxis_calc.py`.
 
@@ -64,7 +64,7 @@ All inequalities are strict except rule 6.
 | Dated | 6 July 2026. `docs/CAMS_LAB_DIARY.md` records it as git `464222f`; `docs/VERSION_HISTORY.md` has the matching entry. |
 | How thresholds were set | By inspection of a 3,002 society-year blind corpus (formalism section 6). The same section states that re-running that corpus is a consistency check only, and that validation needs fresh holdout data. |
 | Used by | The lodged 2027–2028 prospective register, which names this classifier, the 6 dp rounding and this precedence order (`records/cams-juno-prospective-predictions-2027-2028-v1-0-0-2026-11-08/CAMS_JUNO_Prospective_Register_2027-2028_v1.0.0.md`, line 23; sha256 `4ee1448a62bbcc65…`). |
-| Reference implementation before this one | None found in the repository. The formalism is prose and tables. `cams_praxis_calc.py` is, as far as I can find, the first runnable implementation committed here. It should be checked against whatever code produced the 3,002-year blind-corpus results. |
+| Other implementations and stored labels | `juno/juno_v12_final_panel.csv` (committed 6 July 2026, git `464222f`) holds the 3,002 blind-corpus aggregates with their original v1.2-Final labels (`r12`). `cams_praxis_calc.py` reproduces all 3,002. The code that wrote that file is not in the repository. `core/juno-v12.js` (13 December 2026) is the kernel the site's tools use; it gives the same label on all 6,778 in-range society-years. |
 
 ---
 
@@ -89,8 +89,9 @@ All inequalities are strict except rule 6.
 |---|---|
 | Specification | "Departmental CAMS PRAXIS GPT — Complete Build Pack", dated 14 November 2026, Part 2 section 2. sha256 of the file as supplied: `02990795de612dccbc22b881f9ebdf5422d0913900f98b9e0159d44487fd1483`. The file is not committed to this repository. |
 | Dated | The build pack describes it as the "12 June 2026 recalibration". |
-| How thresholds were set | Not documented in any file in this repository. The build pack attributes it to a refit on a "verified corpus"; no dataset, script or report here reproduces that refit. |
-| Other traces in the repository | None. No file other than those under `praxis/` mentions "v1.0.1". |
+| How thresholds were set | Not fully documented. `cams-testing-report-june2026.html` (12 June 2026) describes the v1.0.1 repair on 2,532 society-years but does not list its threshold values. It names `JUNO_v1.0.1_Recalibration_Patch.md` as the source; that file is not in this repository. |
+| Conflicts with the June 2026 report | (1) The report gives the order Freeze, Systemic Crisis, Phantom Type II; the build pack tests Phantom Type II before Systemic Crisis. Using the report's order changes 132 of the 6,778 labels, all from Phantom Type II to Systemic Crisis. The report also lists Weimar Germany 1931 as Phantom Type II, which fits the build pack's order and not its own. (2) The report labels Germany 2024 (V_min 4.4) Strained; the build pack's `V_min < 4.5` rule gives Local Node Failure on the same metrics. The cascade above is the build pack's, so it may not be the June instrument. |
+| Lodged use | The report's six 2027–2028 predictions (USA, Germany, China) are to be judged under v1.0.1. |
 
 Because the provenance is thin, v1.0.1 is kept only as a named comparator.
 
@@ -155,6 +156,8 @@ Checked on the corpus: `s_min` differs between the two readings in 853 of 6,778 
 - Stored v2.4 outputs are not recomputed.
 
 ### Still open
+
+The site's shared kernel (`core/juno-v12.js`, documented in `core/README.md`) also gives `s = 0` at K = S.
 
 The reading affects reported `s_i` and `s_min` values even though it does not affect labels. Whether the formal definition should be amended to state its value at K = S explicitly (zero, or a signed convention) is a custodian decision. Until then, any table of `s` values must state the activation mode.
 

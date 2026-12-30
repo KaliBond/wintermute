@@ -39,12 +39,14 @@ Both read `data/v1.0_final_recompute/` and write only inside `praxis/`.
 ## How the calculator was checked
 
 - **Against the existing engine.** For all 6,778 in-range society-years, V̄, s_V, V_min, B̄ and λ2 match `FG_corpus.csv` (produced by `cams_framework_v2_4.py`) to within 1e-14. In `v2.4-compat` mode the activation and bond functions match the engine's own functions on random inputs.
+- **Against the original v1.2-Final labels.** The cascade reproduces all 3,002 labels in `juno/juno_v12_final_panel.csv`, the blind corpus the formalism was finalised on. The tests check this on every run.
+- **Against the site's shared kernel.** `core/juno-v12.js` gives the same v1.2-Final label on all 6,778 in-range society-years (run by hand, 30 December 2026).
 - **Analytic case.** Eight identical nodes at C=K=S=A=5 give V̄ 7.5, B̄ 0.25 and λ2 = 8 × 0.25 = 2.0.
 - **Browser port.** The blind-file game computes the same operators in JavaScript. On 605 score sets its metrics match this calculator to 5e-15 and both classifiers' labels match in every case.
 
 ## Limits
 
-- No runnable v1.2-Final implementation existed in the repository before this one, so the cascade is checked against the written specification, not against the code that produced the original blind-corpus results.
+- The blind-corpus check starts from that corpus's stored aggregates (V̄, V_min, s_min, B̄). Its raw scores are not in the repository, so the operators are checked on other data.
 - All corpus scores are model-generated. Agreement between classifiers is not accuracy.
 - The spread is a sensitivity analysis under an assumed, independent noise level. It is not a confidence interval.
 - The game's regime tallies are computed from the Telescope's stored scores, which are not the same files as the primary ensemble corpus used in the concordance.
