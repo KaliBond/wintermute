@@ -11,8 +11,10 @@ Canonical classifier: JUNO v1.2-Final
     source: juno/JUNO_v1.2-Final_Formalism.md, section 3 (6 July 2026).
     This is the classifier named in the lodged 2027-2028 prospective register.
 
-Legacy comparator: v1.0.1
+Legacy comparator: v1.0.1 (Build Pack)
     source: CAMS PRAXIS GPT Build Pack v1.0 (14 November 2026), Part 2 section 2.
+    Named for that source because the June 2026 test report describes v1.0.1
+    differently (CLASSIFIER_SPECIFICATIONS.md section 3).
     Reported beside the canonical label, always under its own name. It is a
     separate instrument. Its labels are never translated into v1.2-Final
     labels or the reverse, and nothing here rewrites stored historical
@@ -38,8 +40,8 @@ Activation when Capacity equals Stress
                                     K == S is read as K - S = +0.1, and no
                                     floor is applied elsewhere.
 The two never give different regime labels (see CLASSIFIER_SPECIFICATIONS.md
-section 5 for the argument and the corpus check). Which reading the formal
-definition should carry is a custodian decision.
+section 5 for the argument and the corpus check). The custodian settled on
+the formal reading, s = 0, on 30 December 2026.
 
 Usage
 -----
@@ -69,11 +71,11 @@ import numpy as np
 CALC_VERSION = "praxis-calc 1.1.0"
 NODES = ["Helm", "Shield", "Lore", "Stewards", "Craft", "Hands", "Archive", "Flow"]
 CANONICAL = "v1.2-final"
-LEGACY = "v1.0.1"
+LEGACY = "v1.0.1 (Build Pack)"
 CLASSIFIERS = (CANONICAL, LEGACY)
 ACTIVATION_MODES = ("formal", "v2.4-compat")
 UNITS = ("nation", "sector")
-ROUND_DP = {"v1.0.1": 4, "v1.2-final": 6}
+ROUND_DP = {LEGACY: 4, "v1.2-final": 6}
 SCORE_MIN, SCORE_MAX = 1.0, 10.0  # CAMS_SCORING_PROTOCOL_V2_1.md: integers 1 to 10
 
 
@@ -205,7 +207,7 @@ def classify_v1_2_final(fg):
 
 
 def classify(fg, classifier=CANONICAL):
-    if classifier == "v1.0.1":
+    if classifier == LEGACY:
         return classify_v1_0_1(fg)
     if classifier == "v1.2-final":
         return classify_v1_2_final(fg)
@@ -214,7 +216,7 @@ def classify(fg, classifier=CANONICAL):
 
 # Thresholds each classifier compares against, for the distance report.
 _THRESHOLDS = {
-    "v1.0.1": {"V_mean": [0, 3, 6, 10], "V_min": [-3, 0, 4.5],
+    LEGACY: {"V_mean": [0, 3, 6, 10], "V_min": [-3, 0, 4.5],
                "B_mean": [0.15, 0.20, 0.25], "s_min": [-0.75, -0.7]},
     "v1.2-final": {"V_mean": [0, 4, 6, 10], "V_min": [-3, 0, 4.0, 5.0],
                    "B_mean": [0.15, 0.20, 0.28], "s_min": [-0.65, -0.25]},
@@ -398,13 +400,13 @@ def self_test():
     assert len(r["functional_relationships"]["strongest_pairs"]) == 5
     # 8. A nation unit names both classifiers and keeps them apart.
     r = analyse({n: (5, 5, 5, 5) for n in NODES})
-    assert r["regime"]["classifier"] == "v1.2-final" and r["legacy_comparator"]["classifier"] == "v1.0.1"
+    assert r["regime"]["classifier"] == "v1.2-final" and r["legacy_comparator"]["classifier"] == LEGACY
     print("self-test passed (8 checks)")
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="CAMS Praxis reference calculator "
-                                 "(canonical classifier: JUNO v1.2-Final; legacy comparator: v1.0.1)")
+                                 "(canonical classifier: JUNO v1.2-Final; legacy comparator: v1.0.1, Build Pack)")
     ap.add_argument("csv", nargs="?", help="long-format scores CSV")
     ap.add_argument("--unit", choices=UNITS, default="nation",
                     help="nation: metrics and regime. sector: metrics and bonds only, no regime label")

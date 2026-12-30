@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-test_controls.py — do the two blind-file negative controls destroy what they
+test_controls.py — do the blind-file negative controls destroy what they
 are meant to destroy, keep what they are meant to keep, and stay hidden?
 
 Run from the repository root:
@@ -11,7 +11,10 @@ The blind-file game (test/story_maker.html) offers matched triplets:
     perm   ROW PERMUTATION: scored rows in random order, year column kept in sequence
     shuf   NODE-LABEL SHUFFLE: one random relabelling of the eight nodes per window
 
-This script applies the same two transformations to 24-year windows drawn from
+A third control, not yet in the game, was added on 30 December 2026:
+    rev    TIME REVERSAL: scored rows in reverse order, year column kept in sequence
+
+This script applies the three transformations to 24-year windows drawn from
 the primary ensemble series in data/v1.0_final_recompute/ and measures:
 
   1. Temporal structure      lag-1 autocorrelation of yearly mean viability
@@ -66,6 +69,13 @@ def lag1(x):
     return float((x[1:] * x[:-1]).sum() / d) if d > 0 else 0.0
 
 
+def skew_diff(x):                # skewness of yearly changes; its sign flips when time is reversed
+    d = np.diff(x)
+    d = d - d.mean()
+    sd = np.sqrt((d * d).mean())
+    return float((d ** 3).mean() / sd ** 3) if sd > 1e-12 else 0.0
+
+
 def labelled(X):                 # 32 features: mean C,K,S,A per named node
     return X.mean(axis=0).ravel()
 
@@ -107,15 +117,16 @@ def main():
                 continue
             got += 1
             rest = np.delete(X, np.s_[st:st + W], axis=0)   # the society's other years
-            wins.append({"soc": s, "real": real, "perm": perm, "shuf": shuf, "rest": rest})
+            wins.append({"soc": s, "real": real, "perm": perm, "shuf": shuf, "rev": real[::-1], "rest": rest})
     n = len(wins)
 
     # 1. temporal structure
-    ac = {k: np.array([lag1(vbar(w[k])) for w in wins]) for k in ("real", "perm", "shuf")}
+    ac = {k: np.array([lag1(vbar(w[k])) for w in wins]) for k in ("real", "perm", "rev", "shuf")}
 
     # 2. marginal content: sorted values per (node, dimension) column unchanged under perm;
     #    sorted values per dimension across all nodes unchanged under shuf
     perm_marg = all(np.allclose(np.sort(w["real"], axis=0), np.sort(w["perm"], axis=0)) for w in wins)
+    rev_marg = all(np.allclose(np.sort(w["real"], axis=0), np.sort(w["rev"], axis=0)) for w in wins)
     shuf_marg = all(np.allclose(np.sort(w["real"].reshape(W, -1, 4).reshape(-1, 4), axis=0),
                                 np.sort(w["shuf"].reshape(-1, 4), axis=0)) for w in wins)
     shuf_sys = max(abs(vbar(w["real"]) - vbar(w["shuf"])).max() for w in wins)
@@ -132,10 +143,14 @@ def main():
             hit += guess == w["soc"]
         return hit / n
     acc = {(fn.__name__, arm): accuracy(fn, arm) for fn in (labelled, label_free)
-           for arm in ("real", "perm", "shuf")}
+           for arm in ("real", "perm", "rev", "shuf")}
 
     # 5. detectability
     auc_perm = auc(ac["real"], ac["perm"])
+    auc_rev = auc(ac["real"], ac["rev"])
+    sk = {k: np.array([skew_diff(vbar(w[k])) for w in wins]) for k in ("real", "rev")}
+    auc_rev_sk = auc(sk["real"], sk["rev"])
+    auc_rev_sk = max(auc_rev_sk, 1 - auc_rev_sk)
     prof = {s: data[s].mean(axis=0) for s in socs}
     def typicality(w, arm):          # how well the window's node profile matches other societies' average
         others = np.mean([prof[s] for s in socs if s != w["soc"]], axis=0)
@@ -157,44 +172,51 @@ def main():
        f"{flat[0]} candidate windows were skipped because fewer than {W // 2} of their {W} rows were distinct "
        "(a flat stretch cannot be meaningfully permuted). In the game, a flat window makes the permuted "
        "file nearly identical to the real one.\n")
-    w_("## The two controls are different experiments\n")
-    w_("| | Row permutation (`perm`) | Node-label shuffle (`shuf`) |\n|---|---|---|")
-    w_("| What is changed | The order of the scored rows. The year column stays in sequence. | Which node name "
+    w_("## The controls are different experiments\n")
+    w_("| | Row permutation (`perm`) | Time reversal (`rev`) | Node-label shuffle (`shuf`) |\n|---|---|---|---|")
+    w_("| What is changed | The order of the scored rows. The year column stays in sequence. | The scored rows "
+       "run backwards. The year column stays in sequence. | Which node name "
        "each column block carries. One relabelling per window, applied to every row. |")
-    w_("| Meant to destroy | Trajectory: sequence, trends, turning points, timing. | Node identity: which "
+    w_("| Meant to destroy | Trajectory: sequence, trends, turning points, timing. | Direction: which way things "
+       "moved, and what came before what. | Node identity: which "
        "function (Helm, Shield, ...) is strong, weak or stressed. |")
-    w_("| Meant to keep | Every value, and which node it belongs to. | Every value, the order of years, and all "
+    w_("| Meant to keep | Every value, and which node it belongs to. | The same, plus "
+       "year-to-year smoothness. | Every value, the order of years, and all "
        "label-free system metrics. |")
-    w_("| A false positive is | A confident story about how things changed over time. | A confident claim about "
+    w_("| A false positive is | A confident story about how things changed over time. | A confident "
+       "story about rise, decline or cause. | A confident claim about "
        "a named node. |")
-    w_("| NOT a false positive | Naming the society from its levels. | Describing the trajectory of system-wide "
+    w_("| NOT a false positive | Naming the society from its levels. | Naming the society, or "
+       "saying how smooth or volatile the series is. | Describing the trajectory of system-wide "
        "metrics. |\n")
 
     w_("## 1. Temporal structure\n")
     w_("Lag-1 autocorrelation of yearly mean viability within a window (1 = smooth, 0 = no memory).\n")
     w_("| Arm | median | 5th to 95th percentile |\n|---|---:|---:|")
-    for k in ("real", "perm", "shuf"):
+    for k in ("real", "perm", "rev", "shuf"):
         w_(f"| {k} | {np.median(ac[k]):.2f} | {np.percentile(ac[k], 5):.2f} to {np.percentile(ac[k], 95):.2f} |")
     w_(f"\n- Row permutation removes the time structure: median {np.median(ac['real']):.2f} falls to "
        f"{np.median(ac['perm']):.2f}.")
+    w_("- Time reversal leaves this statistic unchanged. It removes direction, not smoothness.")
     w_(f"- Node-label shuffle leaves it untouched: the largest change in any yearly mean viability is "
        f"{shuf_sys:.1e}.\n")
 
     w_("## 2. Marginal content\n")
     w_(f"- Row permutation keeps every node's set of values exactly: {'yes' if perm_marg else 'NO'}.")
+    w_(f"- Time reversal does too: {'yes' if rev_marg else 'NO'}.")
     w_(f"- Node-label shuffle keeps the pooled set of values exactly: {'yes' if shuf_marg else 'NO'}.\n")
 
     w_("## 3 and 4. Can the society still be identified?\n")
     w_(f"A nearest-centroid rule names the society from window averages. Centroids exclude the window's own "
        f"years. Chance is {pct(chance)} ({len(socs)} societies).\n")
-    w_("| Features | real | perm | shuf |\n|---|---:|---:|---:|")
+    w_("| Features | real | perm | rev | shuf |\n|---|---:|---:|---:|---:|")
     w_(f"| Node-labelled levels (mean C, K, S, A per named node) | {pct(acc[('labelled','real')])} | "
-       f"{pct(acc[('labelled','perm')])} | {pct(acc[('labelled','shuf')])} |")
+       f"{pct(acc[('labelled','perm')])} | {pct(acc[('labelled','rev')])} | {pct(acc[('labelled','shuf')])} |")
     w_(f"| Label-free levels (ignore row order and node names) | {pct(acc[('label_free','real')])} | "
-       f"{pct(acc[('label_free','perm')])} | {pct(acc[('label_free','shuf')])} |\n")
+       f"{pct(acc[('label_free','perm')])} | {pct(acc[('label_free','rev')])} | {pct(acc[('label_free','shuf')])} |\n")
     w_(f"- **Row permutation does not hide who the society is.** Identification from levels is unchanged "
        f"({pct(acc[('labelled','real')])} real, {pct(acc[('labelled','perm')])} permuted), because averages "
-       "do not depend on row order. On a permuted file, a correct identification is not evidence of "
+       "do not depend on row order. The same holds for time reversal. On a permuted or reversed file, a correct identification is not evidence of "
        "over-reading. Only trajectory claims are.")
     w_(f"- **Node-label shuffle weakens node-labelled identification but does not remove it** "
        f"({pct(acc[('labelled','real')])} falls to {pct(acc[('labelled','shuf')])}, still well above the "
@@ -207,35 +229,40 @@ def main():
        "real window above its control (0.5 = undetectable, 1.0 = always detectable).\n")
     w_("| Control | Statistic | AUC |\n|---|---|---:|")
     w_(f"| Row permutation | lag-1 autocorrelation of yearly mean viability | {auc_perm:.2f} |")
+    w_(f"| Time reversal | lag-1 autocorrelation of yearly mean viability | {auc_rev:.2f} |")
+    w_(f"| Time reversal | skewness of yearly changes in mean viability | {auc_rev_sk:.2f} |")
     w_(f"| Node-label shuffle | match between the window's node profile and the average profile of other "
        f"societies | {auc_shuf:.2f} |\n")
     w_(f"- **Row permutation is easy to detect** (AUC {auc_perm:.2f}). Real series are smooth; a permuted one "
        "jumps about. A capable model can notice, and may then hedge, which would make the control look "
        "cleaner than it is. With real calendar years shown, the mismatch is even plainer.")
+    w_(f"- **Time reversal is much harder to detect from these statistics** (AUC {auc_rev:.2f} and {auc_rev_sk:.2f}). "
+       "The first is 0.50 by construction. The second asks whether falls are sharper than rises. A model that "
+       "recognises the society, or knows what happened in the years shown, could still notice.")
     w_(f"- **Node-label shuffle is {'also detectable' if auc_shuf > 0.75 else 'harder to detect' if auc_shuf < 0.65 else 'partly detectable'}** "
        f"(AUC {auc_shuf:.2f}) from this statistic, because nodes have typical profiles across societies.\n")
 
     w_("## What this means for the pilot\n")
-    w_("1. Score the two controls on different claim types. Row permutation tests trajectory claims. "
-       "Node-label shuffle tests named-node claims. Neither tests identification.")
+    w_("1. Score the controls on different claim types. Row permutation tests trajectory claims. "
+       "Time reversal tests claims about direction and cause. "
+       "Node-label shuffle tests named-node claims. None tests identification.")
     w_("2. Do not treat a correct society guess on a control as a failure. The information that supports it "
        "is still in the file.")
-    w_("3. Row permutation is not blind. Report detection separately: ask analysts, after they answer, whether "
+    w_("3. Row permutation is kept, labelled as not blind (custodian ruling, 30 December 2026). Report detection separately: ask analysts, after they answer, whether "
        "the data looked scrambled.")
     w_("4. The pilot arms now carry only label-free system columns, so the three files of a triplet have the "
-       "same shape and no column is tied to a named node.\n")
+       "same shape and no column is tied to a named node.")
+    w_("5. Time reversal is tested here but is not in the blind-file game. It must be added there, or to whatever "
+       "tool runs the pilot, before use.\n")
     w_("## Unresolved\n")
-    w_("- Whether to replace or supplement row permutation with a surrogate that keeps smoothness but breaks "
-       "the real sequence (for example block permutation, time reversal, or phase-randomised surrogates). "
-       "Each destroys something different, and the choice belongs in the pre-registration.")
     w_("- Whether node-label shuffle should be restricted (for example, shuffling only within the slow group "
        "and within the fast group) to make it harder to spot, at the cost of destroying less.")
     w_("- These tests use simple statistics. A language model may detect or miss things these do not. The "
        "real check is the pilot's own negative-control false-positive rate.")
     open(os.path.join(HERE, "CONTROL_VALIDITY.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     print(f"windows {n} societies {len(socs)} | lag1 real {np.median(ac['real']):.2f} perm {np.median(ac['perm']):.2f} "
-          f"shuf {np.median(ac['shuf']):.2f} | acc {({k[0]+'/'+k[1]: round(v,3) for k,v in acc.items()})} | "
-          f"AUC perm {auc_perm:.2f} shuf {auc_shuf:.2f} | marg {perm_marg} {shuf_marg}")
+          f"rev {np.median(ac['rev']):.2f} shuf {np.median(ac['shuf']):.2f} | acc {({k[0]+'/'+k[1]: round(v,3) for k,v in acc.items()})} | "
+          f"AUC perm {auc_perm:.2f} rev {auc_rev:.2f}/{auc_rev_sk:.2f} shuf {auc_shuf:.2f} | marg {perm_marg} {shuf_marg}")
 
 
 if __name__ == "__main__":

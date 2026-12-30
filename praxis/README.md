@@ -1,12 +1,12 @@
 # praxis/ — reference files for CAMS Praxis
 
-Draft material for the CAMS Praxis GPT and the soil-sector pilot. **Nothing here is issued.** Open scientific decisions are listed in Part 0 of the build pack.
+Draft material for the CAMS Praxis GPT and the soil-sector pilot. **Nothing here is issued.** The decisions made on 30 December 2026 are in Part 0 of the build pack. The methods outline (`docs/praxis/CAMS_Praxis_Methodological_Outline_v0.2.md`) governs: the calculator is the custodian's own tool, and the GPT is not to be built until the pack is rewritten.
 
-Canonical regime classifier: **JUNO v1.2-Final**. Legacy comparator, always named: **v1.0.1**. Labels are never translated between the two, and stored historical outputs and lodged predictions are never rewritten.
+Canonical regime classifier: **JUNO v1.2-Final**. Legacy comparator, always named: **v1.0.1 (Build Pack)**. Labels are never translated between the two, and stored historical outputs and lodged predictions are never rewritten.
 
 | File | What it is |
 |---|---|
-| `CAMS_PRAXIS_GPT_Build_Pack_v1.1.md` | The build pack: settled rulings, unresolved decisions, GPT instruction set, master instructions, acceptance checks. |
+| `CAMS_PRAXIS_GPT_Build_Pack_v1.1.md` | The build pack: rulings, work still to do, GPT instruction set, master instructions, acceptance checks. |
 | `CLASSIFIER_SPECIFICATIONS.md` | Exact cascade, thresholds and rounding for both classifiers, with source files and provenance. Section 5 covers activation when Capacity equals Stress. |
 | `concordance/CLASSIFIER_CONCORDANCE.md` | Both classifiers applied to all 6,778 in-range society-years: confusion matrix, disagreements by regime and society, anchor cases. Built by `concordance/build_concordance.py`. |
 | `controls/CONTROL_VALIDITY.md` | Whether the blind-file controls destroy what they should, keep what they should, and stay hidden. Built by `controls/test_controls.py`. |

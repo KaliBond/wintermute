@@ -7,9 +7,9 @@ Two regime classifiers are implemented in `praxis/cams_praxis_calc.py`.
 | | Role in Praxis | Function |
 |---|---|---|
 | **JUNO v1.2-Final** | Canonical. Used for every regime label Praxis reports. | `classify_v1_2_final` |
-| **v1.0.1** | Legacy comparator. Reported beside the canonical label, always under its own name. | `classify_v1_0_1` |
+| **v1.0.1 (Build Pack)** | Legacy comparator. Reported beside the canonical label, always under its own name. | `classify_v1_0_1` |
 
-They are separate instruments. A v1.0.1 label is never converted into a v1.2-Final label or the reverse. Stored historical outputs and lodged predictions are never re-labelled.
+They are separate instruments. A v1.0.1 (Build Pack) label is never converted into a v1.2-Final label or the reverse. Stored historical outputs and lodged predictions are never re-labelled.
 
 Both classifiers read the same four inputs, computed by the same operators.
 
@@ -68,7 +68,7 @@ All inequalities are strict except rule 6.
 
 ---
 
-## 3. v1.0.1 (legacy comparator)
+## 3. v1.0.1 (Build Pack) (legacy comparator)
 
 **Rounding.** Round every metric to **4 decimal places** before comparison.
 
@@ -93,13 +93,13 @@ All inequalities are strict except rule 6.
 | Conflicts with the June 2026 report | (1) The report gives the order Freeze, Systemic Crisis, Phantom Type II; the build pack tests Phantom Type II before Systemic Crisis. Using the report's order changes 132 of the 6,778 labels, all from Phantom Type II to Systemic Crisis. The report also lists Weimar Germany 1931 as Phantom Type II, which fits the build pack's order and not its own. (2) The report labels Germany 2024 (V_min 4.4) Strained; the build pack's `V_min < 4.5` rule gives Local Node Failure on the same metrics. The cascade above is the build pack's, so it may not be the June instrument. |
 | Lodged use | The report's six 2027–2028 predictions (USA, Germany, China) are to be judged under v1.0.1. |
 
-Because the provenance is thin, v1.0.1 is kept only as a named comparator.
+"(Build Pack)" is part of the comparator's name by the custodian's ruling of 30 December 2026, until the June patch file is found. Because the provenance is thin, v1.0.1 (Build Pack) is kept only as a named comparator.
 
 ---
 
 ## 4. Where the two differ
 
-| | v1.2-Final | v1.0.1 |
+| | v1.2-Final | v1.0.1 (Build Pack) |
 |---|---|---|
 | Order of rules 2 and 3 | Systemic Crisis, then Phantom Type II | Phantom Type II, then Systemic Crisis |
 | Phantom Type II | `s_min < −0.65` only | `3 ≤ V̄ ≤ 6` AND `V_min < 0` AND `s_min < −0.7` |
@@ -147,7 +147,7 @@ Under either reading, a node with K = S has `s_i ≥ 0`.
 
 Every `s_min` threshold in both classifiers is negative (−0.25, −0.65, −0.7, −0.75) and each test asks only whether `s_min` is below or above that negative number. A change in `s_min` from `0` to a small positive number, or the reverse, cannot move it across a negative threshold.
 
-Checked on the corpus: `s_min` differs between the two readings in 853 of 6,778 society-years, and the number of regime labels that change is 0 under v1.2-Final and 0 under v1.0.1.
+Checked on the corpus: `s_min` differs between the two readings in 853 of 6,778 society-years, and the number of regime labels that change is 0 under v1.2-Final and 0 under v1.0.1 (Build Pack).
 
 ### Position taken here
 
@@ -155,11 +155,9 @@ Checked on the corpus: `s_min` differs between the two readings in 853 of 6,778 
 - `--activation-mode v2.4-compat` reproduces the existing engine exactly and remains available.
 - Stored v2.4 outputs are not recomputed.
 
-### Still open
+### Settled
 
-The site's shared kernel (`core/juno-v12.js`, documented in `core/README.md`) also gives `s = 0` at K = S.
-
-The reading affects reported `s_i` and `s_min` values even though it does not affect labels. Whether the formal definition should be amended to state its value at K = S explicitly (zero, or a signed convention) is a custodian decision. Until then, any table of `s` values must state the activation mode.
+On 30 December 2026 the custodian settled this: `s = 0` at K = S. That is what the formalism's formula gives as written, so the formalism file is unchanged. The site's shared kernel (`core/juno-v12.js`) does the same. Tables of `s` values should still state the activation mode, because older v2.4 outputs use the other reading.
 
 ---
 

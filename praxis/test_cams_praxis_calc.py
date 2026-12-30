@@ -58,7 +58,7 @@ def _M(i):
 def test_canonical_is_v1_2_final_and_legacy_is_named():
     r = c.analyse({n: tuple(v) for n, v in VEC["vectors"][2]["nodes"].items()})  # Germany 2024
     assert r["regime"]["classifier"] == "v1.2-final" and r["regime"]["status"] == "canonical"
-    assert r["legacy_comparator"]["classifier"] == "v1.0.1"
+    assert r["legacy_comparator"]["classifier"] == "v1.0.1 (Build Pack)"
     # the two instruments disagree on this anchor case and both labels are kept, untranslated
     assert r["regime"]["label"] == "Phantom Type II"
     assert r["legacy_comparator"]["label"] == "Local Node Failure"

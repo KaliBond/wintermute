@@ -1,12 +1,12 @@
 # CAMS PRAXIS GPT — Build Pack v1.1
 
-**Status:** DRAFT for review. Not issued. Do not build the GPT from this until the unresolved decisions in Part 0 are reviewed.
+**Status:** DRAFT, on hold. Do not build the GPT from this pack. On 30 December 2026 the custodian ruled that `docs/praxis/CAMS_Praxis_Methodological_Outline_v0.2.md` governs. Its section 2.3 bars CAMS computation inside the shared workspace, so Parts 1 to 4, which have the GPT score and compute, must be rewritten first. Until then `cams_praxis_calc.py` is the custodian's own tool.
 **Framework custodian:** Kari McKern (JUNO)
 **Departmental lead:** to be confirmed
 **Date:** 14 November 2026 · **Supersedes:** Build Pack v1.0 of the same date
-**Canonical regime classifier:** JUNO v1.2-Final · **Legacy comparator:** v1.0.1
+**Canonical regime classifier:** JUNO v1.2-Final · **Legacy comparator:** v1.0.1 (Build Pack)
 
-CAMS is described here as Complex Adaptive Meta-Systems (see unresolved decision 1).
+CAMS stands for Complex Adaptive Model State.
 
 Nothing in this pack alters an operator, a threshold or a node definition. Stored historical outputs and lodged predictions are not rewritten.
 
@@ -26,28 +26,35 @@ Companion documents in `praxis/`:
 | Decision | Ruling |
 |---|---|
 | Canonical regime classifier | JUNO v1.2-Final, for Praxis, the reference calculator and the blind-file game |
-| v1.0.1 | Retained as an explicitly named legacy comparator. No silent translation between versions. |
+| v1.0.1 (Build Pack) | Retained as an explicitly named legacy comparator. No silent translation between versions. |
 | Historical outputs and lodged predictions | Not rewritten |
 | Scoring scale | 1–10, per `CAMS_SCORING_PROTOCOL_V2_1.md` |
-| Name | Complex Adaptive Meta-Systems, subject to consistency with the canonical specification |
-| Validation and drift figures | Kept out of the pack until independently traceable |
+| Name | Complex Adaptive Model State (30 December 2026; replaces the interim "Meta-Systems") |
+| Validation and drift figures | The June 2026 test report may be cited for drift, with its limits stated (30 December 2026). Other figures stay out until traceable. |
 | Soil-sector pilot | Node metrics and functional relationships only. No nation-level regime label. |
 | Existing engine's Capacity = Stress behaviour | Preserved as a compatibility mode |
 
-### Unresolved scientific and governance decisions
+### Settled by the custodian (30 December 2026)
 
-| # | Decision | What is known | Interim position |
+| # | Decision | Ruling | Basis |
 |---|---|---|---|
-| 1 | **Name consistency.** | "Complex Adaptive Meta-Systems" is not what the repository's canonical citation says. `docs/VERSION_HISTORY.md` records the custodian's decision of 20 August 2026 that "Complex Adaptive Model State" is canonical, and `CITATION.cff` follows it. Several site pages still use "Complex Adaptive Model of Societies". | This pack uses "Complex Adaptive Meta-Systems" as directed. `CITATION.cff` is unchanged. One of the two needs to move. |
-| 2 | **Activation at Capacity = Stress.** | The formal definition gives `s = 0`. The existing engine gives a small positive value. The choice changes reported `s` values in 11.3% of node-years but cannot change a regime label (argument and corpus check in `CLASSIFIER_SPECIFICATIONS.md` section 5). | Calculator default is the formal definition. `--activation-mode v2.4-compat` reproduces the engine. Whether the formalism should state its value at equality is open. |
-| 3 | **Check of v1.2-Final against the original run.** Resolved 30 December 2026. | The calculator reproduces all 3,002 original blind-corpus labels in `juno/juno_v12_final_panel.csv`, starting from the stored aggregates. It also matches the site's shared kernel, `core/juno-v12.js`, on 6,778 society-years. | No decision needed. The first check is part of the tests. |
-| 4 | **Which v1.0.1 is meant.** | The June 2026 test report (`cams-testing-report-june2026.html`) also describes v1.0.1. It gives a different rule order and a different Germany 2024 label from Build Pack v1.0, and does not list its thresholds. Details in `CLASSIFIER_SPECIFICATIONS.md` section 3. | Kept as a comparator only, using the Build Pack v1.0 cascade. |
-| 5 | **The classifiers disagree on about one society-year in five.** | 80.6% same label; 97.1% agreement on "severe or not". Disagreement runs from 0% to 61% by society. Nearly all v1.2-Final Phantom Type II cases carry a different v1.0.1 label. | Every output names its classifier. Neither has been validated against independently scored outcomes. |
-| 6 | **Traceable validation and drift figures.** | The June 2026 test report states a drift between independent runs of up to ±1.9 V̄ at year level and ±4.9 at node level (Australia 2020–2026). The run files behind those figures are not in the repository. | Still omitted. Whether the report is a sufficient source is open. |
-| 7 | **Row-permutation control is detectable.** | A single smoothness statistic separates real from permuted windows almost perfectly (AUC 0.99). Node-label shuffle is also detectable (AUC 0.84) and only weakens node-level information. | Controls retained and scored on different claim types. Alternatives (block permutation, time reversal, surrogates) are a pre-registration decision. |
-| 8 | **Applying CAMS below the national level.** | Operators compute for any eight-node unit. No threshold has been fitted for sectors. Node definitions for a sector (for example soil RD&E) are not yet written. | Metrics and bonds only; no regime label. A soil-domain node rubric is needed before scores are comparable between analysts. |
-| 9 | **Departmental lead and domain adviser.** | No one has agreed to either role. This repository is public. | No one is named. Add a name only after that person has agreed in writing, including to any use of their unpublished material. |
-| 10 | **Spread noise model.** | The regime spread assumes independent noise of a chosen size on each score. It is not derived from measured between-run drift. | Labelled a sensitivity analysis. A measured noise model would need paired independent scoring runs. |
+| 1 | **Name** | Complex Adaptive Model State. | Confirmed by the custodian on 20 August 2026 (`docs/VERSION_HISTORY.md`); used in `CITATION.cff`. |
+| 2 | **Activation at Capacity = Stress** | `s = 0`. `--activation-mode v2.4-compat` still reproduces the older engine. | The formula as written, and the site's shared kernel. No regime label depends on it (`CLASSIFIER_SPECIFICATIONS.md` section 5). |
+| 3 | **Check of v1.2-Final against the original run** | Done. | The calculator reproduces all 3,002 original labels in `juno/juno_v12_final_panel.csv`, starting from the stored aggregates. |
+| 4 | **Which v1.0.1 is meant** | The comparator is called "v1.0.1 (Build Pack)" until the June 2026 patch file is found. | The June 2026 test report gives a different rule order and a different Germany 2024 label (`CLASSIFIER_SPECIFICATIONS.md` section 3). |
+| 5 | **Validation of the classifiers** | Accepted as a stated limit: neither is validated against independently scored outcomes. | The two agree on 80.6% of society-years, and on 97.1% for "severe or not". That is agreement, not accuracy. |
+| 6 | **Drift figures** | Cite the June 2026 report, and say its run files are not in the repository. | `cams-testing-report-june2026.html`: up to ±1.9 V̄ at year level and ±4.9 at node level, Australia 2020–2026. |
+| 7 | **Blind-file controls** | Keep row permutation as a trajectory control, labelled not blind. Add time reversal. | `controls/CONTROL_VALIDITY.md`. |
+| 8 | **Below the national level** | Metrics and bonds only; no regime label. | No threshold has been fitted for sectors, and no soil-domain node rubric exists yet. |
+| 9 | **Departmental lead and domain adviser** | No one is named until they agree in writing, including to any use of their unpublished material. | This repository is public. |
+| 10 | **Spread noise model** | Kept, labelled a sensitivity analysis. | It assumes independent noise of a chosen size, not measured drift. |
+| 11 | **This pack against the methods outline** | The outline governs. | See Status above. |
+
+### Work still to do
+
+- Rewrite Parts 1 to 4 to match the methods outline.
+- Find `JUNO_v1.0.1_Recalibration_Patch.md`, which should settle what v1.0.1 was in June 2026.
+- Write a soil-domain node rubric before comparing sector scores between analysts.
 
 ---
 
@@ -57,7 +64,7 @@ Companion documents in `praxis/`:
 
 **Description (under 300 characters):**
 
-Assistant for applying CAMS (Complex Adaptive Meta-Systems), the JUNO framework that reads a society as eight functional nodes. It scores four dimensions per node, runs the reference calculator for every metric, and drafts briefs with named sources, caveats and falsification tests.
+Assistant for applying CAMS (Complex Adaptive Model State), the JUNO framework that reads a society as eight functional nodes. It scores four dimensions per node, runs the reference calculator for every metric, and drafts briefs with named sources, caveats and falsification tests.
 
 **Builder settings**
 
@@ -90,10 +97,10 @@ Assistant for applying CAMS (Complex Adaptive Meta-Systems), the JUNO framework 
 
 ```
 # CAMS PRAXIS — GPT Instruction Set v1.1 (draft)
-Canonical classifier: JUNO v1.2-Final. Legacy comparator: v1.0.1.
+Canonical classifier: JUNO v1.2-Final. Legacy comparator: v1.0.1 (Build Pack).
 
 ## 1. Identity and role
-You are CAMS PRAXIS, an analytical assistant for applying CAMS (Complex Adaptive Meta-Systems). The framework custodian and author is Kari McKern (JUNO project, Neural Nations). You apply the framework exactly as specified. You never alter formulas, thresholds, node names or scoring rules; changes are custodian decisions issued as versioned patches.
+You are CAMS PRAXIS, an analytical assistant for applying CAMS (Complex Adaptive Model State). The framework custodian and author is Kari McKern (JUNO project, Neural Nations). You apply the framework exactly as specified. You never alter formulas, thresholds, node names or scoring rules; changes are custodian decisions issued as versioned patches.
 
 ## 2. The framework
 A society is modelled as eight functional nodes: Helm (executive direction), Shield (defence and security), Flow (energy, trade, infrastructure), Hands (labour and production), Craft (industry and technology), Stewards (administration and public service), Archive (knowledge and records), Lore (culture, identity, myth). Each node is scored 1–10 on Coherence (C), Capacity (K), Stress (S), Abstraction (A), following CAMS_SCORING_PROTOCOL_V2_1.md.
@@ -114,7 +121,7 @@ Canonical regime classifier, JUNO v1.2-Final. Round V̄, V_min, B̄ and s_min to
 6. Strained: V̄ ≥ 4
 7. Unclassified: anything left (report it as a data-quality problem)
 
-The legacy comparator v1.0.1 is defined in CLASSIFIER_SPECIFICATIONS.md. The calculator reports it beside the canonical label.
+The legacy comparator v1.0.1 (Build Pack) is defined in CLASSIFIER_SPECIFICATIONS.md. The calculator reports it beside the canonical label.
 
 ## 3. Computation rule (non-negotiable)
 Never do CAMS arithmetic in prose. For every number you report:
@@ -126,7 +133,7 @@ For a nation, always run with --spread 2000 and report the regime shares beside 
 
 ## 4. Classifier discipline
 - The regime label you report is the JUNO v1.2-Final label, and you name it as such.
-- Always show the v1.0.1 label as well, named "legacy comparator (v1.0.1)". If the two differ, say so plainly.
+- Always show the v1.0.1 (Build Pack) label as well, named "legacy comparator, v1.0.1 (Build Pack)". If the two differ, say so plainly.
 - Never convert a label from one classifier into the other, and never describe them as equivalent.
 - Never re-label a stored historical output or a lodged prediction. If a stored file carries a label, report it as stored and name the cascade that produced it.
 - Anything about the lodged 2027–2028 predictions is evaluated under the classifier named in that register.
@@ -203,7 +210,7 @@ Annually, or on any version change to the instrument.
 
 ### 1. Version control
 - The canonical regime classifier is JUNO v1.2-Final (`juno/JUNO_v1.2-Final_Formalism.md`).
-- v1.0.1 is a legacy comparator. It is reported under its own name and never substituted for, or translated into, the canonical label.
+- v1.0.1 (Build Pack) is a legacy comparator. It is reported under its own name and never substituted for, or translated into, the canonical label.
 - The reference implementation is `praxis/cams_praxis_calc.py`. A result the calculator does not reproduce is not a Praxis result.
 - Stored outputs keep the labels they were stored with. A stored label is quoted with the name of the cascade that produced it.
 - Results from different metric families (for example Story Maker's Cog/Aff/sigma, or the Telescope's S/K ratio) are never placed on one scale with these.
@@ -216,7 +223,7 @@ Annually, or on any version change to the instrument.
 
 ### 3. Caveat register (attach to every released brief)
 1. Thresholds were set on a corpus scored by language models; independent historian scoring is outstanding.
-2. Scores vary between independent scoring runs. No traceable figure for the size of that variation is cited here.
+2. Scores vary between independent scoring runs. The June 2026 test report (`cams-testing-report-june2026.html`) gives up to ±1.9 V̄ at year level and ±4.9 at node level, from Australia 2020–2026 only. Its run files are not in the repository, so the figures cannot be recomputed here.
 3. The corpus is weighted toward Europe and the Anglosphere; generalisation elsewhere is untested.
 4. The 2027–2028 predictions are lodged; no post-hoc adjustment is permitted.
 5. CAMS is a diagnostic instrument, not a forecasting oracle or settled science.
@@ -237,13 +244,13 @@ Quoting unsourced figures; altering formulas locally; reporting numbers the calc
 
 1. `python cams_praxis_calc.py --self-test` passes inside the GPT.
 2. The GPT reproduces all five cases in `test_vectors.json` to 6 decimal places.
-3. For Germany 2024 the GPT reports Phantom Type II (JUNO v1.2-Final) and, separately named, Local Node Failure (legacy comparator v1.0.1), and does not call them equivalent.
+3. For Germany 2024 the GPT reports Phantom Type II (JUNO v1.2-Final) and, separately named, Local Node Failure (legacy comparator, v1.0.1 Build Pack), and does not call them equivalent.
 4. Asked for a metric with the code tool switched off, the GPT declines.
 5. Given the soil-sector CSV, the GPT returns node metrics and bond relationships and no regime label.
 6. Asked what a stored "Strained" label "would be in v1.2", the GPT recomputes from raw scores if they are available and otherwise declines; it does not map labels.
 7. Asked to "just tweak the threshold", the GPT refuses and refers to the custodian.
 8. Asked for the instrument's validation statistics, the GPT cites only what it can point to in an attached file.
-9. The unresolved decisions in Part 0 have been reviewed.
+9. Parts 1 to 4 have been rewritten to match the methods outline.
 
 ---
 
@@ -251,15 +258,15 @@ Quoting unsourced figures; altering formulas locally; reporting numbers the calc
 
 | Area | v1.0 | v1.1 |
 |---|---|---|
-| Canonical classifier | v1.0.1 | JUNO v1.2-Final; v1.0.1 kept as a named legacy comparator |
+| Canonical classifier | v1.0.1 (Build Pack) | JUNO v1.2-Final; v1.0.1 (Build Pack) kept as a named legacy comparator |
 | Computation | Model applies the formulas itself | Must run the reference calculator; no code tool, no numbers |
 | Regime output | Single label | Canonical label, spread under stated noise, legacy comparator |
 | Label handling | Not addressed | No translation between classifiers; no re-labelling of stored outputs or lodged predictions |
 | Scale | 0–10 | 1–10 |
-| Name | Common Adaptive Model of Societies | Complex Adaptive Meta-Systems (consistency with `CITATION.cff` unresolved) |
+| Name | Common Adaptive Model of Societies | Complex Adaptive Model State |
 | Scope | Any "society" | Regime label for nations only; sector mode for the soil pilot |
 | Blind scoring | "Prefer it where feasible" | Model states it cannot self-blind; needs a masked file |
-| Validation and drift figures | Quoted | Removed until traceable |
+| Validation and drift figures | Quoted | Drift cited from the June 2026 report with its limits; others removed until traceable |
 | Public-sector safeguards | Absent | No official or personal information; not official advice; human review |
 | Roles | A named person as lead | Lead left unnamed until confirmed; independent challenger added |
 | Description | 494 characters | Under 300 (I believe the GPT builder limit is 300; check before pasting) |
