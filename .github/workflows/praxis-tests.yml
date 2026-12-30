@@ -1,0 +1,31 @@
+name: Praxis calculator checks
+
+on:
+  pull_request:
+    paths:
+      - "praxis/**"
+      - "juno/juno_v12_final_panel.csv"
+      - "cams_framework_v2_4.py"
+      - ".github/workflows/praxis-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "praxis/**"
+      - "juno/juno_v12_final_panel.csv"
+      - "cams_framework_v2_4.py"
+
+permissions:
+  contents: read
+
+jobs:
+  praxis-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install numpy pandas pytest
+      - name: Run calculator tests
+        run: python -m pytest praxis -q
