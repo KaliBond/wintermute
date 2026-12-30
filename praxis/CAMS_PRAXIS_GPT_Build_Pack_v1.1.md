@@ -38,7 +38,7 @@ Companion documents in `praxis/`:
 
 | # | Decision | Ruling | Basis |
 |---|---|---|---|
-| 1 | **Name** | Complex Adaptive Model of Societies. | Chosen by the custodian on 30 December 2026; also used by the methods outline and most site pages. `CITATION.cff`, `.zenodo.json` and `docs/VERSION_HISTORY.md` still say "Model State", from the ruling of 20 August 2026. |
+| 1 | **Name** | Complex Adaptive Model of Societies. | Chosen by the custodian on 30 December 2026; also used by the methods outline and most site pages. It replaces "Model State", the ruling of 20 August 2026 (`docs/VERSION_HISTORY.md`). |
 | 2 | **Activation at Capacity = Stress** | `s = 0`. `--activation-mode v2.4-compat` still reproduces the older engine. | The formula as written, and the site's shared kernel. No regime label depends on it (`CLASSIFIER_SPECIFICATIONS.md` section 5). |
 | 3 | **Check of v1.2-Final against the original run** | Done. | The calculator reproduces all 3,002 original labels in `juno/juno_v12_final_panel.csv`, starting from the stored aggregates. |
 | 4 | **Which v1.0.1 is meant** | The comparator is called "v1.0.1 (Build Pack)" until the June 2026 patch file is found. | The June 2026 test report gives a different rule order and a different Germany 2024 label (`CLASSIFIER_SPECIFICATIONS.md` section 3). |
