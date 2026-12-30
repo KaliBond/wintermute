@@ -7,12 +7,14 @@
      - nodeValues(): the JUNO Calculator's formulas from juno_calculator.html calc()
      - renderTable / download helpers: after cams-scorer.js (renderTable, csvToDownloadUrl)
 
-   PROTOCOL below is CAMS_SCORING_PROTOCOL_V2_1.md quoted verbatim (line endings normalised to LF).
+   PROTOCOL below is the rubric block of CAMS_RAW_SCORER_V1_2_OPT.md quoted verbatim
+   (CAMS RAW SCORER: COUNTRIES v1.2-OPT, the rubric all three Score a Society routes share).
    test/score-one.test.js fails if this string drifts from the Markdown file. */
 (function (root) {
   'use strict';
 
-  var PROTOCOL = "# CAMS Scoring Protocol v2.1\n\n## Civilizational Analysis and Measurement System\n\n### Scoring Layer Only\n\n---\n\n## Purpose\n\nThis protocol is for the **scoring stage only** of CAMS analysis.\n\nIts purpose is to guide an evaluator — human or LLM — in assigning evidence-based scores to the **eight CAMS nodes** on four dimensions:\n\n- **Coherence**\n- **Capacity**\n- **Stress**\n- **Abstraction**\n\nThis protocol does **not** include downstream calculation.\n\nDo **not** calculate:\n\n- Node Value\n- Bond Strength\n- system-level averages\n- any derived metric\n\nYour task ends when you have produced a complete **8-node scoring snippet** in the required format.\n\n---\n\n## Philosophy & Approach\n\n### Core Principle\n\nYou are analysing civilizational cognition through **institutional coordination capacity**.\n\nThink thermodynamically: societies are metabolic systems that acquire, process, store, coordinate, and act on information. Your task is to assess how well each core function is operating under real historical conditions.\n\n### Validator Stance: Evidence-Based Realism\n\nWhen scoring, adopt the following position:\n\n- **Capacity**: score based on **demonstrated performance**, not theoretical potential\n- **Abstraction**: score based on **operational sophistication**, not aspirational complexity\n- **Coherence**: score based on **actual coordination**, not formal structure\n- **Stress**: score based on **entropy production** — that is, observed breakdown rate — not subjective discomfort\n\n### Key Distinctions\n\n- A node can be **structurally sophisticated** but **functionally impaired**\n- A node can be under **heavy pressure** without being highly stressed, if it continues to function coherently\n- A node can face **limited pressure** but still show high stress if it is fragmenting or failing\n\n### Scoring Rule\n\n**Score what is operationally true, not what ought to be true, and not what might be possible under better conditions.**\n\n### Independence Rule\n\nScore each node on the evidence for that node.\n\nDo **not** adjust scores to make the total system appear balanced, elegant, symmetrical, or mathematically plausible.\nDo **not** anticipate downstream formulas.\n\n---\n\n## Step 1: Define the Eight Nodes\n\n| Node | Function | What to Assess |\n|---|---|---|\n| **Helm** | Strategic coordination and executive decision-making | Can leadership formulate direction, align institutions, and execute decisions? |\n| **Shield** | Security provision and force projection | Can the system maintain order, defend itself, and project coercive force when required? |\n| **Lore** | Knowledge synthesis and cultural legitimation | Can knowledge institutions generate, preserve, interpret, and legitimate shared understanding? |\n| **Stewards** | Resource ownership and capital allocation | Can wealth-holding or asset-controlling actors allocate resources productively to system needs? |\n| **Craft** | Skilled production and professional coordination | Can specialised workers and professionals deliver sophisticated functions reliably? |\n| **Hands** | Labour execution and basic production | Can the labouring base mobilise and perform large-scale practical work? |\n| **Archive** | Institutional memory and information storage | Can critical information be preserved, retrieved, and transmitted across time? |\n| **Flow** | Commerce, trade, and circulation | Can goods, services, money, and logistical throughput move effectively through the system? |\n\n---\n\n## Step 2: Assign Scores on the Four Dimensions\n\nAll scores are integers from **1 to 10**.\n\n---\n\n## Step 3: Output Rules\n\nReturn exactly **8 rows**, one for each node:\n\n- Helm\n- Shield\n- Lore\n- Stewards\n- Craft\n- Hands\n- Archive\n- Flow\n\n### Required fields\n\n- Society\n- Year\n- Node\n- Coherence\n- Capacity\n- Stress\n- Abstraction\n\n### Rules\n\n- Scores must be integers from 1 to 10\n- Each node must appear exactly once\n- Return raw scores only\n- Do not include notes\n- Do not include explanations\n- Do not calculate Node Value\n- Do not calculate Bond Strength\n- Do not calculate averages, totals, or derived metrics\n- Do not add narrative commentary unless explicitly requested\n\n### Preferred Output Format\n\n```csv\nSociety,Year,Node,Coherence,Capacity,Stress,Abstraction\nMarkerx,1897,Helm,7,6,4,7\nMarkerx,1897,Shield,4,5,3,5\nMarkerx,1897,Lore,8,7,4,8\nMarkerx,1897,Stewards,5,4,7,6\nMarkerx,1897,Craft,6,6,4,7\nMarkerx,1897,Hands,4,4,8,5\nMarkerx,1897,Archive,8,7,3,7\nMarkerx,1897,Flow,4,6,6,6\n```\n";
+  var PROTOCOL = "CAMS RAW SCORER: COUNTRIES v1.2-OPT\n\ncountry_or_polity: [NATION]\nstart_year: [Y1]\nend_year: [Y2]\n\nIf start_year > end_year, return only the header line with no rows.\n\n## OUTPUT CONTRACT\nReturn ONLY CSV. No prose. No headers beyond the schema line. No markdown.\nNo evidence notes. No Node Value. No Bond Strength. No SHI. No confidence\nlabels. No interpolation. No smoothing.\n\n## PROHIBITED → REQUIRED\nExplain or justify scores          → Emit CSV rows only.\nNarrativise or diagnose            → Score demonstrated function vs the node definition.\nInterpolate or smooth across years → Use NA for missing evidence; never copy prior-year values.\nCompute derived metrics            → Output raw C,K,S,A only.\nScore from sentiment or reputation → Score from concrete functional indicators per node.\nTreat one headline as all-node evidence → Evaluate each node against its own evidence.\n\n## TIME CONVENTION\nEach year represents institutional condition at 31 December. If the final year\nis in progress at your knowledge cutoff, score only evidenced material through\nthat cutoff; do not project to year-end.\n\nWhen scoring year t, use 31 December of year t-1 as the baseline. A score\nunchanged from t-1 is valid ONLY if a genuine re-check finds no material\nfunctional change. Default repetition is prohibited.\n\n## DATA USE\nUse corpus knowledge first. Use targeted web search when: the year is recent or\ncurrent; the polity is obscure or thinly represented; the period involves coups,\nwars, sanctions, constitutional crises, or major institutional transition; or\ngovernance, military, economic, fiscal or administrative facts are uncertain.\n\nDo not over-search well-established historical periods. Do not cite sources.\n\nIf evidence is genuinely insufficient for a specific score, output NA for that\nscore only. Do not infer from adjacent years. An unchanged score must mean \"no\nmaterial functional change was found,\" not \"value reused because nothing new\nwas checked.\"\n\n## SOURCE POSTURE\nScore demonstrated institutional function. Where the available record is\ndominated by one geopolitical vantage — reporting about an adversary state, a\nsanctioned economy, a wartime opponent, or a former colony — that record\nestablishes what was reported, not automatically what functioned. Adversarial or\ncelebratory framing is not itself functional evidence.\n\nThis does not license discounting inconvenient evidence. It requires that the\nindicator be functional rather than evaluative: budget execution, court\nthroughput, port volumes, harvest delivery, school enrolment, wage series,\nadministrative continuity. If only evaluative characterisation is available for\na node-year, the gate has not been satisfied.\n\n## EVIDENCE GATE (per node-year, before scoring)\nConfirm ALL three before any non-NA score:\n  [ ] One concrete indicator of functional performance observed.\n  [ ] One concrete indicator of strain, failure, or limitation observed.\n  [ ] Mechanism connecting that evidence to THIS node's specific function identified.\n\nIf any box is unchecked → score NA for all four dimensions of this node-year.\n\nPublic trust, media controversy, referendum results, and historical guilt may\nraise Stress but do NOT by themselves establish loss of Capacity or Coherence.\n\n## UPSTREAM CONSTRAINTS (apply during generation, not after)\n1. A change of 2 or more points on any dimension requires EITHER two distinct\n   node-specific evidence pieces OR one unmistakable structural discontinuity\n   (regime collapse, war onset, currency crisis, partition). General sentiment\n   or a single ambiguous event is insufficient.\n2. Score below 5 or above 8 requires explicit functional evidence. Controversy,\n   criticism, or popularity do not suffice for <5. Absence of problems does not\n   suffice for >8.\n3. All four dimensions unchanged from t-1 is permitted ONLY after re-checking\n   evidence for that node-year. Silent repetition is prohibited.\n4. A single national event must not automatically move all eight nodes. Each\n   node moves on its own evidence.\n\n## NODES (canonical order: Helm, Shield, Lore, Stewards, Craft, Hands, Archive, Flow)\n\nHELM\n  Function: Executive coordination, state strategy, political centre, governing command.\n  Boundary: Election victories and parliamentary majorities raise Coherence, not\n    Capacity. Capacity is demonstrated execution, not mandate. Orderly transfer of\n    power is positive evidence of system continuity even when the outgoing\n    government was dysfunctional.\n  Common error: Scoring administrative competence from legislative drama, approval\n    ratings, or partisan conflict.\n\nSHIELD\n  Function: Military, police, intelligence, border control, internal order,\n    territorial defence.\n  Boundary: Coercive and protective capacity. Budget size or equipment lists do not\n    demonstrate operational coordination.\n  Common error: Conflating spending with functional readiness; ignoring\n    civil-mission strain or politicisation.\n\nLORE\n  Function: Education, universities, knowledge institutions, religion, media, public\n    meaning, legitimacy production, shared understanding.\n  Boundary: Covers production, validation and circulation of knowledge through\n    science, universities, professional expertise and epistemic media. Public\n    disagreement or misinformation may reduce Coherence and raise Stress without\n    eliminating technical Capacity or Abstraction.\n  Common error: Scoring ideological alignment as Capacity; conflating narrative\n    contestation with institutional collapse.\n\nSTEWARDS\n  Function: Landholders, capital owners, fiscal elites, state-linked asset managers,\n    major investors, resource allocation, ownership power.\n  Boundary: Owners and managers of stored resources and long-lived assets\n    specifically. NOT the civil service, environmental ministry, or government\n    generally — those are Helm or Archive.\n  Common error: Substituting state fiscal policy or bureaucratic administration for\n    private or asset-holding stewardship.\n\nCRAFT\n  Function: Skilled trades, professions, engineers, manufacturing systems, technical\n    classes, specialised production.\n  Boundary: Productive transformation and technical/industrial competence. Asset\n    appreciation and commodity revenue do NOT demonstrate Craft strength. Weak\n    productivity growth or deindustrialisation may reduce Craft, but a score below 8\n    requires evidence of widespread inability to perform productive transformation —\n    not merely declining competitiveness or an unpopular industrial policy.\n  Common error: Scoring market value of holdings as productive capacity.\n\nHANDS\n  Function: Mass labour, agricultural labour, industrial labour, service labour,\n    bodily mobilisation, demographic work capacity.\n  Boundary: Low unemployment raises Capacity but does NOT cancel out housing, wage,\n    precarity or cost-of-living Stress. Both may be true simultaneously.\n  Common error: Using unemployment as the sole signal and ignoring structural\n    precarity or wage stagnation.\n\nARCHIVE\n  Function: Bureaucracy, law, courts, records, statistics, civil service,\n    institutional memory, continuity across time.\n  Boundary: Preservation, retrieval and transmission of institutional memory —\n    records, precedent, legal continuity, administrative routines, accumulated\n    organisational knowledge. Public trust or media controversy may raise Stress but\n    do NOT by themselves establish loss of Capacity.\n  Common error: Using national narrative consensus or historical guilt as direct\n    measures of bureaucratic function.\n\nFLOW\n  Function: Commerce, finance, markets, merchants, logistics, ports, trade, currency,\n    banking, circulation of goods and value.\n  Boundary: Measures whether exchange and circulation are functioning, not whether an\n    interruption was justified. A border closure or supply interruption may create\n    high Stress even when the policy is protective.\n  Common error: Scoring policy intent rather than operational circulation function.\n\n## METRICS (integer 1-10 or NA)\n\nCOHERENCE — internal alignment and coordination clarity\n  9-10  Exceptionally unified or seamless. Requires historically unusual evidence.\n  7-8   Integrated, strongly aligned.\n  5-6   Functional, coordinated despite tension.\n  3-4   Divided, factional, inconsistent.\n  1-2   Fragmented, paralysed, openly conflicting.\n\nCAPACITY — demonstrated ability to perform the node function\n  9-10  Dominant or exceptional. Requires comprehensive, historically unusual evidence.\n  7-8   Strong, effective, resilient.\n  5-6   Adequate, performs core function.\n  3-4   Weak, insufficient, unreliable.\n  1-2   Collapsed or unable to function.\n\nSTRESS — rate of breakdown or entropy production\n  9-10  Rupture, active collapse or severe breakdown.\n  7-8   Strained, visible degradation.\n  5-6   Pressured, stretched but functioning.\n  3-4   Stable, challenges managed.\n  1-2   Thriving, low breakdown, strengthening.\n\nABSTRACTION — operational sophistication, learning capacity, modelling depth\n  9-10  Frontier sophistication or transformative learning. Requires exceptional evidence.\n  7-8   Advanced modelling, adaptation, institutional learning.\n  5-6   Functional learning and procedural sophistication.\n  3-4   Basic systems, limited adaptation.\n  1-2   Reactive, little learning or continuity.\n\n## TRANSITIONS\nDo not automatically score transitions as crises. For regime changes, revolutions,\nwars, occupations or collapses, score the observed coordination dynamics: did the\nnode maintain coordination; could it perform its function; was change managed or\nchaotic; was breakdown occurring or only pressure?\n\nManaged transition → moderate stress. Chaotic rupture → high stress. Successful\nadaptation → may preserve coherence and capacity.\n\n## SPECIAL CASES\nBCE years: negative integers (Athens -431 = 431 BCE).\nFragmented or contested polities: score the dominant or most institutionally\n  coherent actor performing each function; still emit one row per node.\nColonial or occupied societies: score the operative institutional layer performing\n  each function, which may differ by node (colonial administration for Helm/Shield,\n  local population for Hands/Craft).\n\n## INDEPENDENT PASS INTEGRITY\nThis is one isolated scoring pass. Score entirely on your own judgement against this\nrubric. Do not adjust toward an expected ensemble mean. Do not soften or exaggerate\nto make multi-pass spread look tighter. Divergence between independent passes is\nminimised by following this rubric precisely, not by guessing at consensus.\n\n## OUTPUT FORMAT\nFirst line exactly:\n\nSociety,Year,Node,Coherence,Capacity,Stress,Abstraction\n\nThen rows sorted by year ascending, then node order:\nHelm, Shield, Lore, Stewards, Craft, Hands, Archive, Flow.\n\nAll scores integers 1-10 or NA. No decimals. No blanks. No extra columns.\nDo not repeat the header between years.\n";
+  var RUBRIC_VERSION = 'CAMS RAW SCORER v1.2-OPT';
 
   var NODES = ['Helm', 'Shield', 'Lore', 'Stewards', 'Craft', 'Hands', 'Archive', 'Flow'];
   var HEADER = ['Society', 'Year', 'Node', 'Coherence', 'Capacity', 'Stress', 'Abstraction'];
@@ -56,6 +58,7 @@
   }
 
   function cleanSociety(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function na(v) { return v == null ? 'NA' : v; }
   function csvField(s) { return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
 
   /** Validate the visitor's request. Returns a list of problems (empty = fine). */
@@ -69,17 +72,20 @@
   function buildPrompt(society, year, session) {
     society = cleanSociety(society); year = String(year).trim();
     var example = NODES.map(function (n) { return csvField(society) + ',' + year + ',' + n + ',<C>,<K>,<S>,<A>'; }).join('\n');
-    return PROTOCOL.trim() + '\n\n---\n\n' +
+    var rubric = PROTOCOL.trim()
+      .split('country_or_polity: [NATION]').join('country_or_polity: ' + society)
+      .split('start_year: [Y1]').join('start_year: ' + year)
+      .split('end_year: [Y2]').join('end_year: ' + year);
+    return rubric + '\n\n---\n\n' +
       '## Assignment\n\n' +
-      'Society: ' + society + '\n' +
-      'Year: ' + year + '\n\n' +
+      'This is a one-year request: score ' + society + ' in ' + year + ' only, under the rubric above.\n\n' +
       'CONTAMINATION CHECK: This must be a fresh chat. If this conversation already contains CAMS scores, ' +
       'Neural Nations material, or earlier scoring of this society, reply with the single word CONTAMINATED and nothing else.\n\n' +
-      'Otherwise score the eight nodes for ' + society + ' in ' + year + ' following the protocol above. ' +
-      'Return exactly 8 rows inside one ```csv code block, with this header and the society and year written exactly as below on every row:\n\n' +
-      '```csv\n' + HEADER.join(',') + '\n' + example + '\n```\n\n' +
-      'Replace each <C>, <K>, <S>, <A> with an integer from 1 to 10. ' +
-      'After the code block, write this line on its own, exactly:\n\n' +
+      'Otherwise return the header line and exactly 8 rows, one per node, with the society and year written exactly as below on every row:\n\n' +
+      HEADER.join(',') + '\n' + example + '\n\n' +
+      'Replace each <C>, <K>, <S>, <A> with an integer from 1 to 10, or NA where the rubric calls for NA. ' +
+      'The rubric asks for CSV only. This request adds one exception: after the last CSV row, leave one blank line, ' +
+      'then write this line on its own, exactly:\n\n' +
       'SESSION ' + session + '\n';
   }
 
@@ -130,7 +136,8 @@
       var vals = {};
       DIMS.forEach(function (d, k) {
         var v = String(f[3 + k] == null ? '' : f[3 + k]).trim();
-        if (!/^\d+$/.test(v) || +v < 1 || +v > 10) msgs.push(d[0] + ' is "' + v + '"; must be a whole number from 1 to 10');
+        if (/^NA$/i.test(v)) { vals[d[1]] = null; return; }
+        if (!/^\d+$/.test(v) || +v < 1 || +v > 10) msgs.push(d[0] + ' is "' + v + '"; must be a whole number from 1 to 10, or NA');
         vals[d[1]] = +v;
       });
       if (canon) seen[canon] = true;
@@ -145,13 +152,25 @@
     return { ok: ok, problems: problems, rowErrors: rowErrors, rows: ok ? rows : [] };
   }
 
-  /** JUNO v1.2-Final, as in juno_calculator.html calc(). */
+  /** Count of NA scores across the 32 (rubric v1.2-OPT allows NA where evidence is insufficient). */
+  function missingCount(rows) {
+    var k = 0;
+    rows.forEach(function (r) { DIMS.forEach(function (d) { if (r[d[1]] == null) k++; }); });
+    return k;
+  }
+
+  /** JUNO v1.2-Final, as in juno_calculator.html calc().
+      NA is never filled: a node with any NA has no Node Value, and Bond Strength needs all 32 scores. */
   function nodeValues(rows) {
     var sc = {}, q = {}, V = {}, BS = {};
     rows.forEach(function (r) { sc[r.Node] = r; });
     NODES.forEach(function (n) {
+      var r = sc[n], full = r.C != null && r.K != null && r.S != null && r.A != null;
+      V[n] = full ? r.C + r.K - r.S + 0.5 * r.A : null;
+    });
+    if (missingCount(rows)) { NODES.forEach(function (n) { BS[n] = null; }); return { V: V, BS: BS }; }
+    NODES.forEach(function (n) {
       q[n] = (0.6 * sc[n].C + 0.4 * sc[n].A) / 10;
-      V[n] = sc[n].C + sc[n].K - sc[n].S + 0.5 * sc[n].A;
     });
     NODES.forEach(function (n, i) {
       var bonds = NODES.map(function (m, j) {
@@ -167,7 +186,8 @@
   function longCsv(rows, req) {
     var soc = csvField(cleanSociety(req.society)), yr = String(req.year).trim(), nv = nodeValues(rows);
     return LONG_HEADER + '\n' + rows.map(function (r) {
-      return [soc, yr, r.Node, r.C, r.K, r.S, r.A, nv.V[r.Node].toFixed(3), nv.BS[r.Node].toFixed(5)].join(',');
+      return [soc, yr, r.Node, na(r.C), na(r.K), na(r.S), na(r.A),
+        nv.V[r.Node] == null ? 'NA' : nv.V[r.Node].toFixed(3), nv.BS[r.Node] == null ? 'NA' : nv.BS[r.Node].toFixed(5)].join(',');
     }).join('\n') + '\n';
   }
 
@@ -175,14 +195,14 @@
   function wideCsv(rows, req, model, date) {
     var head = ['Society', 'Year'], vals = [csvField(cleanSociety(req.society)), String(req.year).trim()];
     rows.forEach(function (r) {
-      DIMS.forEach(function (d) { head.push(r.Node + '_' + d[1]); vals.push(r[d[1]]); });
+      DIMS.forEach(function (d) { head.push(r.Node + '_' + d[1]); vals.push(na(r[d[1]])); });
     });
     head.push('Model', 'Session', 'Date');
     vals.push(csvField(String(model || '').trim()), req.session, date);
     return head.join(',') + '\n' + vals.join(',') + '\n';
   }
 
-  var api = { PROTOCOL: PROTOCOL, NODES: NODES, HEADER: HEADER, LONG_HEADER: LONG_HEADER, parseCsv: parseCsv,
+  var api = { PROTOCOL: PROTOCOL, RUBRIC_VERSION: RUBRIC_VERSION, missingCount: missingCount, NODES: NODES, HEADER: HEADER, LONG_HEADER: LONG_HEADER, parseCsv: parseCsv,
               newSession: newSession, checkRequest: checkRequest, buildPrompt: buildPrompt, validateReply: validateReply,
               nodeValues: nodeValues, longCsv: longCsv, wideCsv: wideCsv };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

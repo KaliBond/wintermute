@@ -46,6 +46,32 @@ Whether Italy/Netherlands here should supersede the published rows, and
 whether Burma should be merged in as a 49th society, is still an open
 methodology decision — not made by this import.
 
+## camnationsm5n_claude_2026-12/ — Claude-only five-pass runs, December 2026
+| Nation | Range |
+|---|---|
+| Sweden (v2 rerun) | 1880–2026 |
+| Denmark | 1880–2026 |
+| Iceland | 1880–2026, and a separate 1990–2026 run |
+| Estonia | 1950–2025 |
+| Iran | 1880–2026 |
+| Iraq | 1880–2026 |
+| Thailand | 1890–2026 |
+| USA | 1800–2026 |
+| Russia | 1800–2026 |
+| China | 1800–2026 |
+| Italy | 1861–2026 |
+| Egypt | 1800–2026 |
+| Afghanistan | 1800–2026 |
+| Iran | 1800–2026 (second run, beside 1880–2026) |
+| Vietnam | 1800–2026 |
+| Māori of Aotearoa New Zealand | 1800–2020, five-yearly |
+| Aboriginal and Torres Strait Islander peoples of Australia | 1800–2020, five-yearly |
+
+**Status: standalone Claude-only output** (Opus 5.5, no human scorer), added to the
+tools' index and `datasets.json` as "(Claude m5n …)" entries. Not part of the
+48-society panel. Iran, Iraq and Thailand were scored in six overlapping batches
+per pass, so check batch seams. See the folder's README and each run's README.
+
 ## camnationsmfin/ — final/seam-diagnostic variant
 | Nation | Range |
 |---|---|
@@ -63,3 +89,7 @@ for the full writeup.
 ---
 *Imported from wintermute. Source of truth for anything beyond raw files
 remains the wintermute repo's `juno/CANONICAL_STATUS.md`.*
+
+## camnationsm5n_opus56_2026-12-27/ — Claude Opus 5.6 five-pass runs, 27 December 2026
+
+Seven new countries, 1800–2026 (Denmark, Netherlands, Ireland, Spain, Latvia, Portugal, Lithuania), scored with a revised setup, plus test runs of China, Egypt and Denmark with the December setup. Levels are not comparable across setups. See its README and `reports/seven-countries-scoring-differences-2026-12/`.

@@ -2,6 +2,25 @@
 
 Every run, decision and deviation is recorded here, newest first.
 
+## 2026-12-11 — Grok 4.7 second pass filed (Run 4 follow-up)
+
+- `runs/grok-4.7/pass2/promptA_raw_scores.csv` and `promptB_raw_scores.csv` were imported from Kari's local folder (`C:\Kari\AAA`). `runs/grok-4.7/RUN.txt` was replaced with Grok's updated RUN.txt, which keeps the pass 1 text unchanged and adds pass 2.
+- SHA-256 values were checked on import and match RUN.txt: A bd3ea9b9…, B 7d5bdc53….
+- According to Grok's RUN.txt, each prompt was scored in its own conversation, from the prompt text only, with zero tool calls. This was one pass per prompt, not an ensemble. The parent session had already opened the README, TESTING.md and RUNLOG.md, but the scorers were not given them.
+- **Pass 2 vs pass 1 (same model, same DT-1 prompts).** All rows matched, and the comparison covers the cells scored in both passes. Pass 1 scored both prompts in one session that had already read the hypotheses. Pass 2 was isolated. The differences therefore mix scorer noise with that protocol change.
+
+| | Prompt A (12 societies, n=89) | Prompt B (10 windows, n=77) |
+| --- | --- | --- |
+| MAE per dimension | 0.29–0.38 | 0.36–0.53 |
+| Within 1 point | 100% | 95–100% |
+| Exact match | 62–71% | 52–64% |
+| Spearman per dimension | 0.84–0.90 | 0.88–0.93 |
+| Mean offset (pass 2 − pass 1) | C +0.04, K +0.18, S −0.27, A −0.03 | C +0.45, K +0.21, S −0.18, A +0.04 |
+| NA nodes | 7 → 3 | 2 → 3 |
+
+- Pass 2 left fewer Prompt A cells NA: Harappan Shield, Stewards and Archive, and Minoan Shield, were NA in pass 1 and scored in pass 2. Under isolation it booked slightly less Stress and, on Prompt B, more Coherence.
+- The hypothesis checks (`hypothesis_check.md`, `series_check.md`) have not been re-run with pass 2 and still reflect pass 1 only.
+
 ## 2026-10-02 — Write-up: DT-2 adoption and Kimi blind pass
 
 - `results/DT2_adoption_and_Kimi_blind_2026-10-02.md`: the DT-2 rulings and hashes; four items to settle before the DT-2 rescore (R1's one-sentence NA rule conflicts with the CSV-only contract; worked examples name two scored cells and two models; the prompts-only zip is still DT-1; run numbering); Kimi results.

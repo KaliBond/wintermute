@@ -133,7 +133,7 @@
             <li>Choose what you're scoring (country, company, or city), type the name, pick a year range (max 9 years), and a pass count (1, 3, or 5), then click <strong>Run scoring pass</strong>.</li>
             <li>Watch the progress log, then see the scores appear in the table. Results are also saved as CSV files in your <strong>Documents\CAMS Scorer Output</strong> folder — click <strong>Open output folder</strong> to find them.</li>
         </ol>
-        <p style="font-size:0.9rem;color:#55606a;line-height:1.6;margin-top:14px;">3 passes carries roughly 85% of the ensemble signal relative to a larger run, so it's a reasonable ceiling for a single pass of research; 1 or 2 passes trade some of that reliability for speed.</p>
+        <p style="font-size:0.9rem;color:#55606a;line-height:1.6;margin-top:14px;">3 passes is a reasonable middle ground for a single piece of research. 5 passes give the steadiest ensemble mean and the narrowest uncertainty envelope; 1 pass is the fastest and the least reliable.</p>
     </div>
 
     <div class="card">
@@ -144,19 +144,19 @@
             <li>Set the matching key for the session: <code>$env:OPENAI_API_KEY</code>, <code>$env:XAI_API_KEY</code>, <code>$env:ANTHROPIC_API_KEY</code>, or <code>$env:KIMI_API_KEY</code> — whichever provider you're passing as the first argument.</li>
             <li>Run a scoring pass, naming the provider first — see examples below. Runs are capped at a 9-year range and 1, 3, or 5 passes.</li>
         </ol>
-        <pre class="ls-code"><span class="c"># OpenAI, country, single year, default 3 passes</span>
+        <pre class="ls-code"><span class="c"># OpenAI, country, 2020 to 2024, default 3 passes</span>
 $env:OPENAI_API_KEY = "sk-..."
 .\cams-scorer-universal.exe openai country USA 2020 2024
 
-<span class="c"># Grok, company</span>
+<span class="c"># Grok, company, single year</span>
 $env:XAI_API_KEY = "xai-..."
 .\cams-scorer-universal.exe grok company Tesla 2023
 
-<span class="c"># Claude, city, fewer passes, faster</span>
+<span class="c"># Claude, city, 1 pass, fastest</span>
 $env:ANTHROPIC_API_KEY = "sk-ant-..."
-.\cams-scorer-universal.exe claude city Detroit 2019 2023 --passes 2
+.\cams-scorer-universal.exe claude city Detroit 2019 2023 --passes 1
 
-<span class="c"># Kimi, country</span>
+<span class="c"># Kimi, country, single year</span>
 $env:KIMI_API_KEY = "sk-..."
 .\cams-scorer-universal.exe kimi country Japan 2023</pre>
         <p style="font-size:0.9rem;color:#55606a;line-height:1.6;margin-top:14px;">Each pass is a separate live model call — a 3-pass run typically takes a couple of minutes. Two CSVs are written to the current folder: <code>&lt;entity&gt;_cams_scores.csv</code> (ensemble mean per node) and <code>&lt;entity&gt;_cams_envelope.csv</code> (uncertainty — standard deviation and valid-pass count per cell). This is raw scoring only — no Node Value, Bond Strength, or diagnosis. See <a href="model.html">the model page</a> for the full CAMS calculation pipeline.</p>
@@ -170,13 +170,13 @@ $env:KIMI_API_KEY = "sk-..."
             <li>Set your key for the session: <code>export OPENAI_API_KEY="sk-..."</code></li>
             <li>Run a scoring pass — see examples below.</li>
         </ol>
-        <pre class="ls-code"><span class="c"># country, single year, default 5 passes</span>
+        <pre class="ls-code"><span class="c"># country, 2020 to 2024, default 5 passes (this older build's default)</span>
 ./cams-scorer-linux country USA 2020 2024
 
-<span class="c"># company</span>
+<span class="c"># company, single year</span>
 ./cams-scorer-linux company Tesla 2023
 
-<span class="c"># city, fewer passes, faster</span>
+<span class="c"># city, 3 passes, faster</span>
 ./cams-scorer-linux city Detroit 2019 2023 --passes 3</pre>
         <p style="font-size:0.9rem;color:#55606a;line-height:1.6;margin-top:14px;">The Linux binary is the older single-provider (OpenAI) build and doesn't share the universal edition's 9-year/1-3-5-pass caps or provider choice. Windows users should use the universal edition above instead.</p>
     </div>

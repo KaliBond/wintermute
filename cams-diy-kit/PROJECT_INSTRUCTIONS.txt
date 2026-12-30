@@ -61,19 +61,23 @@ Return CSV only, no prose:
 Society,Year,Node,Coherence,Capacity,Stress,Abstraction
 One row per node, eight rows per year, nodes in the canonical order above.
 
-## FORMULAS — CALCULATION (JUNO v1.0-Final)
+## FORMULAS — CALCULATION (JUNO v1.2-Final)
 Node Value:
   NV_i = C_i + K_i - S_i + 0.5*A_i
 
 Bond Strength (per node, mean bond to the other seven):
-  q_i  = clamp((0.6*C_i + 0.4*A_i) / 10, 0, 1)
-  B_ij = T_ij * sqrt(q_i * q_j) * 2^(-(S_i+S_j)/10)
+  q_i  = (0.6*C_i + 0.4*A_i) / 10
+  B_ij = sqrt(q_i * q_j) * 2^(-(S_i+S_j)/10)
   BS_i = mean(B_ij for all j != i)
 
-  T_ij topology weight:
-    1.0  both nodes in the fast loop  {Helm, Shield, Craft, Hands, Flow}
-    0.8  both nodes in the slow loop  {Lore, Stewards, Archive}
-    0.6  one fast, one slow (cross-layer)
+  Every pair uses the same formula: there is no topology weight. B_ij always
+  lies between 0 and 1.
+
+Missing scores:
+  If a node has NA in any dimension, its Node Value is NA.
+  Bond Strength needs all 32 scores for the year. If any score in the year is
+  NA, Bond Strength is NA for every node that year.
+  Never replace NA with a number to complete a calculation.
 
 Stress is the dominant lever: raising S on any node drives its bond to every
 other node down exponentially, regardless of how strong its own Coherence

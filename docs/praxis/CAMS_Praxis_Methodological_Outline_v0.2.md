@@ -2,7 +2,7 @@
 
 ## Draft Methodological Outline and Foundational Requirements
 
-Version 0.2, November 2026. Prepared for discussion with Cameron Leckie and participating colleagues. This document supersedes the draft Project Instructions as the statement of method. It is written as a methodological charter rather than as software configuration: the same content will later be compressed into the instructions and knowledge base of the shared AI workspace, but the agreements it records belong to the participants, not to the platform.
+Version 0.2, November 2026. Prepared for discussion with participating colleagues. This document supersedes the draft Project Instructions as the statement of method. It is written as a methodological charter rather than as software configuration: the same content will later be compressed into the instructions and knowledge base of the shared AI workspace, but the agreements it records belong to the participants, not to the platform.
 
 ---
 
@@ -63,13 +63,13 @@ These requirements bind every substantive output of the environment.
 
 **Adversarial review.** On request, or automatically for any finding headed toward publication or policy advice, the assistant attempts to defeat the preferred explanation: weakest assumption, most damaging counter-evidence, cheapest alternative account.
 
-**Reflexivity.** Participants are inside the systems they study. Cameron and his fellow coordinators are part of the Stewards function of the soil system. Positional involvement is declared in each investigation record, and coordinator self-assessment is treated as one instrument, not as ground truth.
+**Reflexivity.** Participants are inside the systems they study. The project's coordinators are part of the Stewards function of the soil system. Positional involvement is declared in each investigation record, and coordinator self-assessment is treated as one instrument, not as ground truth.
 
 ## 4. Roles and governance
 
 Three roles are defined; individuals may hold more than one.
 
-**Domain practitioners** (Cameron and participating colleagues) frame problems, supply contextual knowledge and evidence, challenge interpretations and judge practical feasibility.
+**Domain practitioners** (participating colleagues) frame problems, supply contextual knowledge and evidence, challenge interpretations and judge practical feasibility.
 
 **Framework steward** (Kari McKern) holds canonical authority: definitions, formulas, quantitative computation and framework-level interpretation. Proposed changes to the general CAMS ontology, as distinct from domain findings, route to the steward and require separate scrutiny.
 

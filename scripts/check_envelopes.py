@@ -47,6 +47,9 @@ NO_ENVELOPE = {
     'data/nations/Sweden_ENS.csv': MISSING + ' (annual series; the 5-year run and its envelope are in data/nations/5yr/)',
     'cleaned_datasets/Latvia_ENS_1901_2025_cleaned.csv': MISSING,
     'cleaned_datasets/Philippines_ENS_1880_2016_cleaned.csv': MISSING,
+    # 11 Dec 2026 batch: README_ensembles_2026-12-11.md records no envelope was found.
+    'cleaned_datasets/France_ENS_1800_1830_claude_cam5.csv': MISSING,
+    'cleaned_datasets/Germany_ENS_1980_2026_kimi.csv': MISSING,
     'cleaned_datasets/LatimVetus_ENS_460_2010_cleaned.csv': MISSING + ' (the old ENV file was empty and has been removed)',
     'cleaned_datasets/MARKER_USA_1900_2026_ENSEMBLE_MEAN_cleaned.csv': MISSING,
 }
@@ -54,7 +57,10 @@ SPREAD = re.compile(r'_sd$|^SD_|^V_range$')
 
 
 def load(path):
-    rows = list(csv.DictReader(open(path, encoding='utf-8-sig')))
+    # Envelope files may carry the run's README as notes rows below the data: each notes row's
+    # first field starts with '#' (see scripts/add_envelope_notes.py). They are not data.
+    rows = [r for r in csv.DictReader(open(path, encoding='utf-8-sig'))
+            if not (r.get('Society') or '').lstrip().startswith('#')]
     keys = {(r['Society'].strip(), str(int(float(r['Year']))), r['Node'].strip()) for r in rows}
     return rows, keys
 

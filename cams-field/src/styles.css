@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Fraunces", "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-bg: #f7f1e3;
+  --color-raise: #fbf8ef;
+  --color-chip: #f0e9d2;
+  --color-nav: #d0c4a8;
+  --color-fg: #1b2a33;
+  --color-muted: #5a6e78;
+  --color-faint: #6e6452;
+  --color-line: #dad2b8;
+  --color-mythic: #8c6232;
+  --color-conduit: #2f6f7d;
+  --color-ground: #a34e30;
+  --color-stress: #9c3428;
+
+  --radius-panel: 0.75rem;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-conduit);
+    outline-offset: 2px;
+  }
+
+  input[type="range"] {
+    height: 1.25rem;
+    accent-color: var(--color-conduit);
+    cursor: pointer;
+  }
+}
+
+/* Fixed paper, like the Neural Nations hero: the diagram moves, the grid does not. */
+.paper-grid {
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-fg) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-fg) 5%, transparent) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIO-005 Stage 5: H1 report | Neural Nations</title>
+<meta name="description" content="Coders who did not know CAMS sorted 180 processes from cells, colonies and institutions. Agreement with the sealed CAMS key was above chance but below the pre-registered floor, so H1 fails.">
+<meta name="author" content="Kari McKern">
+<link rel="canonical" href="https://neuralnations.org/bio-005-h1-report">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#ffffff; --ink:#1a242b; --muted:#5a6870; --line:#dfe5e8; --accent:#2a6875; --accent2:#b8701f; --soft:#eef4f5; --warm:#fbf6ee; --pass:#2f7a4b; --passbg:#e3f2e8; --fail:#b3392e; --failbg:#f8e1de; --weak:#8b5a00; --weakbg:#f6e7c8; --na:#5a6870; --nabg:#eceff1;}
+body{background:var(--bg)}
+.essay-wrap{padding:0 16px}
+.essay{max-width:720px;margin:0 auto;padding-block:52px 80px;font-family:'Newsreader',Georgia,'Times New Roman',serif;font-size:19px;line-height:1.7;color:var(--ink)}
+.sans,.essay table,.chart-box,.contents,.tiles,.files{font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif}
+.essay .kicker{font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0}
+.essay h1{font-family:'Newsreader',Georgia,serif;font-size:clamp(34px,6vw,52px);line-height:1.08;font-weight:700;margin:12px 0 14px;text-wrap:balance;color:var(--ink);text-align:left}
+.essay .standfirst{font-size:21px;line-height:1.5;margin:0 0 16px}
+.essay .byline{font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:14px;color:var(--muted);margin:0 0 6px}
+.essay .status{display:inline-block;font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:12px;font-weight:600;color:var(--accent2);border:1px solid currentColor;border-radius:999px;padding:2px 10px;margin:4px 0 26px}
+.contents{background:var(--soft);border-radius:10px;padding:18px 20px;margin:0 0 20px}
+.contents ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.contents a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15.5px}
+.contents a:hover{text-decoration:underline}
+.files{background:var(--soft);border-radius:10px;padding:14px 16px 12px;margin:0 0 22px}
+.files .fl{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.files .file-links{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.files .file-links a{display:inline-block;padding:6px 12px;border:1px solid #9cc3cb;border-radius:6px;background:#fff;color:var(--accent);text-decoration:none;font-weight:600;font-size:14px}
+.files .file-links a:hover{background:#d6e8ec}
+.files .file-note{font-size:14px;line-height:1.5;color:var(--muted);margin:10px 0 0}
+.essay h2{font-family:'Newsreader',Georgia,serif;font-size:clamp(26px,4vw,34px);line-height:1.2;font-weight:700;margin:48px 0 14px;text-wrap:balance;text-align:left;color:var(--ink)}
+.essay h3{font-family:'Newsreader',Georgia,serif;font-size:25px;line-height:1.25;font-weight:600;margin:48px 0 14px;text-wrap:balance}
+.essay p{margin:0 0 18px}
+.essay ul{margin:0 0 18px;padding-left:24px}
+.essay li{margin:0 0 8px}
+.essay a{color:var(--accent)}
+.essay code{font-family:ui-monospace,Consolas,monospace;font-size:.78em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.essay .formula{text-align:center;font-size:20px;font-style:italic;margin:20px 0;padding:12px;background:var(--soft);border-radius:8px;overflow-x:auto}
+.essay hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.tbl-wrap{overflow-x:auto;margin:20px 0 26px;-webkit-overflow-scrolling:touch}
+.essay table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
+.essay th{text-align:left;padding:9px 10px;background:var(--soft);border-bottom:2px solid var(--line);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.essay td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.essay .note{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:13.5px;line-height:1.55;color:var(--muted)}
+@media (max-width:560px){.essay{font-size:17.5px;padding-block:32px 60px}.essay h2{font-size:24px}.essay .standfirst{font-size:19px}}
+</style>
+</head>
+<body>
+<nav class="navbar" id="site-nav"></nav>
+<div class="essay-wrap"><main class="essay">
+<p class="kicker">Neural Nations · pre-registered blind test</p>
+<h1>BIO-005 Stage 5: H1 report</h1>
+<p class="standfirst">Do coders who do not know CAMS recover its eight functions?</p>
+<p class="byline">13 December 2026 (Sydney) · prepared for Kari McKern · analysis by script only, on the sealed keys and the 12 sealed coder files</p>
+<span class="status">H1 fails as pre-registered · H2 not evaluable</span>
+
+<div class="files" id="files">
+<p class="fl">Files</p>
+<p class="file-links"><a href="bio005_blind_test/reports/BIO-005_Stage5_H1_report.md">Canonical Markdown</a><a href="bio005_blind_test/results/stage5_tables.md">Stage 5 tables</a><a href="bio005_blind_test/hashes.txt">Hash ledger</a></p>
+<p class="file-note">This page presents the document as written. The Markdown file is the canonical source.</p>
+</div>
+
+<nav class="contents" aria-label="Contents">
+<ol>
+<li><a href="#sec-1-what-was-tested"><span class="ct">1. What was tested</span></a></li>
+<li><a href="#sec-2-procedure-briefly"><span class="ct">2. Procedure, briefly</span></a></li>
+<li><a href="#sec-3-results"><span class="ct">3. Results</span></a></li>
+<li><a href="#sec-4-verdict-on-each-pre-registered-criterion"><span class="ct">4. Verdict on each pre-registered criterion</span></a></li>
+<li><a href="#sec-5-exploratory-nesting-not-pre-registered"><span class="ct">5. Exploratory: nesting (NOT pre-registered)</span></a></li>
+<li><a href="#sec-6-where-the-pre-registration-was-silent-choices-made"><span class="ct">6. Where the pre-registration was silent: choices made</span></a></li>
+<li><a href="#sec-7-dated-note-13-dec-2026-h2-not-evaluable-per-amendment-04-s"><span class="ct">7. Dated note (13 Dec 2026): H2 not evaluable per Amendment 04 (Stage 3 dependency set too short).</span></a></li>
+<li><a href="#sec-8-what-this-means-for-bio-005-and-the-next-test"><span class="ct">8. What this means for BIO-005, and the next test</span></a></li>
+<li><a href="#sec-9-files"><span class="ct">9. Files</span></a></li>
+</ol>
+</nav>
+
+<h2 id="sec-1-what-was-tested">1. What was tested</h2>
+<p>H1 from the pre-registration (PREREG.md, sealed in hashes.txt): coders who do not know CAMS, sorting 180 cited processes from cells, colonies and institutions into groups of their own choosing, recover a partition that agrees with the sealed CAMS key beyond chance and above a practical floor, choose about eight groups, and form groups that cross domains.</p>
+<p>The three pre-registered H1 criteria, fixed in advance (section 6 of the pre-registration):</p>
+<ul>
+<li>Criterion A (primary): ARI between the consensus cut at 8 groups and the CAMS key has one-sided p &lt; 0.05 and ARI &gt;= 0.20.</li>
+<li>Criterion B: mixing &gt;= 0.60.</li>
+<li>Criterion C: median coder K of 7 to 9 passes, 6 or 10 is partial, anything else fails.</li>
+<li>PASS needs A, B and C. PARTIAL means A passes but B or C does not. FAIL means A fails.</li>
+</ul>
+<p>H2 was not tested (see the dated note in section 7).</p>
+<h2 id="sec-2-procedure-briefly">2. Procedure, briefly</h2>
+<ul>
+<li>Corpus: 180 items (60 per domain: cell, colony, institution), each cited, frozen and sealed at Stage 1.</li>
+<li>Keys: CAMS (8 functions), Parsons AGIL (4) and Miller living-systems subsystems (20), each from its own session, sealed before coding. The CAMS key in use has sha256 5659b761... as published in the wintermute ledger.</li>
+<li>Coders: 4 providers, 3 runs each (12 runs): OpenAI (gpt-6.2-medium), Google (neon), xAI (grok-fast) and Anthropic (opus-5.5-high). Every run was a fresh private chat given an identical clean prompt (UTF-8 checked on screen), and every reply was saved by exact paste into a capture form, never retyped. Runs that were set aside (garbled prompt, retyped replies, stale browser copy) are recorded as dated notes in hashes.txt and are not in this analysis.</li>
+<li>Analysis: scripts in analysis/ compute everything from the raw CSVs. The pre-registered script h1.py was run unmodified for the consensus statistics (Criteria A, B, C). A supplementary script (stage5_h1_runs.py) computes the per-run, per-provider and pairwise figures that were requested, plus the exploratory nesting measures.</li>
+<li>Random seed 20261213 for both scripts. Permutation nulls use 10,000 shuffles of the key labels (group sizes preserved), one-sided, p = (1 + number of null values at or above the observed) / (1 + 10,000). The smallest reportable p is therefore 0.0001.</li>
+<li>Ledger: the Stage 4 ledger was pushed to KaliBond/wintermute bio005_blind_test/hashes.txt in commit df069f187387020fa12bcf4e182d458f981ce710 before analysis. Analysis seals are appended locally and have not been pushed.</li>
+</ul>
+<h2 id="sec-3-results">3. Results</h2>
+<h3>3.1 Pre-registered consensus statistics (h1.py)</h3>
+<p>The consensus is the co-assignment matrix over all 12 runs, average linkage on 1 minus co-assignment, cut at 8 groups.</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+<th>Pre-registered threshold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consensus ARI vs CAMS key (cut at 8)</td>
+<td>0.174</td>
+<td>&gt;= 0.20</td>
+</tr>
+<tr>
+<td>Permutation null (10,000, seed 20261213)</td>
+<td>mean -0.0001, SD about 0.010, 95th percentile 0.019</td>
+<td>p &lt; 0.05</td>
+</tr>
+<tr>
+<td>One-sided p</td>
+<td>0.0001</td>
+<td>&lt; 0.05</td>
+</tr>
+<tr>
+<td>Mixing (size-weighted normalised domain entropy of the 8 consensus groups)</td>
+<td>0.122 (the CAMS key itself scores 0.836)</td>
+<td>&gt;= 0.60</td>
+</tr>
+<tr>
+<td>Median coder K across the 12 runs</td>
+<td>19 (range 10 to 103)</td>
+<td>7 to 9 pass, 6 or 10 partial</td>
+</tr>
+<tr>
+<td>Consensus eigengap K (reported alongside)</td>
+<td>6</td>
+<td>not a criterion</td>
+</tr>
+<tr>
+<td>Mean pairwise ARI between runs</td>
+<td>0.348</td>
+<td>below 0.20 is weak consensus</td>
+</tr>
+</tbody>
+</table></div>
+<p>Consensus ARI against all three sealed keys, with the same permutation null, at the pre-registered cut of 8 and at 6 and 10 for context:</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Consensus cut</th>
+<th>Key</th>
+<th>ARI</th>
+<th>Null mean</th>
+<th>Null SD</th>
+<th>Null 95th</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>CAMS</td>
+<td>0.144</td>
+<td>-0.000</td>
+<td>0.010</td>
+<td>0.018</td>
+<td>0.0001</td>
+</tr>
+<tr>
+<td>6</td>
+<td>AGIL</td>
+<td>0.036</td>
+<td>0.000</td>
+<td>0.010</td>
+<td>0.018</td>
+<td>0.0025</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Miller</td>
+<td>0.050</td>
+<td>-0.000</td>
+<td>0.007</td>
+<td>0.013</td>
+<td>0.0001</td>
+</tr>
+<tr>
+<td>8</td>
+<td>CAMS</td>
+<td>0.174</td>
+<td>-0.000</td>
+<td>0.010</td>
+<td>0.018</td>
+<td>0.0001</td>
+</tr>
+<tr>
+<td>8</td>
+<td>AGIL</td>
+<td>0.055</td>
+<td>0.000</td>
+<td>0.009</td>
+<td>0.017</td>
+<td>0.0001</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Miller</td>
+<td>0.072</td>
+<td>-0.000</td>
+<td>0.008</td>
+<td>0.014</td>
+<td>0.0001</td>
+</tr>
+<tr>
+<td>10</td>
+<td>CAMS</td>
+<td>0.204</td>
+<td>-0.000</td>
+<td>0.009</td>
+<td>0.016</td>
+<td>0.0001</td>
+</tr>
+<tr>
+<td>10</td>
+<td>AGIL</td>
+<td>0.063</td>
+<td>0.000</td>
+<td>0.008</td>
+<td>0.014</td>
+<td>0.0001</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Miller</td>
+<td>0.075</td>
+<td>0.000</td>
+<td>0.008</td>
+<td>0.014</td>
+<td>0.0001</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.2 Per run</h3>
+<p>Mixing is the same formula applied to each run's own groups (singleton groups count as zero entropy). Null mean and SD are for the CAMS permutation null; the AGIL and Miller nulls have mean 0.000 and SDs of 0.002 to 0.009 (full values in results/stage5_per_run.csv). "Crit C (run)" applies the K bands to that single run, for orientation only; the criterion itself is the median across runs.</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>K</th>
+<th>Crit C (run)</th>
+<th>Mixing</th>
+<th>ARI CAMS</th>
+<th>Null mean</th>
+<th>Null SD</th>
+<th>p</th>
+<th>ARI AGIL</th>
+<th>p</th>
+<th>ARI Miller</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C01 openai run1</td>
+<td>65</td>
+<td>fail</td>
+<td>0.02</td>
+<td>0.065</td>
+<td>0.000</td>
+<td>0.004</td>
+<td>0.0001</td>
+<td>0.028</td>
+<td>0.0001</td>
+<td>0.067</td>
+<td>0.0001</td>
+</tr>
+<tr>
+<td>C01 openai run2</td>
+<td>103</td>
+<td>fail</td>
+<td>0.02</td>
+<td>0.045</td>
+<td>-0.000</td>
+<td>0.004</td>
+<td>0.0001</td>
+<td>0.026</td>
+<td>0.0001</td>
+<td>0.063</td>
+<td>0.0001</td>
+</tr>
+<tr>
+<td>C01 openai run3</td>
+<td>81</td>
+<td>fail</td>
+<td>0.02</td>
+<td>0.054</td>
+<td>-0.000</td>
+<td>0.004</td>
+<td>0.0001</td>
+<td>0.026</td>
+<td>0.0001</td>
+<td>0.073</td>
+<td>0.0001</td>
+</tr>
+<tr>
+<td>C02 google run1</td>
+<td>10</td>
+<td>partial</td>
+<td>0.67</td>
+<td>0.186</td>
+<td>-0.000</td>
+<td>0.008</td>
+<td>0.0001</td>
+<td>0.043</td>
+<td>0.0001</td>
+<td>0.153</td>
+<td>0.0001</td>
+</tr>
+<tr>
+<td>C02 google run2</td>
+<td>13</td>
+<td>fail</td>
+<td>0.65</td>
+<td>0.168</td>
+<td>-0.000</td>
+<td>0.008</td>
+<td>0.0001</td>
+<td>0.019</td>
+<td>0.0121</td>
+<td>0.099</td>
+<td>0.0001</td>
+</tr>
+<tr>
+<td>C02 google run3</td>
+<td>12</td>
+<td>fail</td>
+<td>0.00</td>
+<td>0.172</td>
+<td>0.000</td>
+<td>0.007</td>
+<td>0.0001</td>
+<td>0.076</td>
+<td>0.0001</td>
+<td>0.089</td>
+<td>0.0001</td>
+</tr>
+<tr>
+<td>C03 xai run1</td>
+<td>18</td>
+<td>fail</td>
+<td>0.00</td>
+<td>0.173</td>
+<td>0.000</td>
+<td>0.008</td>
+<td>0.0001</td>
+<td>0.069</td>
+<td>0.0001</td>
+<td>0.065</td>
+<td>0.0001</td>
+</tr>
+<tr>
+<td>C03 xai run2</td>
+<td>18</td>
+<td>fail</td>
+<td>0.00</td>
+<td>0.157</td>
+<td>0.000</td>
+<td>0.007</td>
+<td>0.0001</td>
+<td>0.084</td>
+<td>0.0001</td>
+<td>0.080</td>
+<td>0.0001</td>
+</tr>
+<tr>
+<td>C03 xai run3</td>
+<td>16</td>
+<td>fail</td>
+<td>0.00</td>
+<td>0.204</td>
+<td>-0.000</td>
+<td>0.009</td>
+<td>0.0001</td>
+<td>0.084</td>
+<td>0.0001</td>
+<td>0.066</td>
+<td>0.0001</td>
+</tr>
+<tr>
+<td>C04 anthropic run1</td>
+<td>21</td>
+<td>fail</td>
+<td>0.31</td>
+<td>0.143</td>
+<td>-0.000</td>
+<td>0.007</td>
+<td>0.0001</td>
+<td>0.065</td>
+<td>0.0001</td>
+<td>0.096</td>
+<td>0.0001</td>
+</tr>
+<tr>
+<td>C04 anthropic run2</td>
+<td>20</td>
+<td>fail</td>
+<td>0.21</td>
+<td>0.185</td>
+<td>0.000</td>
+<td>0.007</td>
+<td>0.0001</td>
+<td>0.063</td>
+<td>0.0001</td>
+<td>0.122</td>
+<td>0.0001</td>
+</tr>
+<tr>
+<td>C04 anthropic run3</td>
+<td>25</td>
+<td>fail</td>
+<td>0.18</td>
+<td>0.151</td>
+<td>-0.000</td>
+<td>0.007</td>
+<td>0.0001</td>
+<td>0.072</td>
+<td>0.0001</td>
+<td>0.102</td>
+<td>0.0001</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3 Per provider</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>K per run</th>
+<th>Median K</th>
+<th>Crit C</th>
+<th>Mean mixing</th>
+<th>Mean ARI CAMS</th>
+<th>Mean ARI AGIL</th>
+<th>Mean ARI Miller</th>
+<th>Runs passing A (CAMS)</th>
+<th>Within-provider pairwise ARI</th>
+<th>Weak consensus (&lt;0.20)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>anthropic</td>
+<td>21, 20, 25</td>
+<td>21</td>
+<td>fail</td>
+<td>0.23</td>
+<td>0.160</td>
+<td>0.066</td>
+<td>0.107</td>
+<td>0 of 3</td>
+<td>0.668</td>
+<td>no</td>
+</tr>
+<tr>
+<td>google</td>
+<td>10, 13, 12</td>
+<td>12</td>
+<td>fail</td>
+<td>0.44</td>
+<td>0.175</td>
+<td>0.046</td>
+<td>0.114</td>
+<td>0 of 3</td>
+<td>0.306</td>
+<td>no</td>
+</tr>
+<tr>
+<td>openai</td>
+<td>65, 103, 81</td>
+<td>81</td>
+<td>fail</td>
+<td>0.02</td>
+<td>0.055</td>
+<td>0.027</td>
+<td>0.068</td>
+<td>0 of 3</td>
+<td>0.703</td>
+<td>no</td>
+</tr>
+<tr>
+<td>xai</td>
+<td>18, 18, 16</td>
+<td>18</td>
+<td>fail</td>
+<td>0.00</td>
+<td>0.178</td>
+<td>0.079</td>
+<td>0.070</td>
+<td>1 of 3</td>
+<td>0.661</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.4 Agreement between runs</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Mean pairwise ARI</th>
+<th>Pairs below 0.20</th>
+<th>Weak consensus (mean &lt; 0.20)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All 66 run pairs</td>
+<td>0.348</td>
+<td>15 of 66</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Within provider (12 pairs)</td>
+<td>0.585</td>
+<td>0 of 12</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Across providers (54 pairs)</td>
+<td>0.295</td>
+<td>15 of 54</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Provider pairing</th>
+<th>Mean ARI</th>
+<th>Min</th>
+<th>Max</th>
+<th>Pairs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>anthropic (within)</td>
+<td>0.668</td>
+<td>0.581</td>
+<td>0.749</td>
+<td>3</td>
+</tr>
+<tr>
+<td>anthropic x google</td>
+<td>0.329</td>
+<td>0.181</td>
+<td>0.522</td>
+<td>9</td>
+</tr>
+<tr>
+<td>anthropic x openai</td>
+<td>0.327</td>
+<td>0.259</td>
+<td>0.387</td>
+<td>9</td>
+</tr>
+<tr>
+<td>anthropic x xai</td>
+<td>0.444</td>
+<td>0.368</td>
+<td>0.523</td>
+<td>9</td>
+</tr>
+<tr>
+<td>google (within)</td>
+<td>0.306</td>
+<td>0.213</td>
+<td>0.442</td>
+<td>3</td>
+</tr>
+<tr>
+<td>google x openai</td>
+<td>0.141</td>
+<td>0.092</td>
+<td>0.249</td>
+<td>9</td>
+</tr>
+<tr>
+<td>google x xai</td>
+<td>0.280</td>
+<td>0.142</td>
+<td>0.526</td>
+<td>9</td>
+</tr>
+<tr>
+<td>openai (within)</td>
+<td>0.703</td>
+<td>0.668</td>
+<td>0.742</td>
+<td>3</td>
+</tr>
+<tr>
+<td>openai x xai</td>
+<td>0.251</td>
+<td>0.183</td>
+<td>0.310</td>
+<td>9</td>
+</tr>
+<tr>
+<td>xai (within)</td>
+<td>0.661</td>
+<td>0.584</td>
+<td>0.754</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fifteen of the 66 pairs fall below 0.20, all of them across providers. The weakest pairing is OpenAI with Google (mean 0.141).</p>
+<h3>3.5 Where the consensus groups fall</h3>
+<p>Six of the 8 consensus groups sit entirely inside one domain. Only groups 3 and 8 mix domains at all, and they are mostly cell with some colony. The institution domain occupies just two consensus groups (7 and 52 items).</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Consensus group</th>
+<th>Items</th>
+<th>Cell</th>
+<th>Colony</th>
+<th>Institution</th>
+<th>Domain entropy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>15</td>
+<td>0.00</td>
+<td>1.00</td>
+<td>0.00</td>
+<td>-0.00</td>
+</tr>
+<tr>
+<td>2</td>
+<td>18</td>
+<td>1.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>-0.00</td>
+</tr>
+<tr>
+<td>3</td>
+<td>26</td>
+<td>0.65</td>
+<td>0.31</td>
+<td>0.04</td>
+<td>0.70</td>
+</tr>
+<tr>
+<td>4</td>
+<td>19</td>
+<td>0.00</td>
+<td>1.00</td>
+<td>0.00</td>
+<td>-0.00</td>
+</tr>
+<tr>
+<td>5</td>
+<td>7</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>1.00</td>
+<td>-0.00</td>
+</tr>
+<tr>
+<td>6</td>
+<td>52</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>1.00</td>
+<td>-0.00</td>
+</tr>
+<tr>
+<td>7</td>
+<td>17</td>
+<td>0.00</td>
+<td>1.00</td>
+<td>0.00</td>
+<td>-0.00</td>
+</tr>
+<tr>
+<td>8</td>
+<td>26</td>
+<td>0.96</td>
+<td>0.04</td>
+<td>0.00</td>
+<td>0.15</td>
+</tr>
+</tbody>
+</table></div>
+<p>Per-node recovery (Hungarian match of consensus groups to CAMS functions; reported, not a criterion):</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>CAMS function</th>
+<th>F1 of matched consensus group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lore</td>
+<td>0.45</td>
+</tr>
+<tr>
+<td>Flow</td>
+<td>0.49</td>
+</tr>
+<tr>
+<td>Craft</td>
+<td>0.56</td>
+</tr>
+<tr>
+<td>Stewards</td>
+<td>0.26</td>
+</tr>
+<tr>
+<td>Archive</td>
+<td>0.46</td>
+</tr>
+<tr>
+<td>Helm</td>
+<td>0.46</td>
+</tr>
+<tr>
+<td>Shield</td>
+<td>0.60</td>
+</tr>
+<tr>
+<td>Hands</td>
+<td>0.09</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sec-4-verdict-on-each-pre-registered-criterion">4. Verdict on each pre-registered criterion</h2>
+<ul>
+<li>Criterion A (primary): MISSED. The consensus ARI of 0.174 is far above chance (p = 0.0001, null 95th percentile 0.019), but it is below the pre-registered practical floor of 0.20, so both halves of the criterion have to be read: the signal is real, and it is short of the floor. Per run, 1 of 12 runs reaches 0.20 with p &lt; 0.05 (xAI run 3, 0.204). No provider mean reaches 0.20 (highest 0.178).</li>
+<li>Criterion B (mixing &gt;= 0.60): MISSED. Consensus mixing is 0.122. Two runs clear 0.60 (Google runs 1 and 2, 0.67 and 0.65); nine runs score under 0.25, and four of those (all xAI runs plus Google run 3) score zero because every group sits inside one domain.</li>
+<li>Criterion C (median K): FAILED. The median is 19. Only one run (Google run 1, K = 10) falls in the partial band, and none in 7 to 9. Provider medians are 12 (Google), 18 (xAI), 21 (Anthropic) and 81 (OpenAI).</li>
+<li>Reliability (reported): mean pairwise ARI 0.348 overall, 0.585 within providers and 0.295 across providers. Nothing is flagged as weak consensus at the level of a mean. Individual pairs below 0.20: 15 of 66.</li>
+<li>H1 verdict under the decision rule: FAIL, because Criterion A failed.</li>
+</ul>
+<p>Against the alternatives (descriptive; H1 has no pre-registered comparison criterion). The CAMS key is the best-fitting of the three sealed keys by ARI in the consensus (0.174 vs AGIL 0.055 and Miller 0.072) and in 9 of 12 individual runs. The three exceptions are the three OpenAI runs, whose 65 to 103 groups are split much finer than any key and where Miller edges CAMS (0.063 to 0.073 vs 0.045 to 0.065). ARI is not strictly like-for-like across keys with 4, 8 and 20 classes, so we read this as direction, not a margin.</p>
+<p>A post hoc observation, not a change to the verdict: the consensus cut at 10 groups has ARI 0.204 against CAMS. The pre-registered cut is 8, and the verdict stands.</p>
+<h2 id="sec-5-exploratory-nesting-not-pre-registered">5. Exploratory: nesting (NOT pre-registered)</h2>
+<p>Because K ranges from 10 to 103, ARI penalises a coder who splits a function into several finer groups, even when each fine group sits wholly inside one function. To look at that directly we computed, for each coder group set against each key:</p>
+<ul>
+<li>Homogeneity: how purely each coder group falls inside a single key class (1 = every group lies inside one class). It is not chance-corrected and rises with K, so each value is shown next to its own permutation null (same 10,000 shuffles of the key) and as a z-score over that null. Purity (share of items in the majority class of their group) is shown the same way.</li>
+<li>This measure was chosen after the Stage 4 K spread was seen. It carries no pass or fail threshold and does not enter the verdict.</li>
+</ul>
+<p>Per provider (means over 3 runs):</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Key</th>
+<th>Homogeneity</th>
+<th>Null mean</th>
+<th>Excess</th>
+<th>Mean z</th>
+<th>Purity</th>
+<th>Purity null</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>anthropic</td>
+<td>CAMS</td>
+<td>0.544</td>
+<td>0.230</td>
+<td>0.315</td>
+<td>16.30</td>
+<td>0.628</td>
+<td>0.361</td>
+</tr>
+<tr>
+<td>anthropic</td>
+<td>AGIL</td>
+<td>0.399</td>
+<td>0.159</td>
+<td>0.240</td>
+<td>10.13</td>
+<td>0.667</td>
+<td>0.491</td>
+</tr>
+<tr>
+<td>anthropic</td>
+<td>Miller</td>
+<td>0.470</td>
+<td>0.334</td>
+<td>0.136</td>
+<td>10.34</td>
+<td>0.394</td>
+<td>0.255</td>
+</tr>
+<tr>
+<td>google</td>
+<td>CAMS</td>
+<td>0.417</td>
+<td>0.121</td>
+<td>0.296</td>
+<td>18.03</td>
+<td>0.535</td>
+<td>0.317</td>
+</tr>
+<tr>
+<td>google</td>
+<td>AGIL</td>
+<td>0.211</td>
+<td>0.079</td>
+<td>0.131</td>
+<td>7.28</td>
+<td>0.557</td>
+<td>0.449</td>
+</tr>
+<tr>
+<td>google</td>
+<td>Miller</td>
+<td>0.349</td>
+<td>0.199</td>
+<td>0.150</td>
+<td>11.06</td>
+<td>0.330</td>
+<td>0.203</td>
+</tr>
+<tr>
+<td>openai</td>
+<td>CAMS</td>
+<td>0.798</td>
+<td>0.606</td>
+<td>0.192</td>
+<td>12.02</td>
+<td>0.798</td>
+<td>0.589</td>
+</tr>
+<tr>
+<td>openai</td>
+<td>AGIL</td>
+<td>0.746</td>
+<td>0.531</td>
+<td>0.214</td>
+<td>8.40</td>
+<td>0.830</td>
+<td>0.674</td>
+</tr>
+<tr>
+<td>openai</td>
+<td>Miller</td>
+<td>0.768</td>
+<td>0.683</td>
+<td>0.085</td>
+<td>9.92</td>
+<td>0.657</td>
+<td>0.522</td>
+</tr>
+<tr>
+<td>xai</td>
+<td>CAMS</td>
+<td>0.470</td>
+<td>0.185</td>
+<td>0.285</td>
+<td>15.32</td>
+<td>0.587</td>
+<td>0.343</td>
+</tr>
+<tr>
+<td>xai</td>
+<td>AGIL</td>
+<td>0.387</td>
+<td>0.123</td>
+<td>0.264</td>
+<td>12.07</td>
+<td>0.661</td>
+<td>0.473</td>
+</tr>
+<tr>
+<td>xai</td>
+<td>Miller</td>
+<td>0.378</td>
+<td>0.282</td>
+<td>0.095</td>
+<td>7.14</td>
+<td>0.326</td>
+<td>0.234</td>
+</tr>
+</tbody>
+</table></div>
+<p>Consensus at 8 groups:</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Key (consensus cut at 8)</th>
+<th>Homogeneity</th>
+<th>Null mean</th>
+<th>z</th>
+<th>Purity</th>
+<th>Purity null</th>
+<th>p (homogeneity)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAMS</td>
+<td>0.344</td>
+<td>0.080</td>
+<td>18.48</td>
+<td>0.483</td>
+<td>0.300</td>
+<td>0.0001</td>
+</tr>
+<tr>
+<td>AGIL</td>
+<td>0.176</td>
+<td>0.052</td>
+<td>8.26</td>
+<td>0.550</td>
+<td>0.431</td>
+<td>0.0001</td>
+</tr>
+<tr>
+<td>Miller</td>
+<td>0.256</td>
+<td>0.141</td>
+<td>9.21</td>
+<td>0.272</td>
+<td>0.183</td>
+<td>0.0001</td>
+</tr>
+</tbody>
+</table></div>
+<p>What it shows. Every run nests in every key well above its own null (z from 3.5 to 18.8), so coder groups are not arbitrary. Against the nulls, CAMS has the larger homogeneity z than AGIL and Miller in all 12 runs and in the consensus (18.5 vs 8.3 and 9.2). In excess over null, CAMS leads Miller for all four providers and leads AGIL for three of four (OpenAI is the exception: 0.192 vs 0.214). The OpenAI figures need care: at K of 65 to 103 on 180 items, high homogeneity is partly arithmetic, which is why the null-adjusted columns are the ones to read.</p>
+<h2 id="sec-6-where-the-pre-registration-was-silent-choices-made">6. Where the pre-registration was silent: choices made</h2>
+<ol>
+<li>Criterion A is judged on the consensus cut at 8 (as section 5 of the pre-registration defines it). The per-run ARIs against each key are supplementary, so the "1 of 12 runs" count is descriptive, not a second test.</li>
+<li>Mixing per run uses the same formula as the consensus mixing, applied to the run's own groups. Singleton groups have entropy 0.</li>
+<li>Median K is taken over all 12 runs. Provider medians are descriptive.</li>
+<li>Permutation p-values use (1 + count) / (1 + N), so 0.0001 is the floor, not an exact zero.</li>
+<li>The weak-consensus flag (below 0.20) is applied to the overall mean, the within-provider and across-provider means, the provider means and, for information, to individual pairs.</li>
+<li>AGIL and Miller are comparison partitions only. The pre-registration uses them as H2 competitors, and sets no H1 criterion on them.</li>
+<li>The item_code to item_id map and items.csv come from the sealed Stage 1 researcher package (items.csv sha256 87685612...), copied to data/ unchanged.</li>
+<li>The same seed was used for both scripts, but they draw different permutations, so the consensus null in the supplementary table differs from h1.py's in the third decimal. The conclusions are identical.</li>
+</ol>
+<h2 id="sec-7-dated-note-13-dec-2026-h2-not-evaluable-per-amendment-04-s">7. Dated note (13 Dec 2026): H2 not evaluable per Amendment 04 (Stage 3 dependency set too short).</h2>
+<p>Stage 3 returned 9 dependency rows (5 impaired, 4 no_effect, all cell), below the 60 impaired effects the pre-registration and Amendment 01 require. This is a shortfall in the search, not a result for or against H2. No H2 statistic was computed. A later, separately pre-registered dependency compilation remains possible and would be reported as a new test.</p>
+<h2 id="sec-8-what-this-means-for-bio-005-and-the-next-test">8. What this means for BIO-005, and the next test</h2>
+<p>The cup, honestly: what is half full and what is half empty.</p>
+<p>What held up.</p>
+<ul>
+<li>The blind coders did not produce noise. Every run agrees with the CAMS key far beyond chance, and the CAMS key fits better than the AGIL and Miller keys in the consensus and in most runs.</li>
+<li>Coder groups nest inside CAMS functions much more purely than chance, and more purely (against their nulls) than inside AGIL or Miller classes. That is the kind of signal a real functional scheme would leave.</li>
+<li>Runs from the same provider agree with each other closely (mean 0.585), and across providers agreement is moderate (0.295), so there is a shared structure to explain.</li>
+<li>Shield, Craft, Flow, Archive, Helm and Lore are each recovered at F1 of 0.45 or better. Hands (0.09) and Stewards (0.26) are where the partition is least recovered, which tells us where to look.</li>
+</ul>
+<p>What did not hold up.</p>
+<ul>
+<li>The strong form of H1 failed under the rules set in advance. ARI of 0.174 is under the 0.20 floor, mixing is 0.12 against a floor of 0.60, and the coders chose about 19 groups, not about eight.</li>
+<li>The mixing result is the sharpest miss. Six of eight consensus groups lie within a single domain, which is the first failure pattern named in section 7 of the pre-registration: the coders sorted mostly by what kind of thing it is, with the functional grouping sitting inside each domain. The claim that the eight functions cross scales is not supported by this design.</li>
+</ul>
+<p>What it means. BIO-005 stays where Kari placed it, a general hypothesis with a research programme attached. This test does not support promoting it, and it does not sink it. The reading the numbers favour is that the eight functions describe a coarser layer of structure that blind coders reach only partly: they find finer job-classes within each domain that nest well inside the CAMS functions, but they do not, unprompted, merge those across cells, colonies and institutions. Whether that merge is the missing ingredient or simply the point where the eight stop being recoverable is the next question.</p>
+<p>The next test (a proposal for Kari to decide, to be pre-registered before any coding). Three changes, each aimed at one miss:</p>
+<ol>
+<li>Fixed-K and hierarchical coding: ask coders for exactly eight groups, and separately for a two-level grouping, so that K stops being a free variable and nesting becomes a primary, pre-registered statistic (homogeneity z over a permutation null, CAMS against AGIL and Miller), instead of an exploratory one.</li>
+<li>Cross-domain pressure: rewrite the items in domain-neutral mechanism language, or present them as matched cross-domain sets, so that sorting by domain is not the easy route. Keep a domain-sort control.</li>
+<li>Add human coders and a second, wider dependency compilation, so that H2 can be tested properly as its own pre-registered study.</li>
+</ol>
+<h2 id="sec-9-files">9. Files</h2>
+<ul>
+<li>Scripts: analysis/h1.py and analysis/common.py (pre-registered code, unmodified), analysis/validate.py, analysis/stage5_h1_runs.py, analysis/stage5_tables.py.</li>
+<li>Outputs: results/prereg_h1/ (h1_results.json, consensus_partitions.csv, coassignment.npy, linkage.npy, ari_null.npy), results/stage5_per_run.csv, stage5_per_provider.csv, stage5_pairwise_ari.csv, stage5_consensus_vs_keys.csv, stage5_summary.json, stage5_tables.md.</li>
+<li>Seals: appended to hashes.txt as new dated lines. They are local only and have not been pushed.</li>
+</ul>
+</main></div>
+<footer class="footer"><nav style="margin-bottom:10px;display:flex;gap:20px;justify-content:center;flex-wrap:wrap;"><a href="index.html" style="color:#1f77b4;text-decoration:none;font-size:0.9em;font-weight:600;">Home</a><a href="explore.html" style="color:#1f77b4;text-decoration:none;font-size:0.9em;font-weight:600;">Explore</a><a href="results.html" style="color:#1f77b4;text-decoration:none;font-size:0.9em;font-weight:600;">Results</a></nav><p>&copy; 2026 Kari McKern — Neural Nations CAMS Research. Built as open science — contributions &amp; forks welcome at <a href="https://github.com/KaliBond/wintermute" target="_blank">KaliBond/wintermute</a>.</p></footer><script src="site-chrome.js"></script><script src="nav.js"></script>
+</body>
+</html>

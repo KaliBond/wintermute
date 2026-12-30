@@ -62,8 +62,8 @@ test('sample 3: out-of-range score is rejected on its row', () => {
   assert.strictEqual(r.rowErrors[0].row, 5);
   assert.strictEqual(r.rowErrors[0].node, 'Craft');
   assert.deepStrictEqual(r.rowErrors[0].messages, [
-    'Capacity is "11"; must be a whole number from 1 to 10',
-    'Abstraction is "0"; must be a whole number from 1 to 10',
+    'Capacity is "11"; must be a whole number from 1 to 10, or NA',
+    'Abstraction is "0"; must be a whole number from 1 to 10, or NA',
   ]);
 });
 
@@ -84,14 +84,49 @@ test('SESSION mismatch, wrong year, wrong society, duplicate node, CONTAMINATED'
   assert.strictEqual(S.validateReply(reply(VALID_ROWS).replace('SESSION K7QX2M', '**SESSION: K7QX2M**'), req).ok, true);
 });
 
-test('prompt quotes Protocol v2.1 verbatim and carries the contamination check and SESSION code', () => {
-  const md = fs.readFileSync(path.join(ROOT, 'CAMS_SCORING_PROTOCOL_V2_1.md'), 'utf8').replace(/\r\n/g, '\n');
-  assert.strictEqual(S.PROTOCOL, md);
+test('prompt quotes rubric v1.2-OPT verbatim, fills the society and year, and carries the contamination check and SESSION code', () => {
+  const md = fs.readFileSync(path.join(ROOT, 'CAMS_RAW_SCORER_V1_2_OPT.md'), 'utf8').replace(/\r\n/g, '\n');
+  const block = /\n```text\n([\s\S]*?)\n```\n/.exec(md);
+  assert.ok(block, 'rubric block missing from CAMS_RAW_SCORER_V1_2_OPT.md');
+  assert.strictEqual(S.PROTOCOL, block[1] + '\n');
+  assert.ok(S.PROTOCOL.startsWith('CAMS RAW SCORER: COUNTRIES v1.2-OPT\n'));
+  assert.strictEqual(S.RUBRIC_VERSION, 'CAMS RAW SCORER v1.2-OPT');
   const p = S.buildPrompt('Australia', '1937', 'K7QX2M');
-  assert.ok(p.startsWith(md.trim()));
+  const filled = block[1].replace('country_or_polity: [NATION]', 'country_or_polity: Australia')
+    .replace('start_year: [Y1]', 'start_year: 1937').replace('end_year: [Y2]', 'end_year: 1937');
+  assert.ok(p.startsWith(filled.trim()), 'prompt must be the rubric with only the society and years filled in');
+  assert.ok(!/\[NATION\]|\[Y1\]|\[Y2\]/.test(p));
   assert.match(p, /CONTAMINATION CHECK/);
+  assert.match(p, /or NA where the rubric calls for NA/);
   assert.match(p, /\nSESSION K7QX2M\n$/);
   assert.match(S.newSession(), /^[A-HJKMNP-Z2-9]{6}$/);
+  // A society name with a dollar sign is inserted literally.
+  assert.match(S.buildPrompt('A$1 Co', '2001', 'K7QX2M'), /country_or_polity: A\$1 Co\n/);
+});
+
+test('a plain CSV reply, as the rubric asks for, is read without a code block', () => {
+  const plain = 'Society,Year,Node,Coherence,Capacity,Stress,Abstraction\n' + VALID_ROWS.join('\n') + '\n\nSESSION K7QX2M\n';
+  const r = S.validateReply(plain, req);
+  assert.strictEqual(r.ok, true, JSON.stringify(r.problems.concat(r.rowErrors)));
+  assert.deepStrictEqual(r.rows.map((x) => x.Node), S.NODES);
+});
+
+test('NA is accepted, kept as NA and never filled', () => {
+  const rows = VALID_ROWS.slice(); rows[6] = 'Australia,1937,Archive,na,6,NA,6';
+  const r = S.validateReply(reply(rows), req);
+  assert.strictEqual(r.ok, true, JSON.stringify(r.problems.concat(r.rowErrors)));
+  assert.strictEqual(S.missingCount(r.rows), 2);
+  const nv = S.nodeValues(r.rows);
+  assert.strictEqual(nv.V.Archive, null);
+  assert.strictEqual(nv.V.Helm, 12);
+  for (const n of S.NODES) assert.strictEqual(nv.BS[n], null, n + ' bond must not be computed with an NA in the year');
+  const long = S.longCsv(r.rows, req).trim().split('\n');
+  assert.strictEqual(long[7], 'Australia,1937,Archive,NA,6,NA,6,NA,NA');
+  assert.strictEqual(long[1], 'Australia,1937,Helm,7,6,4,6,12.000,NA');
+  const wide = S.wideCsv(r.rows, req, 'm', '2026-12-14').trim().split('\n')[1].split(',');
+  assert.strictEqual(wide.filter((x) => x === 'NA').length, 2);
+  // A complete reply still gets every value.
+  assert.strictEqual(S.missingCount(S.validateReply(reply(VALID_ROWS), req).rows), 0);
 });
 
 test('parseCsv is the Observatory parser, unchanged', () => {

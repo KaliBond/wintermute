@@ -14,8 +14,8 @@ Three versions are provided:
 
 The universal edition (Windows) supports all four providers and is
 capped at a 9-year range and a choice of 1, 3, or 5 passes per request
-(3 passes carries roughly 85% of the ensemble signal, so it's a
-reasonable middle ground; 5 is the most reliable, 1 the fastest). The
+(3 passes is a reasonable middle ground; 5 is the most reliable,
+1 the fastest). The
 Linux binary is the older OpenAI-only build and does not share these
 caps or the provider choice.
 
@@ -64,7 +64,7 @@ USAGE
 Examples:
    cams-scorer-universal.exe openai country USA 2020 2024
    cams-scorer-universal.exe grok company Tesla 2023
-   cams-scorer-universal.exe claude city Detroit 2019 2023 --passes 2
+   cams-scorer-universal.exe claude city Detroit 2019 2023 --passes 1
    cams-scorer-universal.exe kimi country Japan 2023
 
 Options:

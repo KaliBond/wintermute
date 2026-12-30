@@ -14,10 +14,12 @@ os.chdir(ROOT)
 BASE = 'https://neuralnations.org/'
 
 # Pages deliberately left out of both the sitemap and the index.
-EXCLUDE_PREFIXES = ('test/', 'templates/', 'app/')
+EXCLUDE_PREFIXES = ('test/', 'templates/', 'app/',
+                    'YP_CAMS_corpus/T4_addendum/raw_captures/')  # frozen third-party page captures, not site pages
 EXCLUDE = {
     'auth-callback',                            # OAuth plumbing
     'migration-plan', 'cams-network',           # noindex
+    '404',                                      # not-found page
     'test', 'research',                         # 301 redirects (_redirects)
     'cams-reconstructor',                       # meta-refresh stub
     'mindscapes/Russia_2024-2026_CAMS_Report',  # duplicate of Russia_2026
@@ -39,10 +41,70 @@ GROUPS = [
         ('reports/your-party-cams-2026/', 'Report'),
         ('reports/japan-shocks-2026/REPORT', 'Report'),
         ('reports/cams-cymru-2026/', 'Report'),
+        ('reports/ten-countries-2026-12/', 'Report'),
+        ('reports/seven-countries-scoring-differences-2026-12/', 'Report'),
+        ('reports/cams-emergent-mood-readings-2026-12/', 'Report'),
     ]),
     ('Datasets', 'Dataset', 'weekly', '0.8', [
-        'datasets', 'camnations-family/', 'camnations-family/camnations5/', 'camnations-family/camnations5n/',
+        'datasets',         'camnations-family/', 'camnations-family/camnations5/', 'camnations-family/camnations5n/',
         'camnations-family/camnationsm5n_staging_2026-09/', 'camnations-family/camnationsmfin/',
+        'camnations-family/camnationsm5n_claude_2026-12/',
+        'camnations-family/camnationsm5n_claude_2026-12/sweden_1880_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/denmark_1880_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/iceland_1880_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/iceland_1990_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/estonia_1950_2025/',
+        'camnations-family/camnationsm5n_claude_2026-12/iran_1880_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/iraq_1880_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/thailand_1890_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/usa_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/russia_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/china_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/italy_1861_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/egypt_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/afghanistan_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/iran_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/vietnam_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/maori_1800_2020/',
+        'camnations-family/camnationsm5n_claude_2026-12/aboriginal_tsi_1800_2020/',
+        'camnations-family/camnationsm5n_claude_2026-12/ukraine_1990Q1_2026Q4/',
+        'camnations-family/camnationsm5n_claude_2026-12/israel_2010Q1_2026Q4/',
+        'camnations-family/camnationsm5n_claude_2026-12/germany_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/austria_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/iran_1800_2026_r2/',
+        'camnations-family/camnationsm5n_claude_2026-12/uae_2010Q1_2026Q4/',
+        'camnations-family/camnationsm5n_claude_2026-12/iran_2010Q1_2026Q4/',
+        'camnations-family/camnationsm5n_claude_2026-12/saudi_arabia_2010Q1_2026Q4/',
+        'camnations-family/camnationsm5n_claude_2026-12/new_zealand_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/australia_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/south_vietnam_1954_1975/',
+        'camnations-family/camnationsm5n_claude_2026-12/north_vietnam_1945_1975/',
+        'camnations-family/camnationsm5n_claude_2026-12/south_korea_1945_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/north_korea_1945_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/greece_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/turkiye_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/syria_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/lebanon_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/south_africa_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/gambia_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/laos_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/cambodia_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/sri_lanka_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/burma_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/morocco_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/kenya_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/ghana_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/senegal_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/drc_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/chad_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/nigeria_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/guinea_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/ethiopia_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/sudan_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/tunisia_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/libya_1800_2026/',
+        'camnations-family/camnationsm5n_opus56_2026-12-27/',
+        'bound-panel-10',
         'cams/', 'epiphenomenon/data', 'repository-access', 'request-access',
     ]),
     ('Tools & Explorers', 'Tool', 'monthly', '0.7', [
@@ -50,9 +112,11 @@ GROUPS = [
         'cams-interpreter', 'cams-interpreter/', 'cams-compare/', 'cams-zeitgeist', 'cams-advanced-analysis',
         'cams-integrated-dashboard', 'juno/CAMS_4society_dashboard', 'cams-network-explorer', 'attractors', 'cams-3d-attractor',
         'cams-coordination', 'seshat-explorer', 'shannon-laboratory', 'granger-validator', 'cams-telescope/',
-        ('cams-telescope/guide', 'Guide'), 'cams-instrument', 'cams-field', 'cams-morphospace-atlas', 'mind-reader', 'story-maker', 'test/story_maker',
+        ('cams-telescope/guide', 'Guide'), 'cams-instrument', 'cams-field', 'cams-morphospace-atlas', 'mind-reader', 'story-maker', 'test/story_maker', 'narratives/',
         ('cams-diy-kit', 'Guide'), 'nations-lens', 'score-one',
         'cams-history', 'cams-history/app/', 'cams-history/app/primer/', 'cams-history/app/prophet/',
+        'society-instrument/', ('diy', 'Guide'),
+        'score-a-society/', 'compare-panel/', 'dynamics-lab/',
     ]),
     ('Papers & Validation', 'Paper', 'monthly', '0.7', [
         'research/', 'research/cams-validation-2026', 'research/pr-gap2-findings', 'pr-gap2-full-paper',
@@ -66,13 +130,19 @@ GROUPS = [
         'coupled-cattle', 'meta-animal-under-the-microscope', 'backstory-deep-time', 'organisational-pathologies', 'canonical-definitions',
         'natural-history-of-civilisations', 'geopolitics-as-group-adaptation', 'synchronised-slide', 'human-ai-scientific-record',
         'adversary-02-results', 'attractor-coherence-revisited',
+        'validation-register',
         'p4-retrospective-validation',
         'cams-informational-perspective',
         'cams-general-theory',
+        'cams-zg-001', 'cams7', 'cams6', 'bio-005-h1-report', 'cams-ipe-001',
+        'cams-fc-001', 'tao-of-terra', 'grammar-of-collective-existence',
+        'gemini-review-omnibus',
+        'ab-002-functional-reconstruction', 'residual-layer-27-societies', 'cams-gce-002',
+        'sa-pep-001a', 'helm-isolation-australia', 'organismal-formulation-audit', 'p3-coups',
     ]),
     ('Country & Case Studies', 'Study', 'monthly', '0.6', [
         ('nations', 'Guide'), 'the-empty-pulpit', ('the-empty-pulpit-map', 'Map'), 'usa-empty-pulpit-perspectives',
-        'usa-empty-pulpit-detective-panel', 'usa-outlook-set', 'us-legitimacy-cams-study', 'crisis-before-trump',
+        'usa-empty-pulpit-detective-panel', 'usa-outlook-set', 'usa-elite-modularity', 'usa-zeitgeist-triptych', 'us-legitimacy-cams-study', 'crisis-before-trump',
         'analysis/us_legitimacy_cams_study', 'analysis/us_interest_burden_cams_study',
         'uk-arc-story', ('uk-arc-map', 'Map'), 'uk-detective-panel', 'uk-outlook-set',
         'norway-arc-story', ('norway-arc-map', 'Map'), 'norway-detective-panel', 'norway-outlook-set',
@@ -80,6 +150,7 @@ GROUPS = [
         'canada-arc-story', ('canada-arc-map', 'Map'), 'argentina-cams-story', ('argentina-cams-map', 'Map'),
         'burning-house-story', ('burning-house-map', 'Map'), 'burning-house-detective-panel',
         'netherlands-cams-v1-2', 'slavery-path-dependency-2023', 'kimi-coordination-analysis',
+        'north-south-vietnam-korea',
     ]),
     ('Aha! Maps', 'Map', 'monthly', '0.6', [
         'aha-maps', 'bond-wreck-map', 'mirror-escalation-map', 'us-covid-cams-map',
@@ -94,6 +165,7 @@ GROUPS = [
         *[f'complex-adaptive-humans-{i}' for i in list(range(1, 26)) + list(range(28, 33))],
         'the-borrowed-nation', *[f'the-borrowed-nation-{i}' for i in range(1, 6)],
         'epiphenomenon/', 'epiphenomenon/australia-story', 'epiphenomenon/without-hindcasting', 'anxiety-machine',
+        'anatomy-of-the-meta-organism',
     ]),
     ('Diary & About', 'Site', 'monthly', '0.5', [
         'research-diary', 'project-origins', 'kari-mckern-scientific-biography', 'site-index', 'explore-index', 'grok', 'about', 'contact',
@@ -141,8 +213,8 @@ def dataset_rows():
     import json
 
     def last_date(path):
-        out = subprocess.run(['git', 'log', '-1', '--format=%ad', '--date=short', '--', path],
-                             capture_output=True, text=True, encoding='utf-8').stdout.strip()
+        out = subprocess.run(['git', 'log', '-1', '--format=%ad', f'--date={GIT_DATE}', '--', path],
+                             capture_output=True, text=True, encoding='utf-8', env=GIT_ENV).stdout.strip()
         return out or '2026-09-25'
 
     out, seen = [], set()
@@ -192,14 +264,20 @@ def href_of(slug):
 
 SWEEP_THRESHOLD = 40  # commits touching this many pages are sitewide nav/style sweeps, not content edits
 
+# The site is dated in Australia. git --date=short uses the committer's recorded
+# timezone, so a UTC commit after 13:00 or 14:00 falls on the previous Sydney day.
+GIT_ENV = {**os.environ, 'TZ': 'Australia/Sydney'}
+GIT_DATE = 'format-local:%Y-%m-%d'
+
 
 def git_dates():
     """Last content-change date per file, ignoring sitewide sweep commits.
 
-    A file whose only commits are sweeps falls back to its oldest commit date.
+    Dates are Australia/Sydney calendar dates. A file whose only commits are
+    sweeps falls back to its oldest commit date.
     """
-    log = subprocess.run(['git', 'log', '--format=@%ad', '--date=short', '--name-only', '--', '*.html'],
-                         capture_output=True, text=True, encoding='utf-8').stdout
+    log = subprocess.run(['git', 'log', '--format=@%ad', f'--date={GIT_DATE}', '--name-only', '--', '*.html'],
+                         capture_output=True, text=True, encoding='utf-8', env=GIT_ENV).stdout
     commits = []  # newest first: (date, [files])
     for line in log.splitlines():
         if line.startswith('@'):
@@ -212,7 +290,19 @@ def git_dates():
             oldest[f] = d
             if len(files) < SWEEP_THRESHOLD and f not in last:
                 last[f] = d
-    return {f: last.get(f, oldest[f]) for f in oldest}
+    dates = {f: last.get(f, oldest[f]) for f in oldest}
+    # git log -- '*.html' can miss a nested page. Date any tracked page the
+    # bulk log skipped from that file's own last commit, never from a default.
+    tracked = subprocess.run(['git', 'ls-files', '*.html'], capture_output=True, text=True,
+                             encoding='utf-8').stdout.splitlines()
+    for f in tracked:
+        if f in dates:
+            continue
+        out = subprocess.run(['git', 'log', '-1', '--format=%ad', f'--date={GIT_DATE}', '--', f],
+                             capture_output=True, text=True, encoding='utf-8', env=GIT_ENV).stdout.strip()
+        if out:
+            dates[f] = out
+    return dates
 
 
 def clean(s):
@@ -260,7 +350,7 @@ def main():
             seen.add(slug)
             title, desc = page_info(slug)
             rows.append(dict(slug=slug, group=group, type=typ, title=title, desc=desc,
-                             date=dates.get(slug, '2026-09-25'),
+                             date=dates.get(slug) or dates.get(file_of(slug)) or '2026-09-25',
                              freq=FREQ_OVERRIDE.get(slug, freq), prio=PRIORITY_OVERRIDE.get(slug, prio)))
     missing = sorted(public - seen)
     if missing:

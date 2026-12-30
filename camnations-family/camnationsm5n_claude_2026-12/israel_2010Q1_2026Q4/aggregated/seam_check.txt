@@ -1,0 +1,42 @@
+Step check, Israel 2010Q1-2026Q4, quarterly, single pass: each scorer scored all 68 quarters in one go, so there are no batch joins.
+Ensemble system mean V: median |quarter step| 0.27, 90th pct 1.33, max 3.00 (n=67 steps)
+
+1. The old batch joins of the superseded run, as comparison points (no join here):
+  2015Q3->2015Q4: single-pass step -0.07 (rank 57 of 67); next -0.13.  Batched run: step +1.04, next -0.07
+      scorers y_c1 -0.38 y_f4 +0.25 y_m7 +0.12 y_r8 -0.12 y_w2 -0.25
+  2021Q3->2021Q4: single-pass step +0.70 (rank 15 of 67); next -0.19.  Batched run: step +2.38, next -0.42
+      scorers y_c1 +1.12 y_f4 +0.12 y_m7 +1.00 y_r8 +1.25 y_w2 +0.00
+
+2. Major event quarters:
+  2014Q2->2014Q3: ensemble -1.33 (rank 7); scorers y_c1 -1.00 y_f4 -1.50 y_m7 -1.62 y_r8 -0.62 y_w2 -1.88
+  2020Q1->2020Q2: ensemble +0.35 (rank 26); scorers y_c1 +0.88 y_f4 +0.25 y_m7 +0.31 y_r8 +0.75 y_w2 -0.44
+  2022Q4->2023Q1: ensemble -3.00 (rank 1); scorers y_c1 -3.19 y_f4 -3.69 y_m7 -2.69 y_r8 -2.38 y_w2 -3.06
+  2023Q3->2023Q4: ensemble -1.47 (rank 4); scorers y_c1 -1.44 y_f4 -1.50 y_m7 -2.06 y_r8 -0.81 y_w2 -1.56
+  2024Q3->2024Q4: ensemble +0.60 (rank 18); scorers y_c1 +0.25 y_f4 +0.81 y_m7 +0.88 y_r8 +0.38 y_w2 +0.69
+  2025Q4->2026Q1: ensemble -1.38 (rank 6); scorers y_c1 -1.19 y_f4 -1.56 y_m7 -1.50 y_r8 -1.19 y_w2 -1.44
+  2026Q1->2026Q2: ensemble +0.80 (rank 11); scorers y_c1 +1.56 y_f4 +1.06 y_m7 +0.25 y_r8 +0.44 y_w2 +0.69
+
+3. Largest ensemble quarter steps:
+  2022Q4->2023Q1: -3.00
+  2019Q4->2020Q1: -2.65
+  2025Q3->2025Q4: +1.91
+  2021Q2->2021Q3: +1.47
+  2023Q3->2023Q4: -1.47
+  2025Q4->2026Q1: -1.38
+  2014Q2->2014Q3: -1.33
+  2020Q4->2021Q1: +0.95
+  2011Q2->2011Q3: -0.93
+  2023Q2->2023Q3: -0.83
+  2026Q1->2026Q2: +0.80
+  2026Q3->2026Q4: +0.80
+  2023Q4->2024Q1: +0.75
+  2025Q2->2025Q3: -0.74
+  2021Q3->2021Q4: +0.70
+
+4. Annual mean of quarters: 2010:12.8 2011:12.1 2012:12.2 2013:12.8 2014:12.3 2015:12.1 2016:12.3 2017:12.5 2018:12.1 2019:11.5 2020:9.0 2021:11.3 2022:11.8 2023:8.0 2024:7.6 2025:8.4 2026:8.9
+   Batched run:            2010:12.3 2011:11.5 2012:11.2 2013:12.2 2014:11.3 2015:11.4 2016:12.3 2017:12.3 2018:11.8 2019:11.1 2020:8.4 2021:11.0 2022:12.3 2023:8.0 2024:7.9 2025:8.8 2026:9.2
+   Difference (single minus batched): 2010:+0.4 2011:+0.6 2012:+1.0 2013:+0.7 2014:+1.0 2015:+0.7 2016:-0.0 2017:+0.1 2018:+0.2 2019:+0.4 2020:+0.6 2021:+0.3 2022:-0.5 2023:-0.0 2024:-0.2 2025:-0.4 2026:-0.4
+   Mean over 2010Q1-2015Q3 (old batch spans): single 12.40, batched 11.63
+   Mean over 2015Q4-2021Q3 (old batch spans): single 11.41, batched 11.12
+   Mean over 2021Q4-2026Q4 (old batch spans): single 9.11, batched 9.45
+   Correlation of quarterly system V, single vs batched: 0.96

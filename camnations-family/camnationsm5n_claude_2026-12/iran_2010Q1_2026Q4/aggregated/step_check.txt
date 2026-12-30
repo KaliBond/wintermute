@@ -1,0 +1,46 @@
+Step check, Iran 2010Q1-2026Q4, quarterly, single-pass re-score. Each of the five scorers scored all 68 quarters in one pass, so the run has no batch joins.
+Ensemble system mean V: median |quarter step| 0.29, 90th pct 1.01, max 2.65 (n=67 steps)
+
+1. The old batch joins (2016Q4 and 2021Q4 in the superseded batched run): steps here, ensemble and by scorer
+  2016Q3->2016Q4: ensemble +0.25 (rank 39 of 67); scorers s_c2 +0.00 s_g8 +0.38 s_k5 +0.12 s_r1 +0.50 s_v6 +0.25
+  2021Q3->2021Q4: ensemble +0.21 (rank 45 of 67); scorers s_c2 +0.19 s_g8 +0.50 s_k5 +0.00 s_r1 +0.00 s_v6 +0.38
+  2021Q4->2022Q1: ensemble +0.33 (rank 28 of 67); scorers s_c2 +0.12 s_g8 +0.25 s_k5 +0.25 s_r1 +0.50 s_v6 +0.50
+  Batched run for comparison: 2016Q3->2016Q4 +0.75, 2021Q3->2021Q4 +2.09, 2021Q4->2022Q1 +0.23
+  System V, single pass vs batched: correlation 0.95; mean 5.24 vs 5.63
+    2010Q1-2016Q3: single pass 7.28, batched 6.83, difference +0.45
+    2016Q4-2021Q3: single pass 5.34, batched 5.87, difference -0.53
+    2021Q4-2022Q2: single pass 4.40, batched 6.45, difference -2.05
+    2022Q3-2026Q4: single pass 2.21, batched 3.40, difference -1.18
+
+2. Largest ensemble quarter steps (with how many of the five scorers move the same way):
+  2025Q4->2026Q1: -2.65 (5/5 same direction)
+  2019Q3->2019Q4: -1.53 (5/5 same direction)
+  2017Q3->2017Q4: -1.30 (5/5 same direction)
+  2013Q2->2013Q3: +1.22 (5/5 same direction)
+  2018Q1->2018Q2: -1.20 (5/5 same direction)
+  2024Q3->2024Q4: -1.02 (5/5 same direction)
+  2020Q1->2020Q2: +1.01 (5/5 same direction)
+  2012Q2->2012Q3: -0.88 (5/5 same direction)
+  2019Q4->2020Q1: -0.85 (5/5 same direction)
+  2013Q1->2013Q2: +0.81 (5/5 same direction)
+  2017Q4->2018Q1: -0.80 (5/5 same direction)
+  2018Q2->2018Q3: -0.76 (5/5 same direction)
+  2022Q3->2022Q4: -0.74 (5/5 same direction)
+  2015Q4->2016Q1: +0.74 (5/5 same direction)
+  2022Q2->2022Q3: -0.73 (5/5 same direction)
+
+3. Q4 values against the yearly r2 series (system mean V):
+  2010:7.42/5.22 2011:6.29/4.85 2012:4.90/3.50 2013:7.55/4.71 2014:8.03/5.45 2015:8.36/5.71 2016:9.07/6.34 2017:7.30/5.92 2018:4.88/4.16 2019:3.50/3.64 2020:3.51/3.29 2021:4.35/4.05 2022:2.73/3.24 2023:4.22/4.01 2024:2.75/3.32 2025:1.31/1.91 2026:-1.18/-0.55
+  correlation 0.96; mean 5.00 vs 4.05; mean abs gap 1.24
+  node-year correlation 0.93
+  node means here/r2: Helm 5.8/4.5 Shield 8.6/6.5 Lore 4.7/4.2 Stewards 3.6/2.7 Craft 5.3/4.9 Hands 3.0/2.7 Archive 6.2/4.1 Flow 2.9/2.8
+
+4. Summary
+  annual mean of quarters: 2010:7.6 2011:6.8 2012:5.5 2013:6.2 2014:8.1 2015:8.2 2016:9.0 2017:8.3 2018:5.3 2019:4.5 2020:3.3 2021:4.0 2022:3.8 2023:3.9 2024:3.6 2025:1.9 2026:-1.0
+  min 2026Q1 -1.34; max 2016Q1 9.10
+  mean V_range 2.01; per-scorer mean V s_c2 5.46 s_g8 5.37 s_k5 4.91 s_r1 4.86 s_v6 5.62
+  node mean V_range: Shield 2.76 Stewards 2.40 Helm 2.01 Craft 2.01 Flow 2.01 Lore 1.67 Archive 1.65 Hands 1.54
+  widest cells: 2026Q3 Craft -4.5..2.5 | 2025Q2 Craft -1.0..4.0 | 2022Q1 Stewards 1.0..5.5 | 2022Q2 Stewards 1.0..5.5 | 2022Q3 Stewards 1.0..5.5 | 2026Q1 Shield -2.0..2.5 | 2026Q3 Shield -1.0..3.5 | 2026Q3 Stewards -4.5..0.0 | 2010Q1 Shield 8.0..12.0 | 2010Q4 Shield 8.0..12.0
+  widest quarters: 2026Q3 2026Q4 2026Q1 2018Q3 2023Q3 2024Q3 2022Q3 2024Q2
+  node mean V: Helm 5.9 Shield 8.8 Lore 5.0 Stewards 3.9 Craft 5.6 Hands 3.3 Archive 6.2 Flow 3.1
+  negative node values: 28: 2020Q3 Flow -0.5; 2022Q4 Lore -0.2; 2025Q1 Flow -0.1; 2025Q2 Flow -1.2; 2025Q3 Flow -0.8; 2025Q4 Hands -0.2; 2025Q4 Flow -1.8; 2026Q1 Helm -0.5; 2026Q1 Lore -2.3; 2026Q1 Stewards -2.1; 2026Q1 Craft -1.0; 2026Q1 Hands -2.3; 2026Q1 Flow -4.2; 2026Q2 Lore -1.5; 2026Q2 Stewards -2.1; 2026Q2 Craft -0.6; 2026Q2 Hands -2.1; 2026Q2 Flow -3.6; 2026Q3 Lore -1.3; 2026Q3 Stewards -2.7; 2026Q3 Craft -0.6; 2026Q3 Hands -2.1; 2026Q3 Flow -3.9; 2026Q4 Lore -1.5; 2026Q4 Stewards -2.9; 2026Q4 Craft -1.3; 2026Q4 Hands -2.7; 2026Q4 Flow -4.5

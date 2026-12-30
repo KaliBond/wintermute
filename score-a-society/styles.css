@@ -1,0 +1,94 @@
+/* Score a Society. Site palette: ink #1B2A33, teal #2F6F7D, amber #D98B2B, paper #F5F1E4. */
+.sas { max-width: 1080px; }
+.sas [hidden], .sas[hidden] { display: none !important; }
+.sas h1 { text-align: left; font-size: 2.2rem; line-height: 1.1; letter-spacing: -0.02em; color: #1B2A33; margin: 0 0 14px; }
+.sas h2 { font-size: 1.2rem; margin: 4px 0 10px; color: #1B2A33; }
+.sas-h3 { font-size: 1rem; margin: 26px 0 8px; color: #1B2A33; }
+.sas-eyebrow, .sas-step { font: 700 0.72rem ui-monospace, Consolas, monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #2F6F7D; }
+.sas-eyebrow { display: block; margin-bottom: 12px; }
+.sas-sub { font-size: 1.05rem; line-height: 1.7; color: #3a4750; max-width: 68ch; margin: 0; }
+.sas-boot { font-size: 0.88rem; color: #55606a; margin: 12px 0 0; }
+.sas-boot.sas-err { color: #C84C3E; }
+.sas p { line-height: 1.6; }
+.sas code { font-size: 0.85em; background: #F0E9D2; padding: 1px 5px; border-radius: 4px; }
+
+.sas-routes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 860px) { .sas-routes { grid-template-columns: 1fr; } }
+.sas-route { margin: 0; display: flex; flex-direction: column; }
+.sas-route p { font-size: 0.92rem; margin: 0 0 10px; }
+.sas-rubric { margin-top: auto !important; font: 600 0.75rem ui-monospace, Consolas, monospace; color: #55606a; }
+.sas-note { font-size: 0.88rem; color: #3a4750; border-left: 4px solid #D98B2B; background: #fdf8f0; padding: 10px 14px; border-radius: 4px; }
+.sas-rubric-note { margin: 16px 0 24px; }
+.sas-fine { font-size: 0.85rem; color: #55606a; margin: 8px 0 0; }
+
+.sas-form { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 14px 0 6px; }
+@media (max-width: 720px) { .sas-form { grid-template-columns: 1fr 1fr; } }
+.sas-field { display: flex; flex-direction: column; gap: 6px; }
+.sas-span2 { grid-column: span 2; }
+.sas-field label, .sas-label { font: 700 0.68rem ui-monospace, Consolas, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #55606a; }
+.sas-label { display: block; margin: 12px 0 6px; }
+.sas-field select, .sas-field input, .sas-pick select { font: 600 0.92rem -apple-system, sans-serif; padding: 9px 11px; border: 1px solid #D8CFB0; border-radius: 8px; background: #FBF8EF; color: #1B2A33; }
+.sas textarea { width: 100%; box-sizing: border-box; font: 0.82rem ui-monospace, Consolas, monospace; border: 1px solid #D8CFB0; border-radius: 8px; padding: 10px; background: #fff; }
+.sas-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
+.sas-btn { font: 700 0.92rem -apple-system, sans-serif; color: #fff; background: #2F6F7D; border: 0; border-radius: 8px; padding: 11px 20px; cursor: pointer; }
+.sas-btn:hover { background: #245a66; }
+.sas-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.sas-status { font-size: 0.88rem; color: #3a4750; }
+.sas-status.sas-err { color: #C84C3E; }
+
+.sas-results-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.sas-downloads { display: flex; gap: 8px; flex-wrap: wrap; }
+.sas-dl { font: 600 0.8rem -apple-system, sans-serif; color: #2F6F7D; text-decoration: none; border: 1px solid #B9D2D6; border-radius: 7px; padding: 6px 12px; background: #F0E9D2; cursor: pointer; }
+.sas-dl:hover { background: #e6dcbc; }
+.sas-dl[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+.sas-problems { border-left: 4px solid #C84C3E; background: #fdf5f4; padding: 10px 14px; border-radius: 4px; margin: 12px 0; font-size: 0.88rem; }
+.sas-problems ul { margin: 6px 0 0; padding-left: 1.2rem; }
+.sas-pick { margin: 6px 0; }
+
+/* Year control: fixed widths so nothing around it moves as the year or verdict changes. */
+.sas-year { display: grid; grid-template-columns: 6ch minmax(160px, 1fr) 7ch; align-items: center; gap: 12px; margin: 10px 0; }
+.sas-year .sas-label { margin: 0; }
+.sas-year input[type="range"] { width: 100%; }
+.sas-year-out { font: 700 1.1rem ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; width: 7ch; text-align: right; color: #1B2A33; }
+
+.sas-summary { border: 1px solid #E3DAC0; border-radius: 10px; padding: 14px 16px; background: #FBF8EF; margin: 6px 0 16px; }
+.sas-verdict-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sas-k { font: 700 0.68rem ui-monospace, Consolas, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #55606a; }
+
+/* Verdict and basin chips: fixed width, monospace, one line. The longest regime
+   label is "Local Node Failure" (18 characters) and the longest basin label is
+   "Mass formation" or "Peak expansion" (14), so neither chip changes size. */
+.verdict, .basin {
+  display: inline-block; box-sizing: content-box; white-space: nowrap; overflow: hidden; text-align: center;
+  font: 700 0.86rem ui-monospace, "JetBrains Mono", Consolas, monospace; border-radius: 999px; padding: 4px 10px;
+}
+.verdict { width: 18ch; color: #fff; background: #8b98a5; }
+.basin { width: 14ch; color: #2F4652; background: #fff; border: 1px solid #C9D4D8; font-weight: 600; font-size: 0.8rem; }
+.verdict[data-regime="Stable Adaptive"] { background: #2e9e6c; }
+.verdict[data-regime="Strained"] { background: #c98a1e; }
+.verdict[data-regime="Local Node Failure"] { background: #7d5bb5; }
+.verdict[data-regime="Systemic Crisis"] { background: #C84C3E; }
+.verdict[data-regime="Freeze/Collapse"] { background: #2b6f99; }
+.verdict[data-regime="Phantom Type II"] { background: #b0487f; }
+.verdict[data-regime="Unclassified"], .verdict[data-regime=""] { background: #8b98a5; }
+.sas-years .verdict, .sas-years .basin { font-size: 0.76rem; padding: 2px 8px; }
+
+.sas-metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 14px 0 6px; }
+@media (max-width: 720px) { .sas-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sas-metrics div { min-width: 0; }
+.sas-metrics dt { font: 700 0.66rem ui-monospace, Consolas, monospace; letter-spacing: 0.05em; color: #55606a; text-transform: uppercase; }
+.sas-metrics dd { margin: 2px 0 0; font: 700 1.05rem ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; color: #1B2A33; white-space: nowrap; }
+.sas-metrics dd small { font-weight: 500; font-size: 0.72rem; color: #55606a; }
+.sas-compare { margin: 10px 0 0; font-size: 0.9rem; color: #2F4652; min-height: 1.6em; }
+
+.sas-table-wrap { overflow-x: auto; border: 1px solid #E3DAC0; border-radius: 10px; }
+table.sas-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+table.sas-table th, table.sas-table td { padding: 7px 11px; text-align: left; border-bottom: 1px solid #EDE6CE; white-space: nowrap; }
+table.sas-table th { font: 700 0.68rem ui-monospace, Consolas, monospace; letter-spacing: 0.05em; text-transform: uppercase; color: #55606a; background: #F7F2E2; }
+table.sas-table td.num { text-align: right; font-family: ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
+table.sas-table tr.sas-weak td { background: #fdf5f4; }
+table.sas-table tr.sas-sel td { background: #eef5f3; }
+table.sas-table tr.sas-skip td { color: #8b98a5; }
+
+.sas-foot p { margin: 6px 0; }
+.sas-formulas { font-size: 0.8rem; color: #55606a; }

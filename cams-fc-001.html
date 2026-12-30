@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Horizons Meet | Neural Nations</title>
+<meta name="description" content="Working paper v0.1: the Frontier Closure Hypothesis and six proposed experiments, each with criteria that would falsify it.">
+<meta name="author" content="Kari McKern">
+<link rel="canonical" href="https://neuralnations.org/cams-fc-001">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#ffffff; --ink:#1a242b; --muted:#5a6870; --line:#dfe5e8; --accent:#2a6875; --accent2:#b8701f; --soft:#eef4f5; --warm:#fbf6ee; --pass:#2f7a4b; --passbg:#e3f2e8; --fail:#b3392e; --failbg:#f8e1de; --weak:#8b5a00; --weakbg:#f6e7c8; --na:#5a6870; --nabg:#eceff1;}
+body{background:var(--bg)}
+.essay-wrap{padding:0 16px}
+.essay{max-width:720px;margin:0 auto;padding-block:52px 80px;font-family:'Newsreader',Georgia,'Times New Roman',serif;font-size:19px;line-height:1.7;color:var(--ink)}
+.sans,.essay table,.chart-box,.contents,.tiles,.files{font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif}
+.essay .kicker{font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0}
+.essay h1{font-family:'Newsreader',Georgia,serif;font-size:clamp(34px,6vw,52px);line-height:1.08;font-weight:700;margin:12px 0 14px;text-wrap:balance;color:var(--ink);text-align:left}
+.essay .standfirst{font-size:21px;line-height:1.5;margin:0 0 16px}
+.essay .byline{font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:14px;color:var(--muted);margin:0 0 6px}
+.essay .status{display:inline-block;font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:12px;font-weight:600;color:var(--accent2);border:1px solid currentColor;border-radius:999px;padding:2px 10px;margin:4px 0 26px}
+.contents{background:var(--soft);border-radius:10px;padding:18px 20px;margin:0 0 20px}
+.contents ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.contents a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15.5px}
+.contents a:hover{text-decoration:underline}
+.files{background:var(--soft);border-radius:10px;padding:14px 16px 12px;margin:0 0 22px}
+.files .fl{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.files .file-links{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.files .file-links a{display:inline-block;padding:6px 12px;border:1px solid #9cc3cb;border-radius:6px;background:#fff;color:var(--accent);text-decoration:none;font-weight:600;font-size:14px}
+.files .file-links a:hover{background:#d6e8ec}
+.files .file-note{font-size:14px;line-height:1.5;color:var(--muted);margin:10px 0 0}
+.essay h2{font-family:'Newsreader',Georgia,serif;font-size:clamp(26px,4vw,34px);line-height:1.2;font-weight:700;margin:48px 0 14px;text-wrap:balance;text-align:left;color:var(--ink)}
+.essay h3{font-family:'Newsreader',Georgia,serif;font-size:25px;line-height:1.25;font-weight:600;margin:48px 0 14px;text-wrap:balance}
+.essay p{margin:0 0 18px}
+.essay ul{margin:0 0 18px;padding-left:24px}
+.essay li{margin:0 0 8px}
+.essay a{color:var(--accent)}
+.essay code{font-family:ui-monospace,Consolas,monospace;font-size:.78em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.essay .formula{text-align:center;font-size:20px;font-style:italic;margin:20px 0;padding:12px;background:var(--soft);border-radius:8px;overflow-x:auto}
+.essay hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.tbl-wrap{overflow-x:auto;margin:20px 0 26px;-webkit-overflow-scrolling:touch}
+.essay table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
+.essay th{text-align:left;padding:9px 10px;background:var(--soft);border-bottom:2px solid var(--line);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.essay td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.essay .note{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:13.5px;line-height:1.55;color:var(--muted)}
+@media (max-width:560px){.essay{font-size:17.5px;padding-block:32px 60px}.essay h2{font-size:24px}.essay .standfirst{font-size:19px}}
+</style>
+</head>
+<body>
+<nav class="navbar" id="site-nav"></nav>
+<div class="essay-wrap"><main class="essay">
+<p class="kicker">Neural Nations · theoretical working paper</p>
+<h1>When the Horizons Meet</h1>
+<p class="standfirst">Frontier closure, stress accumulation and the evolutionary limits of expansionary civilisations</p>
+<p class="byline">Kari McKern · Neural Nations Research Programme · 17 December 2026 · Theoretical Working Paper v0.1 · CAMS-FC-001</p>
+<span class="status">A theoretical proposal, not a preregistration or a report of completed experiments</span>
+
+<div class="files" id="files">
+<p class="fl">Files</p>
+<p class="file-links"><a href="research/CAMS-FC-001/When_the_Horizons_Meet_v0.1.md">Canonical Markdown</a></p>
+<p class="file-note">This page presents the document as written. The Markdown file is the canonical source.</p>
+</div>
+
+<nav class="contents" aria-label="Contents">
+<ol>
+<li><a href="#sec-abstract"><span class="ct">Abstract</span></a></li>
+<li><a href="#sec-1-introduction"><span class="ct">1. Introduction</span></a></li>
+<li><a href="#sec-2-theoretical-foundations"><span class="ct">2. Theoretical foundations</span></a></li>
+<li><a href="#sec-3-the-expansionary-architecture"><span class="ct">3. The expansionary architecture</span></a></li>
+<li><a href="#sec-4-stress-metabolism-in-cooperative-systems"><span class="ct">4. Stress metabolism in cooperative systems</span></a></li>
+<li><a href="#sec-5-frontier-closure-and-the-accumulation-of-internal-stress"><span class="ct">5. Frontier closure and the accumulation of internal stress</span></a></li>
+<li><a href="#sec-6-hands-and-the-breakdown-of-the-expansionary-covenant"><span class="ct">6. Hands and the breakdown of the expansionary covenant</span></a></li>
+<li><a href="#sec-7-exceptionalism-and-architectural-lock-in"><span class="ct">7. Exceptionalism and architectural lock-in</span></a></li>
+<li><a href="#sec-8-geopolitical-commitment-and-architectural-fragmentation"><span class="ct">8. Geopolitical commitment and architectural fragmentation</span></a></li>
+<li><a href="#sec-9-the-nuclear-discontinuity"><span class="ct">9. The nuclear discontinuity</span></a></li>
+<li><a href="#sec-10-preliminary-cams-evidence"><span class="ct">10. Preliminary CAMS evidence</span></a></li>
+<li><a href="#sec-11-cams-fc-001-frontier-closure-and-stress-metabolism"><span class="ct">11. CAMS-FC-001: Frontier Closure and Stress Metabolism</span></a></li>
+<li><a href="#sec-12-experiment-one-the-expansionary-covenant"><span class="ct">12. Experiment One: The Expansionary Covenant</span></a></li>
+<li><a href="#sec-13-experiment-two-financialisation-and-metabolic-inversion"><span class="ct">13. Experiment Two: Financialisation and metabolic inversion</span></a></li>
+<li><a href="#sec-14-experiment-three-stress-export-in-synthetic-adaptive-syst"><span class="ct">14. Experiment Three: Stress export in synthetic adaptive systems</span></a></li>
+<li><a href="#sec-15-experiment-four-comparative-civilisational-stress-metabol"><span class="ct">15. Experiment Four: Comparative civilisational stress metabolism</span></a></li>
+<li><a href="#sec-16-experiment-five-exceptionalism-and-information-loss"><span class="ct">16. Experiment Five: Exceptionalism and information loss</span></a></li>
+<li><a href="#sec-17-experiment-six-geopolitical-commitment-capacity"><span class="ct">17. Experiment Six: Geopolitical Commitment Capacity</span></a></li>
+<li><a href="#sec-18-programme-architecture-and-sequencing"><span class="ct">18. Programme architecture and sequencing</span></a></li>
+<li><a href="#sec-19-scientific-safeguards-and-limitations"><span class="ct">19. Scientific safeguards and limitations</span></a></li>
+<li><a href="#sec-20-discussion"><span class="ct">20. Discussion</span></a></li>
+<li><a href="#sec-21-conclusion-the-last-frontier"><span class="ct">21. Conclusion: The last frontier</span></a></li>
+<li><a href="#sec-references"><span class="ct">References</span></a></li>
+</ol>
+</nav>
+
+<h2 id="sec-abstract">Abstract</h2>
+<p>Persistent cooperative systems develop organisational architectures adapted to the environments in which they emerge. Historically successful architectures become conserved through institutional reproduction, cultural legitimation, capital accumulation and the transmission of adaptive information. Their continued reproduction, however, does not guarantee their continued fitness when environmental conditions change.</p>
+<p>This paper proposes that the Western expansionary architecture, emerging from centuries of European interstate competition, modular elite organisation and privately directed credit, acquired a distinctive mechanism for managing internal stress through geographical, commercial and technological expansion.</p>
+<p>Expansion provided opportunities for accumulation while temporarily reconciling the interests of proprietorial and productive populations. It also permitted the displacement of social, economic and ecological burdens beyond the boundaries of dominant cooperative modules.</p>
+<p>As accessible external frontiers contract, the same architecture may increasingly direct its expansionary capacities towards the appropriation of existing assets, future income and the internal metabolic body of society. Financialisation, rent extraction, household indebtedness and declining economic autonomy are examined as possible manifestations of this transition.</p>
+<p>Cultural exceptionalism is proposed as a mechanism of architectural lock-in that legitimises policy discontinuities while inhibiting the second-order institutional adaptation necessary to accommodate changed environmental conditions.</p>
+<p>The geopolitical implications are especially consequential in the nuclear era, when historically selected mechanisms of interstate competition and kinetic stress discharge threaten the viability of the encompassing planetary system.</p>
+<p>A programme of falsifiable experiments is proposed using the Complex Adaptive Model of Societies, historical macroeconomic datasets, documentary evidence and synthetic multiscale adaptive systems.</p>
+<p><strong>Keywords:</strong> complexity science, path dependence, financialisation, stress metabolism, frontier closure, modular elites, cooperative architecture, exceptionalism, multilevel selection, geopolitical coordination.</p>
+<hr>
+<h2 id="sec-1-introduction">1. Introduction</h2>
+<p>Nature discovers new possibilities through cooperation.</p>
+<p>Persistent cooperative systems emerge through functional differentiation, sustain themselves through metabolism, maintain their integrity through coordination, preserve adaptive information through memory, and evolve through selection upon their organisational architectures.</p>
+<p>Human civilisation represents an extraordinary expression of these processes.</p>
+<p>Yet cooperative architectures are not universally adaptive. They emerge within particular historical and ecological environments. Their characteristic institutions, cultural narratives and distributions of authority reflect the accumulated consequences of earlier successes and failures.</p>
+<p>The architecture that survives is not necessarily the architecture that would have been designed under different environmental conditions.</p>
+<p>This observation is fundamental to evolutionary theory but remains insufficiently integrated into the comparative study of civilisations.</p>
+<p>The central proposition of this paper is that Western civilisation developed an expansionary cooperative architecture particularly well adapted to an environment characterised by competing political entities, geographical opportunities, privately mobilised capital and the availability of external domains into which accumulated stresses could be displaced.</p>
+<p>The architecture was extraordinarily successful.</p>
+<p>Its success generated material abundance, technological innovation, institutional sophistication and an enduring mythology of individual advancement.</p>
+<p>But the environmental conditions that selected this architecture are changing.</p>
+<p>The geographical frontier is increasingly enclosed by sovereign political entities. Ecological consequences operate at planetary scale. Technological interdependence crosses national boundaries. Nuclear weapons render traditional great-power warfare potentially catastrophic for the entire system.</p>
+<p>The principal question is therefore not whether the Western architecture was historically adaptive.</p>
+<p>It is whether an architecture selected through opportunistic expansion can remain adaptive when the conditions permitting that expansion diminish.</p>
+<p>This paper introduces the <strong>Frontier Closure Hypothesis</strong> and examines its implications for internal stress accumulation, financialisation, cultural exceptionalism and geopolitical behaviour.</p>
+<hr>
+<h2 id="sec-2-theoretical-foundations">2. Theoretical foundations</h2>
+<h3>2.1 Cooperative architecture and historical selection</h3>
+<p>The Complex Adaptive Model of Societies identifies eight recurrent functional requirements of persistent cooperative systems.</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>CAMS designation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Collective direction and coordination</td>
+<td>Helm</td>
+</tr>
+<tr>
+<td>Protection and boundary maintenance</td>
+<td>Shield</td>
+</tr>
+<tr>
+<td>Interpretation, meaning and knowledge formation</td>
+<td>Lore</td>
+</tr>
+<tr>
+<td>Resource stewardship and allocation</td>
+<td>Stewards</td>
+</tr>
+<tr>
+<td>Technical transformation and innovation</td>
+<td>Craft</td>
+</tr>
+<tr>
+<td>Productive labour and operational execution</td>
+<td>Hands</td>
+</tr>
+<tr>
+<td>Institutional memory and information retention</td>
+<td>Archive</td>
+</tr>
+<tr>
+<td>Circulation, exchange and connectivity</td>
+<td>Flow</td>
+</tr>
+</tbody>
+</table></div>
+<p>These functions are analytically distinct but mutually dependent.</p>
+<p>Their institutional embodiments vary across societies, historical periods and organisational scales.</p>
+<p>A civilisation, corporation, monastery, military organisation or other cooperative subsystem may possess its own functional architecture, nested within larger systems of cooperation.</p>
+<p>The distribution of authority among functions is not predetermined.</p>
+<p>Some architectures may concentrate authority in political and administrative institutions. Others permit relatively autonomous commercial, military, religious or technological modules to acquire considerable control over their own resources and purposes.</p>
+<p>Historical selection operates upon these arrangements.</p>
+<p>Institutions that successfully mobilise resources, absorb disturbances and reproduce their cooperative relationships tend to persist. Their success generates increasing returns, sunk investments, cultural expectations and institutional constituencies that make subsequent architectural revision difficult.</p>
+<p>This process is consistent with the literature on institutional path dependence, particularly Pierson (2000).</p>
+<h3>2.2 The European selection environment</h3>
+<p>European political development occurred within an unusually persistent environment of interstate competition.</p>
+<p>Warfare, territorial rivalry, commercial competition and the need to finance military mobilisation encouraged the emergence of sophisticated relationships between political authority and private capital.</p>
+<p>Tilly (1985) identifies the mutually reinforcing relationship between coercion, extraction and state formation.</p>
+<p>Europe's political fragmentation also provided opportunities for institutional experimentation. Merchants, intellectuals, artisans and financiers could sometimes relocate between competing jurisdictions, carrying knowledge and capital with them.</p>
+<p>Private credit permitted the mobilisation of resources beyond the immediate fiscal capacities of individual sovereigns.</p>
+<p>The resulting architecture combined:</p>
+<ul>
+<li>Competing political authorities.</li>
+<li>Relatively autonomous proprietorial elites.</li>
+<li>Privately directed capital formation.</li>
+<li>Commercial and technological experimentation.</li>
+<li>Military protection of expanding economic interests.</li>
+<li>Rapid institutional recombination.</li>
+</ul>
+<p>Its effectiveness did not derive exclusively from any single component. It arose from their interaction.</p>
+<p>The venture became one of its characteristic organisational forms.</p>
+<h3>2.3 The Corporate Archipelago</h3>
+<p>The chartered company represents a particularly revealing expression of this architecture.</p>
+<p>The British East India Company possessed many attributes conventionally associated with sovereign political entities. It mobilised capital, maintained armed forces, administered territories, gathered intelligence, employed technical specialists and organised extensive commercial networks.</p>
+<p>It constituted a cooperative architecture nested within a wider civilisation.</p>
+<p>Its institutional descendants can be found, in modified form, in railway corporations, industrial conglomerates, financial institutions and contemporary technology platforms.</p>
+<p>Each module may develop substantial internal coherence while remaining only partially aligned with the requirements of the encompassing society.</p>
+<p>This is the <strong>Corporate Archipelago Hypothesis</strong>.</p>
+<p>A civilisation can become an archipelago of internally organised cooperative systems, each pursuing its own reproduction, without necessarily maintaining sufficient coordination between those systems.</p>
+<p>The relevant distinction is not between cooperation and competition.</p>
+<p>It is between cooperation within modules and cooperation across modules.</p>
+<p>Competitive modularity can generate immense adaptive diversity. However, what is adaptive for a constituent module need not be adaptive for the encompassing system.</p>
+<p>This constitutes a problem of multilevel selection.</p>
+<hr>
+<h2 id="sec-3-the-expansionary-architecture">3. The expansionary architecture</h2>
+<h3>3.1 Exploration as a distributed search mechanism</h3>
+<p>Private credit permits anticipated future production to finance present experimentation.</p>
+<p>Within a modular architecture, competing ventures can independently search a large possibility space. Successful ventures expand, attract further investment and reproduce their organisational arrangements. Unsuccessful ventures contract, disappear or are absorbed.</p>
+<p>The architecture therefore operates as a distributed evolutionary search mechanism.</p>
+<p>Its historical cycle can be represented as:</p>
+<p><strong>Exploration → mobilisation → appropriation or production → accumulation → reinvestment → further exploration.</strong></p>
+<p>Under favourable conditions, this process generates increased collective capacity.</p>
+<p>However, expansion may encompass two fundamentally different activities:</p>
+<ol>
+<li>The creation of additional productive possibilities.</li>
+<li>The acquisition of control over possibilities already available to other populations.</li>
+</ol>
+<p>Historical expansion commonly involved combinations of both.</p>
+<p>The distinction is essential because an increase in the viability of an expanding module does not necessarily represent an increase in the viability of the larger system.</p>
+<h3>3.2 External frontiers and ecological opportunity</h3>
+<p>Pomeranz (2000) argues that access to coal and resources from the Americas contributed significantly to Britain's escape from constraints confronting advanced agrarian societies.</p>
+<p>External frontiers enlarged the possibility space available to European ventures.</p>
+<p>They provided resources, markets, investment opportunities and territories of settlement.</p>
+<p>They also provided domains into which social and ecological costs could be displaced.</p>
+<p>The frontier should not be understood as unoccupied space.</p>
+<p>It is a domain whose resources, populations or future productive possibilities are accessible to an expanding architecture under prevailing technological, commercial and political conditions.</p>
+<p>Frontiers are therefore historically contingent and relational.</p>
+<p>A territory inaccessible to one architecture may constitute an opportunity for another.</p>
+<h3>3.3 The expansionary covenant</h3>
+<p>Expansion acquired additional significance through its capacity to reconcile competing internal functional interests.</p>
+<p>Stewards required labour, technical expertise and participation.</p>
+<p>Hands required employment, material security and opportunities to escape inherited dependency.</p>
+<p>New frontiers periodically aligned these requirements.</p>
+<p>Colonial settlement, industrialisation, infrastructure construction and postwar development offered some productive populations opportunities for social advancement that were unavailable within existing arrangements.</p>
+<p>These opportunities were unevenly distributed and frequently dependent upon the subordination of other populations.</p>
+<p>Nevertheless, the promise of participation became central to Western cultural reproduction.</p>
+<p>The labourer could become a proprietor. The child of an agricultural worker could become an engineer. The immigrant could acquire an economic independence unavailable in the society of origin.</p>
+<p>This arrangement is described here as the <strong>Expansionary Covenant</strong>.</p>
+<p>Its essential feature is that the interests of Hands and Stewards are periodically reconciled through the enlargement of productive and appropriative opportunity rather than exclusively through the redistribution of existing resources.</p>
+<p>The American Dream is one cultural expression of this mechanism.</p>
+<p>In the terminology of <em>The Beguiling of the Agents</em>, the civilisation recruits its productive population into the next expansion by making participation emotionally and materially compelling.</p>
+<p>The promise of tomorrow becomes a mechanism for securing cooperation today.</p>
+<hr>
+<h2 id="sec-4-stress-metabolism-in-cooperative-systems">4. Stress metabolism in cooperative systems</h2>
+<h3>4.1 Stress as an accumulated burden</h3>
+<p>CAMS presently characterises functional condition using four variables:</p>
+<ul>
+<li>Coherence, C.</li>
+<li>Capacity, K.</li>
+<li>Stress, S.</li>
+<li>Abstraction, A.</li>
+</ul>
+<p>The canonical node value is:</p>
+<p><strong>V = C + K + 0.5A − S</strong></p>
+<p>Higher stress represents a greater burden upon functional performance.</p>
+<p>These measurements describe functional condition. They do not explicitly distinguish the processes responsible for generating, accumulating, transferring or resolving stress.</p>
+<p>A dynamical extension is therefore proposed.</p>
+<h3>4.2 Four mechanisms of stress metabolism</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generation</td>
+<td>Production of new burdens through internal or external disturbances</td>
+</tr>
+<tr>
+<td>Accumulation</td>
+<td>Retention of unresolved burdens</td>
+</tr>
+<tr>
+<td>Dissipation</td>
+<td>Reduction of burdens through repair, adaptation or increased capacity</td>
+</tr>
+<tr>
+<td>Export</td>
+<td>Displacement of burdens onto other functions, populations, territories or future periods</td>
+</tr>
+</tbody>
+</table></div>
+<p>Stress export must be distinguished from genuine stress dissipation.</p>
+<p>A corporation may improve its financial position by transferring costs to its workforce. A country may improve its material position by imposing environmental costs elsewhere. A government may reduce its immediate obligations by transferring them to future taxpayers.</p>
+<p>In each case, local functional improvement may occur without equivalent improvement at the encompassing scale.</p>
+<h3>4.3 A dynamical stress model</h3>
+<p>Let Bᵢ(t) represent a latent stress burden associated with functional subsystem i.</p>
+<p>Its evolution may be expressed as:</p>
+<p><strong>dBᵢ/dt = Gᵢ − Dᵢ + ∑ⱼ Tⱼᵢ − ∑ⱼ Tᵢⱼ + Iᵢ − Xᵢ</strong></p>
+<p>Where:</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gᵢ</td>
+<td>Internally generated burden</td>
+</tr>
+<tr>
+<td>Dᵢ</td>
+<td>Burden resolved through genuine adaptation</td>
+</tr>
+<tr>
+<td>Tⱼᵢ</td>
+<td>Burden transferred from subsystem j to subsystem i</td>
+</tr>
+<tr>
+<td>Tᵢⱼ</td>
+<td>Burden transferred from subsystem i to subsystem j</td>
+</tr>
+<tr>
+<td>Iᵢ</td>
+<td>Burden imported across the system boundary</td>
+</tr>
+<tr>
+<td>Xᵢ</td>
+<td>Burden exported across the system boundary</td>
+</tr>
+</tbody>
+</table></div>
+<p>An observational relationship is required between the latent burden Bᵢ and the scored CAMS stress variable Sᵢ:</p>
+<p><strong>Sᵢ(t) = fᵢ(Bᵢ(t), Kᵢ(t), Zᵢ(t)) + εᵢ(t)</strong></p>
+<p>Here, Zᵢ represents additional contextual conditions and εᵢ represents measurement error.</p>
+<p>This distinction prevents the direct treatment of bounded CAMS stress scores as physical stocks.</p>
+<p>In a simplified model where transfers are expressed in commensurable units, internal transfers cancel when burdens are aggregated across the system.</p>
+<p>Local stress export therefore need not reduce aggregate system stress.</p>
+<p>Real social transfers may amplify or attenuate burdens. Such effects must be represented through additional generation or dissipation terms rather than assuming strict conservation.</p>
+<h3>4.4 Kinetic entropy export</h3>
+<p>Persistent biological systems maintain their organisation through exchanges of matter and energy with their environment.</p>
+<p>Social cooperative systems likewise maintain organisation through resource throughput, coordination, information processing and continual adaptation.</p>
+<p>The analogy suggests that an architecture may preserve internal order partly by exporting disorder-generating consequences beyond its operational boundaries.</p>
+<p>This paper provisionally describes the rapid discharge of accumulated burdens through disruptive material processes as <strong>kinetic entropy export</strong>.</p>
+<p>Historical candidates include forced displacement, destructive resource extraction, warfare and abrupt economic restructuring.</p>
+<p>However, this is presently a conceptual analogy, not an established thermodynamic equivalence.</p>
+<p>Social stress has no demonstrated universal conversion into physical entropy. Shannon entropy measures informational uncertainty rather than economic suffering or political disorder.</p>
+<p>A scientifically defensible formulation must therefore distinguish:</p>
+<ul>
+<li>Physical entropy production.</li>
+<li>Informational uncertainty.</li>
+<li>Material and ecological externalities.</li>
+<li>Social and institutional stress.</li>
+</ul>
+<p>The experimental programme will initially use the more operationally defensible concept of <strong>stress export</strong>, retaining kinetic entropy export as a theoretical research question.</p>
+<hr>
+<h2 id="sec-5-frontier-closure-and-the-accumulation-of-internal-stress">5. Frontier closure and the accumulation of internal stress</h2>
+<h3>5.1 The Frontier Closure Hypothesis</h3>
+<p>The central thesis may now be stated formally:</p>
+<p><strong>Cooperative architectures selected under conditions of expansive opportunity become vulnerable to systemic maladaptation when those opportunities contract, unless alternative mechanisms emerge for reconciling functional interests and dissipating accumulated stress.</strong></p>
+<p>Frontier closure does not imply the exhaustion of all possible innovation.</p>
+<p>Intellectual, scientific and technological possibility spaces remain extensive.</p>
+<p>Rather, closure refers to a decline in the accessibility or relative profitability of particular forms of expansion upon which an inherited architecture has depended.</p>
+<p>The crucial distinction is between expansion that enlarges collective capacity and expansion that principally establishes new claims upon existing capacity.</p>
+<h3>5.2 The redirection of accumulation</h3>
+<p>When external opportunities contract, expansionary modules may increasingly seek returns through the internal economic environment.</p>
+<p>Potential domains include housing, public infrastructure, healthcare, education, intellectual property, personal information and future household income.</p>
+<p>Financialisation can therefore be interpreted partly as an inward redirection of expansionary behaviour.</p>
+<p>Harvey's (2003, 2004) account of the spatio-temporal fix provides an important foundation for this proposition.</p>
+<p>Accumulated capital and labour may be absorbed temporarily through geographical expansion or commitments extending into the future.</p>
+<p>The closure of one frontier creates incentives to discover another.</p>
+<h3>5.3 Financialisation as temporal appropriation</h3>
+<p>Credit permits future economic activity to be represented as present financial value.</p>
+<p>When directed towards new productive capacity, it can facilitate genuine expansion.</p>
+<p>When directed predominantly towards the acquisition of existing scarce assets, it may instead increase the claims that owners possess upon future production.</p>
+<p>The distinction is central to Hudson's analysis of the transition from industrial capitalism towards finance capitalism.</p>
+<p>The geographical frontier becomes a temporal frontier.</p>
+<p>Mortgage obligations, educational debts and other long-duration financial commitments establish claims upon labour that has not yet been undertaken.</p>
+<p>The architecture continues to expand its financial domain even where productive opportunities are not expanding proportionately.</p>
+<p>Hudson's analysis therefore supplies a political-economic mechanism through which frontier closure may result in internal stress accumulation.</p>
+<h3>5.4 Immiseration amid technological abundance</h3>
+<p>Immiseration does not necessarily require a decline in aggregate output or technological sophistication.</p>
+<p>It can involve the progressive diminution of the economic autonomy of productive agents.</p>
+<p>A population may possess increasingly sophisticated technological artefacts while experiencing deteriorating housing affordability, increasing debt service, diminished security and reduced capacity to establish independent households.</p>
+<p>The civilisation becomes wealthier in financial claims without necessarily becoming proportionately wealthier in the capacities available to its agents.</p>
+<p>This represents a possible <strong>metabolic inversion</strong>.</p>
+<p>A functional subsystem originally selected for its contribution to collective viability increasingly reorganises the encompassing system around its own reproduction.</p>
+<p>Stewards accumulates claims upon the productive activities of Hands, while the relationship between their respective interests becomes progressively less reciprocal.</p>
+<p>The hypothesis does not assert that all finance, mortgages or asset ownership are extractive. The empirical distinction depends upon whether financial activity increases collective productive opportunities or primarily redistributes access to existing resources.</p>
+<hr>
+<h2 id="sec-6-hands-and-the-breakdown-of-the-expansionary-covenant">6. Hands and the breakdown of the expansionary covenant</h2>
+<p>The participation of Hands constitutes a critical condition of the expansionary mechanism.</p>
+<p>An expansion that increases the opportunities available to Stewards without increasing the opportunities available to Hands cannot necessarily relieve stress in the productive population.</p>
+<p>The relevant variable is not expansion alone.</p>
+<p>It is <strong>participatory expansion</strong>.</p>
+<p>Historically, major industrial and infrastructural transformations mobilised large populations. Their labour was indispensable to the creation of new productive capacity.</p>
+<p>This generated opportunities for wage growth, collective bargaining, occupational mobility and political inclusion.</p>
+<p>Contemporary technological frontiers may possess different labour requirements.</p>
+<p>Artificial intelligence, automation and increasingly capital-intensive production could generate considerable returns to Craft and Stewards without proportionate employment growth or improvements in the autonomy of Hands.</p>
+<p>Whether this occurs is an empirical question.</p>
+<p>The possibility nevertheless exposes a vulnerability in an architecture whose cultural covenant depends upon the promise that the next expansion will enlist its productive population.</p>
+<h3>6.1 A simple participatory model</h3>
+<p>Let:</p>
+<ul>
+<li>F represent accessible expansionary opportunity.</li>
+<li>P represent the rate of genuinely productive expansion.</li>
+<li>R represent the rate of extractive or rent-oriented accumulation.</li>
+<li>p represent the degree of participation of Hands in expansionary gains.</li>
+<li>U represent institutional mechanisms of domestic stress relief.</li>
+</ul>
+<p>A candidate model is:</p>
+<p><strong>dBₕ/dt = g₀ + αR − βpP − γU + ε</strong></p>
+<p>Where Bₕ represents the latent burden experienced by Hands.</p>
+<p>The model predicts that:</p>
+<ul>
+<li>Extractive accumulation increases the burden upon Hands.</li>
+<li>Productive expansion reduces that burden insofar as Hands participates in its gains.</li>
+<li>Domestic institutional mechanisms can reduce stress independently of expansion.</li>
+</ul>
+<p>The coefficients are empirical parameters, not assumed constants of civilisation.</p>
+<p>The strong version of the hypothesis is that certain expansion-dependent architectures have historically relied more heavily upon participatory expansion than upon internal redistribution or institutional accommodation.</p>
+<p>This does not establish expansion as the only possible means of stress relief.</p>
+<p>Rather, it identifies the historically preferred mechanism whose continued availability may have delayed the development of alternatives.</p>
+<hr>
+<h2 id="sec-7-exceptionalism-and-architectural-lock-in">7. Exceptionalism and architectural lock-in</h2>
+<h3>7.1 Culture as an architecture-preserving mechanism</h3>
+<p>Historically successful cooperative architectures generate cultural accounts of their success.</p>
+<p>These narratives perform adaptive functions.</p>
+<p>They recruit agents, legitimise institutions, sustain collective confidence and preserve behavioural arrangements that have previously proved effective.</p>
+<p>However, their continued reproduction can become problematic when environmental conditions change.</p>
+<p>A narrative that attributes historical success to inherent civilisational superiority may inhibit examination of the contingent conditions responsible for that success.</p>
+<p>Exceptionalism is therefore proposed as a potential mechanism of architectural lock-in.</p>
+<h3>7.2 The distinction between first-order and second-order adaptation</h3>
+<p>First-order adaptation improves performance within an existing architecture.</p>
+<p>Second-order adaptation modifies the architecture itself.</p>
+<p>An advanced civilisation may remain highly successful at technical innovation while becoming comparatively ineffective at institutional revision.</p>
+<p>Argyris's distinction between single-loop and double-loop learning is relevant here.</p>
+<p>The system may continually correct particular failures while preserving the underlying arrangements that repeatedly generate them.</p>
+<p>Exceptionalism could function as a civilisational-scale defensive routine.</p>
+<p>It preserves the legitimacy of inherited architecture by rendering alternative organisational possibilities less visible or less acceptable.</p>
+<h3>7.3 China and the selective recognition of adaptive knowledge</h3>
+<p>European representations of China provide a particularly instructive historical case.</p>
+<p>Influential Enlightenment thinkers, including Leibniz, Wolff, Voltaire and Quesnay, drew upon accounts of Chinese governance, ethics and administrative organisation.</p>
+<p>Chinese civilisation supplied European intellectuals with alternatives to inherited ecclesiastical, aristocratic and political arrangements.</p>
+<p>Subsequently, representations of China increasingly incorporated assumptions of stagnation, despotism and resistance to progress.</p>
+<p>Statman (2023) identifies important intellectual transformations underlying this development.</p>
+<p>These changes cannot be attributed exclusively to commercial interests. Critical representations of China preceded the Opium Wars.</p>
+<p>Nevertheless, the expansion of British commercial interests created material incentives for representations that portrayed Chinese regulation and sovereignty as obstacles to commercial opportunity.</p>
+<p>The coexistence of admiration and coercion is especially revealing.</p>
+<p>As discussed in McKern (2024), Chinese examination-based administrative recruitment influenced nineteenth-century British civil service reform. Kim and Massey (2025) independently identify explicit parliamentary recognition of Chinese precedents.</p>
+<p>Britain was simultaneously acquiring adaptive institutional knowledge from China and imposing imperial demands upon it.</p>
+<p>The disappearance of Chinese virtues was therefore selective.</p>
+<p>Useful knowledge could be appropriated while the civilisation that produced it was denied equivalent political or moral standing.</p>
+<h3>7.4 The exceptionalism filter</h3>
+<p>The proposed information pathology can be described as a selective reduction in the environmental information available for architectural revision.</p>
+<p>Let E represent independently observable environmental conditions and M the internal representation of those conditions.</p>
+<p>A narrative system may increase agreement among agents without increasing the correspondence between their representations and environmental reality.</p>
+<p>Conceptually:</p>
+<p><strong>Increasing internal agreement ≠ increasing environmental knowledge.</strong></p>
+<p>This distinction has already been explored in preliminary CAMS Shannon Laboratory simulations.</p>
+<p>The research proposition is that exceptionalist discourse may preserve internal narrative consistency while reducing sensitivity to evidence that challenges inherited institutional assumptions.</p>
+<p>This is not a uniquely Western possibility.</p>
+<p>Any civilisation can develop information filters that protect its dominant architecture.</p>
+<p>The Western historical trajectory is of interest because the mythology generated by expansionary success may now inhibit adaptation to the contraction of expansionary opportunities.</p>
+<hr>
+<h2 id="sec-8-geopolitical-commitment-and-architectural-fragmentation">8. Geopolitical commitment and architectural fragmentation</h2>
+<h3>8.1 The problem of sovereign agency</h3>
+<p>International relations commonly represent states as relatively coherent actors capable of formulating intentions and sustaining commitments.</p>
+<p>The Corporate Archipelago Hypothesis complicates this assumption.</p>
+<p>Where political authority is distributed among autonomous and competing institutional modules, an international undertaking negotiated by Helm may require the cooperation of actors whose purposes are not fully aligned with those of the executive.</p>
+<p>A government may possess the intention to honour a commitment without possessing sufficient authority to guarantee its implementation.</p>
+<p>The problem is particularly significant where international agreements require continuity across electoral cycles, changes of administration and prolonged strategic development.</p>
+<h3>8.2 Geopolitical Commitment Capacity</h3>
+<p>Four functional requirements are proposed:</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Functional basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Authority to negotiate</td>
+<td>Helm</td>
+</tr>
+<tr>
+<td>Continuity of institutional knowledge</td>
+<td>Archive</td>
+</tr>
+<tr>
+<td>Sustained public and institutional legitimacy</td>
+<td>Lore</td>
+</tr>
+<tr>
+<td>Implementation across autonomous power centres</td>
+<td>Inter-node coordination</td>
+</tr>
+</tbody>
+</table></div>
+<p>A foreign government negotiating with an expansionary, modular architecture may therefore be required to distinguish between the intentions of the present administration and the enduring commitments of the encompassing system.</p>
+<p>This provides a possible structural explanation for Chinese and Russian scepticism regarding American policy continuity.</p>
+<p>It does not establish that American undertakings are inherently unreliable or that more centralised governments necessarily honour their commitments.</p>
+<p>Foreign policy reversals can result from legitimate changes of circumstance, counterparty violations, electoral mandates, strategic ambiguity or revised assessments of national interest.</p>
+<p>The experimental question is whether architectural fragmentation adds explanatory information beyond these conventional mechanisms.</p>
+<h3>8.3 Exceptionalism as legitimation of discontinuity</h3>
+<p>Exceptionalism may also supply a continuous moral narrative across discontinuous policies.</p>
+<p>An inherited narrative of civilisational virtue allows different strategic and commercial objectives to be interpreted as expressions of a relatively constant higher purpose.</p>
+<p>The proposed functional relationship is that Lore compensates for discontinuity in Helm by preserving narrative legitimacy.</p>
+<p>This may reduce the domestic costs of policy reversal while weakening the incentive to examine the institutional mechanisms that repeatedly generate contradictions.</p>
+<p>It may also complicate external trust.</p>
+<p>A negotiating partner requires continuity of undertaking, not merely continuity of moral self-description.</p>
+<hr>
+<h2 id="sec-9-the-nuclear-discontinuity">9. The nuclear discontinuity</h2>
+<p>European interstate competition contributed to the historical selection of institutions capable of rapid mobilisation, capital formation and technological transformation.</p>
+<p>For centuries, the destruction, defeat or reorganisation of particular political entities constituted part of the environment in which these institutions evolved.</p>
+<p>Nuclear technology has fundamentally altered this environment.</p>
+<p>The destructive capacity of modern warfare can exceed the capacity of the encompassing system to absorb its consequences.</p>
+<p>A mechanism historically associated with the selection and reorganisation of competing states may now threaten the conditions necessary for their collective survival.</p>
+<p>Herz (1957) identified the implications of nuclear technology for traditional territorial security. Subsequent arms-control arrangements represent attempts to constrain this evolutionary mismatch.</p>
+<p>The Frontier Closure Hypothesis therefore has a particularly consequential geopolitical implication:</p>
+<p><strong>An architecture whose inherited mechanisms of stress discharge include military expansion and interstate confrontation may retain incentives for those behaviours after their consequences have become systemically catastrophic.</strong></p>
+<p>This proposition must not be confused with an assertion that warfare is an inevitable consequence of financialisation or that military conflict reliably improves domestic economic conditions.</p>
+<p>War generates immense human suffering, destroys productive capacity and can intensify rather than resolve existing stresses.</p>
+<p>The concern is that institutional incentives at subordinate scales can remain attractive even when their consequences are destructive at the encompassing scale.</p>
+<h3>9.1 Functional asynchrony across scales</h3>
+<p>Human civilisation now possesses:</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Characteristic operating scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ecological metabolism</td>
+<td>Planetary</td>
+</tr>
+<tr>
+<td>Technological consequences</td>
+<td>Planetary</td>
+</tr>
+<tr>
+<td>Financial circulation</td>
+<td>Transnational</td>
+</tr>
+<tr>
+<td>Political legitimacy</td>
+<td>Predominantly national</td>
+</tr>
+<tr>
+<td>Proprietorial accumulation</td>
+<td>Corporate and transnational</td>
+</tr>
+<tr>
+<td>Strategic competition</td>
+<td>National and bloc-based</td>
+</tr>
+</tbody>
+</table></div>
+<p>The operating scales of these functions are increasingly asynchronous.</p>
+<p>The planetary consequences of human activity have developed more rapidly than the institutions responsible for coordinating them.</p>
+<p>The nuclear condition is an extreme manifestation of this mismatch.</p>
+<hr>
+<h2 id="sec-10-preliminary-cams-evidence">10. Preliminary CAMS evidence</h2>
+<p>The five-pass American ensemble covering 1800–2026 provides an initial descriptive basis for investigating these propositions.</p>
+<p>The dataset contains 227 consecutive annual observations and 1,816 node-year records.</p>
+<p>Of these, 1,812 have five contributing scoring passes. Four observations in 2026 have fewer contributing passes.</p>
+<p>Recomputed canonical node values reveal persistent American strength in Craft, which occupies or shares the highest node-value position in 148 of 227 years.</p>
+<p>However, the contemporary functional configuration exhibits substantial divergence.</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th style="text-align: right;">1964</th>
+<th style="text-align: right;">2000</th>
+<th style="text-align: right;">2024</th>
+<th style="text-align: right;">2025</th>
+<th style="text-align: right;">2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Helm</td>
+<td style="text-align: right;">14.80</td>
+<td style="text-align: right;">7.80</td>
+<td style="text-align: right;">5.50</td>
+<td style="text-align: right;">5.70</td>
+<td style="text-align: right;">5.10</td>
+</tr>
+<tr>
+<td>Shield</td>
+<td style="text-align: right;">13.80</td>
+<td style="text-align: right;">14.40</td>
+<td style="text-align: right;">10.70</td>
+<td style="text-align: right;">8.90</td>
+<td style="text-align: right;">9.50</td>
+</tr>
+<tr>
+<td>Lore</td>
+<td style="text-align: right;">10.90</td>
+<td style="text-align: right;">11.10</td>
+<td style="text-align: right;">7.80</td>
+<td style="text-align: right;">5.80</td>
+<td style="text-align: right;">6.85</td>
+</tr>
+<tr>
+<td>Stewards</td>
+<td style="text-align: right;">15.00</td>
+<td style="text-align: right;">11.50</td>
+<td style="text-align: right;">12.60</td>
+<td style="text-align: right;">11.80</td>
+<td style="text-align: right;">11.90</td>
+</tr>
+<tr>
+<td>Craft</td>
+<td style="text-align: right;">17.30</td>
+<td style="text-align: right;">15.80</td>
+<td style="text-align: right;">14.30</td>
+<td style="text-align: right;">12.90</td>
+<td style="text-align: right;">13.15</td>
+</tr>
+<tr>
+<td>Hands</td>
+<td style="text-align: right;">12.10</td>
+<td style="text-align: right;">13.10</td>
+<td style="text-align: right;">10.70</td>
+<td style="text-align: right;">8.10</td>
+<td style="text-align: right;">7.55</td>
+</tr>
+<tr>
+<td>Archive</td>
+<td style="text-align: right;">13.90</td>
+<td style="text-align: right;">11.30</td>
+<td style="text-align: right;">8.90</td>
+<td style="text-align: right;">5.40</td>
+<td style="text-align: right;">6.60</td>
+</tr>
+<tr>
+<td>Flow</td>
+<td style="text-align: right;">16.10</td>
+<td style="text-align: right;">13.70</td>
+<td style="text-align: right;">13.40</td>
+<td style="text-align: right;">8.80</td>
+<td style="text-align: right;">8.40</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Stewards–Hands divergence can be defined provisionally as:</p>
+<p><strong>Dₛₕ(t) = Vₛ(t) − Vₕ(t)</strong></p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th style="text-align: right;">Stewards–Hands divergence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1964</td>
+<td style="text-align: right;">2.90</td>
+</tr>
+<tr>
+<td>2000</td>
+<td style="text-align: right;">−1.60</td>
+</tr>
+<tr>
+<td>2024</td>
+<td style="text-align: right;">1.90</td>
+</tr>
+<tr>
+<td>2025</td>
+<td style="text-align: right;">3.70</td>
+</tr>
+<tr>
+<td>2026</td>
+<td style="text-align: right;">4.35</td>
+</tr>
+</tbody>
+</table></div>
+<p>The negative divergence in 2000 is particularly important.</p>
+<p>It indicates that the proposed relationship is neither historically invariant nor a simple monotonic progression.</p>
+<p>The expansionary covenant may periodically be re-established during episodes of economic and technological development.</p>
+<p>Across the longer interval from 1964 to 2026, system mean coherence declines from 6.825 to 4.650, while mean capacity declines from 8.400 to 7.375 and mean stress increases from 5.125 to 7.288.</p>
+<p>These observations are consistent with a candidate coordination pathology in a society retaining considerable functional capacity.</p>
+<p>They do not establish financialisation, frontier closure or exceptionalism as its causes.</p>
+<p>The evidence is exploratory, derived from model-generated historical assessments, and may reflect information already embedded in the scoring models.</p>
+<p>Independent measurement is essential.</p>
+<hr>
+<h1>Part II — Experimental Programme</h1>
+<h2 id="sec-11-cams-fc-001-frontier-closure-and-stress-metabolism">11. CAMS-FC-001: Frontier Closure and Stress Metabolism</h2>
+<h3>11.1 Research objectives</h3>
+<p>The programme will investigate whether:</p>
+<ol>
+<li>Historically expansion-dependent architectures rely upon participatory growth to reduce productive-population stress.</li>
+<li>Credit directed towards asset acquisition has different consequences from credit accompanying productive investment.</li>
+<li>Financialisation is associated with increased divergence between Stewards and Hands.</li>
+<li>Stress can be displaced between cooperative modules while aggregate system viability deteriorates.</li>
+<li>Exceptionalism inhibits architectural revision and the incorporation of disconfirming information.</li>
+<li>Institutional fragmentation reduces geopolitical commitment continuity.</li>
+</ol>
+<p>These propositions will be tested separately.</p>
+<p>Failure of one must not be concealed by apparent success elsewhere.</p>
+<h3>11.2 Registered hypotheses</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Hypothesis</th>
+<th>Principal observable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>Participatory productive expansion reduces subsequent Hands stress more reliably than asset-credit expansion.</td>
+<td>Change in Hands stress</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>Asset-oriented credit expansion increases proprietorial–productive divergence.</td>
+<td>Stewards–Hands divergence</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>Reduced frontier opportunity increases the relative attractiveness of inward-facing accumulation.</td>
+<td>Credit and investment composition</td>
+</tr>
+<tr>
+<td>H4</td>
+<td>Intra-module coherence can rise while inter-module coordination deteriorates.</td>
+<td>Multiscale network coherence</td>
+</tr>
+<tr>
+<td>H5</td>
+<td>Exceptionalism reduces sensitivity to disconfirming environmental evidence.</td>
+<td>Corrective information uptake</td>
+</tr>
+<tr>
+<td>H6</td>
+<td>Fragmented coordinating authority reduces geopolitical commitment continuity.</td>
+<td>Agreement implementation and durability</td>
+</tr>
+<tr>
+<td>H7</td>
+<td>Alternative domestic mechanisms reduce dependence upon expansion for stress relief.</td>
+<td>Institutional moderation of Hands stress</td>
+</tr>
+</tbody>
+</table></div>
+<p>H1 should constitute the primary initial statistical hypothesis.</p>
+<p>H2–H7 are separately testable secondary or subsequent research propositions.</p>
+<hr>
+<h2 id="sec-12-experiment-one-the-expansionary-covenant">12. Experiment One: The Expansionary Covenant</h2>
+<p><strong>Proposed identifier: CAMS-FC-001A</strong></p>
+<h3>Research question</h3>
+<p>Does the composition of economic expansion predict subsequent stress in Hands?</p>
+<h3>Data</h3>
+<ul>
+<li>American CAMS ensemble, 1800–2026.</li>
+<li>Jordà–Schularick–Taylor Macrohistory Database, Release 6.</li>
+<li>Historical real GDP, employment and wage series.</li>
+<li>Mortgage and other bank lending.</li>
+<li>Productive investment and capital formation.</li>
+<li>Household debt service where available.</li>
+</ul>
+<p>The JST database covers 18 advanced economies from 1870 onwards, offering a suitable foundation for subsequent comparative replication.</p>
+<h3>Variables</h3>
+<p>The primary dependent variable will be the change in Hands stress over the following three years:</p>
+<p><strong>Y(c,t) = Sₕ(c,t+3) − Sₕ(c,t)</strong></p>
+<p>The principal explanatory variables will include:</p>
+<ul>
+<li>Real productive investment growth.</li>
+<li>Employment growth.</li>
+<li>Mortgage credit growth relative to GDP.</li>
+<li>Non-mortgage credit growth relative to GDP.</li>
+<li>Participation of labour in economic gains, represented by independently sourced real wage or labour-income measures.</li>
+</ul>
+<p>Mortgage credit must not automatically be classified as extractive, nor non-mortgage credit as productive.</p>
+<p>The interpretation will require triangulation with investment, construction, asset-price and distributional measurements.</p>
+<h3>Statistical specification</h3>
+<p>A proposed panel model is:</p>
+<p><strong>Y(c,t) = α(c) + λ(t) + β₁P(c,t) + β₂M(c,t) + β₃[P(c,t) × L(c,t)] + γX(c,t) + ε(c,t)</strong></p>
+<p>Where:</p>
+<ul>
+<li>P represents productive investment.</li>
+<li>M represents mortgage credit expansion.</li>
+<li>L represents labour participation.</li>
+<li>X contains preregistered controls.</li>
+<li>α and λ represent country and time effects.</li>
+</ul>
+<p>The predicted direction is negative for the productive-investment–labour-participation interaction.</p>
+<p>The mortgage-credit effect is expected to become less favourable as credit growth increasingly exceeds productive investment and income growth.</p>
+<h3>Baseline controls</h3>
+<p>The conventional baseline should include lagged Hands stress, GDP growth, inflation, unemployment, banking crises and relevant demographic changes.</p>
+<h3>Acceptance criteria</h3>
+<p>The initial proposed criteria are:</p>
+<ul>
+<li>Predicted directional effects in held-out observations.</li>
+<li>At least 5% improvement in out-of-sample RMSE relative to the conventional baseline.</li>
+<li>Positive improvement across at least two non-overlapping historical test blocks.</li>
+<li>Uncertainty intervals robust to serial correlation and country clustering.</li>
+<li>No dependence upon a single crisis or historical episode.</li>
+</ul>
+<p>These numerical thresholds are proposed for preregistration and must be frozen before confirmatory analysis.</p>
+<h3>Falsification</h3>
+<p>The hypothesis is weakened or rejected if productive expansion offers no distinguishable explanatory improvement, if labour participation does not matter, or if the predicted relationships reverse consistently in independent historical samples.</p>
+<hr>
+<h2 id="sec-13-experiment-two-financialisation-and-metabolic-inversion">13. Experiment Two: Financialisation and metabolic inversion</h2>
+<p><strong>Proposed identifier: CAMS-FC-001B</strong></p>
+<h3>Research question</h3>
+<p>Does increasing asset-oriented accumulation predict divergence between Stewards and Hands?</p>
+<h3>Primary dependent variable</h3>
+<p><strong>Dₛₕ(c,t) = Vₛ(c,t) − Vₕ(c,t)</strong></p>
+<p>This will be accompanied by separate analyses of all four underlying metrics for both nodes.</p>
+<p>Decomposition is necessary to distinguish whether divergence arises through improved Stewards capacity, increased Hands stress, reduced Hands coherence or other mechanisms.</p>
+<h3>Independent measurements</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Candidate indicator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Financial structure</td>
+<td>Mortgage share of total bank lending</td>
+</tr>
+<tr>
+<td>Household burdens</td>
+<td>Debt-service-to-income ratio</td>
+</tr>
+<tr>
+<td>Economic autonomy</td>
+<td>Real disposable income and housing affordability</td>
+</tr>
+<tr>
+<td>Distribution</td>
+<td>Labour income share and wealth concentration</td>
+</tr>
+<tr>
+<td>Productive expansion</td>
+<td>Gross fixed capital formation</td>
+</tr>
+<tr>
+<td>Asset accumulation</td>
+<td>House prices relative to income</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Experimental controls</h3>
+<p>Technological change, demographic structure, monetary policy, housing supply constraints, taxation and welfare institutions must be included as competing explanatory mechanisms where adequate data exist.</p>
+<p>The experiment should also investigate whether changes in financial structure precede functional divergence.</p>
+<p>Contemporaneous correlation alone cannot establish the proposed mechanism.</p>
+<h3>Negative controls</h3>
+<p>The Stewards–Hands pairing should be tested against alternative node pairings.</p>
+<p>If all pairings provide similar explanatory performance, the proposed functional specificity is weakened.</p>
+<p>The possibility that CAMS scorers already incorporated knowledge of inequality and financial crises must be addressed through independently scored or evidence-restricted replication.</p>
+<hr>
+<h2 id="sec-14-experiment-three-stress-export-in-synthetic-adaptive-syst">14. Experiment Three: Stress export in synthetic adaptive systems</h2>
+<p><strong>Proposed identifier: CAMS-FC-001C</strong></p>
+<h3>Objective</h3>
+<p>Determine whether the proposed mechanism can emerge from minimal multiscale adaptive architectures without being imposed through the scoring procedure.</p>
+<h3>Design</h3>
+<p>Construct an agent-based system consisting of cooperative modules containing eight functional roles.</p>
+<p>Modules compete for resources and maintain internal functional relationships.</p>
+<p>The experimental environment will contain adjustable parameters representing:</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F</td>
+<td>Accessibility of external expansionary opportunity</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Modularity of cooperative architecture</td>
+</tr>
+<tr>
+<td>p</td>
+<td>Participation of Hands in expansionary gains</td>
+</tr>
+<tr>
+<td>x</td>
+<td>Ability to externalise burdens</td>
+</tr>
+<tr>
+<td>u</td>
+<td>Capacity for internal redistribution or repair</td>
+</tr>
+<tr>
+<td>q</td>
+<td>Responsiveness to corrective environmental information</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Experimental regimes</h3>
+<p>Compare four initial conditions.</p>
+<p><strong>Regime A — Open frontier.</strong> External opportunities remain accessible and labour participation is high.</p>
+<p><strong>Regime B — Closed frontier.</strong> External opportunities decline while the inherited institutional architecture remains unchanged.</p>
+<p><strong>Regime C — Capital-intensive frontier.</strong> New productive opportunities emerge but require relatively little participation from Hands.</p>
+<p><strong>Regime D — Architectural adaptation.</strong> Frontier opportunity declines, but internal stress-dissipation and institutional revision mechanisms remain available.</p>
+<h3>Outputs</h3>
+<p>Measure:</p>
+<ul>
+<li>Aggregate productive capacity.</li>
+<li>Stress distribution across functions.</li>
+<li>Intra-module coherence.</li>
+<li>Inter-module coherence.</li>
+<li>Resource concentration.</li>
+<li>Externalised burdens.</li>
+<li>Recovery times.</li>
+<li>System survival across repeated disturbances.</li>
+</ul>
+<h3>Experimental safeguards</h3>
+<p>Parameter ranges, update rules and survival conditions must be specified before simulation.</p>
+<p>Multiple alternative micro-behavioural models should be employed.</p>
+<p>The proposed pathology must not simply be encoded as an unavoidable consequence of frontier closure.</p>
+<p>A useful result would be the emergence of different adaptive outcomes under different combinations of modularity, participation and corrective institutions.</p>
+<p>Synthetic demonstrations establish mechanistic possibility, not historical validity.</p>
+<hr>
+<h2 id="sec-15-experiment-four-comparative-civilisational-stress-metabol">15. Experiment Four: Comparative civilisational stress metabolism</h2>
+<p><strong>Proposed identifier: CAMS-FC-001D</strong></p>
+<p>The wider CAMS corpus offers opportunities to compare alternative historically evolved cooperative arrangements.</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Society</th>
+<th>Candidate adaptive repertoire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>United States</td>
+<td>Competitive modular expansion</td>
+</tr>
+<tr>
+<td>United Kingdom</td>
+<td>Commercial-financial and imperial adaptation</td>
+</tr>
+<tr>
+<td>Norway</td>
+<td>Reciprocal institutional accommodation</td>
+</tr>
+<tr>
+<td>Denmark</td>
+<td>Negotiated social and institutional coordination</td>
+</tr>
+<tr>
+<td>Sweden</td>
+<td>Industrial development and collective accommodation</td>
+</tr>
+<tr>
+<td>Thailand</td>
+<td>Architectural conservation and executive substitution</td>
+</tr>
+<tr>
+<td>China</td>
+<td>Coordinated developmental mobilisation</td>
+</tr>
+<tr>
+<td>Japan</td>
+<td>Institutional conservation and technological accommodation</td>
+</tr>
+</tbody>
+</table></div>
+<p>These classifications are research hypotheses, not established national characteristics.</p>
+<p>They must be evaluated using independently measurable institutional properties.</p>
+<p>Candidate outcomes include recovery times following disturbances, persistence of Hands stress, changes in proprietorial–productive divergence and the degree to which domestic institutions moderate the relationship between expansion and stress relief.</p>
+<p>Particular attention should be given to cases of sustained stress reduction without geographical expansion.</p>
+<p>Such cases would demonstrate the existence of alternative adaptive mechanisms.</p>
+<hr>
+<h2 id="sec-16-experiment-five-exceptionalism-and-information-loss">16. Experiment Five: Exceptionalism and information loss</h2>
+<p><strong>Proposed identifier: CAMS-FC-001E</strong></p>
+<h3>Objective</h3>
+<p>Test whether architecture-preserving narratives inhibit the incorporation of corrective information.</p>
+<h3>Laboratory extension</h3>
+<p>Extend the CAMS Shannon Laboratory to distinguish internal agreement from environmental knowledge.</p>
+<p>Let Xᵢ represent an agent's internal state and E represent independently specified environmental conditions.</p>
+<p>Measure:</p>
+<ul>
+<li>Mutual information between agent states and environmental conditions.</li>
+<li>Redundancy and agreement among agents.</li>
+<li>Corrective decision accuracy.</li>
+<li>Response time following environmental change.</li>
+<li>Frequency of architectural revision.</li>
+</ul>
+<p>Introduce authoritative narratives whose accuracy and prestige can vary independently.</p>
+<p>Test whether highly prestigious but increasingly inaccurate narratives generate internal agreement while reducing environmental knowledge.</p>
+<h3>Historical extension</h3>
+<p>Construct a documentary corpus examining European representations of Chinese governance from the Enlightenment through the nineteenth century.</p>
+<p>Potential sources include parliamentary debates, philosophical texts, commercial publications, diplomatic correspondence and administrative reform records.</p>
+<p>Code changes in representations of administrative competence, legitimacy, commercial regulation and intellectual achievement.</p>
+<p>Commercial exposure, authorship, genre and publication date should be treated as explanatory variables.</p>
+<p>The experiment must examine both favourable and unfavourable representations, including evidence of continuing Western institutional borrowing.</p>
+<h3>Falsification</h3>
+<p>The hypothesis is weakened if changes in representation are adequately explained by intellectual developments independent of commercial interests, or if exceptionalist narratives do not measurably inhibit corrective information uptake.</p>
+<hr>
+<h2 id="sec-17-experiment-six-geopolitical-commitment-capacity">17. Experiment Six: Geopolitical Commitment Capacity</h2>
+<p><strong>Proposed identifier: CAMS-FC-001F</strong></p>
+<h3>Research question</h3>
+<p>Does fragmentation of coordinating authority predict the durability of international undertakings?</p>
+<h3>Unit of analysis</h3>
+<p>An identifiable international commitment and its subsequent implementation history.</p>
+<p>Commitments should be coded separately by legal status:</p>
+<ul>
+<li>Ratified treaties.</li>
+<li>Executive agreements.</li>
+<li>Political declarations.</li>
+<li>Administrative arrangements.</li>
+<li>Informal diplomatic assurances.</li>
+</ul>
+<h3>Outcomes</h3>
+<p>Measure agreement duration, implementation consistency, formal withdrawal, unilateral reinterpretation and unresolved institutional obstruction.</p>
+<p>The distinction between lawful withdrawal and violation must be retained.</p>
+<h3>Explanatory variables</h3>
+<p>Candidate measurements include:</p>
+<ul>
+<li>Helm, Lore and Archive functional condition.</li>
+<li>Inter-node coordination.</li>
+<li>Domestic political fragmentation.</li>
+<li>Executive turnover.</li>
+<li>Legislative constraints.</li>
+<li>Documented conflicts among institutional actors.</li>
+</ul>
+<p>External security conditions, counterparty conduct and substantive changes in the international environment must be included as competing explanations.</p>
+<h3>Comparative design</h3>
+<p>The experiment should include the United States, China, Russia and additional states possessing different institutional arrangements.</p>
+<p>It must not assume beforehand that centralised architectures possess greater commitment credibility.</p>
+<p>Democratic accountability, legal constraints and institutional continuity may enhance credibility under some conditions, while concentrated authority may facilitate abrupt policy change under others.</p>
+<hr>
+<h2 id="sec-18-programme-architecture-and-sequencing">18. Programme architecture and sequencing</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Experiment</th>
+<th>Research contribution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>FC-001A</td>
+<td>Participatory expansion and Hands stress</td>
+</tr>
+<tr>
+<td>2</td>
+<td>FC-001B</td>
+<td>Financialisation and functional divergence</td>
+</tr>
+<tr>
+<td>3</td>
+<td>FC-001C</td>
+<td>Mechanistic demonstration of stress export</td>
+</tr>
+<tr>
+<td>4</td>
+<td>FC-001D</td>
+<td>Comparative architectural adaptation</td>
+</tr>
+<tr>
+<td>5</td>
+<td>FC-001E</td>
+<td>Narrative filtering and corrective learning</td>
+</tr>
+<tr>
+<td>6</td>
+<td>FC-001F</td>
+<td>Geopolitical commitment continuity</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first two experiments can build directly upon the existing CAMS and JST research infrastructure.</p>
+<p>They should precede substantial investment in more elaborate models.</p>
+<p>The synthetic experiment can proceed independently, but its conclusions must remain separate from empirical historical validation.</p>
+<hr>
+<h2 id="sec-19-scientific-safeguards-and-limitations">19. Scientific safeguards and limitations</h2>
+<p>The proposed theory encompasses multiple mechanisms that may operate simultaneously.</p>
+<p>This creates a danger of explanatory overextension.</p>
+<p>A sufficiently flexible historical narrative could retrospectively accommodate almost any outcome.</p>
+<p>The experimental programme must therefore observe the following safeguards:</p>
+<ol>
+<li>Freeze all primary hypotheses and decision criteria before confirmatory testing.</li>
+<li>Preserve the canonical CAMS Metric Definitions v2.0.</li>
+<li>Treat proposed stress-flow and architectural variables as experimental extensions.</li>
+<li>Distinguish historical interpretation from statistical association, causal inference and predictive validity.</li>
+<li>Account for temporal dependence, overlapping observation windows and cross-national dependence.</li>
+<li>Prevent leakage between training, calibration and held-out evaluation periods.</li>
+<li>Compare CAMS-derived indicators against conventional economic and institutional measurements.</li>
+<li>Recognise that agreement among language models does not establish independent historical validity.</li>
+<li>Publish negative findings and failed predictions.</li>
+<li>Reject the identification of node strength with political sovereignty without independent relational evidence.</li>
+</ol>
+<p>The frontier concept itself requires particularly careful operationalisation.</p>
+<p>It must not be inferred retrospectively from the financialisation or stress outcomes it is proposed to explain.</p>
+<p>Independent indicators of expansionary opportunity should be specified using geographical, commercial, technological and resource-access measurements.</p>
+<p>Similarly, exceptionalism must be measured through explicit documentary criteria rather than inferred from institutional failure.</p>
+<p>The theory must retain the possibility of being wrong.</p>
+<hr>
+<h2 id="sec-20-discussion">20. Discussion</h2>
+<p>The principal contribution of this paper is the integration of several existing bodies of scholarship within a general theory of adaptive cooperative architecture.</p>
+<p>Tilly identifies an important historical selection environment.</p>
+<p>Pomeranz identifies ecological and geographical opportunities that contributed to European divergence.</p>
+<p>Harvey identifies mechanisms through which accumulation seeks spatial and temporal outlets.</p>
+<p>Hudson identifies the increasing burden of rentier and creditor claims upon productive populations.</p>
+<p>Pierson explains the persistence of historically successful institutional arrangements.</p>
+<p>Argyris identifies mechanisms through which organisational learning can become constrained by defensive routines.</p>
+<p>CAMS potentially provides a common functional vocabulary within which these mechanisms can be expressed, compared and experimentally investigated.</p>
+<p>The resulting proposition is not that Western civilisation has ceased to adapt.</p>
+<p>It is that different forms of adaptation have become increasingly asynchronous.</p>
+<p>Craft continues to generate extraordinary technological possibilities.</p>
+<p>Stewards continues to discover opportunities for accumulation.</p>
+<p>But the institutions responsible for reconciling these possibilities with the requirements of the productive population may not be adapting at compatible rates.</p>
+<p>The architecture remains inventive while becoming less capable of revising the conditions under which invention occurs.</p>
+<p>Its extraordinary historical success may contribute to this difficulty by preserving the cultural and institutional legitimacy of its inherited arrangements.</p>
+<p>The closure of external stress sinks may consequently expose contradictions previously displaced across geographical and temporal boundaries.</p>
+<p>This is the context in which financialisation, immiseration, exceptionalism and geopolitical instability can be investigated as potentially related phenomena.</p>
+<hr>
+<h2 id="sec-21-conclusion-the-last-frontier">21. Conclusion: The last frontier</h2>
+<p>For centuries, the Western venture architecture possessed the capacity to enlarge its domain.</p>
+<p>Its modular elites mobilised privately directed capital, discovered new opportunities and recruited productive populations into successive expansions.</p>
+<p>The benefits were considerable, although frequently accompanied by costs displaced onto subordinated populations and environments.</p>
+<p>Expansion offered a means of temporarily reconciling conflicting functional interests without requiring fundamental revision of the inherited distribution of authority.</p>
+<p>When expansionary opportunities contract, the limitations of that arrangement become more apparent.</p>
+<p>The architecture may increasingly direct its capacities towards the appropriation of its own metabolic resources.</p>
+<p>Its productive populations may experience growing burdens despite continued technological achievement.</p>
+<p>Its cultural narratives may preserve the legitimacy of inherited arrangements while inhibiting the discovery of alternatives.</p>
+<p>And its geopolitical institutions may continue to operate according to competitive mechanisms selected in an environment that no longer exists.</p>
+<p>In the nuclear era, the consequences of such evolutionary mismatch extend beyond the viability of any particular civilisation.</p>
+<p>The challenge is planetary.</p>
+<p>Humanity must discover arrangements that conserve the creative advantages of distributed experimentation without allowing the adaptive interests of subordinate modules to destroy the encompassing conditions of cooperation.</p>
+<p>The final frontier is not the exhaustion of scientific possibility.</p>
+<p>It is the architecture through which human beings organise their collective existence.</p>
+<p><strong>The last great expansion may need to be an expansion in the scale and sophistication of cooperation itself.</strong></p>
+<hr>
+<h2 id="sec-references">References</h2>
+<p>Argyris, C. (1977). Double loop learning in organizations. <em>Harvard Business Review</em>, 55(5), 115–125.</p>
+<p>Harvey, D. (2003). <em>The New Imperialism</em>. Oxford University Press.</p>
+<p>Harvey, D. (2004). The ‘new’ imperialism: Accumulation by dispossession. <em>Socialist Register</em>, 40, 63–87.</p>
+<p>Herz, J. H. (1957). Rise and demise of the territorial state. <em>World Politics</em>, 9(4), 473–493. <a href="https://www.cambridge.org/core/journals/world-politics/article/abs/rise-and-demise-of-the-territorial-state/4B410EFE5D3B1EB298A49C4540CF4635">Publisher</a>.</p>
+<p>Hudson, M. (2021). Finance capitalism versus industrial capitalism: The rentier resurgence and takeover. <em>Review of Radical Political Economics</em>, 53(4), 557–573. <a href="https://doi.org/10.1177/04866134211011770">DOI</a>.</p>
+<p>Jordà, Ò., Schularick, M., &amp; Taylor, A. M. (2016). The great mortgaging: Housing finance, crises and business cycles. <em>Economic Policy</em>, 31(85), 107–152. <a href="https://doi.org/10.1093/epolic/eiv017">DOI</a>.</p>
+<p>Jordà, Ò., Schularick, M., &amp; Taylor, A. M. (2017). Macrofinancial history and the new business cycle facts. <em>NBER Macroeconomics Annual</em>, 31, 213–263. <a href="https://www.nber.org/books-and-chapters/nber-macroeconomics-annual-2016-volume-31/macrofinancial-history-and-new-business-cycle-facts">NBER</a>.</p>
+<p>Kim, P. S., &amp; Massey, A. (2025). New development: Re-investigating the influence of China on the British civil service examination system. <em>Public Money &amp; Management</em>, 45(2), 139–143. <a href="https://doi.org/10.1080/09540962.2024.2334524">DOI</a>.</p>
+<p>McKern, K. (2024). How China's ancient “Mandarin” class inspired 19th century reforms in the British bureaucracy and influenced the new China. <em>Pearls and Irritations</em>, 5 August. <a href="https://pearlsandirritations.com/post/2024/08/mandarins-of-terra-how-chinas-ancient-mandarin-class-inspired-19th-century-reforms-in-the-british-bureaucracy-and-influenced-the-new-china/">Article</a>.</p>
+<p>McKern, K. (2026). <em>From the Long Dugnad to the Corporate Archipelago</em>. CAMS working paper.</p>
+<p>McKern, K. (2026). <em>The Beguiling of the Agents</em>. Working manuscript.</p>
+<p>Neal, S. (2017). Opium and migration: Jardine Matheson's imperial connections and the recruitment of Chinese labour for Assam, 1834–39. <em>Modern Asian Studies</em>.</p>
+<p>Ostrom, E. (2010). Polycentric systems for coping with collective action and global environmental change. <em>Global Environmental Change</em>, 20(4), 550–557.</p>
+<p>Pierson, P. (2000). Increasing returns, path dependence, and the study of politics. <em>American Political Science Review</em>, 94(2), 251–267.</p>
+<p>Pomeranz, K. (2000). <em>The Great Divergence: China, Europe, and the Making of the Modern World Economy</em>. Princeton University Press.</p>
+<p>Statman, A. (2023). <em>A Global Enlightenment: Western Progress and Chinese Science</em>. University of Chicago Press.</p>
+<p>Tilly, C. (1985). War making and state making as organized crime. In P. B. Evans, D. Rueschemeyer, &amp; T. Skocpol (Eds.), <em>Bringing the State Back In</em> (pp. 169–191). Cambridge University Press.</p>
+<h3>Research datasets</h3>
+<ul>
+<li>CAMS American five-pass ensemble, 1800–2026, Block 1.</li>
+<li>CAMS American five-pass uncertainty envelope, 1800–2026, Block 2.</li>
+<li>JUNO Unified Dataset.</li>
+<li><a href="https://www.macrohistory.net/database/">Jordà–Schularick–Taylor Macrohistory Database, Release 6</a>.</li>
+<li>CAMS Metric Definitions v2.0 — Provisional.</li>
+<li>CAMS Shannon Laboratory v2.2.</li>
+</ul>
+<hr>
+<p><strong>Research status:</strong> Theoretical synthesis and proposed experimental programme. Not yet preregistered or independently peer-reviewed. The proposed mechanisms and acceptance criteria remain subject to experimental validation.</p>
+</main></div>
+<footer class="footer"><nav style="margin-bottom:10px;display:flex;gap:20px;justify-content:center;flex-wrap:wrap;"><a href="index.html" style="color:#1f77b4;text-decoration:none;font-size:0.9em;font-weight:600;">Home</a><a href="explore.html" style="color:#1f77b4;text-decoration:none;font-size:0.9em;font-weight:600;">Explore</a><a href="results.html" style="color:#1f77b4;text-decoration:none;font-size:0.9em;font-weight:600;">Results</a></nav><p>&copy; 2026 Kari McKern — Neural Nations CAMS Research. Built as open science — contributions &amp; forks welcome at <a href="https://github.com/KaliBond/wintermute" target="_blank">KaliBond/wintermute</a>.</p></footer><script src="site-chrome.js"></script><script src="nav.js"></script>
+</body>
+</html>

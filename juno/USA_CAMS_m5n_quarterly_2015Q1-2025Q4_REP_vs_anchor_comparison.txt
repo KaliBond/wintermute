@@ -1,0 +1,51 @@
+matched rows 352
+
+PER DIMENSION (352 cells)  r  rho  MAD  mean_rep-anchor
+Coherence     0.75 0.74 0.72 -0.47
+Capacity      0.45 0.35 1.48 +1.42
+Stress        0.75 0.72 1.00 +0.80
+Abstraction   0.42 0.34 2.63 +2.63
+Node Value    0.78 0.78 2.44 +1.46
+Bond Strength 0.80 0.78 4.48 +3.57
+
+WITHIN-NODE TEMPORAL (node-demeaned) r:
+  Coherence     0.54
+  Capacity      0.49
+  Stress        0.67
+  Abstraction   0.51
+  Node Value    0.69
+  Bond Strength 0.78
+
+PER NODE (44 quarters): r/rho on Node Value; r on C,K,S,A; MAD(CKSA); mean V anchor/rep
+Helm      V r=0.75 rho=0.71 | CKSA r: 0.49  0.67  0.83  0.86 | MAD 0.95 | V 6.7/7.3
+Shield    V r=0.81 rho=0.75 | CKSA r: 0.32  0.65  0.76  0.58 | MAD 1.90 | V 8.9/11.7
+Lore      V r=0.83 rho=0.65 | CKSA r: 0.64  0.63  0.85  0.27 | MAD 2.02 | V 5.6/9.4
+Stewards  V r=0.48 rho=0.49 | CKSA r: 0.36  0.22  0.54 -0.29 | MAD 1.28 | V 14.6/13.0
+Craft     V r=0.68 rho=0.61 | CKSA r: 0.35  0.49  0.59  0.28 | MAD 1.27 | V 12.2/13.0
+Hands     V r=0.60 rho=0.39 | CKSA r: 0.50  0.47  0.60   nan | MAD 1.33 | V 7.6/9.9
+Archive   V r=0.87 rho=0.71 | CKSA r: 0.69  0.74  0.84  0.71 | MAD 1.45 | V 9.2/10.5
+Flow      V r=0.60 rho=0.55 | CKSA r: 0.74  0.28  0.55  0.45 | MAD 1.47 | V 11.1/12.7
+
+QUARTER-LEVEL: V_mean r=0.85 rho=0.72 | S_mean r=0.81 | Bond_mean r=0.83
+lowest-5 V_mean anchor: ['2020Q2', '2020Q3', '2025Q1', '2025Q3', '2025Q4']
+               rep:    ['2020Q1', '2020Q2', '2020Q3', '2025Q2', '2025Q4']  overlap 3/5
+lowest-8 V_mean anchor: ['2020Q2', '2020Q3', '2020Q4', '2021Q1', '2025Q1', '2025Q2', '2025Q3', '2025Q4']
+               rep:    ['2020Q1', '2020Q2', '2020Q3', '2020Q4', '2021Q1', '2025Q2', '2025Q3', '2025Q4']  overlap 7/8
+top-5 S_mean anchor: ['2020Q2', '2020Q3', '2025Q1', '2025Q3', '2025Q4']
+           rep:    ['2020Q1', '2020Q2', '2025Q2', '2025Q3', '2025Q4']  overlap 3/5
+top-8 S_mean anchor: ['2020Q2', '2020Q3', '2020Q4', '2021Q1', '2025Q1', '2025Q2', '2025Q3', '2025Q4']
+           rep:    ['2020Q1', '2020Q2', '2020Q3', '2021Q1', '2025Q1', '2025Q2', '2025Q3', '2025Q4']  overlap 7/8
+argmin V: anchor 2020Q2 rep 2020Q2
+['2020Q1', '2020Q2', '2020Q3'] V anchor [9.19, 3.14, 4.68] rep [8.5, 7.39, 8.64]
+['2020Q4', '2021Q1'] V anchor [7.12, 5.84] rep [9.36, 9.41]
+['2025Q1', '2025Q2', '2025Q3', '2025Q4'] V anchor [5.36, 5.5, 5.2, 5.1] rep [9.54, 8.32, 8.68, 8.41]
+
+V_mean by year (anchor/rep):
+Quarter   2015   2016   2017   2018   2019  2020   2021   2022   2023   2024  2025
+Va       12.53  11.43  10.64   9.49   9.17  6.03   9.25   8.78  11.82   9.89  5.29
+Vr       12.88  12.44  11.95  11.41  11.18  8.47  10.13  10.84  11.06  11.29  8.74
+
+NA: anchor NA cells 0 rep 0
+mean SD anchor [0.46, 0.48, 0.49, 0.51] rep [0.42, 0.3, 0.42, 0.32]
+mean V_range anchor 2.22 rep 1.73
+% CKSA cells |diff|<=0.5: 22.8

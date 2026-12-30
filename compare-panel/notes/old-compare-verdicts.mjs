@@ -1,0 +1,127 @@
+/* How the rebuilt Compare and Panel tool's verdicts differ from the old CAMS Compare
+   (cams-compare/), which it replaces.
+
+   The old tool ran the CAMS v3.2-R kernel (cams-telescope/cams-compute.js) on its own
+   data, and its headline verdict was the v3.2-R "attractor" label. It had two data
+   settings: the default "CAMS v3.2" button (19 annual ENS files in data/nations) and the
+   "JUNO 1.0" button (cleaned_datasets/juno_cams_index.json merged over the first). Both
+   settings ran the same v3.2-R kernel. The rebuilt tool reads the shared panel and gives
+   the JUNO v1.2-Final regime, with the basin reading second.
+
+   Run: node compare-panel/notes/old-compare-verdicts.mjs
+   Writes compare-panel/notes/OLD_COMPARE_VERDICTS.md. Reads files only; changes nothing else. */
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const require = createRequire(import.meta.url);
+const JUNO = require(path.join(REPO, "core/juno-v12.js"));
+const CP = require(path.join(REPO, "compare-panel/data.js"));
+const panel = JSON.parse(fs.readFileSync(path.join(REPO, "core/data/cams-panel-48.json"), "utf8"));
+const data = CP.buildCompareData(panel, JUNO);
+
+/* The old kernel, loaded exactly as the old page loaded it. */
+const ctx = vm.createContext({ Math, Infinity, console });
+vm.runInContext(fs.readFileSync(path.join(REPO, "cams-telescope/cams-compute.js"), "utf8") + "\nthis.computeAll = computeAll;", ctx);
+const OLD_NODES = ["Helm", "Shield", "Lore", "Stewards", "Craft", "Hands", "Archive", "Flow"];
+
+/* The old page's ENS list and parser (cams-compare/ens-loader.js). */
+const ensSrc = fs.readFileSync(path.join(REPO, "cams-compare/ens-loader.js"), "utf8");
+const ensCtx = vm.createContext({});
+vm.runInContext(ensSrc.replace(/async function loadAllENS[\s\S]*$/, "") + "\nthis.ENS_PATHS = ENS_PATHS; this.parseENS = parseENS;", ensCtx);
+const oldDefault = {};
+for (const [name, rel] of Object.entries(ensCtx.ENS_PATHS)) {
+  const file = path.join(REPO, "cams-compare", rel);
+  if (fs.existsSync(file)) oldDefault[name] = ensCtx.parseENS(fs.readFileSync(file, "utf8"));
+}
+const junoIndex = JSON.parse(fs.readFileSync(path.join(REPO, "cleaned_datasets/juno_cams_index.json"), "utf8"));
+const oldJuno = Object.assign({}, oldDefault, junoIndex);
+
+/* Old names that the panel spells differently. */
+const ALIAS = { Turkiye: "Turkey" };
+
+function compare(oldData) {
+  const cross = {}, rows = [];
+  let shared = 0, scoresDiffer = 0, skipped = 0;
+  const notInPanel = [];
+  for (const [oldName, byYear] of Object.entries(oldData)) {
+    const name = ALIAS[oldName] || oldName;
+    const s = data.societies[name];
+    if (!s) { notInPanel.push(oldName); continue; }
+    const p = panel.societies[name];
+    for (const [yearText, snap] of Object.entries(byYear)) {
+      const year = Number(yearText), k = s.years.indexOf(year);
+      if (k < 0) continue;
+      const matrix = OLD_NODES.map((n) => snap[n]);
+      if (matrix.some((m) => !m || m.some((v) => !Number.isFinite(v)))) { skipped++; continue; }
+      const old = ctx.computeAll(matrix);
+      shared++;
+      let differ = false;
+      OLD_NODES.forEach((n, i) => {
+        const j = panel.nodes.indexOf(n);
+        const mine = [p.C[k][j], p.K[k][j], p.S[k][j], p.A[k][j]];
+        if (mine.some((v, x) => Math.abs(v - matrix[i][x]) > 1e-6)) differ = true;
+      });
+      if (differ) scoresDiffer++;
+      const key = `${old.attractor}|${s.regime[k]}`;
+      cross[key] = (cross[key] || 0) + 1;
+      rows.push({ society: name, year, attractor: old.attractor, regime: s.regime[k],
+        oldV: old.meanV, newV: s.Vbar[k], oldL2: old.lambda2, newL2: s.lambda2[k] });
+    }
+  }
+  return { cross, rows, shared, scoresDiffer, skipped, notInPanel };
+}
+
+const ATTRACTORS = ["Re-synchronisation", "Oscillation", "Buffering", "Fracture", "Thermodynamic Freeze"];
+function table(res) {
+  const regimes = CP.REGIME_ORDER.filter((r) => ATTRACTORS.some((a) => res.cross[`${a}|${r}`]));
+  const head = `| Old v3.2-R attractor | ${regimes.join(" | ")} | Total |`;
+  const sep = `|---|${regimes.map(() => "---:").join("|")}|---:|`;
+  const lines = ATTRACTORS.filter((a) => regimes.some((r) => res.cross[`${a}|${r}`])).map((a) => {
+    const cells = regimes.map((r) => res.cross[`${a}|${r}`] || 0);
+    return `| ${a} | ${cells.join(" | ")} | ${cells.reduce((x, y) => x + y, 0)} |`;
+  });
+  return [head, sep, ...lines].join("\n");
+}
+
+const def = compare(oldDefault), jun = compare(oldJuno);
+const healthyButFailing = def.rows.filter((r) => r.attractor === "Re-synchronisation" &&
+  ["Local Node Failure", "Systemic Crisis", "Freeze/Collapse", "Phantom Type II"].includes(r.regime)).length;
+const au = def.rows.find((r) => r.society === "Australia" && r.year === 2026);
+
+const md = `# Old CAMS Compare verdicts against the rebuilt tool
+
+Generated by \`node compare-panel/notes/old-compare-verdicts.mjs\` from panel \`${data.meta.panel}\` ${data.meta.panelVersion} (built ${data.meta.built}).
+
+The old CAMS Compare (\`cams-compare/\`) gave every year a CAMS v3.2-R **attractor** label (Re-synchronisation, Oscillation, Buffering, Fracture, Thermodynamic Freeze) from \`cams-telescope/cams-compute.js\`. Its "JUNO 1.0" button changed only the data, not the kernel, so it never showed a JUNO regime. The rebuilt tool shows the JUNO v1.2-Final regime first and the basin reading second. The two label sets share no names, so **every verdict the old tool showed is replaced**. The tables below show where each old label lands.
+
+## Default setting ("CAMS v3.2", 19 ENS files)
+
+- Society-years shown by the old tool that the panel also has: **${def.shared}**${def.skipped ? ` (${def.skipped} more skipped: incomplete in the old file)` : ""}.
+- Of those, raw scores differ from the panel in ${def.scoresDiffer}.
+- Old label "Re-synchronisation" (its healthiest) but JUNO v1.2-Final reads Local Node Failure, Systemic Crisis, Freeze/Collapse or Phantom Type II: **${healthyButFailing}**.
+${def.notInPanel.length ? `- Not in the panel: ${def.notInPanel.join(", ")}.\n` : ""}
+${table(def)}
+
+## "JUNO 1.0" setting (juno_cams_index.json over the ENS files)
+
+- Society-years shared with the panel: **${jun.shared}**${jun.skipped ? ` (${jun.skipped} skipped)` : ""}; raw scores differ in ${jun.scoresDiffer}.
+- Not in the panel: ${jun.notInPanel.length ? jun.notInPanel.join(", ") : "none"}.
+
+${table(jun)}
+
+## Australia 2026, the plan's check
+
+| | Old Compare (default) | Rebuilt tool |
+|---|---|---|
+| Verdict | ${au ? au.attractor : "n/a"} | ${au ? au.regime : "n/a"} |
+| V̄ | ${au ? au.oldV.toFixed(2) : "n/a"} | ${au ? au.newV.toFixed(2) : "n/a"} |
+| λ₂ | ${au ? au.oldL2.toFixed(3) : "n/a"} | ${au ? au.newL2.toFixed(3) : "n/a"} |
+
+λ₂ differs by construction: the old kernel built its bond graph from a Gaussian kernel on distances between node score vectors; the rebuilt tool uses the JUNO v1.2-Final bond B_ij = √(q_i q_j)·2^(−(S_i+S_j)/10) with B_ii = 0. V̄ is the same formula in both, so it differs only where the raw scores differ.
+`;
+fs.writeFileSync(path.join(REPO, "compare-panel/notes/OLD_COMPARE_VERDICTS.md"), md);
+console.log(md);

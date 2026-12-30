@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamics Lab</title>
+<meta name="description" content="The Dynamics Lab: exploratory views of how 48 societies, 1750 to 2026, move between JUNO v1.2-Final regimes, from one shared, versioned panel. Exploratory, not a forecast.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <a class="back" href="/explore">&larr; Explore</a>
+    <div class="brand-text">
+      <h1>Dynamics Lab</h1>
+      <span class="tagline">How societies move between regimes</span>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="ctl ctl-society">
+      <label class="ctl-label" for="societySelect">Society</label>
+      <select id="societySelect" aria-label="Society"></select>
+    </div>
+    <div class="ctl ctl-year">
+      <div class="year-control-head">
+        <label class="ctl-label" for="yearInput">Year</label>
+        <input type="number" id="yearInput" inputmode="numeric" step="1" value="2026" aria-label="Year">
+      </div>
+      <div class="year-track">
+        <button type="button" id="yearPrev" class="year-step" aria-label="Previous scored observation">&#8249;</button>
+        <input type="range" id="yearSlider" min="0" max="0" step="1" value="0" aria-label="Scored observation">
+        <button type="button" id="yearNext" class="year-step" aria-label="Next scored observation">&#8250;</button>
+      </div>
+    </div>
+    <div class="ctl ctl-play">
+      <span class="ctl-label">Playback</span>
+      <div class="play-row">
+        <button type="button" id="playBtn" class="btn-play" aria-pressed="false" aria-label="Play through this society's years" title="Play through this society's years">
+          <svg viewBox="0 0 16 16" class="ic-play" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+          <svg viewBox="0 0 16 16" class="ic-pause" aria-hidden="true" hidden><path d="M3.5 2.5h3.4v11H3.5zM9.1 2.5h3.4v11H9.1z" fill="currentColor"/></svg>
+          <span class="play-text" id="playText">Play</span>
+        </button>
+        <select id="playSpeed" class="play-speed" aria-label="Playback speed" title="Playback speed">
+          <option value="0.5">Slow</option>
+          <option value="1" selected>Normal</option>
+          <option value="2">Fast</option>
+          <option value="4">Fastest</option>
+        </select>
+      </div>
+    </div>
+    <div class="verdict-chip" aria-live="polite">
+      <span class="vc-year" id="chipYear">&mdash;</span>
+      <span class="vc-regime" id="chipRegime">&mdash;</span>
+      <span class="vc-basin" id="chipBasin">&mdash;</span>
+    </div>
+  </div>
+</header>
+
+<div class="notice" role="note">
+  <strong>Exploratory, not a forecast.</strong>
+  Every number here is computed from scored history with the JUNO v1.2-Final kernel. The lab shows how scored societies have moved between regimes and how close a year sits to the classifier's boundaries. It does not model how a society will respond to anything, and no view here is a calibrated prediction.
+</div>
+<div class="boot-status" id="bootStatus" role="status">Loading the shared panel&hellip;</div>
+
+<main class="grid" id="lab" hidden>
+  <section class="panel panel-phase" aria-labelledby="h-phase">
+    <div class="panel-head">
+      <h2 id="h-phase">Phase portrait</h2>
+      <p class="sub">The society's path through two year-level measures, one point per scored observation, coloured by its JUNO regime. Grey points are every other society-year in the panel. Dashed lines are the classifier's thresholds on that measure.</p>
+      <div class="axis-row">
+        <label>Across <select id="axisX" aria-label="Horizontal measure"></select></label>
+        <label>Up <select id="axisY" aria-label="Vertical measure"></select></label>
+        <label class="check"><input type="checkbox" id="showCloud" checked> other society-years</label>
+      </div>
+    </div>
+    <div class="canvas-wrap"><canvas id="phase" aria-label="Phase portrait"></canvas></div>
+    <div class="legend" id="regimeLegend"></div>
+  </section>
+
+  <section class="panel panel-trace" aria-labelledby="h-trace">
+    <div class="panel-head">
+      <h2 id="h-trace">Classifier checks</h2>
+      <p class="sub">The regime rules in the order the classifier tests them, on values rounded to six decimal places. The first rule whose conditions all hold is the verdict. The margin is how far the value sits from that threshold.</p>
+    </div>
+    <div id="traceBody" class="trace"></div>
+  </section>
+
+  <section class="panel panel-nodes" aria-labelledby="h-nodes">
+    <div class="panel-head">
+      <h2 id="h-nodes">Node trajectories</h2>
+      <p class="sub">Each function's score across the scored series, on one shared scale. The vertical line is the selected year; the outlined panel is that year's weakest node.</p>
+      <div class="axis-row">
+        <label>Show <select id="nodeMetric" aria-label="Node measure">
+          <option value="V" selected>V node value</option>
+          <option value="s">s activation</option>
+          <option value="C">C coherence</option>
+          <option value="K">K capacity</option>
+          <option value="S">S stress</option>
+          <option value="A">A abstraction</option>
+        </select></label>
+      </div>
+    </div>
+    <div class="multiples" id="nodeMultiples"></div>
+  </section>
+
+  <section class="panel panel-change" aria-labelledby="h-change">
+    <div class="panel-head">
+      <h2 id="h-change">Change since the last observation</h2>
+      <p class="sub" id="changeSub">Change in each node value since the previous scored observation.</p>
+    </div>
+    <div class="canvas-wrap short"><canvas id="change" aria-label="Change in node values"></canvas></div>
+  </section>
+
+  <section class="panel panel-bonds" aria-labelledby="h-bonds">
+    <div class="panel-head">
+      <h2 id="h-bonds">Bond network</h2>
+      <p class="sub">Line weight is the bond B<sub>ij</sub> between two functions in the selected year; circle size is each node's mean bond. Under JUNO v1.2-Final the bond matrix is rank-1 (B<sub>ij</sub> = w<sub>i</sub>&middot;w<sub>j</sub>), so a line carries no coupling of its own beyond the two nodes' weights.</p>
+    </div>
+    <svg id="bondSvg" viewBox="0 0 360 300" role="img" aria-label="Bond network of the eight functions"></svg>
+    <div class="readout" id="bondReadout"></div>
+  </section>
+
+  <section class="panel panel-whatif" aria-labelledby="h-whatif">
+    <div class="panel-head">
+      <h2 id="h-whatif">What if one node scored differently?</h2>
+      <p class="sub">Change one node's scores for the selected year and the kernel recalculates that year. This is arithmetic on one year, not a forecast: nothing here says how the other nodes would respond. Scores stay within 0 to 10.</p>
+    </div>
+    <div class="whatif-controls">
+      <label>Node <select id="wiNode" aria-label="Node to change"></select></label>
+      <label>&Delta;C <input type="number" id="wiC" step="0.1" min="-10" max="10" value="0"></label>
+      <label>&Delta;K <input type="number" id="wiK" step="0.1" min="-10" max="10" value="0"></label>
+      <label>&Delta;S <input type="number" id="wiS" step="0.1" min="-10" max="10" value="0"></label>
+      <label>&Delta;A <input type="number" id="wiA" step="0.1" min="-10" max="10" value="0"></label>
+      <button type="button" id="wiReset" class="btn">Reset</button>
+    </div>
+    <div id="wiBody" class="whatif-body"></div>
+  </section>
+
+  <section class="panel panel-transitions" aria-labelledby="h-trans">
+    <div class="panel-head">
+      <h2 id="h-trans">Regime transitions</h2>
+      <p class="sub">Regime at one scored observation against the regime at the next. Some sources are not annual, so a step can span more than one year.</p>
+    </div>
+    <div class="trans-grid">
+      <div>
+        <h3 id="transSocHead">This society</h3>
+        <ul class="changes" id="transList"></ul>
+      </div>
+      <div>
+        <h3>The whole panel</h3>
+        <div class="matrix-wrap" id="transMatrix"></div>
+        <p class="fineprint">Rows are the regime before, columns the regime after. Each cell is the share of that row's steps, with the count beneath. These are observed frequencies in scored history, not transition probabilities for any future year.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel panel-replaces" aria-labelledby="h-replaces">
+    <div class="panel-head">
+      <h2 id="h-replaces">What this lab replaces</h2>
+      <p class="sub">The six older dynamics pages stay online, unchanged, with their own formalism. This lab uses only the shared panel and JUNO v1.2-Final.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="replaces">
+        <thead><tr><th>Older page</th><th>What it showed</th><th>Here</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/cams-3d-attractor.html">3D Attractor Space</a></td><td>Simulated Lorenz-type attractors for six named power types, not drawn from scored data.</td><td>Replaced by the phase portrait, which plots only scored society-years.</td></tr>
+          <tr><td><a href="/cams-advanced-analysis.html">Advanced Analysis</a></td><td>dDIG, dyad fields and phase attractors on the v3.2 and JUNO 1.0 formalisms, from a separate dataset index.</td><td>Phase portrait, node trajectories and change views on the shared panel. dDIG and the dyad fields are not carried over.</td></tr>
+          <tr><td><a href="/cams-network-explorer.html">Network Explorer</a></td><td>An ODE simulation with an example bond matrix that was never calibrated to institutional data.</td><td>Replaced by the bond network and the one-year what-if, which recalculate scored years and simulate nothing.</td></tr>
+          <tr><td><a href="/cams-failure-modes.html">Failure Modes Map</a></td><td>A hand-drawn causal-loop map of how each node fails.</td><td>Not recomputed: it is a qualitative map, not a calculation. The classifier checks show which rule a scored year is near instead.</td></tr>
+          <tr><td><a href="/escalation-archetypes.html">Escalation Archetypes</a></td><td>A hand-drawn system map of escalation loops.</td><td>Not recomputed, for the same reason. The transition views show which regime changes scored history contains.</td></tr>
+          <tr><td><a href="/war.html">Deliberative Decay &amp; Lore Misdirection</a></td><td>DDI and LMI indices for 15 polities, 1900 to 2026, from pair-specific bond ratios on its own bond formula.</td><td>Not carried over. Under v1.2-Final every bond is w<sub>i</sub>&middot;w<sub>j</sub>, so a ratio such as Lore&ndash;Shield over Lore&ndash;Archive reduces to a ratio of two node weights.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span id="sourceFoot">Panel details appear once the shared panel has loaded.</span>
+  <span class="formula">V<sub>i</sub> = C+K&minus;S+0.5A &middot; s<sub>i</sub> = (AC/100)&middot;sign(K&minus;S)&middot;max(|K&minus;S|,0.1) &middot; B<sub>ij</sub> = &radic;(q<sub>i</sub>q<sub>j</sub>)&middot;2<sup>&minus;(S<sub>i</sub>+S<sub>j</sub>)/10</sup>, q<sub>i</sub> = (0.6C+0.4A)/10, B<sub>ii</sub> = 0 &middot; &lambda;&#8322; on L = D&minus;W &middot; basin: the Reference Library's heuristic, shown beside the regime, never in its place</span>
+</footer>
+
+<script src="../core/juno-v12.js"></script>
+<script src="lab-data.js"></script>
+<script src="lab.js"></script>
+</body>
+</html>

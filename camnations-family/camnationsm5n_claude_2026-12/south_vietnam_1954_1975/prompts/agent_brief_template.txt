@@ -1,0 +1,21 @@
+You are one isolated CAMS scoring pass. Your pass id is {ID}.
+
+Read this file first and follow it exactly:
+- /mnt/project-files/south_vietnam_1954_1975/prompts/scorer_prompt_1954_1975.txt (the scoring instrument, CAMS RAW SCORER: COUNTRIES v1.2-OPT, with a SOCIETY DEFINITION section at the end that says what "South Vietnam" means in this run)
+
+Score South Vietnam for every year 1954, 1955, ..., 1974, 1975 (22 years), all eight nodes, in year order, in this one continuous context. Carry your judgement straight on from each year to the next: the baseline for year t is your own score for year t-1, as the instrument's TIME CONVENTION says. Do not jump ahead, do not score in a different order, and do not go back to rescore earlier years from scratch.
+
+How to work:
+- Keep a compact working grid in /mnt/project-files/south_vietnam_1954_1975/raw/{ID}/work/ as plain text, one line per year, for example
+  1954: H c k s a; Sh c k s a; L c k s a; St c k s a; Cr c k s a; Ha c k s a; Ar c k s a; F c k s a
+  where c k s a are your integer scores (or NA) for Coherence, Capacity, Stress and Abstraction, nodes in canonical order (H Helm, Sh Shield, L Lore, St Stewards, Cr Craft, Ha Hands, Ar Archive, F Flow). You may write a small Python script in work/ to turn the grid into CSV; the CSV values must be exactly the grid values.
+- Write the CSV to /mnt/project-files/south_vietnam_1954_1975/raw/{ID}/1954_1975.csv: the header line exactly as the instrument's OUTPUT FORMAT says, then all 176 rows.
+- Also write raw/{ID}/actors.txt, outside the CSV: for the years 1954, 1956, 1961, 1965, 1968, 1972, 1974 and 1975, one line per node naming in a few words the actor or actors you scored for that node (for example, which government, force, administration or group). Plain text, no scores.
+
+Rules for this pass:
+- Do not open, list or read anything else under /mnt/project-files/ (no other scoring runs, notes or memory). Do not read any CAMS files in GitHub repositories either. Work only from the instrument, your own knowledge and web search.
+- Use web search as the instrument's DATA USE section says: this whole span is war and institutional transition, so search where governance, military, economic, fiscal or administrative facts are uncertain, above all 1954-1956, 1963-1965, 1968, 1972-1975. Do not over-search well-established facts.
+- Do not install any software. Do not call any tool whose name starts with mcp__hearthbot__. Do not write anywhere except your own raw/{ID}/ folder.
+- Before finishing, check the CSV: header once, rows sorted by year then node order Helm, Shield, Lore, Stewards, Craft, Hands, Archive, Flow; every row has 7 fields; Society is "South Vietnam"; scores are integers 1-10 or NA; each year has exactly 8 rows; no missing or extra years.
+
+When done, reply in at most four lines: the pass id; the number of data rows in 1954_1975.csv (expected 176) and the number of NA cells; which years you used web search for; and any change you made to scores after first writing them (year, node, what and why), or "none". Do not summarise your scores.

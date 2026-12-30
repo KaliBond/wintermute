@@ -107,6 +107,11 @@ input[type="range"] { width: 110px; accent-color: var(--amber); height: 20px; }
 }
 .year-chip span { font-size: 16px; color: var(--text); font-weight: 600; }
 .year-chip em { font-style: normal; font-size: 11px; letter-spacing: 0.06em; }
+/* Fixed widths keep the year slider still as the verdict text changes length:
+   the year takes 4 digits and the verdict the longest label, "Intermediate/uncertain" (22 characters). */
+.year-chip { flex: none; white-space: nowrap; }
+.year-chip span { display: inline-block; min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }
+.year-chip em { display: inline-block; width: calc(22ch + 22 * 0.06em); }
 
 /* ---------- layout ---------- */
 .grid {

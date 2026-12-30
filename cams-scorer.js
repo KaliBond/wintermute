@@ -72,6 +72,8 @@
     resultsCard.style.display = "";
     skel.classList.add("on");
     table.innerHTML = "";
+    dlBtn.removeAttribute("href");
+    dlBtn.setAttribute("aria-disabled", "true");
 
     fetch(API_ENDPOINT, {
       method: "POST",
@@ -94,6 +96,7 @@
       renderTable(lastMeanCsv);
       dlBtn.href = csvToDownloadUrl(lastMeanCsv);
       dlBtn.download = data.entity.replace(/\s+/g, "_") + "_cams_scores.csv";
+      dlBtn.removeAttribute("aria-disabled");
       setStatus("Done — " + passes + " passes ensembled.");
     }).catch(function (err) {
       var msg = String(err && err.message || err);

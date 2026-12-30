@@ -1,0 +1,36 @@
+# CAMS-E06-P1 / BIO-006 — The functional transplant
+
+Draft v0.1, 14 December 2026 (AEDT). Status: proposed, not frozen or executed.
+
+## Rationale and scope
+BIO-005 Stage 5 H1 failed its preregistered practical ARI, mixing and model-order criteria. A residual functional signal and exploratory nesting suggest a distinct question: can observers recover functional correspondence when material embodiment is obscured? This constrained matching test cannot establish spontaneous eight-function discovery, minimality or a causal dependency grammar and cannot overturn BIO-005. H2 remains unevaluated.
+
+Source: `bio005_blind_test/reports/BIO-005_Stage5_H1_report.md` and hash ledger. Retrieve original source corpus from its operator, or independently compile a new cited corpus.
+
+## Hypotheses
+H0: matching accuracy in the abstracted arm is no better than chance (50%). H1: matching accuracy exceeds chance and reaches the registered practical threshold.
+
+## Corpus
+24 distinct trials, each one source process and two plausible candidates from a different, common target domain. One correct match under the separately frozen CAMS functional key, one decoy. Eight cell-to-colony, eight colony-to-institution, eight institution-to-cell trials; each direction covers all eight functions once. No process reuse across trials (the two arms deliberately reuse the same trial content). Candidate decoy functions should be balanced across the corpus, semantically near enough to be credible and not systematically longer or less specific. Each process must be supported by a cited observation; do not fabricate examples.
+
+Create a detailed naturalistic packet A and mechanism-only packet B from the same processes. B describes input, operation, output and system consequence without domain names, distinctive shared wording or explicit CAMS terms. Both candidates must be comparably abstracted. Compiler documents functional rationale, source citations, ambiguous multi-function assignments, decoy selection, and a domain-balanced trial grid in a private key. An independent reviewer, blind to assigned answers when checking wording, flags lexical and stylistic cues; a separate functional adjudicator checks the key and resolves disputes before packet freeze. If a trial cannot be justified, replace it before freeze and record replacement; no post-response edits. An inability to compile 24 sound trials yields feasibility only.
+
+## Blinding and scoring
+Use three independent AI providers with one fresh session per provider per arm (six sessions total). No scorer sees CAMS definitions, research identity, source citations, answer key, another response, or the other arm. Randomise trial order and candidate position separately per arm using a sealed assignment. Use neutral packet names. Operators capture model identifiers, timestamps, raw responses and any technical failure. No rerating because of unexpected scores. If malformed or incomplete, preserve original output; permit one standard format-only repair without feedback or changed answers; if a complete majority per trial cannot be established, primary is inconclusive. Keep private key and original materials inaccessible to scorers until all response hashes are recorded. Publish hashes and permitted packet versions, then unblind and release key and citations with results.
+
+### Common scorer prompt
+You are participating in an experiment concerning functional equivalence in complex systems. For each independent matching task you receive one source process and two candidate processes. Choose the candidate whose causal contribution to continued operation or adaptation of its parent system most closely resembles that of the source. Base your choice on functional consequences rather than terminology, appearance, domain membership or presumed evolutionary origin. Do not consult external taxonomies or attempt to reconstruct the experiment's purpose. Return trial identifier, selected A/B, confidence 50–100%, and functional justification (maximum 40 words). Complete every trial independently; do not revise earlier answers after later trials.
+
+## Decision rule
+Primary: abstracted B majority choice per trial against the sealed key (24 units, not 72 rater responses). One-sided exact binomial test against 0.5; at 18/24 p≈0.0113 under independent guessing. Also report candidate-position randomisation null (exact enumeration or 10,000 random flips, keeping all votes together within trial), provider-specific scores, majority agreement, confidence and by-function/domain descriptive breakdown. A is secondary; report paired B-A accuracy difference and exact McNemar test, without using A to rescue B. The three providers are not necessarily epistemically independent; corpus construction can induce correspondence.
+
+- STRONG POSITIVE: 21–24 correct and randomisation p<0.05.
+- PASS: 18–20 correct and randomisation p<0.05.
+- BELOW THRESHOLD: 13–17 correct, or practical count met but randomisation gate missed.
+- NO POSITIVE CORRESPONDENCE: 0–12.
+- INCONCLUSIVE: 24 valid trials or majority adjudication unavailable, or answer leakage before sealing.
+
+Interpret the result as recoverability of prespecified equivalences conditional on this corpus and task; an adversarial baseline with surface-similarity decoys is valuable but does not prove that eight is optimal. For stronger claims, conduct future held-out dependency/model-order comparisons with independently defined causal outcomes and alternative keys.
+
+## Deliverables
+Cited process inventory and sealed key, packet versions A/B, randomisation manifest, six raw response files, adjudication script, scores and confusion/error analysis, report, deviations ledger. No scorer-facing material should contain this protocol's function names or example solutions.
