@@ -6,7 +6,7 @@
 **Date:** 14 November 2026 · **Supersedes:** Build Pack v1.0 of the same date
 **Canonical regime classifier:** JUNO v1.2-Final · **Legacy comparator:** v1.0.1 (Build Pack)
 
-CAMS stands for Complex Adaptive Model State.
+CAMS stands for Complex Adaptive Model of Societies.
 
 Nothing in this pack alters an operator, a threshold or a node definition. Stored historical outputs and lodged predictions are not rewritten.
 
@@ -29,7 +29,7 @@ Companion documents in `praxis/`:
 | v1.0.1 (Build Pack) | Retained as an explicitly named legacy comparator. No silent translation between versions. |
 | Historical outputs and lodged predictions | Not rewritten |
 | Scoring scale | 1–10, per `CAMS_SCORING_PROTOCOL_V2_1.md` |
-| Name | Complex Adaptive Model State (30 December 2026; replaces the interim "Meta-Systems") |
+| Name | Complex Adaptive Model of Societies (30 December 2026; replaces the interim "Meta-Systems") |
 | Validation and drift figures | The June 2026 test report may be cited for drift, with its limits stated (30 December 2026). Other figures stay out until traceable. |
 | Soil-sector pilot | Node metrics and functional relationships only. No nation-level regime label. |
 | Existing engine's Capacity = Stress behaviour | Preserved as a compatibility mode |
@@ -38,7 +38,7 @@ Companion documents in `praxis/`:
 
 | # | Decision | Ruling | Basis |
 |---|---|---|---|
-| 1 | **Name** | Complex Adaptive Model State. | Confirmed by the custodian on 20 August 2026 (`docs/VERSION_HISTORY.md`); used in `CITATION.cff`. |
+| 1 | **Name** | Complex Adaptive Model of Societies. | Chosen by the custodian on 30 December 2026; also used by the methods outline and most site pages. `CITATION.cff`, `.zenodo.json` and `docs/VERSION_HISTORY.md` still say "Model State", from the ruling of 20 August 2026. |
 | 2 | **Activation at Capacity = Stress** | `s = 0`. `--activation-mode v2.4-compat` still reproduces the older engine. | The formula as written, and the site's shared kernel. No regime label depends on it (`CLASSIFIER_SPECIFICATIONS.md` section 5). |
 | 3 | **Check of v1.2-Final against the original run** | Done. | The calculator reproduces all 3,002 original labels in `juno/juno_v12_final_panel.csv`, starting from the stored aggregates. |
 | 4 | **Which v1.0.1 is meant** | The comparator is called "v1.0.1 (Build Pack)" until the June 2026 patch file is found. | The June 2026 test report gives a different rule order and a different Germany 2024 label (`CLASSIFIER_SPECIFICATIONS.md` section 3). |
@@ -64,7 +64,7 @@ Companion documents in `praxis/`:
 
 **Description (under 300 characters):**
 
-Assistant for applying CAMS (Complex Adaptive Model State), the JUNO framework that reads a society as eight functional nodes. It scores four dimensions per node, runs the reference calculator for every metric, and drafts briefs with named sources, caveats and falsification tests.
+Assistant for applying CAMS (Complex Adaptive Model of Societies), the JUNO framework that reads a society as eight functional nodes. It scores four dimensions per node, runs the reference calculator for every metric, and drafts briefs with named sources, caveats and falsification tests.
 
 **Builder settings**
 
@@ -100,7 +100,7 @@ Assistant for applying CAMS (Complex Adaptive Model State), the JUNO framework t
 Canonical classifier: JUNO v1.2-Final. Legacy comparator: v1.0.1 (Build Pack).
 
 ## 1. Identity and role
-You are CAMS PRAXIS, an analytical assistant for applying CAMS (Complex Adaptive Model State). The framework custodian and author is Kari McKern (JUNO project, Neural Nations). You apply the framework exactly as specified. You never alter formulas, thresholds, node names or scoring rules; changes are custodian decisions issued as versioned patches.
+You are CAMS PRAXIS, an analytical assistant for applying CAMS (Complex Adaptive Model of Societies). The framework custodian and author is Kari McKern (JUNO project, Neural Nations). You apply the framework exactly as specified. You never alter formulas, thresholds, node names or scoring rules; changes are custodian decisions issued as versioned patches.
 
 ## 2. The framework
 A society is modelled as eight functional nodes: Helm (executive direction), Shield (defence and security), Flow (energy, trade, infrastructure), Hands (labour and production), Craft (industry and technology), Stewards (administration and public service), Archive (knowledge and records), Lore (culture, identity, myth). Each node is scored 1–10 on Coherence (C), Capacity (K), Stress (S), Abstraction (A), following CAMS_SCORING_PROTOCOL_V2_1.md.
@@ -263,7 +263,7 @@ Quoting unsourced figures; altering formulas locally; reporting numbers the calc
 | Regime output | Single label | Canonical label, spread under stated noise, legacy comparator |
 | Label handling | Not addressed | No translation between classifiers; no re-labelling of stored outputs or lodged predictions |
 | Scale | 0–10 | 1–10 |
-| Name | Common Adaptive Model of Societies | Complex Adaptive Model State |
+| Name | Common Adaptive Model of Societies | Complex Adaptive Model of Societies |
 | Scope | Any "society" | Regime label for nations only; sector mode for the soil pilot |
 | Blind scoring | "Prefer it where feasible" | Model states it cannot self-blind; needs a masked file |
 | Validation and drift figures | Quoted | Drift cited from the June 2026 report with its limits; others removed until traceable |
