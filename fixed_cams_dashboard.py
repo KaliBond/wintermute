@@ -1,6 +1,6 @@
 """
 FIXED CAMS Framework Analysis Dashboard
-Complex Adaptive Model State (CAMS) Framework - Analyzing societies as Complex Adaptive Systems
+Complex Adaptive Model of Societies (CAMS) Framework - Analyzing societies as Complex Adaptive Systems
 Developed by Kari McKern | Fixed version with proper data loading and display
 """
 
@@ -72,7 +72,7 @@ st.markdown("""
 <div class="main-header">
     <h1 style="margin: 0; font-size: 2.8rem;">🧠 CAMS Framework Analysis Dashboard</h1>
     <p style="margin: 0.5rem 0 0 0; font-size: 1.2rem; opacity: 0.9;">
-        Complex Adaptive Model State (CAMS) Framework - Analyzing societies as Complex Adaptive Systems
+        Complex Adaptive Model of Societies (CAMS) Framework - Analyzing societies as Complex Adaptive Systems
     </p>
     <p style="margin: 0.5rem 0 0 0; font-size: 1rem; opacity: 0.8;">
         <strong>Developed by Kari McKern</strong> | Quantifying Coherence, Capacity, Stress, and Abstraction across societal nodes
@@ -693,7 +693,7 @@ st.markdown("""
 <div style="text-align: center; padding: 2rem; background: #f8f9fa; border-radius: 1rem; margin: 2rem 0;">
     <h3 style="color: #666;">CAMS Framework Dashboard</h3>
     <p style="color: #888; margin: 0;">
-        Developed based on <strong>Kari McKern's</strong> Complex Adaptive Model State framework<br>
+        Developed based on <strong>Kari McKern's</strong> Complex Adaptive Model of Societies framework<br>
         📧 Contact: <a href="mailto:kari.freyr.4@gmail.com">kari.freyr.4@gmail.com</a> | 
         📚 Learn more: <a href="#">Pearls and Irritations</a>
     </p>
