@@ -1,6 +1,6 @@
 # camnationsm5n Claude-only runs, December 2026
 
-Fifty-four CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
+Fifty-five CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
 (CAMS RAW SCORER: COUNTRIES v1.2-OPT), five independent passes each. No human
 scorer took part. Every run folder has its own README with method notes and cautions.
 
@@ -60,6 +60,7 @@ scorer took part. Every run folder has its own README with method notes and caut
 | tunisia_1800_2026/ | Tunisia 1800-2026 | continuous passes; the present territory as one field, so 1800-1880 is the Husainid beylik under nominal Ottoman suzerainty, the French protectorate 1881-1956, independent from 1956; no seam at 2000, all part joins ordinary; Hands 1800-1802 NA; the 1881-1883 fall and rise marks the invasion and the protectorate definition | Tunisia (Claude m5n 1800-2026) |
 | libya_1800_2026/ | Libya 1800-2026 | continuous passes; the present territory (Tripolitania, Cyrenaica, Fezzan) as one field, Aouzou strip outside, so 1800-1834 is the Karamanli regency, Ottoman rule 1835-1910, the Italian colony 1911-1942, British and French administration 1943-1950, the Kingdom 1951-1968, Gaddafi 1969-2010, and from 2014 the rival governments scored as one field per node; no seam at 2000, all part joins ordinary; no ensemble NA | Libya (Claude m5n 1800-2026) |
 | ethiopia_1800_2026/ | Ethiopia 1800-2026 | continuous passes; the present territory and its whole population as one field, so 1800-1854 (Zemene Mesafint) covers the highland lords and the southern kingdoms and peoples together, then Tewodros, Yohannes, Menelik, Haile Selassie, the Italian occupation 1936-1940, the Derg and the EPRDF; Eritrea inside 1952-1990 only; no seam at 2000; the 1988 part join falls in all five passes (Helm and Shield, Afabet), flagged as probably genuine; Craft 1800-1809 NA; beside the older camnations5 Ethiopia 1960-2026 series | Ethiopia (Claude m5n 1800-2026) |
+| zambia_1800_2025/ | Zambia 1800-2025 | continuous passes, ending at 2025; the present territory and its whole population as one field, Barotseland inside within present borders, so 1800-1890 covers the Lozi kingdom (the Kololo conquest about 1840-1864), Kazembe, the Bemba, Chewa, Ngoni and the plateau peoples together, then British South Africa Company rule 1891-1923, the Colonial Office protectorate from 1924, the Federation 1953-1963 and independence from 1964; no seam at 2000; the 1830 part join falls in all five passes (Helm, Shield and Stewards, the Lozi succession war), flagged as probably genuine but not separable from the join; Archive 1800-1829 NA; high repetition before 1880 | Zambia (Claude m5n 1800-2025) |
 
 The tool-ready copies are in `cleaned_datasets/*_claude_m5n.csv`, listed in
 `datasets.json` (family "Claude") and in `cleaned_datasets/cams_index.json`.

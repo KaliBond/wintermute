@@ -163,6 +163,10 @@ TARGETS = [
     # Lebanon 1800-2026 (28 Dec 2026), same design; Ottoman lands taken together to 1919, Greater Lebanon under the Mandate from 1920, independent from 1943.
     ('lebanon_1800_2026', ['cleaned_datasets/Lebanon_ENV_1800_2026_claude_m5n.csv',
                            'aggregated/lebanon_1800_2026_block2_envelope.csv']),
+    # Zambia 1800-2025 (31 Dec 2026), same design; the present territory as one field, Barotseland inside within
+    # present borders; no single state to 1890, Company rule 1891-1923, Crown 1924, Federation 1953-63, independent 1964.
+    ('zambia_1800_2025', ['cleaned_datasets/Zambia_ENV_1800_2025_claude_m5n.csv',
+                          'aggregated/zambia_1800_2025_block2_envelope.csv']),
 ]
 
 # Opus 5.6 runs, 27 Dec 2026. Only the cleaned_datasets copies carry the notes, so the run folders'
