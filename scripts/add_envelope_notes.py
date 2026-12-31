@@ -138,6 +138,10 @@ TARGETS = [
     # Libya 1800-2026 (30 Dec 2026), same design; the present territory as one field, rival governments from 2014 as one field per node.
     ('libya_1800_2026', ['cleaned_datasets/Libya_ENV_1800_2026_claude_m5n.csv',
                          'aggregated/libya_1800_2026_block2_envelope.csv']),
+    # Angola 1800-2025 (31 Dec 2026), same design; the present territory with Cabinda as one field, the colony an enclave to 1884,
+    # conquest 1885-1925, Estado Novo, war of independence 1961-1974, independent from 1975.
+    ('angola_1800_2025', ['cleaned_datasets/Angola_ENV_1800_2025_claude_m5n.csv',
+                          'aggregated/angola_1800_2025_block2_envelope.csv']),
     # South Vietnam 1954-1975 (25 Dec 2026).
     ('south_vietnam_1954_1975', ['cleaned_datasets/SouthVietnam_ENV_1954_1975_claude_m5n.csv',
                                  'aggregated/south_vietnam_1954_1975_block2_envelope.csv']),
