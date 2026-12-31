@@ -257,6 +257,13 @@ SOURCES = [
     # See camnations-family/camnationsm5n_claude_2026-12/ethiopia_1800_2026/
     # Craft 1800-1809 is NA (fewer than three passes), so those 10 years are left out of the index.
     ("Ethiopia (Claude m5n 1800-2026)", "cleaned_datasets/Ethiopia_ENS_1800_2026_claude_m5n.csv", {"skip_na_years": True}),
+    # Angola 1800-2025 (31 Dec 2026), same continuous design, with a society-definition section: the territory of present
+    # Angola with Cabinda and its whole population as one field; the Portuguese enclave and the African kingdoms together to
+    # 1884, conquest 1885-1925, the Estado Novo colony and overseas province, the war of independence 1961-1974, independent
+    # from 1975 (UNITA-held areas inside the field). No federation years. First Angola series.
+    # See camnations-family/camnationsm5n_claude_2026-12/angola_1800_2025/
+    # Craft 1800-1811 is NA (fewer than three passes), so those 12 years are left out of the index.
+    ("Angola (Claude m5n 1800-2025)", "cleaned_datasets/Angola_ENS_1800_2025_claude_m5n.csv", {"skip_na_years": True}),
     # Claude Opus 5.6 runs (27 Dec 2026), five passes each. The setup (December or revised prompt) is part of the label
     # because levels are only comparable between runs with the same setup. NA years (Egypt 6) are left out
     # of the index only. The seven revised-setup series are kept out of the tools on purpose (Kari, 30 Dec 2026).

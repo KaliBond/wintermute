@@ -1,4 +1,4 @@
-# CAMS Framework: Complex Adaptive Model System
+# CAMS Framework: Complex Adaptive Model of Societies
 ## Version 2.3 — Formal Specification with Coordination Phase Space
 
 ![CAMS Logo](https://img.shields.io/badge/CAMS-v2.3-blue) ![License](https://img.shields.io/badge/License-Open%20Science-green) ![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
@@ -29,12 +29,13 @@ published:
 Plain-text citation (general/concept):
 
 ```
-McKern, K. F. (2026). CAMS (Complex Adaptive Model State) / JUNO: A
+McKern, K. F. (2026). CAMS (Complex Adaptive Model of Societies) / JUNO: A
 Framework for Societal Coordination Analysis [Computer software]. Zenodo.
 https://doi.org/10.5281/zenodo.22029112
 ```
 
-Plain-text citation (this specific release):
+Plain-text citation (this specific release, under the title it was published
+with; the name changed to "Complex Adaptive Model of Societies" on 2026-12-30):
 
 ```
 McKern, K. F. (2026). CAMS (Complex Adaptive Model State) / JUNO: A
@@ -47,7 +48,7 @@ BibTeX:
 ```bibtex
 @software{mckern_cams_juno,
   author  = {McKern, Kari Freyr},
-  title   = {{CAMS (Complex Adaptive Model State) / JUNO: A Framework for
+  title   = {{CAMS (Complex Adaptive Model of Societies) / JUNO: A Framework for
              Societal Coordination Analysis}},
   year    = {2026},
   version = {1.0.0},

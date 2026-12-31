@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P3: CAMS and coups | Neural Nations</title>
+<meta name="description" content="P3, 17 October 2026: the 32 node scores add nothing over the 4 aggregate means for externally coded coups. P3 fails its frozen criterion. The P3b benchmark also fails.">
+<meta name="author" content="Kari McKern">
+<link rel="canonical" href="https://neuralnations.org/p3-coups">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#ffffff; --ink:#1a242b; --muted:#5a6870; --line:#dfe5e8; --accent:#2a6875; --accent2:#b8701f; --soft:#eef4f5;}
+body{background:var(--bg)}
+.essay-wrap{padding:0 16px}
+.essay{max-width:720px;margin:0 auto;padding-block:52px 80px;font-family:'Newsreader',Georgia,'Times New Roman',serif;font-size:19px;line-height:1.7;color:var(--ink)}
+.sans,.essay table,.contents,.files{font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif}
+.essay .kicker{font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0}
+.essay h1{font-family:'Newsreader',Georgia,serif;font-size:clamp(34px,6vw,52px);line-height:1.08;font-weight:700;margin:12px 0 14px;text-wrap:balance;color:var(--ink);text-align:left}
+.essay .standfirst{font-size:21px;line-height:1.5;margin:0 0 16px}
+.essay .byline{font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:14px;color:var(--muted);margin:0 0 6px}
+.essay .status{display:inline-block;font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:12px;font-weight:600;color:var(--accent2);border:1px solid currentColor;border-radius:999px;padding:2px 10px;margin:4px 0 26px}
+.contents{background:var(--soft);border-radius:10px;padding:18px 20px;margin:0 0 20px}
+.contents ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.contents a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15.5px}
+.contents a:hover{text-decoration:underline}
+.files{background:var(--soft);border-radius:10px;padding:14px 16px 12px;margin:0 0 22px}
+.files .fl{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.files .file-links{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.files .file-links a{display:inline-block;padding:6px 12px;border:1px solid #9cc3cb;border-radius:6px;background:#fff;color:var(--accent);text-decoration:none;font-weight:600;font-size:14px}
+.files .file-links a:hover{background:#d6e8ec}
+.files .file-note{font-size:14px;line-height:1.5;color:var(--muted);margin:10px 0 0}
+.essay h2{font-family:'Newsreader',Georgia,serif;font-size:clamp(26px,4vw,34px);line-height:1.2;font-weight:700;margin:48px 0 14px;text-wrap:balance;text-align:left;color:var(--ink)}
+.essay h3{font-family:'Newsreader',Georgia,serif;font-size:25px;line-height:1.25;font-weight:600;margin:36px 0 14px;text-wrap:balance}
+.essay p{margin:0 0 18px}
+.essay ul,.essay ol{margin:0 0 18px;padding-left:24px}
+.essay li{margin:0 0 8px}
+.essay a{color:var(--accent)}
+.essay code{font-family:ui-monospace,Consolas,monospace;font-size:.78em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.tbl-wrap{overflow-x:auto;margin:20px 0 26px;-webkit-overflow-scrolling:touch}
+.essay table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
+.essay th{text-align:left;padding:9px 10px;background:var(--soft);border-bottom:2px solid var(--line);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.essay td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.essay img.fig{display:block;width:100%;height:auto;margin:8px 0 6px;border:1px solid var(--line)}
+.essay .caption{font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.45;color:var(--muted);margin:0 0 22px}
+.essay .note{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:13.5px;line-height:1.55;color:var(--muted)}
+@media (max-width:560px){.essay{font-size:17.5px;padding-block:32px 60px}.essay h2{font-size:24px}.essay .standfirst{font-size:19px}}
+</style>
+</head>
+<body>
+<nav class="navbar" id="site-nav"></nav>
+<div class="essay-wrap"><main class="essay">
+<p class="kicker">Neural Nations · falsification · P3</p>
+<h1>P3: node scores and coups</h1>
+<p class="standfirst">Do the 32 node scores add predictive information over the four aggregate means, for externally coded events?</p>
+<p class="byline">Frozen specification 17 October 2026 · results the same day · Powell and Thyne coup list, external to CAMS</p>
+<span class="status">Failed. P3 fails its frozen criterion. P3b also fails its frozen criterion.</span>
+
+<div class="files" id="files">
+<p class="fl">Files</p>
+<p class="file-links"><a href="https://github.com/KaliBond/wintermute/tree/main/analysis/p3">Source folder</a><a href="https://github.com/KaliBond/wintermute/blob/main/analysis/p3/results/SUMMARY.md">P3 summary</a><a href="https://github.com/KaliBond/wintermute/blob/main/analysis/p3/results/benchmark/SUMMARY.md">P3b summary</a><a href="https://github.com/KaliBond/wintermute/blob/main/analysis/p3/PREREG_P3_17Oct2026.md">P3 preregistration</a></p>
+<p class="file-note">This page presents the source record. The linked files are the canonical source. Numbers below are taken from those files.</p>
+</div>
+
+<nav class="contents" aria-label="Contents">
+<ol>
+<li><a href="#spec"><span class="ct">Frozen specification</span></a></li>
+<li><a href="#p3"><span class="ct">P3 result</span></a></li>
+<li><a href="#p3b"><span class="ct">P3b benchmark</span></a></li>
+<li><a href="#limits"><span class="ct">What the summaries say</span></a></li>
+</ol>
+</nav>
+
+<h2 id="spec">Frozen specification</h2>
+<p>The primary events are Powell and Thyne coup attempts, successful or failed, from a list external to CAMS. Horizon 3 is primary: the target is any event in the next three years. The aggregate uses 4 dimension means. The configuration uses 32 node by dimension scores. Evaluation is leave-one-society-out. The success criterion for P3 is pooled delta AUC greater than 0 with the 95% CI excluding 0, and delta Brier less than 0.</p>
+<p>Sensitivities, labelled not primary: coups at horizon 5, and a V-Dem liberal-democracy drop of at least 0.05 at horizon 3. P7, aggregate plus lambda-2, is labelled exploratory.</p>
+<h2 id="p3">P3 result</h2>
+<div class="tbl-wrap"><table><thead><tr><th>Run</th><th>Society-years</th><th>Societies</th><th>Positive windows</th><th>Base rate</th><th>AUC aggregate / node</th><th>Delta AUC (95% CI)</th><th>Delta Brier (95% CI)</th></tr></thead><tbody><tr><td>Primary: coups, h=3</td><td>2885</td><td>47</td><td>236</td><td>0.082</td><td>0.720 / 0.720</td><td>+0.0001 (-0.038, +0.045)</td><td>+0.0011 (-0.0027, +0.0051)</td></tr><tr><td>S1: coups, h=5</td><td>2804</td><td>47</td><td>326</td><td>0.116</td><td>0.716 / 0.717</td><td>+0.0009 (-0.037, +0.042)</td><td>+0.0005 (-0.0053, +0.0062)</td></tr><tr><td>S2: V-Dem drop, h=3</td><td>4732</td><td>47</td><td>169</td><td>0.036</td><td>0.673 / 0.667</td><td>-0.0059 (-0.054, +0.041)</td><td>+0.0017 (-0.0002, +0.0049)</td></tr><tr><td>P7 exploratory: aggregate + lambda-2</td><td>2885</td><td>47</td><td>236</td><td>0.082</td><td>0.720 / 0.718</td><td>-0.0018 (-0.007, +0.003)</td><td>-0.0001 (-0.0003, +0.0002)</td></tr></tbody></table></div>
+<p>Verdict in the summary: P3 fails its frozen criterion. The 32 node scores add nothing over the 4 aggregate means for externally coded events. Lambda-2, correlated 0.87 with mean node value, adds nothing either.</p>
+<h2 id="p3b">P3b benchmark</h2>
+<p>P3b compares the CAMS aggregate with external coup baselines on 2,879 of the 2,885 P3 society-years. Six rows were dropped for missing V-Dem. No imputation.</p>
+<p>Primary horizon 3: positives 234, base rate 0.081. AUC for the baselines and CAMS: B1 0.700, B2 0.666, B3 0.802, C 0.721, C+B3 0.816. C+B3 minus B3: delta AUC +0.015 (-0.001, +0.038); delta Brier +0.00007. C minus B3: delta AUC -0.080 (-0.164, -0.005).</p>
+<p>Verdict: fails the frozen criterion. CAMS adds a small, consistently positive but non-significant AUC increment over external baselines (+0.012 to +0.015), with no Brier gain. Alone, CAMS is significantly worse than coup history plus V-Dem at horizon 3.</p>
+<h2 id="limits">What the summaries say</h2>
+<p>These are the published summaries of the frozen tests. This page does not add a further interpretation. No figures are tracked in the P3 results folders.</p>
+
+<p class="note">Source: analysis/p3/results/SUMMARY.md, analysis/p3/results/benchmark/SUMMARY.md and analysis/p3/PREREG_P3_17Oct2026.md. Merged in pull request 12.</p>
+</main></div>
+<footer class="footer"><nav style="margin-bottom:10px;display:flex;gap:20px;justify-content:center;flex-wrap:wrap;"><a href="index.html" style="color:#1f77b4;text-decoration:none;font-size:0.9em;font-weight:600;">Home</a><a href="explore.html" style="color:#1f77b4;text-decoration:none;font-size:0.9em;font-weight:600;">Explore</a><a href="results.html" style="color:#1f77b4;text-decoration:none;font-size:0.9em;font-weight:600;">Results</a></nav><p>&copy; 2026 Kari McKern. Neural Nations CAMS Research. Built as open science. Contributions and forks welcome at <a href="https://github.com/KaliBond/wintermute" target="_blank">KaliBond/wintermute</a>.</p></footer><script src="site-chrome.js"></script><script src="nav.js"></script>
+</body>
+</html>

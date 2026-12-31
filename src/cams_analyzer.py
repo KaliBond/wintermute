@@ -1,6 +1,6 @@
 """
 CAMS Framework Analyzer
-Core analysis functions for Complex Adaptive Model State framework
+Core analysis functions for Complex Adaptive Model of Societies framework
 Developed by Kari McKern
 """
 

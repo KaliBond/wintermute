@@ -1,6 +1,6 @@
 """
 CAMS Framework Interactive Dashboard
-Streamlit dashboard for Complex Adaptive Model State framework analysis
+Streamlit dashboard for Complex Adaptive Model of Societies framework analysis
 """
 
 import streamlit as st
@@ -60,7 +60,7 @@ if analyzer is None or visualizer is None:
 # Title and description
 st.title("🏛️ CAMS Framework Analysis Dashboard")
 st.markdown("""
-**Complex Adaptive Model State (CAMS) Framework** - Analyzing societies as Complex Adaptive Systems
+**Complex Adaptive Model of Societies (CAMS) Framework** - Analyzing societies as Complex Adaptive Systems
 Developed by Kari McKern | Quantifying Coherence, Capacity, Stress, and Abstraction across societal nodes
 """)
 
@@ -472,6 +472,6 @@ elif analysis_type == "Phase Transitions":
 # Footer
 st.markdown("---")
 st.markdown("""
-**CAMS Framework Dashboard** | Developed based on Kari McKern's Complex Adaptive Model State framework  
+**CAMS Framework Dashboard** | Developed based on Kari McKern's Complex Adaptive Model of Societies framework  
 📧 Contact: kari.freyr.4@gmail.com | 📚 Learn more: [Pearls and Irritations](https://johnmenadue.com/)
 """)

@@ -12,7 +12,7 @@ setup(
     version="1.0.0",
     author="Kari McKern",
     author_email="kari.freyr.4@gmail.com",
-    description="Complex Adaptive Model State framework for analyzing societies as Complex Adaptive Systems",
+    description="Complex Adaptive Model of Societies framework for analyzing societies as Complex Adaptive Systems",
     long_description=long_description,
     long_description_content_type="text/markdown",
     url="https://github.com/KaliBond/wintermute",

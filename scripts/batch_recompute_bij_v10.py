@@ -35,6 +35,7 @@ sys.path.insert(0, str(ROOT))
 
 from cams_framework_v2_4 import (  # noqa: E402
     VERSION,
+    ScoreScaleError,
     compute_derived_columns,
     phase_state,
     classify_regime,
@@ -344,6 +345,7 @@ def recompute_one(src: dict) -> dict:
     scored[cols].to_csv(out_path, index=False)
 
     fg_rows = []
+    sigma_rejected = []
     for (soc, year), g in scored.groupby(["Society", "Year"]):
         g = g.set_index("Node").reindex(NODES)
         if g[RAW_COLS].isna().any().any():
@@ -352,7 +354,12 @@ def recompute_one(src: dict) -> dict:
         K = g["Capacity"].values.astype(float)
         S = g["Stress"].values.astype(float)
         A = g["Abstraction"].values.astype(float)
-        phi = phase_state(C, K, S, A)
+        try:
+            phi = phase_state(C, K, S, A)
+        except ScoreScaleError as e:
+            # No valid sigma, so no F_G row or regime for this society-year.
+            sigma_rejected.append({"Year": int(year), "reason": str(e)})
+            continue
         regime = classify_regime(phi)
         fg_rows.append(
             {
@@ -391,6 +398,7 @@ def recompute_one(src: dict) -> dict:
         "nv_min": float(nv.min()),
         "nv_max": float(nv.max()),
         "fg_rows": fg_rows,
+        "sigma_rejected": sigma_rejected,
         "ok": True,
         "error": None,
     }
@@ -447,6 +455,7 @@ def main() -> int:
     n_ok = len(ok_results)
     n_err = len(errors)
     n_sy = len(fg_df) if len(fg_df) else 0
+    n_rejected = sum(len(r["sigma_rejected"]) for r in ok_results)
     n_sy_in = int((fg_df["range_tier"] == "in_range").sum()) if n_sy else 0
 
     # Primary comparison corpus: one series per society from canonical ENS
@@ -471,6 +480,7 @@ def main() -> int:
         "n_primary_ens": len(primary),
         "n_society_years": n_sy,
         "n_society_years_in_range": n_sy_in,
+        "n_society_years_sigma_rejected": n_rejected,
         "series": [{k: v for k, v in r.items() if k != "fg_rows"} for r in results],
     }
     MANIFEST_PATH.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
@@ -502,6 +512,7 @@ def main() -> int:
         f"| Series failed | {n_err} |",
         f"| Society-years (all) | {n_sy} |",
         f"| Society-years (in-range) | {n_sy_in} |",
+        f"| Society-years left out of F_G (scores outside sigma's range) | {n_rejected} |",
         f"| Output directory | `data/v1.0_final_recompute/series/` |",
         f"| F_G corpus | `data/v1.0_final_recompute/FG_corpus.csv` |",
         "",
@@ -529,6 +540,24 @@ def main() -> int:
             f"{r['year_min']}–{r['year_max']} | {r['bs_min']:.4f} | {r['bs_max']:.4f} | "
             f"`{Path(r['source']).name}` |"
         )
+
+    if n_rejected:
+        lines += [
+            "",
+            "## Society-years left out of F_G",
+            "",
+            "sigma needs S >= 0 and C, A > 0. Node Value and Bond Strength are "
+            "still written for these years.",
+            "",
+            "| Source | Years left out | Of |",
+            "|--------|------:|------:|",
+        ]
+        for r in ok_results:
+            if r["sigma_rejected"]:
+                lines.append(
+                    f"| `{Path(r['source']).name}` | "
+                    f"{len(r['sigma_rejected'])} | {r['years']} |"
+                )
 
     if errors:
         lines += ["", "## Errors", ""]
@@ -583,7 +612,8 @@ def main() -> int:
     print()
     print(
         f"Done. {n_ok} series OK ({len(in_range)} in-range, {len(out_range)} DEV), "
-        f"{n_err} errors, {n_sy} society-years ({n_sy_in} in-range)."
+        f"{n_err} errors, {n_sy} society-years ({n_sy_in} in-range), "
+        f"{n_rejected} left out of F_G."
     )
     print(f"Primary ENS corpus: {len(primary)} series")
     print(f"Report: {REPORT_PATH}")
