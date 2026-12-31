@@ -142,6 +142,9 @@ TARGETS = [
     # conquest 1885-1925, Estado Novo, war of independence 1961-1974, independent from 1975.
     ('angola_1800_2025', ['cleaned_datasets/Angola_ENV_1800_2025_claude_m5n.csv',
                           'aggregated/angola_1800_2025_block2_envelope.csv']),
+    # Zimbabwe 1800-2025 (31 Dec 2026), same design, ending 2025; the present territory as one field.
+    ('zimbabwe_1800_2025', ['cleaned_datasets/Zimbabwe_ENV_1800_2025_claude_m5n.csv',
+                            'aggregated/zimbabwe_1800_2025_block2_envelope.csv']),
     # Malawi 1800-2025 (31 Dec 2026), same design; the present territory as one field, protectorate from 1891, Federation 1953-1963.
     ('malawi_1800_2025', ['cleaned_datasets/Malawi_ENV_1800_2025_claude_m5n.csv',
                           'aggregated/malawi_1800_2025_block2_envelope.csv']),
