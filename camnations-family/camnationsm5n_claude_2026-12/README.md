@@ -1,6 +1,6 @@
 # camnationsm5n Claude-only runs, December 2026
 
-Fifty-four CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
+Fifty-five CAMS runs scored entirely by Claude (Opus 5.5) with the camnationsm5n skill
 (CAMS RAW SCORER: COUNTRIES v1.2-OPT), five independent passes each. No human
 scorer took part. Every run folder has its own README with method notes and cautions.
 
@@ -60,6 +60,7 @@ scorer took part. Every run folder has its own README with method notes and caut
 | tunisia_1800_2026/ | Tunisia 1800-2026 | continuous passes; the present territory as one field, so 1800-1880 is the Husainid beylik under nominal Ottoman suzerainty, the French protectorate 1881-1956, independent from 1956; no seam at 2000, all part joins ordinary; Hands 1800-1802 NA; the 1881-1883 fall and rise marks the invasion and the protectorate definition | Tunisia (Claude m5n 1800-2026) |
 | libya_1800_2026/ | Libya 1800-2026 | continuous passes; the present territory (Tripolitania, Cyrenaica, Fezzan) as one field, Aouzou strip outside, so 1800-1834 is the Karamanli regency, Ottoman rule 1835-1910, the Italian colony 1911-1942, British and French administration 1943-1950, the Kingdom 1951-1968, Gaddafi 1969-2010, and from 2014 the rival governments scored as one field per node; no seam at 2000, all part joins ordinary; no ensemble NA | Libya (Claude m5n 1800-2026) |
 | ethiopia_1800_2026/ | Ethiopia 1800-2026 | continuous passes; the present territory and its whole population as one field, so 1800-1854 (Zemene Mesafint) covers the highland lords and the southern kingdoms and peoples together, then Tewodros, Yohannes, Menelik, Haile Selassie, the Italian occupation 1936-1940, the Derg and the EPRDF; Eritrea inside 1952-1990 only; no seam at 2000; the 1988 part join falls in all five passes (Helm and Shield, Afabet), flagged as probably genuine; Craft 1800-1809 NA; beside the older camnations5 Ethiopia 1960-2026 series | Ethiopia (Claude m5n 1800-2026) |
+| malawi_1800_2025/ | Malawi 1800-2025 | continuous passes, ending at 2025; the present territory and its whole population as one field, so 1800-1890 (no single state) covers the Maravi successor chiefdoms, the Ngonde kingdom, the Yao chiefs, the Ngoni states, the Swahili trading states and the missions together, the British protectorate from 1891, the Federation 1953-1963, independent from 1964, multiparty from 1994; no seam at 2000, all part joins ordinary; Stewards 1800-1824 and Archive 1800-1840 NA; passes repeat the prior year often (80-87% of node-years); first Malawi series in wintermute | Malawi (Claude m5n 1800-2025) |
 
 The tool-ready copies are in `cleaned_datasets/*_claude_m5n.csv`, listed in
 `datasets.json` (family "Claude") and in `cleaned_datasets/cams_index.json`.
