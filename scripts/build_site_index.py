@@ -99,11 +99,13 @@ GROUPS = [
         'camnations-family/camnationsm5n_claude_2026-12/chad_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/nigeria_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/guinea_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/angola_1800_2025/',
         'camnations-family/camnationsm5n_claude_2026-12/ethiopia_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/sudan_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/tunisia_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/libya_1800_2026/',
         'camnations-family/camnationsm5n_opus56_2026-12-27/',
+        'bound-panel-10',
         'cams/', 'epiphenomenon/data', 'repository-access', 'request-access',
     ]),
     ('Tools & Explorers', 'Tool', 'monthly', '0.7', [
@@ -124,7 +126,7 @@ GROUPS = [
         'analysis/pr_gap2_general_audience', 'analysis/inelasticity_results', 'juno-v1-2', 'bond-strength-spec',
         'blind-protocol-v111', 'blind-test', ('cams-personality-experiment', 'Guide'), 'cams-blind-test-assessment', 'cams-testing-report-june2026',
         'cams5-thesis-validation-report', 'ensemble-validation', 'paladin-validation',
-        'operator-portability-synthesis', 'peer-review', 'carbon-evaluation', 'blind-testing', 'papers-and-research', 'persistent-topology', 'sweet-sixteen-camn16', 'robodebt-cams-register', 'cams-praxis-methods', 'response-to-critics', 'functional_taxonomy', 'figures',
+        'operator-portability-synthesis', 'peer-review', 'carbon-evaluation', 'blind-testing', 'papers-and-research', 'human-hurricanes', 'persistent-topology', 'sweet-sixteen-camn16', 'robodebt-cams-register', 'cams-praxis-methods', 'response-to-critics', 'functional_taxonomy', 'figures',
         'metabolism-meaning', 'scale-invariance', 'thermodynamic-jungle', 'war', 'social-cognition',
         'coupled-cattle', 'meta-animal-under-the-microscope', 'backstory-deep-time', 'organisational-pathologies', 'canonical-definitions',
         'natural-history-of-civilisations', 'geopolitics-as-group-adaptation', 'synchronised-slide', 'human-ai-scientific-record',
@@ -136,6 +138,8 @@ GROUPS = [
         'cams-zg-001', 'cams7', 'cams6', 'bio-005-h1-report', 'cams-ipe-001',
         'cams-fc-001', 'tao-of-terra', 'grammar-of-collective-existence',
         'gemini-review-omnibus',
+        'ab-002-functional-reconstruction', 'residual-layer-27-societies', 'cams-gce-002',
+        'sa-pep-001a', 'helm-isolation-australia', 'organismal-formulation-audit', 'p3-coups',
     ]),
     ('Country & Case Studies', 'Study', 'monthly', '0.6', [
         ('nations', 'Guide'), 'the-empty-pulpit', ('the-empty-pulpit-map', 'Map'), 'usa-empty-pulpit-perspectives',
@@ -147,6 +151,7 @@ GROUPS = [
         'canada-arc-story', ('canada-arc-map', 'Map'), 'argentina-cams-story', ('argentina-cams-map', 'Map'),
         'burning-house-story', ('burning-house-map', 'Map'), 'burning-house-detective-panel',
         'netherlands-cams-v1-2', 'slavery-path-dependency-2023', 'kimi-coordination-analysis',
+        'north-south-vietnam-korea',
     ]),
     ('Aha! Maps', 'Map', 'monthly', '0.6', [
         'aha-maps', 'bond-wreck-map', 'mirror-escalation-map', 'us-covid-cams-map',
@@ -161,6 +166,7 @@ GROUPS = [
         *[f'complex-adaptive-humans-{i}' for i in list(range(1, 26)) + list(range(28, 33))],
         'the-borrowed-nation', *[f'the-borrowed-nation-{i}' for i in range(1, 6)],
         'epiphenomenon/', 'epiphenomenon/australia-story', 'epiphenomenon/without-hindcasting', 'anxiety-machine',
+        'anatomy-of-the-meta-organism',
     ]),
     ('Diary & About', 'Site', 'monthly', '0.5', [
         'research-diary', 'project-origins', 'kari-mckern-scientific-biography', 'site-index', 'explore-index', 'grok', 'about', 'contact',
@@ -208,8 +214,8 @@ def dataset_rows():
     import json
 
     def last_date(path):
-        out = subprocess.run(['git', 'log', '-1', '--format=%ad', '--date=short', '--', path],
-                             capture_output=True, text=True, encoding='utf-8').stdout.strip()
+        out = subprocess.run(['git', 'log', '-1', '--format=%ad', f'--date={GIT_DATE}', '--', path],
+                             capture_output=True, text=True, encoding='utf-8', env=GIT_ENV).stdout.strip()
         return out or '2026-09-25'
 
     out, seen = [], set()
@@ -259,14 +265,20 @@ def href_of(slug):
 
 SWEEP_THRESHOLD = 40  # commits touching this many pages are sitewide nav/style sweeps, not content edits
 
+# The site is dated in Australia. git --date=short uses the committer's recorded
+# timezone, so a UTC commit after 13:00 or 14:00 falls on the previous Sydney day.
+GIT_ENV = {**os.environ, 'TZ': 'Australia/Sydney'}
+GIT_DATE = 'format-local:%Y-%m-%d'
+
 
 def git_dates():
     """Last content-change date per file, ignoring sitewide sweep commits.
 
-    A file whose only commits are sweeps falls back to its oldest commit date.
+    Dates are Australia/Sydney calendar dates. A file whose only commits are
+    sweeps falls back to its oldest commit date.
     """
-    log = subprocess.run(['git', 'log', '--format=@%ad', '--date=short', '--name-only', '--', '*.html'],
-                         capture_output=True, text=True, encoding='utf-8').stdout
+    log = subprocess.run(['git', 'log', '--format=@%ad', f'--date={GIT_DATE}', '--name-only', '--', '*.html'],
+                         capture_output=True, text=True, encoding='utf-8', env=GIT_ENV).stdout
     commits = []  # newest first: (date, [files])
     for line in log.splitlines():
         if line.startswith('@'):
@@ -279,7 +291,19 @@ def git_dates():
             oldest[f] = d
             if len(files) < SWEEP_THRESHOLD and f not in last:
                 last[f] = d
-    return {f: last.get(f, oldest[f]) for f in oldest}
+    dates = {f: last.get(f, oldest[f]) for f in oldest}
+    # git log -- '*.html' can miss a nested page. Date any tracked page the
+    # bulk log skipped from that file's own last commit, never from a default.
+    tracked = subprocess.run(['git', 'ls-files', '*.html'], capture_output=True, text=True,
+                             encoding='utf-8').stdout.splitlines()
+    for f in tracked:
+        if f in dates:
+            continue
+        out = subprocess.run(['git', 'log', '-1', '--format=%ad', f'--date={GIT_DATE}', '--', f],
+                             capture_output=True, text=True, encoding='utf-8', env=GIT_ENV).stdout.strip()
+        if out:
+            dates[f] = out
+    return dates
 
 
 def clean(s):
@@ -327,7 +351,7 @@ def main():
             seen.add(slug)
             title, desc = page_info(slug)
             rows.append(dict(slug=slug, group=group, type=typ, title=title, desc=desc,
-                             date=dates.get(slug, '2026-09-25'),
+                             date=dates.get(slug) or dates.get(file_of(slug)) or '2026-09-25',
                              freq=FREQ_OVERRIDE.get(slug, freq), prio=PRIORITY_OVERRIDE.get(slug, prio)))
     missing = sorted(public - seen)
     if missing:

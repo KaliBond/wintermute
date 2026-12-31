@@ -23,7 +23,7 @@ st.set_page_config(
 )
 
 st.title("🏛️ CAMS Framework Analysis Dashboard")
-st.markdown("**Complex Adaptive Model State (CAMS) Framework** - Analyzing societies as Complex Adaptive Systems")
+st.markdown("**Complex Adaptive Model of Societies (CAMS) Framework** - Analyzing societies as Complex Adaptive Systems")
 
 # Initialize (no caching)
 try:
