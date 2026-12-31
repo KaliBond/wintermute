@@ -264,6 +264,12 @@ SOURCES = [
     # See camnations-family/camnationsm5n_claude_2026-12/angola_1800_2025/
     # Craft 1800-1811 is NA (fewer than three passes), so those 12 years are left out of the index.
     ("Angola (Claude m5n 1800-2025)", "cleaned_datasets/Angola_ENS_1800_2025_claude_m5n.csv", {"skip_na_years": True}),
+    # Zimbabwe 1800-2025 (31 Dec 2026), same continuous design, ending 2025, with a society-definition section: the territory
+    # of present Zimbabwe as one field; Rozvi, Mutapa and Shona polities to 1839, the Ndebele kingdom, Company rule, the self-governing colony,
+    # Southern Rhodesia only in the Federation years, Rhodesia and UDI with ZANLA and ZIPRA inside, Zimbabwe from 1980.
+    # No earlier Zimbabwe series. See camnations-family/camnationsm5n_claude_2026-12/zimbabwe_1800_2025/
+    # Stewards 1800-1814 and Archive 1800-1829 are NA (fewer than three passes), so those 30 years are left out of the index.
+    ("Zimbabwe (Claude m5n 1800-2025)", "cleaned_datasets/Zimbabwe_ENS_1800_2025_claude_m5n.csv", {"skip_na_years": True}),
     # Zambia 1800-2025 (31 Dec 2026), same continuous design, ending at 2025, with a society-definition section: the
     # present territory as one field, Barotseland inside within present borders; no single state to 1890, British South
     # Africa Company 1891-1923, Colonial Office protectorate from 1924, Federation 1953-1963, independent from 1964.
