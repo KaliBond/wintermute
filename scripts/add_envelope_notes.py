@@ -145,6 +145,9 @@ TARGETS = [
     # Zimbabwe 1800-2025 (31 Dec 2026), same design, ending 2025; the present territory as one field.
     ('zimbabwe_1800_2025', ['cleaned_datasets/Zimbabwe_ENV_1800_2025_claude_m5n.csv',
                             'aggregated/zimbabwe_1800_2025_block2_envelope.csv']),
+    # Malawi 1800-2025 (31 Dec 2026), same design; the present territory as one field, protectorate from 1891, Federation 1953-1963.
+    ('malawi_1800_2025', ['cleaned_datasets/Malawi_ENV_1800_2025_claude_m5n.csv',
+                          'aggregated/malawi_1800_2025_block2_envelope.csv']),
     # South Vietnam 1954-1975 (25 Dec 2026).
     ('south_vietnam_1954_1975', ['cleaned_datasets/SouthVietnam_ENV_1954_1975_claude_m5n.csv',
                                  'aggregated/south_vietnam_1954_1975_block2_envelope.csv']),
