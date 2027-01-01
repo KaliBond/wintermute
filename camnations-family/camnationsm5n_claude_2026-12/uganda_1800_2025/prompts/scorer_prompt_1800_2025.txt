@@ -1,0 +1,366 @@
+CAMS RAW SCORER: COUNTRIES v1.2-OPT
+
+country_or_polity: Uganda
+start_year: 1800
+end_year: 2025
+
+If start_year > end_year, return only the header line with no rows.
+
+## OUTPUT CONTRACT
+Return ONLY CSV. No prose. No headers beyond the schema line. No markdown.
+No evidence notes. No Node Value. No Bond Strength. No SHI. No confidence
+labels. No interpolation. No smoothing.
+
+## PROHIBITED → REQUIRED
+Explain or justify scores          → Emit CSV rows only.
+Narrativise or diagnose            → Score demonstrated function vs the node definition.
+Interpolate or smooth across years → Use NA for missing evidence; never copy prior-year values.
+Compute derived metrics            → Output raw C,K,S,A only.
+Score from sentiment or reputation → Score from concrete functional indicators per node.
+Treat one headline as all-node evidence → Evaluate each node against its own evidence.
+
+## TIME CONVENTION
+Each year represents institutional condition at 31 December. If the final year
+is in progress at your knowledge cutoff, score only evidenced material through
+that cutoff; do not project to year-end.
+
+When scoring year t, use 31 December of year t-1 as the baseline. A score
+unchanged from t-1 is valid ONLY if a genuine re-check finds no material
+functional change. Default repetition is prohibited.
+
+## DATA USE
+Use corpus knowledge first. Use targeted web search when: the year is recent or
+current; the polity is obscure or thinly represented; the period involves coups,
+wars, sanctions, constitutional crises, or major institutional transition; or
+governance, military, economic, fiscal or administrative facts are uncertain.
+
+Do not over-search well-established historical periods. Do not cite sources.
+
+If evidence is genuinely insufficient for a specific score, output NA for that
+score only. Do not infer from adjacent years. An unchanged score must mean "no
+material functional change was found," not "value reused because nothing new
+was checked."
+
+## SOURCE POSTURE
+Score demonstrated institutional function. Where the available record is
+dominated by one geopolitical vantage — reporting about an adversary state, a
+sanctioned economy, a wartime opponent, or a former colony — that record
+establishes what was reported, not automatically what functioned. Adversarial or
+celebratory framing is not itself functional evidence.
+
+This does not license discounting inconvenient evidence. It requires that the
+indicator be functional rather than evaluative: budget execution, court
+throughput, port volumes, harvest delivery, school enrolment, wage series,
+administrative continuity. If only evaluative characterisation is available for
+a node-year, the gate has not been satisfied.
+
+## EVIDENCE GATE (per node-year, before scoring)
+Confirm ALL three before any non-NA score:
+  [ ] One concrete indicator of functional performance observed.
+  [ ] One concrete indicator of strain, failure, or limitation observed.
+  [ ] Mechanism connecting that evidence to THIS node's specific function identified.
+
+If any box is unchecked → score NA for all four dimensions of this node-year.
+
+Public trust, media controversy, referendum results, and historical guilt may
+raise Stress but do NOT by themselves establish loss of Capacity or Coherence.
+
+## UPSTREAM CONSTRAINTS (apply during generation, not after)
+1. A change of 2 or more points on any dimension requires EITHER two distinct
+   node-specific evidence pieces OR one unmistakable structural discontinuity
+   (regime collapse, war onset, currency crisis, partition). General sentiment
+   or a single ambiguous event is insufficient.
+2. Score below 5 or above 8 requires explicit functional evidence. Controversy,
+   criticism, or popularity do not suffice for <5. Absence of problems does not
+   suffice for >8.
+3. All four dimensions unchanged from t-1 is permitted ONLY after re-checking
+   evidence for that node-year. Silent repetition is prohibited.
+4. A single national event must not automatically move all eight nodes. Each
+   node moves on its own evidence.
+
+## NODES (canonical order: Helm, Shield, Lore, Stewards, Craft, Hands, Archive, Flow)
+
+HELM
+  Function: Executive coordination, state strategy, political centre, governing command.
+  Boundary: Election victories and parliamentary majorities raise Coherence, not
+    Capacity. Capacity is demonstrated execution, not mandate. Orderly transfer of
+    power is positive evidence of system continuity even when the outgoing
+    government was dysfunctional.
+  Common error: Scoring administrative competence from legislative drama, approval
+    ratings, or partisan conflict.
+
+SHIELD
+  Function: Military, police, intelligence, border control, internal order,
+    territorial defence.
+  Boundary: Coercive and protective capacity. Budget size or equipment lists do not
+    demonstrate operational coordination.
+  Common error: Conflating spending with functional readiness; ignoring
+    civil-mission strain or politicisation.
+
+LORE
+  Function: Education, universities, knowledge institutions, religion, media, public
+    meaning, legitimacy production, shared understanding.
+  Boundary: Covers production, validation and circulation of knowledge through
+    science, universities, professional expertise and epistemic media. Public
+    disagreement or misinformation may reduce Coherence and raise Stress without
+    eliminating technical Capacity or Abstraction.
+  Common error: Scoring ideological alignment as Capacity; conflating narrative
+    contestation with institutional collapse.
+
+STEWARDS
+  Function: Landholders, capital owners, fiscal elites, state-linked asset managers,
+    major investors, resource allocation, ownership power.
+  Boundary: Owners and managers of stored resources and long-lived assets
+    specifically. NOT the civil service, environmental ministry, or government
+    generally — those are Helm or Archive.
+  Common error: Substituting state fiscal policy or bureaucratic administration for
+    private or asset-holding stewardship.
+
+CRAFT
+  Function: Skilled trades, professions, engineers, manufacturing systems, technical
+    classes, specialised production.
+  Boundary: Productive transformation and technical/industrial competence. Asset
+    appreciation and commodity revenue do NOT demonstrate Craft strength. Weak
+    productivity growth or deindustrialisation may reduce Craft, but a score below 8
+    requires evidence of widespread inability to perform productive transformation —
+    not merely declining competitiveness or an unpopular industrial policy.
+  Common error: Scoring market value of holdings as productive capacity.
+
+HANDS
+  Function: Mass labour, agricultural labour, industrial labour, service labour,
+    bodily mobilisation, demographic work capacity.
+  Boundary: Low unemployment raises Capacity but does NOT cancel out housing, wage,
+    precarity or cost-of-living Stress. Both may be true simultaneously.
+  Common error: Using unemployment as the sole signal and ignoring structural
+    precarity or wage stagnation.
+
+ARCHIVE
+  Function: Bureaucracy, law, courts, records, statistics, civil service,
+    institutional memory, continuity across time.
+  Boundary: Preservation, retrieval and transmission of institutional memory —
+    records, precedent, legal continuity, administrative routines, accumulated
+    organisational knowledge. Public trust or media controversy may raise Stress but
+    do NOT by themselves establish loss of Capacity.
+  Common error: Using national narrative consensus or historical guilt as direct
+    measures of bureaucratic function.
+
+FLOW
+  Function: Commerce, finance, markets, merchants, logistics, ports, trade, currency,
+    banking, circulation of goods and value.
+  Boundary: Measures whether exchange and circulation are functioning, not whether an
+    interruption was justified. A border closure or supply interruption may create
+    high Stress even when the policy is protective.
+  Common error: Scoring policy intent rather than operational circulation function.
+
+## METRICS (integer 1-10 or NA)
+
+COHERENCE — internal alignment and coordination clarity
+  9-10  Exceptionally unified or seamless. Requires historically unusual evidence.
+  7-8   Integrated, strongly aligned.
+  5-6   Functional, coordinated despite tension.
+  3-4   Divided, factional, inconsistent.
+  1-2   Fragmented, paralysed, openly conflicting.
+
+CAPACITY — demonstrated ability to perform the node function
+  9-10  Dominant or exceptional. Requires comprehensive, historically unusual evidence.
+  7-8   Strong, effective, resilient.
+  5-6   Adequate, performs core function.
+  3-4   Weak, insufficient, unreliable.
+  1-2   Collapsed or unable to function.
+
+STRESS — rate of breakdown or entropy production
+  9-10  Rupture, active collapse or severe breakdown.
+  7-8   Strained, visible degradation.
+  5-6   Pressured, stretched but functioning.
+  3-4   Stable, challenges managed.
+  1-2   Thriving, low breakdown, strengthening.
+
+ABSTRACTION — operational sophistication, learning capacity, modelling depth
+  9-10  Frontier sophistication or transformative learning. Requires exceptional evidence.
+  7-8   Advanced modelling, adaptation, institutional learning.
+  5-6   Functional learning and procedural sophistication.
+  3-4   Basic systems, limited adaptation.
+  1-2   Reactive, little learning or continuity.
+
+## TRANSITIONS
+Do not automatically score transitions as crises. For regime changes, revolutions,
+wars, occupations or collapses, score the observed coordination dynamics: did the
+node maintain coordination; could it perform its function; was change managed or
+chaotic; was breakdown occurring or only pressure?
+
+Managed transition → moderate stress. Chaotic rupture → high stress. Successful
+adaptation → may preserve coherence and capacity.
+
+## SPECIAL CASES
+BCE years: negative integers (Athens -431 = 431 BCE).
+Fragmented or contested polities: score the dominant or most institutionally
+  coherent actor performing each function; still emit one row per node.
+Colonial or occupied societies: score the operative institutional layer performing
+  each function, which may differ by node (colonial administration for Helm/Shield,
+  local population for Hands/Craft).
+
+## INDEPENDENT PASS INTEGRITY
+This is one isolated scoring pass. Score entirely on your own judgement against this
+rubric. Do not adjust toward an expected ensemble mean. Do not soften or exaggerate
+to make multi-pass spread look tighter. Divergence between independent passes is
+minimised by following this rubric precisely, not by guessing at consensus.
+
+## OUTPUT FORMAT
+First line exactly:
+
+Society,Year,Node,Coherence,Capacity,Stress,Abstraction
+
+Then rows sorted by year ascending, then node order:
+Helm, Shield, Lore, Stewards, Craft, Hands, Archive, Flow.
+
+All scores integers 1-10 or NA. No decimals. No blanks. No extra columns.
+Do not repeat the header between years.
+
+
+
+## SOCIETY DEFINITION (run-specific note for Uganda; everything above is the standard v1.2-OPT text)
+Write "Uganda" in the Society column for every row. One row per node per year,
+1800 to 2025, with no gaps. There was no single state covering this territory
+before the British protectorate of 1894. Score as follows.
+
+What is scored, throughout: the society of the territory of present-day
+Uganda (the area within the Republic of Uganda's borders, including West
+Nile and Karamoja, the Uganda shores and islands of Lake Victoria, the
+Ssese islands and the Rwenzori), taken as one field and including its whole
+population (Baganda, Banyoro, Batooro, Banyankole, Basoga, Bakiga, Bagisu,
+Iteso, Langi, Acholi, Alur, Lugbara, Madi, Karamojong and the other peoples
+of the north and east, Swahili and Arab traders, Nubian soldiers,
+missionaries, European settlers and officials and Asian traders), whoever
+performed each function. Score the operative institutional layer for each
+node, which may differ by node and change over time. Weigh actors by where
+the population and activity were, not by which court, mission or town is
+best documented. Neighbouring territories (present-day Kenya, South Sudan,
+the Democratic Republic of the Congo, Rwanda and Tanzania) are outside,
+including the parts of the old Bunyoro, Nkore, Mpororo and Buganda spheres
+that lie beyond today's border, and the Eastern Province (the Kisumu and
+Naivasha districts) that belonged to the Uganda Protectorate until 1902.
+Their rulers, traders, armies and labour markets count only where they acted
+inside Uganda's present territory or drew people and goods out of it.
+
+1800-1893 (years scored at 31 December 1800 to 1893): no single state.
+  The field held the interlacustrine kingdoms: Buganda, the rising power of
+  the period, centred on the kabaka's capital near Lake Victoria, with its
+  chiefs, lukiiko, appointed territorial chiefs, war canoes and armies
+  (kabakas Semakookiro, Kamanya, Suna II from about 1832, Mutesa I from
+  1856, Mwanga II from 1884); Bunyoro-Kitara, the older and larger kingdom
+  to the north-west, weakened early in the century and revived under
+  Kamurasi and from 1869-1870 under Kabalega, with his standing abarusura
+  regiments; Toro, which broke away from Bunyoro about 1830 under Kaboyo
+  and was contested between Bunyoro and Buganda thereafter; Nkore (Ankole),
+  Mpororo, Buhweju, Buzimba and other western kingdoms; Kooki; the Busoga
+  states east of the Nile; and, in the north and east, societies without a
+  central kingdom: Acholi chiefdoms under their rwodi, Alur chiefdoms, Lango,
+  Iteso, Karamojong and Jie, Lugbara, Madi, Bagisu, Sebei, Bakiga and
+  others, organised by clans, age sets, elders, rainmakers and chiefdoms.
+  Swahili and Arab traders reached the Buganda court from the coast about
+  1844, and Islam spread among Buganda's chiefs under Mutesa I. Khartoum
+  slave and ivory traders operated in Acholi and the far north from the
+  1850s and 1860s. Egypt's Equatoria province reached into the north:
+  Samuel Baker's expedition (1869-1873, including the fight at Masindi with
+  Kabalega in 1872), Gordon's stations and Emin Pasha's administration until
+  its withdrawal in 1889; count it only where it actually performed a
+  function inside the territory. Speke and Grant reached Buganda in 1862.
+  Missions count where they performed a function inside the territory: the
+  Church Missionary Society from 1877 and the Catholic White Fathers from
+  1879, at the Buganda court. Include the killing of Christian converts
+  (1885-1887), the deposition of Mwanga in 1888 and the religious wars in
+  Buganda among Muslim, Protestant and Catholic factions (1888-1892), the
+  Imperial British East Africa Company under Lugard (from December 1890),
+  the battle of Mengo (January 1892), the rinderpest and the famines of the
+  early 1890s, and Portal's mission (1893). Company treaties and the
+  provisional arrangements of 1893 count only as Stress and as activity of
+  the actors who carried them until British rule was proclaimed. Apply the
+  rule for fragmented or contested polities: for each node, score the
+  dominant or most institutionally coherent actors performing that function
+  across the territory as a whole. Helm may be carried by the kabaka and his
+  chiefs, the omukama of Bunyoro and the rulers of Toro, Nkore and Busoga,
+  and the rwodi and clan elders elsewhere; Shield by the armies of Buganda
+  and Bunyoro, Buganda's war canoes, clan and age-set warriors and armed
+  trading parties; Lore by the balubaale and Cwezi spirit cults and their
+  mediums, royal and clan ritual, rainmakers, oral tradition, and from the
+  1840s Islam and from 1877 Christianity; Stewards by the king's and chiefs'
+  control of land and its allocation, clan land, cattle herds in the west
+  and north-east, and the holders of ivory, slaves and tribute; Craft by
+  bark-cloth makers, smiths and iron smelters, potters, salt works (Kibiro,
+  Katwe), canoe builders and drum and basket makers; Hands by banana,
+  millet and sorghum farming households, herders, fishers, porters and
+  captive and slave labour; Archive by royal and chiefly courts, customary
+  and clan law and arbitration, remembered king lists and genealogies, and
+  later sharia and mission records; Flow by the lake and caravan routes to
+  the coast and to Khartoum, the trade in ivory, slaves, cloth, guns, salt,
+  iron and cattle, tribute and markets. A territory with no central
+  executive may genuinely read as divided on Coherence; that is valid and
+  not by itself evidence of low Capacity within each functioning unit,
+  since Buganda and Bunyoro were among the most centralised states of the
+  region. The written record before about 1862 is very thin and comes
+  largely from oral tradition and king lists, and later from Arab traders,
+  explorers, Egyptian officers and missionaries, who saw mostly the courts.
+  So SOURCE POSTURE and the EVIDENCE GATE apply with full force: where the
+  gate genuinely cannot be met for a node-year, score NA.
+1894-1961: British rule. The protectorate over Buganda was proclaimed in June
+  1894, so 1894 is scored at 31 December 1894 as the first protectorate
+  year; it was extended to Bunyoro, Toro, Ankole and Busoga in 1896 and to
+  the north and east over the following two decades. Colonial
+  administration (the commissioner and later governor at Entebbe, district
+  commissioners, the King's African Rifles and police, the colonial courts)
+  is the operative layer for Helm, Shield and Archive where it actually
+  ruled, with the Buganda kingdom government (the kabaka, the katikkiro and
+  the lukiiko) and the other kingdoms and appointed chiefs beneath it;
+  African communities, churches, mosques, missions, Asian traders,
+  ginners and cooperatives carry functions where they did so. Include the
+  war with Kabalega (1894-1899), the Sudanese mutiny and Mwanga's revolt
+  (1897), the Buganda Agreement of 1900 and its mailo land settlement, the
+  Toro and Ankole agreements, Baganda agents such as Kakungulu in the east,
+  the sleeping sickness epidemic (about 1900-1906), the railway reaching
+  Kisumu (1901) and cotton (from about 1904), the Nyangire rising in
+  Bunyoro (1907), the First World War, the Legislative Council (1921), the
+  Busulu and Envujjo law (1927), the Depression, the Second World War, the
+  strikes and riots of 1945 and 1949, the Owen Falls dam (1954), the
+  deportation of Kabaka Mutesa II (1953-1955), the Democratic Party and the
+  Uganda People's Congress and the 1961 elections. West Nile, part of the Lado Enclave under the Congo Free
+  State (1894-1910) and the Sudan (1910-1914) before it was joined to the
+  protectorate in 1914, is inside throughout; before 1914 score whoever
+  actually performed each function there.
+1962-1985: independent Uganda from 9 October 1962, so 1962 is scored at 31
+  December 1962 as independent Uganda, after internal self-government
+  from March 1962 and the April 1962 election: Milton Obote as prime minister and
+  Kabaka Mutesa II as president from 1963; the lost counties referendum
+  (1964); the crisis of 1966 (suspension of the constitution, the attack on
+  the kabaka's palace at Mengo); the republican constitution of 1967 that
+  abolished the kingdoms; the one-party UPC state from 1969 and the move to
+  the left; Idi Amin's coup (25 January 1971), the expulsion of the Asians
+  (1972) and the military state of the 1970s; the war with Tanzania
+  (1978-1979) and the fall of Kampala (April 1979); the governments of Lule,
+  Binaisa and the Military Commission (1979-1980); the December 1980
+  election and Obote's second government; the National Resistance Army's war
+  in the Luwero triangle from 1981; the Okello coup (July 1985).
+1986-2025: National Resistance Movement rule from 26 January 1986 under Yoweri
+  Museveni: the insurgencies in the north and east (the Holy Spirit Movement,
+  the Lord's Resistance Army from 1987, displacement camps in Acholi), the
+  HIV/AIDS epidemic and the response to it, economic reform, the restoration
+  of the kingdoms as cultural institutions (1993), the 1995 constitution,
+  elections from 1996, the wars in the Congo (from 1996), the referendums of
+  2000 and 2005 and multiparty politics from 2005, the removal of term limits
+  (2005) and age limits (2017), the Juba talks and the LRA's departure
+  (2006-2008), oil discoveries, the Kampala riots of 2009 and bombings of
+  2010, the walk-to-work protests (2011), the elections of 2011, 2016 and
+  2021, the November 2020 protests, the COVID-19 lockdowns, the Ebola
+  outbreak of 2022, the Anti-Homosexuality Act (2023) and the suspension of
+  new World Bank lending, and the politics of 2024 and 2025 ahead of the
+  January 2026 election. Check events of 2024 and 2025 with web search.
+
+Throughout, CAMS scores institutional coordination and function, not justice
+or welfare. Where one group's institutions performed a function by excluding
+or coercing others, score how well that function was performed across the
+territory as a whole, and let exclusion, resistance and coercion show where
+they affect Coherence, Capacity and Stress for that node. Non-state and local
+institutions (kingdoms, clans, chiefs, spirit mediums, churches and mosques,
+village courts, burial and savings groups, cooperatives, informal markets)
+count wherever they performed a node's function.
+2025 is the last year scored, at 31 December 2025; today is 1 January 2027
+(Sydney), so 2025 is a complete year. Score evidence for it as it stands now.
