@@ -38,3 +38,21 @@ If n<15 eligible episodes or fewer than two observed classes, feasibility only (
 
 ## Deliverables
 Frozen roster and restricted predictions, WDI source manifest and retrieval script, coverage/attrition table, outcome labels, confusion matrix, null summaries, sensitivity report and reproducible code. No claims of eight-function validation, causal propagation or independent confirmation of every CAMS dimension.
+
+---
+
+## v1.0 freeze addendum (14 December 2026 AEDT; written before any WDI observation was retrieved)
+
+Kari asked on 14 December 2026 (AEDT) for the pilots to be designed and executed. The draft above stands; this addendum settles what it left open. Code was debugged only on synthetic random WDI values.
+
+1. **Thresholds** adopted as drafted: n ≥ 15 and at least two classes in both the CAMS and the WDI label sets, else INCONCLUSIVE; POSITIVE PILOT needs κ ≥ 0.30 and pooled permutation p < 0.05; PARTIAL κ > 0; NEGATIVE κ ≤ 0.
+2. **Predictions are frozen now** (`frozen_predictions.csv`, made by `predictions.py`). They reproduce the roster's unrestricted `damage_locus_R` in 158 of 158 episodes, using `juno/JUNO_Unified_Dataset.csv` (SHA-256 49ee7b17…, the T-M5 source) and the roster's per-node trough years against the onset−2..onset−1 baseline (tm_series_analysis.py v2). Restricted prediction = argmin of R over Craft, Flow, Hands, Stewards, alphabetical tie-break; 30 of 158 restricted predictions are ties and are flagged.
+3. **"Dated 1960 onwards"** means onset ≥ 1960.
+4. **Country/era mapping** is `crosswalk.csv`. WDI observations before a society's `valid_from` year are ignored, so a Soviet-era Russia or Ukraine episode, pre-1972 Pakistan, pre-1993 Ethiopia, pre-1965 Singapore, pre-1971 UAE and pre-1991 Germany cannot borrow a successor economy's series. No other mapping.
+5. **Eligibility** per function: ≥ 3 observations in onset−5..onset−1, baseline sample SD > 0, ≥ 1 observation in onset..end+2. Determined before labels are computed, from availability and baseline variance only.
+6. **Labels**: z = (x − baseline mean) / baseline SD (ddof 1), sign-oriented so positive is deterioration (unemployment up; trade, manufacturing and revenue shares down); per function the maximum in onset..end+2; locus = largest of the four, alphabetical tie-break, ties flagged. Common shock = all four > 1 SD.
+7. **Nulls**: numpy `default_rng(20261216)`; 10,000 pooled label permutations, then 10,000 within-society permutations, one stream. Within-society p and the number of movable labels are reported.
+8. **Sensitivities (not used for the decision)**: common-shock episodes excluded; leave-one-society-out κ range; common observed-year intersection (≥ 3 shared baseline years and ≥ 1 shared window year); the original unrestricted prediction on episodes where it falls in the four functions.
+9. **WDI source**: World Bank WDI (source 2), retrieved by `retrieve_wdi.py`, either from the Indicators API or from the WDI bulk CSV; route, URLs or file hash and the WDI update date are logged. Neither route substitutes a non-WDI source.
+
+Frozen: `predictions.py`, `frozen_predictions.csv`, `crosswalk.csv`, `retrieve_wdi.py`, `analysis.py`. Hashes in `MANIFEST.sha256`.
