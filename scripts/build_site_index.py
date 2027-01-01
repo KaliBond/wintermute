@@ -426,6 +426,8 @@ def main():
     open('site-index.html', 'w', encoding='utf-8', newline='\n').write(page)
 
     print(f'{len(rows)} pages in {len(GROUPS)} groups + {len(drows)} dataset files -> sitemap.xml + site-index.html')
+    import build_site_constants
+    build_site_constants.main()
 
 
 if __name__ == '__main__':

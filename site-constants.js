@@ -2,25 +2,25 @@
  * site-constants.js — CAMS Site Constants
  *
  * Single source of truth for corpus counts and version labels.
- * Update this file when datasets are added or version numbers change.
+ * Corpus counts are written from datasets.json by scripts/build_site_constants.py.
  * Pages that display counts load this file and may use data-const="KEY"
  * spans to auto-populate values on DOMContentLoaded.
  *
  * Sources
- *   INDEX_SERIES / INDEX_RECORDS  →  cleaned_datasets/cams_index.json
- *   SOCIETIES                     →  38 unique political entities (45 series;
- *                                    France, Germany, China, Australia, USA, Rome,
- *                                    Romania each have 2–3 time-period splits)
+ *   SOCIETIES / INDEX_SERIES / INDEX_RECORDS  →  datasets.json
+ *     SOCIETIES      unique society labels
+ *     INDEX_SERIES   dataset files (total_files), including envelopes
+ *     INDEX_RECORDS  node-year records (total_records)
+ *   Other counts stay separate: JUNO 48-society panel; cams_index.json series.
  *   VALIDATED_DATASETS            →  datasets.html audit, Stress-column pass
  *   FRAMEWORK_VERSION             →  README.md badge + research-diary.html tags
  *   OPERATORS_EXTENSION           →  cams-explorer.html, cams-interpreter.html
- */
 const CAMS_SITE = {
 
-  // ── Corpus (from cams_index.json) ──────────────────────────────────────────
-  SOCIETIES:              38,     // Distinct political entities / civilisations
-  INDEX_SERIES:           45,     // Total indexed series (some entities split by period)
-  INDEX_RECORDS:       39351,     // Node-year records in the current public index
+  // ── Corpus (from datasets.json) ──────────────────────────────────────────
+  SOCIETIES:              85,     // Unique society labels in datasets.json
+  INDEX_SERIES:           276,    // Dataset files in datasets.json, including envelopes
+  INDEX_RECORDS:       321185,    // Node-year records in datasets.json
   TIME_SPAN:      "5 CE – 2026",  // Roman series (earliest) to 2026 (latest)
   AI_SCORERS:              3,     // GPT-4o, Grok, Gemini — ensemble averaged
 
@@ -36,17 +36,17 @@ const CAMS_SITE = {
                                   // This is NOT a new framework version.
 
   // ── TODO ───────────────────────────────────────────────────────────────────
-  // RECORD_COUNT_VALIDATED: The "30,856" figure on earlier pages was computed
-  // from the Aug 2025 validated-CSV set (32 files). The current index has
-  // 39,351 node-year records across all 45 series. Use INDEX_RECORDS above
-  // for current-state copy; retain "30,856" only in historically-dated diary
-  // entries where it was the contemporaneously correct count.
+  // RECORD_COUNT_VALIDATED: earlier pages used a smaller validated-CSV count
+  // from the Aug 2025 set (32 files). Current corpus counts come from
+  // datasets.json. Keep older figures only in historically dated notes.
 };
 
 // Auto-populate data-const="KEY" elements on DOMContentLoaded
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-const]').forEach(el => {
     const key = el.dataset.const;
-    if (CAMS_SITE[key] !== undefined) el.textContent = CAMS_SITE[key];
+    if (CAMS_SITE[key] === undefined) return;
+    const value = CAMS_SITE[key];
+    el.textContent = typeof value === 'number' ? value.toLocaleString('en-AU') : value;
   });
 });

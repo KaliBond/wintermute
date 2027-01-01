@@ -7,6 +7,7 @@ Three pages are **generated**, so don't edit them by hand:
 | `sitemap.xml` | Search-engine index | `scripts/build_site_index.py` |
 | `site-index.html` | **All Pages** list (neuralnations.org/site-index) | `scripts/build_site_index.py` |
 | `nations.html` | **Reports by Nation** (neuralnations.org/nations) | `scripts/build_nations.py` |
+| `site-constants.js` corpus counts | Societies, dataset files, records | `scripts/build_site_constants.py` (also run by `build_site_index.py`) |
 
 ## After adding, renaming or removing a page
 
@@ -17,6 +18,7 @@ Three pages are **generated**, so don't edit them by hand:
    ```
    python scripts/build_site_index.py
    python scripts/build_nations.py
+   python scripts/check_site_constants.py
    ```
 4. Commit the regenerated files along with the new page.
 
@@ -25,7 +27,7 @@ If you forget step 1, `build_site_index.py` **stops with an error** that names t
 ## When to re-run the scripts (even with no new page)
 
 - **A new country report or artefact** (a site page, or a new row in `explore-index.html`): re-run both scripts so it appears under its nation.
-- **A new dataset** in `datasets.json` or a new nation card on `datasets.html`: re-run `build_nations.py`. If the society is new, add it to `NATIONS` (or `DATASET_ALIAS`) in `scripts/build_nations.py`. The script errors until you do.
+- **A new dataset** in `datasets.json` or a new nation card on `datasets.html`: re-run `build_site_index.py` (this also refreshes the corpus counts in `site-constants.js` from `datasets.json`) and `build_nations.py`. If the society is new, add it to `NATIONS` (or `DATASET_ALIAS`) in `scripts/build_nations.py`. The script errors until you do. Then run `python scripts/check_site_constants.py`.
 - **A page's title or description changed:** re-run both scripts.
 - **Monthly:** re-run both anyway, so the "updated" dates and the "Recently updated" list stay current.
 
