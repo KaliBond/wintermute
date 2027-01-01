@@ -107,6 +107,7 @@ GROUPS = [
         'camnations-family/camnationsm5n_claude_2026-12/zimbabwe_1800_2025/',
         'camnations-family/camnationsm5n_claude_2026-12/malawi_1800_2025/',
         'camnations-family/camnationsm5n_claude_2026-12/zambia_1800_2025/',
+        'camnations-family/camnationsm5n_claude_2026-12/cameroon_1800_2025/',
         'camnations-family/camnationsm5n_opus56_2026-12-27/',
         'bound-panel-10',
         'cams/', 'epiphenomenon/data', 'repository-access', 'request-access',

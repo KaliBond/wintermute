@@ -282,6 +282,13 @@ SOURCES = [
     # No earlier Zambia series. Archive 1800-1829 is NA (fewer than three passes), so those 30 years are left out of the index.
     # See camnations-family/camnationsm5n_claude_2026-12/zambia_1800_2025/
     ("Zambia (Claude m5n 1800-2025)", "cleaned_datasets/Zambia_ENS_1800_2025_claude_m5n.csv", {"skip_na_years": True}),
+    # Cameroon 1800-2025 (1 Jan 2027), same continuous design, ending at 2025, with a society-definition section: the
+    # present territory as one field, Bakassi and the former Southern Cameroons inside; no single state to 1883, German
+    # Kamerun 1884-1915, French and British mandates and trusteeship 1916-1959, independent 1960, reunified 1961,
+    # unitary from 1972. No earlier Cameroon series. Stewards and Archive 1800-1808 are NA (fewer than three passes),
+    # so those 9 years are left out of the index.
+    # See camnations-family/camnationsm5n_claude_2026-12/cameroon_1800_2025/
+    ("Cameroon (Claude m5n 1800-2025)", "cleaned_datasets/Cameroon_ENS_1800_2025_claude_m5n.csv", {"skip_na_years": True}),
     # Claude Opus 5.6 runs (27 Dec 2026), five passes each. The setup (December or revised prompt) is part of the label
     # because levels are only comparable between runs with the same setup. NA years (Egypt 6) are left out
     # of the index only. The seven revised-setup series are kept out of the tools on purpose (Kari, 30 Dec 2026).
