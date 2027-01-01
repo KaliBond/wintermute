@@ -180,6 +180,10 @@ TARGETS = [
     # present borders; no single state to 1890, Company rule 1891-1923, Crown 1924, Federation 1953-63, independent 1964.
     ('zambia_1800_2025', ['cleaned_datasets/Zambia_ENV_1800_2025_claude_m5n.csv',
                           'aggregated/zambia_1800_2025_block2_envelope.csv']),
+    # Uganda 1800-2025 (1 Jan 2027), same design; the present territory as one field, West Nile inside throughout;
+    # no single state to 1893, British protectorate 1894, independent 1962, NRM 1986.
+    ('uganda_1800_2025', ['cleaned_datasets/Uganda_ENV_1800_2025_claude_m5n.csv',
+                          'aggregated/uganda_1800_2025_block2_envelope.csv']),
 ]
 
 # Opus 5.6 runs, 27 Dec 2026. Only the cleaned_datasets copies carry the notes, so the run folders'

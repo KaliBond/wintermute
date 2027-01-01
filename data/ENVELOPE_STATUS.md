@@ -8,7 +8,7 @@ Single-scorer series that had been given an ENS filename have been renamed. File
 
 Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the same society/year/node rows, and no ENV exists without its ENS. Scope: `cleaned_datasets/` and `data/nations/` (the published data).
 
-## Paired (135)
+## Paired (136)
 
 | Ensemble | Envelope | Rows |
 |---|---|---|
@@ -117,6 +117,7 @@ Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the sam
 | `cleaned_datasets/USA_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/USA_ENV_1800_2026_claude_m5n.csv` | 1,816 |
 | `cleaned_datasets/USA_ENS_1900_2026_camnations5.csv` | `cleaned_datasets/USA_ENV_1900_2026_camnations5.csv` | 1,016 |
 | `cleaned_datasets/USA_ENS_2000_2010_kimi.csv` | `cleaned_datasets/USA_ENV_2000_2010_kimi.csv` | 88 |
+| `cleaned_datasets/Uganda_ENS_1800_2025_claude_m5n.csv` | `cleaned_datasets/Uganda_ENV_1800_2025_claude_m5n.csv` | 1,808 |
 | `cleaned_datasets/Ukraine_ENS_1950_2026_cam5.csv` | `cleaned_datasets/Ukraine_ENV_1950_2026_cam5.csv` | 616 |
 | `cleaned_datasets/Ukraine_ENS_1990_2026_Q4annual_claude_m5n.csv` | `cleaned_datasets/Ukraine_ENV_1990_2026_Q4annual_claude_m5n.csv` | 296 |
 | `cleaned_datasets/Vietnam_ENS_1800_2026_claude_m5n.csv` | `cleaned_datasets/Vietnam_ENV_1800_2026_claude_m5n.csv` | 1,816 |
