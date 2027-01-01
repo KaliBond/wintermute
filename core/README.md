@@ -79,7 +79,7 @@ Rules, first match wins: Peak expansion (b > 0.7, sk < 0.75, praetorian < 0.2); 
 It is built with the same source rules that `sdrl/bootstrap.js` applies in the browser today, so it is exactly the data the Reference Library shows:
 
 1. Start from `juno/JUNO_Unified_Dataset.csv` (48 societies, 5,425 society-years).
-2. Where a society has an annual file in `data/nations/` that gives more years and is annual, use it instead. Today that is three societies: Latvia and the Philippines (their `_ENS.csv` files), and the USA (the five-pass `USA_v12opt_pass1..5.csv` ensemble: node-year mean of at least three passes, rounded to one decimal place).
+2. Where a society has an annual file in `data/nations/` that gives more years and is annual, use it instead. Today that is three societies: Latvia (`Latvia_ENS.csv`), the Philippines (`Philippines.csv`, a single-scorer series), and the USA (the five-pass `USA_v12opt_pass1..5.csv` ensemble: node-year mean of at least three passes, rounded to one decimal place).
 3. Keep only complete society-years in 1750 to 2026.
 
 Rebuild after any source changes: `node core/build-panel.mjs --built YYYY-MM-DD`, then bump `PANEL_VERSION` in `build-panel.mjs`. A test fails while the committed file is out of step with its sources.
