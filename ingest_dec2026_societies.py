@@ -290,6 +290,13 @@ SOURCES = [
     ("Denmark (Claude m5n Opus 5.6 1800-2026, december setup)", "cleaned_datasets/Denmark_ENS_1800_2026_claude_m5n_opus56_december_setup.csv"),
     ("Denmark (Claude m5n Opus 5.6 1880-2026, december setup)", "cleaned_datasets/Denmark_ENS_1880_2026_claude_m5n_opus56_december_setup.csv"),
     ("Egypt (Claude m5n Opus 5.6 1800-2026, december setup)", "cleaned_datasets/Egypt_ENS_1800_2026_claude_m5n_opus56_december_setup.csv", {"skip_na_years": True}),
+    # Tanzania 1800-2025 (1 Jan 2027), same continuous design, ending at 2025, with a society-definition section: the
+    # present territory, mainland and islands, as one field in every period; no single state to 1884, German East Africa
+    # 1885-1918 and the Zanzibar protectorate from 1890, British Tanganyika 1919-1961, the union from 1964. No earlier
+    # Tanzania series. Stewards 1800-1811, Craft 1800-1824 and Archive 1800-1827 are NA (fewer than three passes), so
+    # those 28 years are left out of the index.
+    # See camnations-family/camnationsm5n_claude_2026-12/tanzania_1800_2025/
+    ("Tanzania (Claude m5n 1800-2025)", "cleaned_datasets/Tanzania_ENS_1800_2025_claude_m5n.csv", {"skip_na_years": True}),
 ]
 
 
