@@ -23,6 +23,13 @@
     "United Arab Emirates": "UAE", "Turkey": "Turkiye", "Türkiye": "Turkiye",
     "New Zealand": "NewZealand", "Hong Kong": "Hong_Kong"
   };
+  // Single-scorer nation series. The ENS suffix was dropped; the rows are unchanged.
+  const SINGLE_BASES = new Set([
+    "Brazil", "Hong_Kong", "Indonesia", "Iraq", "Israel", "Italy", "Lebanon",
+    "Pakistan", "Philippines", "Saudi_Arabia", "Singapore", "South_Africa",
+    "Syria", "UAE", "Ukraine", "Venezuela"
+  ]);
+  const nationFile = base => SINGLE_BASES.has(base) ? `${base}.csv` : `${base}_ENS.csv`;
   const report = {
     mounted: [], fallback: [], errors: [], started: new Date().toISOString(),
     policy: "Real source rows only; no annual interpolation. Mounted rows use JUNO v1.2-Final; fallback rows retain their panel labels."
@@ -278,12 +285,12 @@
           });
         } else keepUnified(name, "annual five-pass series did not improve coverage");
       } else {
-        const file = `${base}_ENS.csv`;
+        const file = nationFile(base);
         const series = seriesFromRows(csvRows(await fetchText(file)), 1, false);
         if (series && series.years.length > old.years.length && sampling(series).annual) {
-          mountSeries(name, series, { kind: "annual-ens", label: `${base}_ENS.csv annual source rows`, files: file,
-            lineage: "Repository ENS source; repeated states retained" });
-        } else keepUnified(name, "ENS file is not denser annual coverage");
+          mountSeries(name, series, { kind: "annual-ens", label: `${file} annual source rows`, files: file,
+            lineage: "Repository nation source; repeated states retained" });
+        } else keepUnified(name, "nation file is not denser annual coverage");
       }
     } catch (error) {
       report.errors.push({ society: name, message: String(error && error.message || error) });

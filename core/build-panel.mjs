@@ -10,7 +10,8 @@
  *      median year gap is one:
  *        - USA: USA_v12opt_pass1..5.csv, the node-year mean when at least three
  *          of the five passes scored it, rounded to one decimal place;
- *        - others: <Name>_ENS.csv, the node-year mean of its rows.
+ *        - others: <Name>_ENS.csv, or <Name>.csv for a single-scorer series,
+ *          the node-year mean of its rows.
  *   3. A society-year is kept only when all eight nodes have all four scores.
  *      Missing years are never filled from neighbours.
  *
@@ -52,6 +53,13 @@ const ALIASES = {
 const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, "");
 const BASE_BY_NORM = Object.fromEntries(ENS_BASES.concat(["USA"]).map((b) => [norm(b), b]));
 const fileBaseFor = (name) => ALIASES[name] || BASE_BY_NORM[norm(name)] || null;
+// Single-scorer nation series. The ENS suffix was dropped; the rows are unchanged.
+const SINGLE_BASES = new Set([
+  "Brazil", "Hong_Kong", "Indonesia", "Iraq", "Israel", "Italy", "Lebanon",
+  "Pakistan", "Philippines", "Saudi_Arabia", "Singapore", "South_Africa",
+  "Syria", "UAE", "Ukraine", "Venezuela",
+]);
+const nationFile = (base) => SINGLE_BASES.has(base) ? `${base}.csv` : `${base}_ENS.csv`;
 
 const avg = (a) => a.reduce((x, y) => x + y, 0) / (a.length || 1);
 const median = (a) => {
@@ -171,13 +179,16 @@ export function buildPanel(repo, { built }) {
         }
       }
     } else if (base) {
-      const file = `${NATIONS}/${base}_ENS.csv`;
+      const file = `${NATIONS}/${nationFile(base)}`;
       if (exists(file)) {
         const series = seriesFromRows(csvRows(read(file)), 1, false);
         if (series.years.length > unified.years.length && isAnnual(series)) {
           note(file);
           chosen = series;
-          source = { kind: "annual-ens", files: [file], rule: "Annual ENS rows: node-year mean" };
+          source = {
+            kind: "annual-ens", files: [file],
+            rule: SINGLE_BASES.has(base) ? "Annual single-scorer rows: node-year mean" : "Annual ENS rows: node-year mean",
+          };
         }
       }
     }

@@ -7,7 +7,7 @@ One panel file, one compute kernel and one regime classifier, for every rebuilt 
 | `juno-v12.js` | The JUNO v1.2-Final kernel, regime classifier and basin reading. Plain browser script (`window.JUNO`) or CommonJS module. No dependencies. |
 | `data/cams-panel-48.json` | The public panel: the Social Dynamics Reference Library's 48 societies, 1750 to 2026, 5,548 society-years. Raw scores only. |
 | `build-panel.mjs` | Rebuilds the panel file from its sources. |
-| `data/cams-panel-claude-m5n.json` | Companion panel: the December 2026 Claude-only camnationsm5n runs (42 series, 6,345 society-years), same format. Raw scores only. |
+| `data/cams-panel-claude-m5n.json` | Companion panel: the December 2026 Claude-only camnationsm5n runs (63 series, 10,755 society-years), same format. Raw scores only. |
 | `build-panel-claude.mjs` | Rebuilds the companion panel from the runs' ENS files in `cleaned_datasets/`. |
 | `reconcile/` | Compares the data each current tool reads with the panel (`RECONCILIATION.md`). |
 | `tests/` | Reference checks. Run `node --test "core/tests/*.test.mjs"` (Node 20 or later). |
@@ -79,7 +79,7 @@ Rules, first match wins: Peak expansion (b > 0.7, sk < 0.75, praetorian < 0.2); 
 It is built with the same source rules that `sdrl/bootstrap.js` applies in the browser today, so it is exactly the data the Reference Library shows:
 
 1. Start from `juno/JUNO_Unified_Dataset.csv` (48 societies, 5,425 society-years).
-2. Where a society has an annual file in `data/nations/` that gives more years and is annual, use it instead. Today that is three societies: Latvia and the Philippines (their `_ENS.csv` files), and the USA (the five-pass `USA_v12opt_pass1..5.csv` ensemble: node-year mean of at least three passes, rounded to one decimal place).
+2. Where a society has an annual file in `data/nations/` that gives more years and is annual, use it instead. Today that is three societies: Latvia (`Latvia_ENS.csv`), the Philippines (`Philippines.csv`, a single-scorer series), and the USA (the five-pass `USA_v12opt_pass1..5.csv` ensemble: node-year mean of at least three passes, rounded to one decimal place).
 3. Keep only complete society-years in 1750 to 2026.
 
 Rebuild after any source changes: `node core/build-panel.mjs --built YYYY-MM-DD`, then bump `PANEL_VERSION` in `build-panel.mjs`. A test fails while the committed file is out of step with its sources.
@@ -124,7 +124,7 @@ See `reconcile/RECONCILIATION.md` for how the other tools' data compares.
 
 ## The companion panel
 
-`data/cams-panel-claude-m5n.json` holds alternative scorings, not replacements: each Claude-only run is its own labelled entry, such as `Russia (Claude m5n 1800-2026)`, beside the reference series for the same country. It has exactly the main panel's format (raw C, K, S, A; complete society-years only; NA years left out, never filled), and its scores match `cleaned_datasets/cams_index.json` value for value.
+`data/cams-panel-claude-m5n.json` holds alternative scorings, not replacements: each Claude-only run is its own labelled entry, such as `Russia (Claude m5n 1800-2026)`, beside the reference series for the same country. It has exactly the main panel's format (raw C, K, S, A; complete society-years only; NA years left out, never filled), and its scores match `cleaned_datasets/cams_index.json` value for value. Runs scored by Claude Opus 5.6 carry the model and prompt setup in the label, such as `China (Claude m5n Opus 5.6 1800-2026, december setup)`; compare levels only between runs with the same setup.
 
 The Society Instrument, Dynamics Lab, Compare and Panel, and Narratives load it beside the main panel and combine the two with `JUNO.mergePanels(main, companion)`. The merge never changes the main panel, refuses a name that is in both, and falls back to the main panel alone if the companion file cannot be loaded. Every derived value for these runs comes from the same kernel as the reference series.
 
