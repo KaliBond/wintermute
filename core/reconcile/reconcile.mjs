@@ -154,10 +154,13 @@ const SNAPSHOTS = [
     files: [],
     load() {
       const out = new Map();
-      for (const f of fs.readdirSync(path.join(REPO, "data/nations")).filter((f) => f.endsWith("_ENS.csv")).sort()) {
+      const nationFiles = fs.readdirSync(path.join(REPO, "data/nations")).filter((f) =>
+        f.endsWith("_ENS.csv") || /^(Brazil|Hong_Kong|Indonesia|Iraq|Israel|Italy|Lebanon|Pakistan|Philippines|Saudi_Arabia|Singapore|South_Africa|Syria|UAE|Ukraine|Venezuela)\.csv$/.test(f)
+      ).sort();
+      for (const f of nationFiles) {
         const rel = `data/nations/${f}`;
         this.files.push(rel);
-        for (const [soc, years] of fromNodeCsv(rel, f.replace(/_ENS\.csv$/, "").replace(/_/g, " ")))
+        for (const [soc, years] of fromNodeCsv(rel, f.replace(/_ENS\.csv$/, "").replace(/\.csv$/, "").replace(/_/g, " ")))
           for (const [y, nodes] of years) for (const [n, v] of Object.entries(nodes)) put(out, soc, y, n, v);
       }
       return out;
