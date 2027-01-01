@@ -45,3 +45,7 @@ Nine societies with ruptures, 7 or 8 usable folds. Intervals are wide and p-valu
 ## Re-running
 
 `python3 -I scripts/prgap2_rerun.py OUTDIR` with wintermute checked out at /home/claude/wintermute (commit in `run_metadata.json`). Seed 20270101.
+
+## Erratum (2 January 2027)
+
+Line 35's split of 25 deficit crises and 6 coordination transitions should read 22 deficit crises and 9 coordination transitions. The count comes from `ruptures_nine_societies_reclassified_new_data.csv`, column `New_P_Type`: 31 ruptures in eight societies (China, Egypt, Germany, Iran, Russia, South Africa, Türkiye and the USA). Australia, the ninth society in the analysis panel, records no rupture. The same totals are recovered by applying the published rule, mean system P over T-3 to T-1, to `new_panel_system_features_1800_2026.csv`. The published AUCs in the headline table reproduce from the stored panels and scripts, so they are unaffected by this correction. Existing lines are left unchanged.
