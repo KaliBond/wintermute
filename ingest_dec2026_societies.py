@@ -282,6 +282,13 @@ SOURCES = [
     # No earlier Zambia series. Archive 1800-1829 is NA (fewer than three passes), so those 30 years are left out of the index.
     # See camnations-family/camnationsm5n_claude_2026-12/zambia_1800_2025/
     ("Zambia (Claude m5n 1800-2025)", "cleaned_datasets/Zambia_ENS_1800_2025_claude_m5n.csv", {"skip_na_years": True}),
+    # Mozambique 1800-2025 (1 Jan 2027), same continuous design, ending at 2025, with a society-definition section: the
+    # present territory as one field; no single state to 1890 (Portuguese posts, prazos, northern chiefdoms, Swahili
+    # sheikhdoms, the Gaza kingdom), Portuguese rule and the chartered companies 1891-1974, independent from 1975.
+    # No earlier Mozambique series. Lore 1800-1814, Archive 1800-1819 and Craft 1800-1849 are NA (fewer than three
+    # passes), so those 50 years are left out of the index.
+    # See camnations-family/camnationsm5n_claude_2026-12/mozambique_1800_2025/
+    ("Mozambique (Claude m5n 1800-2025)", "cleaned_datasets/Mozambique_ENS_1800_2025_claude_m5n.csv", {"skip_na_years": True}),
     # Claude Opus 5.6 runs (27 Dec 2026), five passes each. The setup (December or revised prompt) is part of the label
     # because levels are only comparable between runs with the same setup. NA years (Egypt 6) are left out
     # of the index only. The seven revised-setup series are kept out of the tools on purpose (Kari, 30 Dec 2026).
