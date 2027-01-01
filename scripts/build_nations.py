@@ -75,6 +75,7 @@ NATIONS = [
     ('Zimbabwe', 'Middle East & Africa', r'Zimbabwe|Rhodesia'),
     ('Malawi', 'Middle East & Africa', r'Malawi|Nyasaland'),
     ('Zambia', 'Middle East & Africa', r'Zambia'),
+    ('Cameroon', 'Middle East & Africa', r'Cameroon|Kamerun'),
     ('China', 'Asia-Pacific', r'China|Chinese'),
     ('Hong Kong', 'Asia-Pacific', r'Hong ?Kong'),
     ('Taiwan', 'Asia-Pacific', r'Taiwan'),

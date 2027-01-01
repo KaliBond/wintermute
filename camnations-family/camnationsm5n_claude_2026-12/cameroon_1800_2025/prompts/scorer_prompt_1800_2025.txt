@@ -1,0 +1,368 @@
+CAMS RAW SCORER: COUNTRIES v1.2-OPT
+
+country_or_polity: Cameroon
+start_year: 1800
+end_year: 2025
+
+If start_year > end_year, return only the header line with no rows.
+
+## OUTPUT CONTRACT
+Return ONLY CSV. No prose. No headers beyond the schema line. No markdown.
+No evidence notes. No Node Value. No Bond Strength. No SHI. No confidence
+labels. No interpolation. No smoothing.
+
+## PROHIBITED → REQUIRED
+Explain or justify scores          → Emit CSV rows only.
+Narrativise or diagnose            → Score demonstrated function vs the node definition.
+Interpolate or smooth across years → Use NA for missing evidence; never copy prior-year values.
+Compute derived metrics            → Output raw C,K,S,A only.
+Score from sentiment or reputation → Score from concrete functional indicators per node.
+Treat one headline as all-node evidence → Evaluate each node against its own evidence.
+
+## TIME CONVENTION
+Each year represents institutional condition at 31 December. If the final year
+is in progress at your knowledge cutoff, score only evidenced material through
+that cutoff; do not project to year-end.
+
+When scoring year t, use 31 December of year t-1 as the baseline. A score
+unchanged from t-1 is valid ONLY if a genuine re-check finds no material
+functional change. Default repetition is prohibited.
+
+## DATA USE
+Use corpus knowledge first. Use targeted web search when: the year is recent or
+current; the polity is obscure or thinly represented; the period involves coups,
+wars, sanctions, constitutional crises, or major institutional transition; or
+governance, military, economic, fiscal or administrative facts are uncertain.
+
+Do not over-search well-established historical periods. Do not cite sources.
+
+If evidence is genuinely insufficient for a specific score, output NA for that
+score only. Do not infer from adjacent years. An unchanged score must mean "no
+material functional change was found," not "value reused because nothing new
+was checked."
+
+## SOURCE POSTURE
+Score demonstrated institutional function. Where the available record is
+dominated by one geopolitical vantage — reporting about an adversary state, a
+sanctioned economy, a wartime opponent, or a former colony — that record
+establishes what was reported, not automatically what functioned. Adversarial or
+celebratory framing is not itself functional evidence.
+
+This does not license discounting inconvenient evidence. It requires that the
+indicator be functional rather than evaluative: budget execution, court
+throughput, port volumes, harvest delivery, school enrolment, wage series,
+administrative continuity. If only evaluative characterisation is available for
+a node-year, the gate has not been satisfied.
+
+## EVIDENCE GATE (per node-year, before scoring)
+Confirm ALL three before any non-NA score:
+  [ ] One concrete indicator of functional performance observed.
+  [ ] One concrete indicator of strain, failure, or limitation observed.
+  [ ] Mechanism connecting that evidence to THIS node's specific function identified.
+
+If any box is unchecked → score NA for all four dimensions of this node-year.
+
+Public trust, media controversy, referendum results, and historical guilt may
+raise Stress but do NOT by themselves establish loss of Capacity or Coherence.
+
+## UPSTREAM CONSTRAINTS (apply during generation, not after)
+1. A change of 2 or more points on any dimension requires EITHER two distinct
+   node-specific evidence pieces OR one unmistakable structural discontinuity
+   (regime collapse, war onset, currency crisis, partition). General sentiment
+   or a single ambiguous event is insufficient.
+2. Score below 5 or above 8 requires explicit functional evidence. Controversy,
+   criticism, or popularity do not suffice for <5. Absence of problems does not
+   suffice for >8.
+3. All four dimensions unchanged from t-1 is permitted ONLY after re-checking
+   evidence for that node-year. Silent repetition is prohibited.
+4. A single national event must not automatically move all eight nodes. Each
+   node moves on its own evidence.
+
+## NODES (canonical order: Helm, Shield, Lore, Stewards, Craft, Hands, Archive, Flow)
+
+HELM
+  Function: Executive coordination, state strategy, political centre, governing command.
+  Boundary: Election victories and parliamentary majorities raise Coherence, not
+    Capacity. Capacity is demonstrated execution, not mandate. Orderly transfer of
+    power is positive evidence of system continuity even when the outgoing
+    government was dysfunctional.
+  Common error: Scoring administrative competence from legislative drama, approval
+    ratings, or partisan conflict.
+
+SHIELD
+  Function: Military, police, intelligence, border control, internal order,
+    territorial defence.
+  Boundary: Coercive and protective capacity. Budget size or equipment lists do not
+    demonstrate operational coordination.
+  Common error: Conflating spending with functional readiness; ignoring
+    civil-mission strain or politicisation.
+
+LORE
+  Function: Education, universities, knowledge institutions, religion, media, public
+    meaning, legitimacy production, shared understanding.
+  Boundary: Covers production, validation and circulation of knowledge through
+    science, universities, professional expertise and epistemic media. Public
+    disagreement or misinformation may reduce Coherence and raise Stress without
+    eliminating technical Capacity or Abstraction.
+  Common error: Scoring ideological alignment as Capacity; conflating narrative
+    contestation with institutional collapse.
+
+STEWARDS
+  Function: Landholders, capital owners, fiscal elites, state-linked asset managers,
+    major investors, resource allocation, ownership power.
+  Boundary: Owners and managers of stored resources and long-lived assets
+    specifically. NOT the civil service, environmental ministry, or government
+    generally — those are Helm or Archive.
+  Common error: Substituting state fiscal policy or bureaucratic administration for
+    private or asset-holding stewardship.
+
+CRAFT
+  Function: Skilled trades, professions, engineers, manufacturing systems, technical
+    classes, specialised production.
+  Boundary: Productive transformation and technical/industrial competence. Asset
+    appreciation and commodity revenue do NOT demonstrate Craft strength. Weak
+    productivity growth or deindustrialisation may reduce Craft, but a score below 8
+    requires evidence of widespread inability to perform productive transformation —
+    not merely declining competitiveness or an unpopular industrial policy.
+  Common error: Scoring market value of holdings as productive capacity.
+
+HANDS
+  Function: Mass labour, agricultural labour, industrial labour, service labour,
+    bodily mobilisation, demographic work capacity.
+  Boundary: Low unemployment raises Capacity but does NOT cancel out housing, wage,
+    precarity or cost-of-living Stress. Both may be true simultaneously.
+  Common error: Using unemployment as the sole signal and ignoring structural
+    precarity or wage stagnation.
+
+ARCHIVE
+  Function: Bureaucracy, law, courts, records, statistics, civil service,
+    institutional memory, continuity across time.
+  Boundary: Preservation, retrieval and transmission of institutional memory —
+    records, precedent, legal continuity, administrative routines, accumulated
+    organisational knowledge. Public trust or media controversy may raise Stress but
+    do NOT by themselves establish loss of Capacity.
+  Common error: Using national narrative consensus or historical guilt as direct
+    measures of bureaucratic function.
+
+FLOW
+  Function: Commerce, finance, markets, merchants, logistics, ports, trade, currency,
+    banking, circulation of goods and value.
+  Boundary: Measures whether exchange and circulation are functioning, not whether an
+    interruption was justified. A border closure or supply interruption may create
+    high Stress even when the policy is protective.
+  Common error: Scoring policy intent rather than operational circulation function.
+
+## METRICS (integer 1-10 or NA)
+
+COHERENCE — internal alignment and coordination clarity
+  9-10  Exceptionally unified or seamless. Requires historically unusual evidence.
+  7-8   Integrated, strongly aligned.
+  5-6   Functional, coordinated despite tension.
+  3-4   Divided, factional, inconsistent.
+  1-2   Fragmented, paralysed, openly conflicting.
+
+CAPACITY — demonstrated ability to perform the node function
+  9-10  Dominant or exceptional. Requires comprehensive, historically unusual evidence.
+  7-8   Strong, effective, resilient.
+  5-6   Adequate, performs core function.
+  3-4   Weak, insufficient, unreliable.
+  1-2   Collapsed or unable to function.
+
+STRESS — rate of breakdown or entropy production
+  9-10  Rupture, active collapse or severe breakdown.
+  7-8   Strained, visible degradation.
+  5-6   Pressured, stretched but functioning.
+  3-4   Stable, challenges managed.
+  1-2   Thriving, low breakdown, strengthening.
+
+ABSTRACTION — operational sophistication, learning capacity, modelling depth
+  9-10  Frontier sophistication or transformative learning. Requires exceptional evidence.
+  7-8   Advanced modelling, adaptation, institutional learning.
+  5-6   Functional learning and procedural sophistication.
+  3-4   Basic systems, limited adaptation.
+  1-2   Reactive, little learning or continuity.
+
+## TRANSITIONS
+Do not automatically score transitions as crises. For regime changes, revolutions,
+wars, occupations or collapses, score the observed coordination dynamics: did the
+node maintain coordination; could it perform its function; was change managed or
+chaotic; was breakdown occurring or only pressure?
+
+Managed transition → moderate stress. Chaotic rupture → high stress. Successful
+adaptation → may preserve coherence and capacity.
+
+## SPECIAL CASES
+BCE years: negative integers (Athens -431 = 431 BCE).
+Fragmented or contested polities: score the dominant or most institutionally
+  coherent actor performing each function; still emit one row per node.
+Colonial or occupied societies: score the operative institutional layer performing
+  each function, which may differ by node (colonial administration for Helm/Shield,
+  local population for Hands/Craft).
+
+## INDEPENDENT PASS INTEGRITY
+This is one isolated scoring pass. Score entirely on your own judgement against this
+rubric. Do not adjust toward an expected ensemble mean. Do not soften or exaggerate
+to make multi-pass spread look tighter. Divergence between independent passes is
+minimised by following this rubric precisely, not by guessing at consensus.
+
+## OUTPUT FORMAT
+First line exactly:
+
+Society,Year,Node,Coherence,Capacity,Stress,Abstraction
+
+Then rows sorted by year ascending, then node order:
+Helm, Shield, Lore, Stewards, Craft, Hands, Archive, Flow.
+
+All scores integers 1-10 or NA. No decimals. No blanks. No extra columns.
+Do not repeat the header between years.
+
+
+
+## SOCIETY DEFINITION (run-specific note for Cameroon; everything above is the standard v1.2-OPT text)
+Write "Cameroon" in the Society column for every row. One row per node per year,
+1800 to 2025, with no gaps. There was no single state covering this territory
+before the German protectorate of 1884. Score as follows.
+
+What is scored, throughout: the society of the territory of present-day
+Cameroon (the area within the Republic of Cameroon's present borders, from the
+Lake Chad shore and the Mandara mountains in the far north, through the
+Adamawa plateau, the western Grassfields and the coast around Mount Cameroon
+and the Wouri estuary, to the southern and eastern forest, including the
+Bakassi peninsula and the former British Southern Cameroons), taken as one
+field and including its whole population (Fulbe, Kanuri, Kotoko, Shuwa Arabs,
+the Mandara and the peoples of the Mandara mountains, Mbum, Gbaya, Tikar,
+Bamum, Bamileke, the Grassfields kingdoms and chiefdoms, Duala, Bakweri,
+Bassa, the Beti-Pahuin peoples (Ewondo, Eton, Bulu, Fang), Maka, the Baka and
+other forest peoples, Hausa and other traders, missionaries, European
+settlers and officials), whoever performed each function. Score the operative
+institutional layer for each node, which may differ by node and change over
+time. Weigh actors by where the population and activity were, not by which
+court, mission or port is best documented. Neighbouring territories
+(present-day Nigeria, including the former Northern British Cameroons and the
+Adamawa capital at Yola; Chad; the Central African Republic; the Republic of
+the Congo; Gabon; Equatorial Guinea, including Fernando Po/Bioko; and the
+parts of German "Neukamerun" (1911-1916) that lie outside today's borders)
+are outside; their rulers, traders, armies and administrations count only
+where they acted inside Cameroon's present territory or drew people and
+goods out of it.
+
+1800-1883 (years scored at 31 December 1800 to 1883): no single state. In the
+  north, the Fulbe jihad launched from Sokoto in 1804 reached the Benue and
+  the Adamawa plateau from about 1809 under Modibbo Adama, whose capital (Yola
+  from 1841) lay outside; inside the territory it created the lamidates of
+  Garoua, Maroua, Ngaoundéré, Tibati, Banyo and others, with Rey-Bouba holding
+  a special position, and brought Islam, slave raiding and tribute among the
+  Mbum, Gbaya, Fali and mountain peoples. The Mandara (Wandala) sultanate and
+  the Kotoko city-states near Lake Chad, under Bornu's influence, lay further
+  north. In the western Grassfields: the Bamum kingdom at Foumban, the Tikar
+  and Bamileke chiefdoms, Nso, Bafut, Kom, Mankon, and the Chamba-led Bali
+  incursions of the 1820s-1830s that founded Bali-Nyonga. On the coast: the
+  Duala chiefs (the Bell, Akwa and Deido houses) who controlled the Wouri
+  estuary trade with Europeans, the Bakweri around Mount Cameroon, and the
+  Bassa, Batanga and Kribi coast. The Duala signed treaties with Britain to
+  end the slave trade in 1840-1842; the palm oil and ivory trade replaced it;
+  British consuls at Fernando Po intervened on the coast from 1849; a Court of
+  Equity of traders and chiefs sat at Duala from 1856; Baptist missionaries
+  worked at Duala from the 1840s and founded Victoria in 1858. In the southern
+  and eastern forest: the Beti-Pahuin peoples, the Maka, the Baka and others,
+  in segmentary, lineage-based societies without central states, with the
+  Vute and other groups on the forest edge. Apply the rule for fragmented or
+  contested polities: for each node, score the dominant or most
+  institutionally coherent actors performing that function across the
+  territory. Helm may be carried by the Fulbe lamibe and their councils, the
+  Mandara sultan, the Bamum king and the Grassfields fons and chiefs, the
+  Duala kings and the heads of forest lineages; Shield by Fulbe cavalry and
+  slave soldiers, Grassfields regiments and secret societies, and village
+  defence; Lore by Islam and Quranic schools in the north, royal and
+  ancestral cults, the Grassfields and forest secret societies (such as the
+  ngbe/Ekpe lodges), oral tradition and later the missions; Stewards by
+  lineage and chiefly holders of land, cattle, slaves and trade goods; Craft
+  by smiths and iron smelters, weavers and dyers, brass casters and carvers,
+  potters and canoe builders; Hands by farming households, herders, fishers
+  and slave and captive labour; Archive by customary law and chiefly courts,
+  sharia courts in the lamidates and the Court of Equity on the coast; Flow
+  by the trans-Saharan and Hausa caravan routes in the north, the Grassfields
+  markets and the trade routes to the coast, and the coastal trade in palm
+  oil, ivory and slaves. A territory with no central executive may genuinely
+  read as divided on Coherence; that is valid and not by itself evidence of
+  low Capacity within each functioning unit. The written record before about
+  1880 is thin outside the coast and the northern Muslim states and comes
+  largely from oral tradition, Arabic and Hausa sources, traders, consuls,
+  missionaries and explorers (Barth in the 1850s among them), so SOURCE
+  POSTURE and the EVIDENCE GATE apply with full force: where the gate
+  genuinely cannot be met for a node-year, score NA.
+1884-1915: German Kamerun. The treaty with the Duala chiefs of 12 July 1884 and
+  the flag raised by Gustav Nachtigal on 14 July 1884 made the coast a German
+  protectorate, so 1884 is scored at 31 December 1884 as the first German
+  year. German administration (the governor at Buea, later at Duala, the
+  stations and district officers, the Schutztruppe and police, the colonial
+  courts) is the operative layer for Helm, Shield and Archive where it
+  actually ruled, with chiefs, lamibe and the Bamum king beneath it; missions,
+  trading firms, plantations and African communities carry functions where
+  they did so. Include the fighting at Duala in December 1884, the stations
+  and expeditions into the interior (Yaoundé station 1889, the Grassfields
+  expeditions and the battle of Mankon in 1891), the Bulu war of 1899-1901,
+  the conquest of the Adamawa lamidates in 1899-1902, the concession
+  companies and the rubber trade, the Mount Cameroon plantations and forced
+  and recruited labour, the railways from Duala, the Duala land expropriation
+  and the execution of Rudolf Duala Manga Bell (August 1914), and the Allied
+  campaign of 1914-1916 (Duala taken in September 1914, Yaoundé in January
+  1916, Mora in February 1916). 1915 is scored as a war year with the German
+  administration still holding the centre and south.
+1916-1945: Allied occupation (1916-1921) and the League of Nations mandates
+  (from 1922). The territory was partitioned: French Cameroun (about four
+  fifths, capital Yaoundé) and British Cameroons, of which only the Southern
+  Cameroons (Buea) is inside present-day Cameroon and was run as part of
+  Nigeria. Both layers count, each for the part it ruled, scored together as
+  one field. Include the indigénat and forced labour in French Cameroun, the
+  completion of the Duala-Yaoundé railway (1927), the cocoa and coffee
+  economies, the Depression, the rallying of French Cameroun to Free France
+  (August 1940) and the Second World War.
+1946-1959: United Nations trusteeship. Include the territorial assembly, the
+  founding of the Union des Populations du Cameroun (UPC, April 1948), the
+  riots of May 1955 and the banning of the UPC, the 1956 loi-cadre and the
+  December 1956 elections, the armed insurgency in the Sanaga-Maritime and
+  the Bamileke country and its repression, the death of Ruben Um Nyobè
+  (September 1958), Ahmadou Ahidjo as prime minister (February 1958), and in
+  the Southern Cameroons the separate status inside Nigeria from 1954 and the
+  politics of Endeley and Foncha.
+1960-1971: independence and the federation. French Cameroun became independent
+  on 1 January 1960, so 1960 is scored at 31 December 1960 as independent
+  Cameroun together with the Southern Cameroons, still under British
+  trusteeship. After the plebiscite of February 1961 the Southern Cameroons
+  joined on 1 October 1961 to form the Federal Republic of Cameroon (East and
+  West Cameroon); the Northern Cameroons joined Nigeria and is outside.
+  Include the continuing UPC insurgency into the late 1960s and the execution
+  of Ernest Ouandié (January 1971), and the single party (the UNC) from 1966.
+1972-2025: the unitary state from the referendum of May 1972 (the United
+  Republic of Cameroon, the Republic of Cameroon from 1984). Include oil from
+  the late 1970s; Ahidjo's resignation (November 1982) and Paul Biya's
+  succession; the attempted coup of April 1984; the Lake Nyos disaster (August
+  1986); the economic crisis from about 1986-1987, structural adjustment and
+  the civil service pay cuts of 1993; the return of multiparty politics
+  (1990), the "ville morte" campaign (1991) and the disputed 1992 presidential
+  election; the CFA franc devaluation (January 1994); the Bakassi dispute
+  with Nigeria (clashes from 1994, the International Court of Justice ruling
+  of October 2002, the handover completed in 2008); the 1996 constitution; the
+  February 2008 riots and the removal of presidential term limits (2008);
+  Boko Haram in the Far North from about 2013-2014 and refugees from the
+  Central African Republic and Nigeria; the Anglophone crisis from October 2016
+  (the lawyers' and teachers' strikes, the internet shutdown of 2017, the
+  declaration of "Ambazonia" on 1 October 2017 and the armed conflict in the
+  North-West and South-West regions since); the 2018 presidential election and
+  the arrests that followed; the Major National Dialogue (2019) and the
+  special status of the two Anglophone regions; and the presidential election
+  of October 2025 and its aftermath. Check events of 2024 and 2025 with web
+  search.
+
+Throughout, CAMS scores institutional coordination and function, not justice
+or welfare. Where one group's institutions performed a function by excluding
+or coercing others, score how well that function was performed across the
+territory as a whole, and let exclusion, resistance and coercion show where
+they affect Coherence, Capacity and Stress for that node. Non-state and local
+institutions (chiefs, fons and lamibe, secret societies and lodges, mosques
+and churches, village and customary courts, tontines and savings
+associations, informal markets) count wherever they performed a node's
+function.
+2025 is the last year scored, at 31 December 2025; today is 1 January 2027
+(Sydney), so 2025 is a complete year. Score evidence for it as it stands now.
