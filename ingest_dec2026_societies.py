@@ -282,6 +282,14 @@ SOURCES = [
     # No earlier Zambia series. Archive 1800-1829 is NA (fewer than three passes), so those 30 years are left out of the index.
     # See camnations-family/camnationsm5n_claude_2026-12/zambia_1800_2025/
     ("Zambia (Claude m5n 1800-2025)", "cleaned_datasets/Zambia_ENS_1800_2025_claude_m5n.csv", {"skip_na_years": True}),
+    # Claude Opus 5.6 runs (27 Dec 2026), five passes each. The setup (December or revised prompt) is part of the label
+    # because levels are only comparable between runs with the same setup. NA years (Egypt 6) are left out
+    # of the index only. The seven revised-setup series are kept out of the tools on purpose (Kari, 30 Dec 2026).
+    # See cleaned_datasets/README_claude_m5n_opus56_2026-12-27.md
+    ("China (Claude m5n Opus 5.6 1800-2026, december setup)", "cleaned_datasets/China_ENS_1800_2026_claude_m5n_opus56_december_setup.csv"),
+    ("Denmark (Claude m5n Opus 5.6 1800-2026, december setup)", "cleaned_datasets/Denmark_ENS_1800_2026_claude_m5n_opus56_december_setup.csv"),
+    ("Denmark (Claude m5n Opus 5.6 1880-2026, december setup)", "cleaned_datasets/Denmark_ENS_1880_2026_claude_m5n_opus56_december_setup.csv"),
+    ("Egypt (Claude m5n Opus 5.6 1800-2026, december setup)", "cleaned_datasets/Egypt_ENS_1800_2026_claude_m5n_opus56_december_setup.csv", {"skip_na_years": True}),
 ]
 
 
