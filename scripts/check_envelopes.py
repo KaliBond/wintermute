@@ -28,25 +28,15 @@ ENSEMBLE_ALIASES = {
 }
 
 # ENS files with no envelope, and why. Remove an entry once its envelope is added.
-SINGLE = 'not an ensemble: identical to single-scorer run {}; no envelope can exist'
 MISSING = 'envelope missing: no matching envelope anywhere in the repo; five-scorer re-run needed'
+UNCLEAR = 'ENS name kept: scorer count is not established from the data or a run record; no envelope in the repo'
 NO_ENVELOPE = {
-    'data/nations/Brazil_ENS.csv': SINGLE.format('data/cleaned/brazil_grok_jan.csv (Grok)'),
-    'data/nations/Saudi_Arabia_ENS.csv': SINGLE.format('data/new_datasets/SaudiA_GPT_feb.csv (GPT)'),
-    'data/nations/Singapore_ENS.csv': SINGLE.format('data/cleaned/Singapore_gem_d3c.csv (Gemini)'),
-    'data/nations/South_Africa_ENS.csv': SINGLE.format('data/new_datasets/BLINDS1.csv'),
-    'data/nations/UAE_ENS.csv': SINGLE.format('data/cleaned/uae_gem_marc.csv (Gemini)'),
-    'data/nations/Ukraine_ENS.csv': SINGLE.format('data/cleaned/Ukraine_gem_1930_Jan26.csv (Gemini)'),
-    'data/nations/Venezuela_ENS.csv': SINGLE.format('data/cleaned/Venezuela_gem_dec1970_2025.csv (Gemini)'),
-    **{f'data/nations/{n}_ENS.csv': MISSING for n in [
-        'Denmark', 'Hong_Kong', 'Indonesia', 'Iraq', 'Israel', 'Latvia', 'Lebanon',
-        'Pakistan', 'Philippines', 'Syria']},
-    **{f'data/nations/{n}_ENS.csv': MISSING + f' (kept as loaded by the tools; a second full set with envelope, 1850-2026, is cleaned_datasets/{n}_ENS_1850_2026)'
-       for n in ['Italy', 'Netherlands']},
+    'data/nations/Denmark_ENS.csv': MISSING,
+    'data/nations/Latvia_ENS.csv': UNCLEAR + ' (same bytes as cleaned_datasets/Latvia_ENS_1901_2025_cleaned.csv)',
+    'data/nations/Netherlands_ENS.csv': MISSING + ' (kept as loaded by the tools; a second full set with envelope, 1850-2026, is cleaned_datasets/Netherlands_ENS_1850_2026)',
     'data/nations/Japan_ENS.csv': MISSING + ' (annual 1875-2026 series, kept as loaded by the tools; the 5-year run is in data/nations/5yr/, and a second full set with envelope, 1850-2026, is cleaned_datasets/Japan_ENS_1850_2026)',
-    'data/nations/Sweden_ENS.csv': MISSING + ' (annual series; the 5-year run and its envelope are in data/nations/5yr/)',
-    'cleaned_datasets/Latvia_ENS_1901_2025_cleaned.csv': MISSING,
-    'cleaned_datasets/Philippines_ENS_1880_2016_cleaned.csv': MISSING,
+    'data/nations/Sweden_ENS.csv': UNCLEAR + ' (annual series; the 5-year run and its envelope are in data/nations/5yr/)',
+    'cleaned_datasets/Latvia_ENS_1901_2025_cleaned.csv': UNCLEAR,
     # 11 Dec 2026 batch: README_ensembles_2026-12-11.md records no envelope was found.
     'cleaned_datasets/France_ENS_1800_1830_claude_cam5.csv': MISSING,
     'cleaned_datasets/Germany_ENS_1980_2026_kimi.csv': MISSING,
@@ -111,8 +101,8 @@ def main():
            'range). The envelope shows where a score is firm and where it is contested. The scorers are all '
            'large language models trained on overlapping text, so their agreement shows reproducibility, '
            'not full independence.', '',
-           'Some older single-scorer series keep the ENS filename because the JUNO tools and CAMS Compare '
-           'load them by that name. They are listed below as "not an ensemble".', '',
+           'Single-scorer series that had been given an ENS filename have been renamed. '
+           'Files whose scorer count is not established keep the ENS name and stay listed below.', '',
            'Rule: every ensemble (ENS) file has its envelope (ENV), covering exactly the same '
            'society/year/node rows, and no ENV exists without its ENS. Scope: `cleaned_datasets/` '
            'and `data/nations/` (the published data).', '',

@@ -104,6 +104,9 @@ GROUPS = [
         'camnations-family/camnationsm5n_claude_2026-12/sudan_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/tunisia_1800_2026/',
         'camnations-family/camnationsm5n_claude_2026-12/libya_1800_2026/',
+        'camnations-family/camnationsm5n_claude_2026-12/zimbabwe_1800_2025/',
+        'camnations-family/camnationsm5n_claude_2026-12/malawi_1800_2025/',
+        'camnations-family/camnationsm5n_claude_2026-12/zambia_1800_2025/',
         'camnations-family/camnationsm5n_opus56_2026-12-27/',
         'bound-panel-10',
         'cams/', 'epiphenomenon/data', 'repository-access', 'request-access',
@@ -423,6 +426,8 @@ def main():
     open('site-index.html', 'w', encoding='utf-8', newline='\n').write(page)
 
     print(f'{len(rows)} pages in {len(GROUPS)} groups + {len(drows)} dataset files -> sitemap.xml + site-index.html')
+    import build_site_constants
+    build_site_constants.main()
 
 
 if __name__ == '__main__':

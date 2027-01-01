@@ -280,7 +280,16 @@ def score_range_tier(df: pd.DataFrame) -> str:
 def collect_sources() -> list[dict]:
     sources: list[dict] = []
 
-    nations = sorted((ROOT / "data" / "nations").glob("*_ENS.csv"))
+    nations = sorted(
+        list((ROOT / "data" / "nations").glob("*_ENS.csv"))
+        + [p for p in (ROOT / "data" / "nations").glob("*.csv")
+           if p.name in {
+               "Brazil.csv", "Hong_Kong.csv", "Indonesia.csv", "Iraq.csv", "Israel.csv",
+               "Italy.csv", "Lebanon.csv", "Pakistan.csv", "Philippines.csv",
+               "Saudi_Arabia.csv", "Singapore.csv", "South_Africa.csv", "Syria.csv",
+               "UAE.csv", "Ukraine.csv", "Venezuela.csv",
+           }]
+    )
     for p in nations:
         sources.append(
             {

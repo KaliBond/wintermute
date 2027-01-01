@@ -7,7 +7,7 @@ One panel file, one compute kernel and one regime classifier, for every rebuilt 
 | `juno-v12.js` | The JUNO v1.2-Final kernel, regime classifier and basin reading. Plain browser script (`window.JUNO`) or CommonJS module. No dependencies. |
 | `data/cams-panel-48.json` | The public panel: the Social Dynamics Reference Library's 48 societies, 1750 to 2026, 5,548 society-years. Raw scores only. |
 | `build-panel.mjs` | Rebuilds the panel file from its sources. |
-| `data/cams-panel-claude-m5n.json` | Companion panel: the December 2026 Claude-only camnationsm5n runs (59 series, 9,964 society-years), same format. Raw scores only. |
+| `data/cams-panel-claude-m5n.json` | Companion panel: the December 2026 Claude-only camnationsm5n runs (63 series, 10,755 society-years), same format. Raw scores only. |
 | `build-panel-claude.mjs` | Rebuilds the companion panel from the runs' ENS files in `cleaned_datasets/`. |
 | `reconcile/` | Compares the data each current tool reads with the panel (`RECONCILIATION.md`). |
 | `tests/` | Reference checks. Run `node --test "core/tests/*.test.mjs"` (Node 20 or later). |
@@ -79,7 +79,7 @@ Rules, first match wins: Peak expansion (b > 0.7, sk < 0.75, praetorian < 0.2); 
 It is built with the same source rules that `sdrl/bootstrap.js` applies in the browser today, so it is exactly the data the Reference Library shows:
 
 1. Start from `juno/JUNO_Unified_Dataset.csv` (48 societies, 5,425 society-years).
-2. Where a society has an annual file in `data/nations/` that gives more years and is annual, use it instead. Today that is three societies: Latvia and the Philippines (their `_ENS.csv` files), and the USA (the five-pass `USA_v12opt_pass1..5.csv` ensemble: node-year mean of at least three passes, rounded to one decimal place).
+2. Where a society has an annual file in `data/nations/` that gives more years and is annual, use it instead. Today that is three societies: Latvia (`Latvia_ENS.csv`), the Philippines (`Philippines.csv`, a single-scorer series), and the USA (the five-pass `USA_v12opt_pass1..5.csv` ensemble: node-year mean of at least three passes, rounded to one decimal place).
 3. Keep only complete society-years in 1750 to 2026.
 
 Rebuild after any source changes: `node core/build-panel.mjs --built YYYY-MM-DD`, then bump `PANEL_VERSION` in `build-panel.mjs`. A test fails while the committed file is out of step with its sources.

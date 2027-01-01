@@ -142,6 +142,15 @@ TARGETS = [
     # conquest 1885-1925, Estado Novo, war of independence 1961-1974, independent from 1975.
     ('angola_1800_2025', ['cleaned_datasets/Angola_ENV_1800_2025_claude_m5n.csv',
                           'aggregated/angola_1800_2025_block2_envelope.csv']),
+    # Zimbabwe 1800-2025 (31 Dec 2026), same design, ending 2025; the present territory as one field.
+    ('zimbabwe_1800_2025', ['cleaned_datasets/Zimbabwe_ENV_1800_2025_claude_m5n.csv',
+                            'aggregated/zimbabwe_1800_2025_block2_envelope.csv']),
+    # Malawi 1800-2025 (31 Dec 2026), same design; the present territory as one field, protectorate from 1891, Federation 1953-1963.
+    ('malawi_1800_2025', ['cleaned_datasets/Malawi_ENV_1800_2025_claude_m5n.csv',
+                          'aggregated/malawi_1800_2025_block2_envelope.csv']),
+    # Kenya 1800-2026 (29 Dec 2026), same design; the present territory as one field, no single state to 1894, Protectorate 1895, Colony 1920, independent 1963.
+    ('kenya_1800_2026', ['cleaned_datasets/Kenya_ENV_1800_2026_claude_m5n.csv',
+                         'aggregated/kenya_1800_2026_block2_envelope.csv']),
     # South Vietnam 1954-1975 (25 Dec 2026).
     ('south_vietnam_1954_1975', ['cleaned_datasets/SouthVietnam_ENV_1954_1975_claude_m5n.csv',
                                  'aggregated/south_vietnam_1954_1975_block2_envelope.csv']),
@@ -167,6 +176,10 @@ TARGETS = [
     # Lebanon 1800-2026 (28 Dec 2026), same design; Ottoman lands taken together to 1919, Greater Lebanon under the Mandate from 1920, independent from 1943.
     ('lebanon_1800_2026', ['cleaned_datasets/Lebanon_ENV_1800_2026_claude_m5n.csv',
                            'aggregated/lebanon_1800_2026_block2_envelope.csv']),
+    # Zambia 1800-2025 (31 Dec 2026), same design; the present territory as one field, Barotseland inside within
+    # present borders; no single state to 1890, Company rule 1891-1923, Crown 1924, Federation 1953-63, independent 1964.
+    ('zambia_1800_2025', ['cleaned_datasets/Zambia_ENV_1800_2025_claude_m5n.csv',
+                          'aggregated/zambia_1800_2025_block2_envelope.csv']),
 ]
 
 # Opus 5.6 runs, 27 Dec 2026. Only the cleaned_datasets copies carry the notes, so the run folders'

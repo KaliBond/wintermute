@@ -47,6 +47,8 @@ REGION_MAP = {
     "Ethiopia": "Africa", "Nigeria": "Africa", "Mauritania": "Africa", "Congo": "Africa",
     "South Africa": "Africa", "SouthAfrica": "Africa",
     "Gambia": "Africa", "The Gambia": "Africa", "Morocco": "Africa", "Ghana": "Africa", "Senegal": "Africa", "Chad": "Africa", "Sudan": "Africa", "Tunisia": "Africa", "Libya": "Africa", "Angola": "Africa",
+    "Zimbabwe": "Africa", "Malawi": "Africa", "Zambia": "Africa",
+    "Kenya": "Africa", "Guinea": "Africa",
     "Roman Empire": "Historical",
 }
 

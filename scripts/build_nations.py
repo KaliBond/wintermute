@@ -71,6 +71,10 @@ NATIONS = [
     ('Sudan', 'Middle East & Africa', r'(?<!South )Sudan'),
     ('Tunisia', 'Middle East & Africa', r'Tunisia'),
     ('Libya', 'Middle East & Africa', r'Libya'),
+    ('Angola', 'Middle East & Africa', r'Angola'),
+    ('Zimbabwe', 'Middle East & Africa', r'Zimbabwe|Rhodesia'),
+    ('Malawi', 'Middle East & Africa', r'Malawi|Nyasaland'),
+    ('Zambia', 'Middle East & Africa', r'Zambia'),
     ('China', 'Asia-Pacific', r'China|Chinese'),
     ('Hong Kong', 'Asia-Pacific', r'Hong ?Kong'),
     ('Taiwan', 'Asia-Pacific', r'Taiwan'),
@@ -136,10 +140,13 @@ def main():
     # 1. Site pages
     dates = {si.slug_of(f): d for f, d in si.git_dates().items() if f.endswith('.html')}
     for group, gtype, _, _, entries in si.GROUPS:
-        if group in SKIP_GROUPS:
-            continue
         for e in entries:
             slug, typ = (e if isinstance(e, tuple) else (e, gtype))
+            # Dataset hub pages stay off nation lists. A country run page is a
+            # site page for that nation, even though the index files it under Datasets.
+            run_page = slug.startswith('camnations-family/') and slug.count('/') >= 3
+            if group in SKIP_GROUPS and not run_page:
+                continue
             title, desc = si.page_info(slug)
             found = set(matches(f'{title} {desc}', slug)) | set(PAGE_EXTRA.get(slug, ()))
             found -= set(PAGE_SKIP.get(slug, ()))
