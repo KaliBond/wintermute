@@ -235,6 +235,19 @@ def generate(input_path: str, nm_path: str | None,
     out_p = Path(out_path)
     out_p.parent.mkdir(parents=True, exist_ok=True)
 
+    # Burma was added to the site JSON on 15 Nov 2026 and is not in
+    # JUNO_all_countries.csv. A rebuild from that CSV must keep any society
+    # already published in the output file and absent from the rebuild.
+    if out_p.exists() and not embed:
+        try:
+            previous = json.loads(out_p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            previous = {}
+        for name, rec in previous.get("societies", {}).items():
+            if name not in full["societies"]:
+                full["societies"][name] = rec
+                print(f"  kept {name} from the existing site JSON")
+
     if embed:
         # Print a JS snippet for direct embedding in an HTML file
         json_str = json.dumps(full, separators=(",", ":"))
