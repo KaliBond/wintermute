@@ -282,6 +282,12 @@ SOURCES = [
     # No earlier Zambia series. Archive 1800-1829 is NA (fewer than three passes), so those 30 years are left out of the index.
     # See camnations-family/camnationsm5n_claude_2026-12/zambia_1800_2025/
     ("Zambia (Claude m5n 1800-2025)", "cleaned_datasets/Zambia_ENS_1800_2025_claude_m5n.csv", {"skip_na_years": True}),
+    # Algeria 1800-2025 (1 Jan 2027), same continuous design, ending at 2025, with a society-definition section: the
+    # present territory, Sahara included, as one field; the Regency of Algiers to 1829, the French conquest with Abd
+    # al-Qadir's state 1830-1847, French Algeria 1848-1961, independent from 1962. No earlier Algeria series.
+    # Craft 1800-1815 and 1820-1823 is NA (fewer than three passes), so those 20 years are left out of the index.
+    # See camnations-family/camnationsm5n_claude_2026-12/algeria_1800_2025/
+    ("Algeria (Claude m5n 1800-2025)", "cleaned_datasets/Algeria_ENS_1800_2025_claude_m5n.csv", {"skip_na_years": True}),
     # Claude Opus 5.6 runs (27 Dec 2026), five passes each. The setup (December or revised prompt) is part of the label
     # because levels are only comparable between runs with the same setup. NA years (Egypt 6) are left out
     # of the index only. The seven revised-setup series are kept out of the tools on purpose (Kari, 30 Dec 2026).

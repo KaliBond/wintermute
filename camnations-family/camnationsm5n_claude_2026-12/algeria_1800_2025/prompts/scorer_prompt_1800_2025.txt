@@ -1,0 +1,388 @@
+CAMS RAW SCORER: COUNTRIES v1.2-OPT
+
+country_or_polity: Algeria
+start_year: 1800
+end_year: 2025
+
+If start_year > end_year, return only the header line with no rows.
+
+## OUTPUT CONTRACT
+Return ONLY CSV. No prose. No headers beyond the schema line. No markdown.
+No evidence notes. No Node Value. No Bond Strength. No SHI. No confidence
+labels. No interpolation. No smoothing.
+
+## PROHIBITED → REQUIRED
+Explain or justify scores          → Emit CSV rows only.
+Narrativise or diagnose            → Score demonstrated function vs the node definition.
+Interpolate or smooth across years → Use NA for missing evidence; never copy prior-year values.
+Compute derived metrics            → Output raw C,K,S,A only.
+Score from sentiment or reputation → Score from concrete functional indicators per node.
+Treat one headline as all-node evidence → Evaluate each node against its own evidence.
+
+## TIME CONVENTION
+Each year represents institutional condition at 31 December. If the final year
+is in progress at your knowledge cutoff, score only evidenced material through
+that cutoff; do not project to year-end.
+
+When scoring year t, use 31 December of year t-1 as the baseline. A score
+unchanged from t-1 is valid ONLY if a genuine re-check finds no material
+functional change. Default repetition is prohibited.
+
+## DATA USE
+Use corpus knowledge first. Use targeted web search when: the year is recent or
+current; the polity is obscure or thinly represented; the period involves coups,
+wars, sanctions, constitutional crises, or major institutional transition; or
+governance, military, economic, fiscal or administrative facts are uncertain.
+
+Do not over-search well-established historical periods. Do not cite sources.
+
+If evidence is genuinely insufficient for a specific score, output NA for that
+score only. Do not infer from adjacent years. An unchanged score must mean "no
+material functional change was found," not "value reused because nothing new
+was checked."
+
+## SOURCE POSTURE
+Score demonstrated institutional function. Where the available record is
+dominated by one geopolitical vantage — reporting about an adversary state, a
+sanctioned economy, a wartime opponent, or a former colony — that record
+establishes what was reported, not automatically what functioned. Adversarial or
+celebratory framing is not itself functional evidence.
+
+This does not license discounting inconvenient evidence. It requires that the
+indicator be functional rather than evaluative: budget execution, court
+throughput, port volumes, harvest delivery, school enrolment, wage series,
+administrative continuity. If only evaluative characterisation is available for
+a node-year, the gate has not been satisfied.
+
+## EVIDENCE GATE (per node-year, before scoring)
+Confirm ALL three before any non-NA score:
+  [ ] One concrete indicator of functional performance observed.
+  [ ] One concrete indicator of strain, failure, or limitation observed.
+  [ ] Mechanism connecting that evidence to THIS node's specific function identified.
+
+If any box is unchecked → score NA for all four dimensions of this node-year.
+
+Public trust, media controversy, referendum results, and historical guilt may
+raise Stress but do NOT by themselves establish loss of Capacity or Coherence.
+
+## UPSTREAM CONSTRAINTS (apply during generation, not after)
+1. A change of 2 or more points on any dimension requires EITHER two distinct
+   node-specific evidence pieces OR one unmistakable structural discontinuity
+   (regime collapse, war onset, currency crisis, partition). General sentiment
+   or a single ambiguous event is insufficient.
+2. Score below 5 or above 8 requires explicit functional evidence. Controversy,
+   criticism, or popularity do not suffice for <5. Absence of problems does not
+   suffice for >8.
+3. All four dimensions unchanged from t-1 is permitted ONLY after re-checking
+   evidence for that node-year. Silent repetition is prohibited.
+4. A single national event must not automatically move all eight nodes. Each
+   node moves on its own evidence.
+
+## NODES (canonical order: Helm, Shield, Lore, Stewards, Craft, Hands, Archive, Flow)
+
+HELM
+  Function: Executive coordination, state strategy, political centre, governing command.
+  Boundary: Election victories and parliamentary majorities raise Coherence, not
+    Capacity. Capacity is demonstrated execution, not mandate. Orderly transfer of
+    power is positive evidence of system continuity even when the outgoing
+    government was dysfunctional.
+  Common error: Scoring administrative competence from legislative drama, approval
+    ratings, or partisan conflict.
+
+SHIELD
+  Function: Military, police, intelligence, border control, internal order,
+    territorial defence.
+  Boundary: Coercive and protective capacity. Budget size or equipment lists do not
+    demonstrate operational coordination.
+  Common error: Conflating spending with functional readiness; ignoring
+    civil-mission strain or politicisation.
+
+LORE
+  Function: Education, universities, knowledge institutions, religion, media, public
+    meaning, legitimacy production, shared understanding.
+  Boundary: Covers production, validation and circulation of knowledge through
+    science, universities, professional expertise and epistemic media. Public
+    disagreement or misinformation may reduce Coherence and raise Stress without
+    eliminating technical Capacity or Abstraction.
+  Common error: Scoring ideological alignment as Capacity; conflating narrative
+    contestation with institutional collapse.
+
+STEWARDS
+  Function: Landholders, capital owners, fiscal elites, state-linked asset managers,
+    major investors, resource allocation, ownership power.
+  Boundary: Owners and managers of stored resources and long-lived assets
+    specifically. NOT the civil service, environmental ministry, or government
+    generally — those are Helm or Archive.
+  Common error: Substituting state fiscal policy or bureaucratic administration for
+    private or asset-holding stewardship.
+
+CRAFT
+  Function: Skilled trades, professions, engineers, manufacturing systems, technical
+    classes, specialised production.
+  Boundary: Productive transformation and technical/industrial competence. Asset
+    appreciation and commodity revenue do NOT demonstrate Craft strength. Weak
+    productivity growth or deindustrialisation may reduce Craft, but a score below 8
+    requires evidence of widespread inability to perform productive transformation —
+    not merely declining competitiveness or an unpopular industrial policy.
+  Common error: Scoring market value of holdings as productive capacity.
+
+HANDS
+  Function: Mass labour, agricultural labour, industrial labour, service labour,
+    bodily mobilisation, demographic work capacity.
+  Boundary: Low unemployment raises Capacity but does NOT cancel out housing, wage,
+    precarity or cost-of-living Stress. Both may be true simultaneously.
+  Common error: Using unemployment as the sole signal and ignoring structural
+    precarity or wage stagnation.
+
+ARCHIVE
+  Function: Bureaucracy, law, courts, records, statistics, civil service,
+    institutional memory, continuity across time.
+  Boundary: Preservation, retrieval and transmission of institutional memory —
+    records, precedent, legal continuity, administrative routines, accumulated
+    organisational knowledge. Public trust or media controversy may raise Stress but
+    do NOT by themselves establish loss of Capacity.
+  Common error: Using national narrative consensus or historical guilt as direct
+    measures of bureaucratic function.
+
+FLOW
+  Function: Commerce, finance, markets, merchants, logistics, ports, trade, currency,
+    banking, circulation of goods and value.
+  Boundary: Measures whether exchange and circulation are functioning, not whether an
+    interruption was justified. A border closure or supply interruption may create
+    high Stress even when the policy is protective.
+  Common error: Scoring policy intent rather than operational circulation function.
+
+## METRICS (integer 1-10 or NA)
+
+COHERENCE — internal alignment and coordination clarity
+  9-10  Exceptionally unified or seamless. Requires historically unusual evidence.
+  7-8   Integrated, strongly aligned.
+  5-6   Functional, coordinated despite tension.
+  3-4   Divided, factional, inconsistent.
+  1-2   Fragmented, paralysed, openly conflicting.
+
+CAPACITY — demonstrated ability to perform the node function
+  9-10  Dominant or exceptional. Requires comprehensive, historically unusual evidence.
+  7-8   Strong, effective, resilient.
+  5-6   Adequate, performs core function.
+  3-4   Weak, insufficient, unreliable.
+  1-2   Collapsed or unable to function.
+
+STRESS — rate of breakdown or entropy production
+  9-10  Rupture, active collapse or severe breakdown.
+  7-8   Strained, visible degradation.
+  5-6   Pressured, stretched but functioning.
+  3-4   Stable, challenges managed.
+  1-2   Thriving, low breakdown, strengthening.
+
+ABSTRACTION — operational sophistication, learning capacity, modelling depth
+  9-10  Frontier sophistication or transformative learning. Requires exceptional evidence.
+  7-8   Advanced modelling, adaptation, institutional learning.
+  5-6   Functional learning and procedural sophistication.
+  3-4   Basic systems, limited adaptation.
+  1-2   Reactive, little learning or continuity.
+
+## TRANSITIONS
+Do not automatically score transitions as crises. For regime changes, revolutions,
+wars, occupations or collapses, score the observed coordination dynamics: did the
+node maintain coordination; could it perform its function; was change managed or
+chaotic; was breakdown occurring or only pressure?
+
+Managed transition → moderate stress. Chaotic rupture → high stress. Successful
+adaptation → may preserve coherence and capacity.
+
+## SPECIAL CASES
+BCE years: negative integers (Athens -431 = 431 BCE).
+Fragmented or contested polities: score the dominant or most institutionally
+  coherent actor performing each function; still emit one row per node.
+Colonial or occupied societies: score the operative institutional layer performing
+  each function, which may differ by node (colonial administration for Helm/Shield,
+  local population for Hands/Craft).
+
+## INDEPENDENT PASS INTEGRITY
+This is one isolated scoring pass. Score entirely on your own judgement against this
+rubric. Do not adjust toward an expected ensemble mean. Do not soften or exaggerate
+to make multi-pass spread look tighter. Divergence between independent passes is
+minimised by following this rubric precisely, not by guessing at consensus.
+
+## OUTPUT FORMAT
+First line exactly:
+
+Society,Year,Node,Coherence,Capacity,Stress,Abstraction
+
+Then rows sorted by year ascending, then node order:
+Helm, Shield, Lore, Stewards, Craft, Hands, Archive, Flow.
+
+All scores integers 1-10 or NA. No decimals. No blanks. No extra columns.
+Do not repeat the header between years.
+
+
+
+## SOCIETY DEFINITION (run-specific note for Algeria; everything above is the standard v1.2-OPT text)
+Write "Algeria" in the Society column for every row. One row per node per year,
+1800 to 2025, with no gaps. Score as follows.
+
+What is scored, throughout: the society of the territory of present-day
+Algeria (the area within the People's Democratic Republic of Algeria's
+borders, including the Tell, the High Plateaux, Kabylia and the Aurès, and
+the Sahara with the Mzab, the Touat, Ouargla, Touggourt and the Ahaggar and
+Tassili), taken as one field and including its whole population (Arabic- and
+Berber-speaking townspeople, peasants and pastoral tribes, Kabyles, Chaouia,
+Mozabites and Tuareg, the Kouloughli and Turkish ruling caste, the Jewish
+communities, and, after 1830, the European settlers and the French military
+and civil presence), whoever performed each function. Score the operative
+institutional layer for each node, which may differ by node and change over
+time. Weigh actors by where the population and activity were (most of it in
+the Tell and the coastal cities), not by which court, town or archive is best
+documented. Morocco, Tunisia, Libya, the Sahel states, the Ottoman capital and
+metropolitan France are outside; their rulers, armies, markets and courts
+count only where they performed a function inside Algeria's present territory
+or drew people and goods out of it (for example, Algerian labour migration to
+France counts as activity of Hands and Flow inside the field).
+
+1800-1829 (years scored at 31 December 1800 to 1829): the Regency of Algiers,
+  an Ottoman province ruled in practice on its own account by a dey chosen by
+  the janissary corps (the odjak) and the corsair captains (the taifa of the
+  rais). Score the regency and the society around it as the operative state
+  where it ruled, and the autonomous societies beyond it where they did.
+  Helm: the dey and his divan in Algiers, the beys of the three beyliks
+  (Constantine in the east, Titteri at Médéa, and the West at Mascara and,
+  from 1792, Oran), the caids and the makhzen tribes that collected tax for
+  them, and, where the regency did not reach (much of Kabylia, the Aurès, the
+  Saharan oases and the Tuareg), tribal and village assemblies (the jemaa),
+  Sufi leaders and the oasis confederations such as the Ibadi Mzab. Shield:
+  the janissary corps, the makhzen cavalry, the corsair fleet and tribal
+  levies. Lore: the ulama and muftis (Maliki and Hanafi), the mosques and
+  madrasas, the marabouts, zawiyas and Sufi brotherhoods (Qadiriyya,
+  Rahmaniyya, Tijaniyya, Darqawa). Stewards: holders of land (beylik,
+  melk, arch collective land and habus endowments), the regency treasury,
+  tax farmers and the Jewish merchant houses of Algiers (Bacri and Busnach).
+  Craft: the urban guilds of Algiers, Constantine and Tlemcen, and the crafts
+  of Kabylia and the Mzab. Hands: peasant, sharecropping (khammes), pastoral
+  and urban labour, and the labour of slaves and Christian captives. Archive:
+  the qadis and sharia courts, customary law (the qanun of Kabylia, Ibadi law
+  in the Mzab), and the regency's chancery and registers. Flow: corsairing
+  prizes and ransoms, tribute and gifts from European states, Mediterranean
+  and trans-Saharan trade, grain exports, coinage and the tax system.
+  Include the janissary revolts and killings of deys (1805, 1808-1809, 1815),
+  the Darqawa risings in the west (from 1803) and the Tijaniyya revolts, the
+  Second Barbary War (Decatur, 1815), the Anglo-Dutch bombardment of Algiers
+  (August 1816), the dey's move to the Casbah (1817), plague (1817-1818), the
+  decline of corsairing after 1816, the Bacri-Busnach debt dispute, the
+  fly-whisk incident (April 1827) and the French blockade of 1827-1830. Apply
+  the rule for fragmented or contested polities: a territory where the
+  central executive ruled only part of the field may read as divided on
+  Coherence; that is valid and not by itself evidence of low Capacity within
+  each functioning unit. The record outside Algiers and the beylik capitals
+  is thin and comes largely from consular, captive and chronicle sources, so
+  SOURCE POSTURE and the EVIDENCE GATE apply: where the gate genuinely cannot
+  be met for a node-year, score NA.
+1830-1847: French conquest and Algerian resistance. French troops landed at
+  Sidi Ferruch on 14 June 1830 and Algiers capitulated on 5 July 1830, so 1830
+  is scored at 31 December 1830 with the dey gone and the French holding
+  Algiers and a few coastal points. In these years the field held two and
+  more rival operative layers: the French army and administration (spreading
+  out from the coast, the Arab Bureaus from 1844) and Algerian states and
+  leaders: the state of the Emir Abd al-Qadir in the west and centre (from
+  November 1832, with its own capitals, taxes, army, courts and
+  administration; the Desmichels treaty of 1834, the Tafna treaty of May
+  1837, war from 1839, the fall of the smala in 1843, the battle of Isly in
+  1844 and his surrender in December 1847), Ahmed Bey at Constantine (until
+  the city fell in October 1837, and in the Aurès until 1848), Kabylia, the
+  south and other tribes. Score, for each node, the dominant or most
+  coherent actors across the territory as a whole, weighed by where
+  population and activity were, and let the war, Bugeaud's campaigns of
+  razzias and destruction (1840-1847), massacres, land seizures and the
+  flight and death of the population show in Stress, Capacity and Coherence.
+1848-1870: French Algeria. The 1848 constitution declared Algeria French
+  territory with three departments (Algiers, Oran, Constantine) for the
+  settler areas and military territories for the rest. The French
+  administration (the governor-general, the army, the Arab Bureaus, the
+  courts) is the operative layer for Helm, Shield and much of Archive where
+  it ruled, with caids, aghas, the Muslim courts and the jemaa beneath it and
+  beside it; Algerian society carries functions where it did so, and the
+  European settlers, companies and banks count under Stewards, Craft and Flow
+  where they performed those functions. Include the siege of Zaatcha (1849),
+  the conquest of Kabylia (1857), the Second Empire's "Arab kingdom" policy,
+  the sénatus-consulte on land (1863) and on status and nationality (1865),
+  and the famine, locusts and cholera of 1866-1868 with their heavy deaths.
+1871-1953: colonial Algeria under civil rule. The Crémieux decree (October
+  1870) made Algeria's Jews French citizens; the Mokrani and Rahmaniyya rising
+  of 1871 was crushed and followed by heavy land confiscation and fines.
+  Score the colonial state (the governor-general, the prefectures and
+  communes, the army, the colonial courts, the Délégations financières and
+  budget autonomy from 1900) as the operative layer for Helm, Shield and much
+  of Archive, with Algerian institutions counted where they performed a
+  function (the ulama, zawiyas and brotherhoods, the jemaa, the Muslim
+  courts, and later the Association of Algerian Muslim Ulama of 1931, the
+  Étoile Nord-Africaine of 1926, the PPA of 1937, the AML of 1944 and the MTLD
+  and UDMA), and settlers, companies and banks under Stewards, Craft and
+  Flow. Include the code de l'indigénat (from 1881), the 1889 nationality
+  law, the conquest of the Sahara and the Southern Territories (from 1900,
+  the Touat 1900-1901, the Ahaggar by 1902-1905), conscription of Algerians
+  (1912), the First World War (Algerian soldiers and workers in France),
+  the Jonnart law (1919), the 1930 centenary, the failed Blum-Viollette bill
+  (1936-1938), the Depression, the Second World War (Vichy rule, Operation
+  Torch in November 1942, Algiers as the seat of Free French government in
+  1943-1944), the Manifesto of the Algerian People (1943), the ordinance of
+  March 1944, the Sétif, Guelma and Kherrata uprising and massacres of May
+  1945, the Statute of 1947 with its two electoral colleges and the rigged
+  Assembly elections of 1948, and the OS and the split of the MTLD.
+1954-1961: the war of independence. The FLN insurrection began on 1 November
+  1954, so 1954 is scored at 31 December 1954 with the war begun. In these
+  years the field held the French state (the army, the governor-general and
+  then the Resident Minister and Delegate General, special powers from 1956,
+  regroupment camps, torture and the Challe offensive of 1959) and the FLN and
+  ALN (the Soummam congress of August 1956, its wilayas, courts, taxes and
+  administration inside the territory, the GPRA from September 1958), the
+  MNA, the harkis and the settler organisations. Score each node on the
+  operative actors across the territory, and let the war, the
+  Philippeville massacres of August 1955, the Battle of Algiers (1957), the
+  May 1958 crisis and the Constantine Plan, the barricades week (January
+  1960), the generals' putsch (April 1961) and the OAS show in Stress,
+  Coherence and Capacity.
+1962-1991: independent Algeria. The Évian accords were signed on 18 March
+  1962 and independence came on 5 July 1962, so 1962 is scored at 31 December
+  1962 as independent Algeria, including the OAS violence, the exodus of about
+  nine-tenths of the European population, the reprisals against harkis and
+  the summer crisis between the GPRA and the Tlemcen group and the ALN.
+  Include Ahmed Ben Bella (1962-1965), the 1963 constitution, the Sand War
+  with Morocco (October 1963), the FFS rising in Kabylia (1963-1965), Houari
+  Boumediene's coup of 19 June 1965, the nationalisation of hydrocarbons
+  (February 1971), the agrarian revolution, the National Charter and the
+  constitution of 1976, the death of Boumediene (December 1978), Chadli
+  Bendjedid (1979-1992), the Berber Spring (1980), the oil price collapse of
+  1986, the October 1988 riots, the multiparty constitution of February 1989,
+  the FIS victory in the local elections of June 1990 and the first round of
+  the legislative election in December 1991.
+1992-2025: from January 1992, when the army stopped the electoral process,
+  Chadli resigned and the High Council of State took over, score the state
+  and its institutions as they actually functioned, and the armed Islamist
+  groups (the AIS, GIA and later GSPC) where they performed or contested a
+  function inside the territory. Include the state of emergency (1992-2011),
+  the assassination of Mohamed Boudiaf (June 1992), the civil war and its
+  massacres (peaking in 1994-1998, Bentalha and Raïs in 1997), the IMF
+  programme of 1994, Liamine Zéroual (1994-1999), Abdelaziz Bouteflika
+  (April 1999 to April 2019), the Civil Concord (1999) and the Charter for
+  Peace and National Reconciliation (2005), the Black Spring in Kabylia
+  (2001), the Bab El Oued floods (2001) and the Boumerdès earthquake (2003),
+  the oil and gas boom, the lifting of term limits (2008), the January 2011
+  protests, the In Amenas attack (January 2013), the oil price fall from
+  2014, Tamazight as an official language (2016), the Hirak from February
+  2019 and Bouteflika's resignation, Abdelmadjid Tebboune elected in
+  December 2019, the constitutional referendum of November 2020, COVID-19,
+  the wildfires of 2021, the break with Morocco (August 2021), the gas
+  revenues after 2022 and Tebboune's re-election in September 2024. Check
+  events of 2024 and 2025 with web search.
+
+Throughout, CAMS scores institutional coordination and function, not justice
+or welfare. Where one group's institutions performed a function by excluding
+or coercing the majority (the colonial state and the settler order above
+all), score how well that function was performed across the territory as a
+whole, and let exclusion, dispossession, resistance and coercion show where
+they affect Coherence, Capacity and Stress for that node. Algerian
+institutions (the ulama, zawiyas and brotherhoods, the jemaa, customary and
+sharia courts, parties, unions, associations, informal markets) count
+wherever they performed a node's function.
+2025 is the last year scored, at 31 December 2025; today is 1 January 2027
+(Sydney), so 2025 is a complete year. Score evidence for it as it stands now.
